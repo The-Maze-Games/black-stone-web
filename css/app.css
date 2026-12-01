@@ -779,3 +779,25 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .derived-row > .derived-value.is-fixed { justify-self: end; width: auto; }
 .dice-cell.derived-value.is-fixed, .path-input.derived-value.is-fixed { width: auto !important; min-width: 2.4em; }
 .pick.is-fixed { border-color: var(--gold); }
+
+/* Sólo el resultado: sin dados ni «= N», el número final en su sello y las elecciones como texto. */
+.chamber .derived-die:empty, .chamber .chain-cell .derived-die, .chamber .metal-row > .derived-die { display: none; }
+.chamber .is-required > .derived-label::before { display: none; }
+/* Una tabla sin número que enseñar: el nombre a la izquierda y lo que salió a la derecha, en una línea. */
+.derived-row:has(> .roll-tip):not(:has(> .derived-die .chance-seal)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label result" "note note" "extra extra"; }
+.derived-row:has(> .roll-tip):not(:has(> .derived-die .chance-seal)) > .derived-result { text-align: right; align-self: center; }
+.derived-row.has-extra > .derived-value.is-fixed { grid-area: input; }
+.row-extra { align-items: flex-start; }
+.row-picks { margin: 0; display: flex; flex-wrap: wrap; gap: 0; font-size: 17px; color: var(--fg); }
+.row-picks span + span::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 10px 2px; background: var(--gold-dim); clip-path: var(--star); }
+.row-extra .row-context { padding-left: 0; font-size: 15px; color: var(--dim); }
+.level-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label total" "cells cells"; align-items: center; gap: 4px 10px; }
+.level-row > .derived-label { grid-area: label; }
+.level-row > .level-total { grid-area: total; }
+.level-row > .level-cells, .level-row > .level-wait { grid-area: cells; }
+.level-cells { gap: 2px 12px; margin-top: 2px; }
+.level-cells li { flex-direction: row; gap: 4px; align-items: baseline; }
+.level-cells .level-n { min-width: 0; font-size: 11px; color: var(--dim); }
+.level-cells .level-n::after { content: "·"; margin-left: 3px; }
+.level-cells .dice-cell.is-fixed { min-width: 0; min-height: 0 !important; padding: 0 !important; border: 0; background: none; font: 600 15px var(--text) !important; color: #cfc3ad; }
+.timer-window .timer-unit { margin-left: 4px; }
