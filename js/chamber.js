@@ -107,6 +107,16 @@ export class ChamberView {
         delete d.buffers[c.key];
         more = true;
       }
+      // Lo que el libro deja elegir (Gigantes o Ángeles, Pico/Martillo/Hacha) también sale al azar.
+      for (const c of this.children()) {
+        const r = (n) => 1 + Math.floor(Math.random() * n);
+        if (c.options && d.typed[c.choiceKey] == null) { d.typed[c.choiceKey] = r(c.options.length); more = true; }
+        if (c.pick && d.typed[c.key] != null) {
+          for (let i = 1; i <= c.formula.total(d.typed[c.key]); i++) {
+            if (d.typed[`${c.key}.kind${i}`] == null) { d.typed[`${c.key}.kind${i}`] = r(c.pick.length); more = true; }
+          }
+        }
+      }
       if (!more) break;
     }
   }
@@ -196,6 +206,8 @@ export class ChamberView {
   // ---------------------------------------------------------------- pintar
 
   render() {
+    // Una cámara guardada de antes (con derivadas sin tirar) se completa al abrirla.
+    if (!this.d.locked && this.d.rolls.chamber != null) this.autoRoll();
     const d = this.d, der = E.derive(d.rolls, this.t);
     const kids = this.children();
     this.fresh = new Set();
@@ -493,7 +505,7 @@ export class ChamberView {
   oneRow(e) {
     const p = this.creaturePage(e.of);
     return `<div class="derived-row dm-row${this.isNew("one:" + e.of)}">
-      <p class="derived-label">${h(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}</p><span class="derived-value">1</span></div>`;
+      <p class="derived-label">${h(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}</p><span class="derived-value is-fixed">1</span></div>`;
   }
 
   /** Cuántos salieron de una tirada por nivel («1d% Dwarven Skeletons por nivel»), o null si falta algún nivel. */
@@ -549,6 +561,8 @@ export class ChamberView {
   /** El Máster elige: botones en fila («Gigantes | Ángeles», «Pico | Martillo | Hacha»). */
   pickRow(key, options, labels, aria) {
     const v = this.d.typed[key];
+    // Lo elige la web al azar y queda fijo: sólo se ve lo que salió.
+    if (v) return `<span class="pick is-fixed" aria-label="${h(aria)}"><span class="pick-opt is-on">${h(labels[v - 1] ?? options[v - 1])}</span></span>`;
     return `<span class="pick" role="radiogroup" aria-label="${h(aria)}">${options.map((o, i) => `<label class="pick-opt${v === i + 1 ? " is-on" : ""}"><input type="radio" name="${h(key)}" data-choice="${h(key)}" value="${i + 1}" ${v === i + 1 ? "checked" : ""}><span>${h(labels[i] ?? o)}</span></label>`).join("")}</span>`;
   }
 
@@ -1026,7 +1040,8 @@ export class ChamberView {
     const raw = d.buffers[c.key] ?? (d.typed[c.key] != null ? String(d.typed[c.key]) : "");
     const bad = String(raw).trim() !== "" && d.typed[c.key] == null;
     const hidden = c.secret && d.mimicHidden;
-    if (d.locked && c.required) return `<span class="derived-value">${h(raw)}</span>`;
+    // Las derivadas las tira la web y quedan fijas: se ven como el dado ya tirado, no como casilla.
+    if (!c.extraction) return `<span id="${idOf(c.key)}" class="${cls} derived-value is-fixed" data-child="${h(c.key)}" ${aria}>${hidden && raw ? "•" : h(raw || "—")}</span>`;
     return `<input id="${idOf(c.key)}" class="${cls}${bad ? " is-invalid" : ""}" data-child="${h(c.key)}" type="${hidden ? "password" : "text"}"
       inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${h(raw)}" placeholder="${h(c.formula.die)}"
       ${bad ? 'aria-invalid="true"' : ""} ${aria}>`;
