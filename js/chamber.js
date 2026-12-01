@@ -228,7 +228,6 @@ export class ChamberView {
     return `<div class="chamber" data-state="setup">
       ${side(r0(d) ? `<div class="side-actions">${enter}</div>` : "")}
       <div class="chamber-body">
-        ${r0(d) ? `<p class="req-legend"><span class="req-mark" aria-hidden="true"></span>${h(T("requiredLegend"))}</p>` : ""}
         ${sections}
         <div class="chamber-actions">
           ${enter}
@@ -438,9 +437,7 @@ export class ChamberView {
       <span class="timer-sep" aria-hidden="true"></span>
       <p class="timer-window${c.required ? " is-required" : ""}${c.required && v == null ? " is-needed" : ""}">
         <label class="derived-label" for="${idOf(c.key)}">${h(T("window"))}</label>
-        <span class="derived-die">${h(bad ? `${c.formula.min}–${c.formula.max}` : c.formula.label)}</span>
-        ${this.input(c)}
-        ${v != null ? `<span class="derived-total">= ${h(c.formula.total(v))}</span>` : ""}
+        ${this.input(c)} <span class="timer-unit">${h(T("roundsWord"))}</span>
       </p>
     </div>${jam ? `<p class="result-hint">${h(T("jammed"))}</p>` : ""}`;
   }
@@ -545,16 +542,15 @@ export class ChamberView {
 
   /** Las tiradas por nivel en una sola fila: una casilla por nivel con su número encima, y la suma. */
   levelRow(cs, page) {
-    const first = cs[0], d = this.d;
+    const first = cs[0];
     const name = first.beast ?? first.base;
-    const head = `<p class="derived-label">${h(name)}${this.infoBtn(name)} <span class="page">${h(T("page")(first.page))}</span>
-      <span class="level-die">${h(T("perLevel")(first.formula.label))}</span></p>`;
-    if (first.kind === "inside") return `<div class="derived-row level-row is-waiting${this.isNew("lv:" + first.key)}">${head}<p class="level-wait">${h(T("levelsFirst"))}</p></div>`;
+    const label = `<p class="derived-label">${h(name)}${this.infoBtn(name)} <span class="page">${h(T("page")(first.page))}</span></p>`;
+    if (first.kind === "inside") return `<div class="derived-row level-row is-waiting${this.isNew("lv:" + first.key)}">${label}<p class="level-wait">${h(T("levelsFirst"))}</p></div>`;
     const total = this.levelTotal(first.levels);
-    const filled = cs.filter((c) => d.typed[c.key] != null).length;
-    return `<div class="derived-row level-row${this.isNew("lv:" + first.levels + cs.length)}">${head}
-      <ol class="level-cells">${cs.map((c) => `<li><span class="level-n">${c.level}</span>${this.input(c, "dice-cell", `aria-label="${h(T("levelN")(c.level))}"`)}</li>`).join("")}</ol>
-      <p class="level-sum">${total != null ? `<span class="derived-total">= ${h(total)}</span>` : `<span class="level-count">${h(T("levelsFilled")(filled, cs.length))}</span>`}</p>
+    // Arriba el total, como cualquier otra fila; debajo, en pequeño, cuántos hay en cada nivel.
+    return `<div class="derived-row level-row${this.isNew("lv:" + first.levels + cs.length)}">${label}
+      <span class="derived-value is-fixed level-total">${h(total ?? "—")}</span>
+      <ol class="level-cells" aria-label="${h(T("perLevelWord"))}">${cs.map((c) => `<li><span class="level-n">${c.level}</span>${this.input(c, "dice-cell", `aria-label="${h(T("levelN")(c.level))}"`)}</li>`).join("")}</ol>
     </div>`;
   }
 
@@ -1032,7 +1028,7 @@ export class ChamberView {
     if (v == null) return "";
     if (c.chance) return c.chance.passes(v) ? `<span class="derived-yes"><span class="yes-star" aria-hidden="true"></span>${h(T("found"))}</span>` : `<span class="derived-no">${h(T("missed"))}</span>`;
     if (c.table) return `<span class="result-name">${h(c.metal ? noUnits(t.name(c.table, v)) : t.name(c.table, v))}</span>`;
-    return `<span class="derived-total">= ${h(c.formula.total(v))}</span>`;
+    return "";
   }
 
   input(c, cls = "derived-input", aria = "") {
@@ -1041,7 +1037,14 @@ export class ChamberView {
     const bad = String(raw).trim() !== "" && d.typed[c.key] == null;
     const hidden = c.secret && d.mimicHidden;
     // Las derivadas las tira la web y quedan fijas: se ven como el dado ya tirado, no como casilla.
-    if (!c.extraction) return `<span id="${idOf(c.key)}" class="${cls} derived-value is-fixed" data-child="${h(c.key)}" ${aria}>${hidden && raw ? "•" : h(raw || "—")}</span>`;
+    // Sólo se ve el resultado: un número final (niveles, cuántos) o, en una tabla o probabilidad, nada aquí (el nombre o «Sale» va al lado).
+    if (!c.extraction) {
+      const v = d.typed[c.key];
+      const tip = v != null ? `${c.chance ? c.chance.label : c.formula.label} → ${v}` : "";
+      if (c.table || c.chance) return `<span id="${idOf(c.key)}" class="roll-tip" data-child="${h(c.key)}" title="${h(tip)}" hidden></span>`;
+      const shown = v == null ? "—" : hidden ? "•" : cls.includes("dice-cell") ? v : c.formula.total(v);
+      return `<span id="${idOf(c.key)}" class="${cls} derived-value is-fixed" data-child="${h(c.key)}" title="${h(tip)}" ${aria}>${h(shown)}</span>`;
+    }
     return `<input id="${idOf(c.key)}" class="${cls}${bad ? " is-invalid" : ""}" data-child="${h(c.key)}" type="${hidden ? "password" : "text"}"
       inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${h(raw)}" placeholder="${h(c.formula.die)}"
       ${bad ? 'aria-invalid="true"' : ""} ${aria}>`;
@@ -1054,7 +1057,7 @@ export class ChamberView {
     const v = d.typed[c.key];
     const raw = d.buffers[c.key] ?? "";
     const bad = String(raw).trim() !== "" && v == null;
-    const die = c.chance ? c.chance.label : c.formula.label;
+    const die = c.chance ? `<span class="chance-seal">${h(c.chance.label.replace(/<$/, ""))}</span>` : "";
     const note = c.table && v != null ? t.noteOf(c.table, v) : null;
     const resultPage = c.table && v != null ? t.page(c.table, v) : null;
     const needed = c.required && v == null;
@@ -1062,14 +1065,16 @@ export class ChamberView {
     const beast = this.sectionOf(c) === "inhabitant";
     const name = this.chosenName(c);
     const info = (beast || c.pick) && !c.split ? this.infoBtn(name) : "";
-    const pickFor = c.options ? this.pickRow(c.choiceKey, c.options, c.options.map((o) => T("optionLabel")(o)), T("mmChooses")) : "";
-    const tools = c.pick && v != null ? `<ol class="tool-picks">${Array.from({ length: c.formula.total(v) }, (_, i) =>
-      `<li><span class="level-n">${i + 1}</span>${this.pickRow(`${c.key}.kind${i + 1}`, c.pick, c.pick.map((o) => T("toolKinds")[o] ?? o), `${name} ${i + 1}`)}</li>`).join("")}</ol>` : "";
+    const pickFor = c.options && d.typed[c.choiceKey] == null ? this.pickRow(c.choiceKey, c.options, c.options.map((o) => T("optionLabel")(o)), T("mmChooses")) : "";
+    const tools = c.pick && v != null ? `<p class="row-picks">${Array.from({ length: c.formula.total(v) }, (_, i) => {
+      const k = d.typed[`${c.key}.kind${i + 1}`];
+      return `<span>${h(k ? T("toolKinds")[c.pick[k - 1]] ?? c.pick[k - 1] : "—")}</span>`;
+    }).join("")}</p>` : "";
     const split = c.split && v != null ? this.splitRow(c) : "";
-    const extra = pickFor || tools || c.hint || split ? `<div class="row-extra">${pickFor}${c.hint ? `<p class="row-hint">${h(c.hint)}</p>` : ""}${tools}${split}</div>` : "";
+    const extra = pickFor || tools || c.hint || split ? `<div class="row-extra">${pickFor}${tools}${c.hint ? `<p class="row-context">${h(c.hint)}</p>` : ""}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
       <span class="derived-label"><label for="${idOf(c.key)}">${h(name)}</label>${info}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
-      <span class="derived-die">${h(bad ? `${c.formula.min}–${c.formula.max}` : die)}</span>
+      <span class="derived-die">${die}</span>
       ${this.input(c)}
       <span class="derived-result">${this.answer(c)}${this.page(resultPage, page)}</span>
       ${note ? `<details class="roll-note"><summary>${h(T("note"))}</summary><p>${h(E.loc(note))}</p></details>` : ""}
