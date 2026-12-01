@@ -83,10 +83,32 @@ export class ChamberView {
       after = id === "chamber" ? {} : { ...before };
       delete after[id];
     } else after = E.typeRoll(before, id, n);
-    if (id === "chamber" && after.chamber !== before.chamber) { d.buffers = { chamber: raw }; d.typed = {}; }
+    if (id === "chamber" && after.chamber !== before.chamber) { d.buffers = { chamber: raw }; d.typed = {}; d.noAuto = []; }
     else d.typed = E.keep(d.typed, before, after);
     d.rolls = after;
+    this.autoRoll();
     this.save();
+  }
+
+  /** Las derivadas se tiran solas: el Máster sólo escribe las siete. Cada casilla sigue editable.
+   *  No se tocan las elecciones del Máster, lo que se saca jugando (vetas, forrajeo) ni lo que él vació a mano. */
+  autoRoll() {
+    const d = this.d;
+    const skip = new Set(d.noAuto ?? []);
+    const die = (f) => { let v = 0; for (let i = 0; i < f.times; i++) v += 1 + Math.floor(Math.random() * f.sides); return v; };
+    for (let pass = 0; pass < 40; pass++) {
+      let more = false;
+      for (const c of this.children()) {
+        if (d.typed[c.key] != null || c.extraction || c.kind === "inside" || skip.has(c.key) || !c.formula) continue;
+        let v = null;
+        for (let i = 0; i < 200 && v == null; i++) { const x = die(c.formula); if (E.answerValid(c, x, this.t)) v = x; }
+        if (v == null) continue;
+        d.typed[c.key] = v;
+        delete d.buffers[c.key];
+        more = true;
+      }
+      if (!more) break;
+    }
   }
 
   /** Una tirada derivada. Lo que colgaba de ella se borra: dependía de este valor. */
@@ -96,10 +118,13 @@ export class ChamberView {
     if (!c) return;
     d.buffers[key] = raw;
     const n = E.typedValue(raw, c.formula.die);
+    // Vaciar una casilla a mano la deja vacía: la tirada automática no vuelve a llenarla.
+    d.noAuto = (d.noAuto ?? []).filter((k) => k !== key && !k.startsWith(key + "."));
+    if (String(raw).trim() === "") d.noAuto.push(key);
     for (const k of Object.keys(d.typed)) {
       if (k.startsWith(key + ".") && k !== `${key}.chance`) { delete d.typed[k]; delete d.buffers[k]; }
     }
-    if (n != null && E.answerValid(c, n, this.t)) d.typed[key] = n;
+    if (n != null && E.answerValid(c, n, this.t)) { d.typed[key] = n; this.autoRoll(); }
     else delete d.typed[key];
     this.save();
   }
@@ -109,6 +134,7 @@ export class ChamberView {
     if (key === E.DOUBLE_MODE && value === 2) this.drop("condition.double.encounter");
     if (key === E.TORCHER_TRIGGER && value === 0) this.drop("condition.torcher.encounter");
     if (key === E.LEGENDARY_MODE && value === 2) this.drop("condition.fx.0");
+    this.autoRoll();
     this.save();
   }
 
