@@ -811,3 +811,27 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .row-item[class*="rarity-"] .row-item-name { color: color-mix(in srgb, var(--r) 55%, var(--fg)); }
 .row-item .rarity-label { font-size: 10px; }
 .row-item .stack-count { font: 700 15px var(--title); color: var(--fg); }
+
+/* Los pisos de una tumba: una cripta por nivel, con su cuenta encima de una barra que crece hacia arriba. */
+.level-row { grid-template-areas: "label total" "crypt crypt"; }
+.crypt { grid-area: crypt; list-style: none; margin: 10px 0 2px; padding: 0 0 0 2px; display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 10px 4px; max-width: 720px; }
+.crypt li { display: grid; grid-template-rows: 44px auto auto; justify-items: center; align-items: end; }
+.crypt-bar { grid-row: 1; width: 14px; height: var(--h); min-height: 3px; align-self: end; border-radius: 1px 1px 0 0;
+  background: linear-gradient(to top, rgba(179, 18, 30, .85), rgba(179, 18, 30, .35)); box-shadow: 0 0 8px rgba(179, 18, 30, .25); }
+.crypt li:nth-child(odd) .crypt-bar { background: linear-gradient(to top, rgba(179, 18, 30, .75), rgba(179, 18, 30, .28)); }
+.crypt .crypt-n.is-fixed { grid-row: 2; min-width: 0; min-height: 0 !important; margin-top: 4px; padding: 0 !important; border: 0; background: none; font: 700 15px var(--title) !important; color: var(--fg); }
+.crypt-level { grid-row: 3; padding-top: 2px; border-top: 1px solid var(--gold-dim); width: 100%; text-align: center; font: 600 10px var(--title); letter-spacing: .08em; color: var(--gold); }
+/* Builder's Tools: una línea por tipo, la cantidad delante y la rareza al final. */
+.row-items { flex-direction: column; gap: 0; width: 100%; max-width: 520px; border-left: 2px solid var(--r, var(--gold)); }
+.row-items:has(.rarity-legendary) { --r: #e9c37a; }
+.row-item { display: grid; grid-template-columns: 2.2em auto minmax(0, 1fr); align-items: center; gap: 0 10px; padding: 6px 12px 6px 10px; border: 0; border-bottom: 1px solid rgba(168, 134, 79, .15); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--r, #a8864f) 10%, transparent), transparent 85%); }
+.row-item[class*="rarity-"] { border-color: rgba(168, 134, 79, .15); background: linear-gradient(90deg, color-mix(in srgb, var(--r) 12%, transparent), transparent 85%); }
+.row-item:last-child { border-bottom: 0; }
+.row-item-n { font: 700 20px var(--title); color: var(--fg); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.row-item-n::after { content: "×"; margin-left: 2px; font-size: 13px; color: var(--gold); }
+.row-item-name { display: inline-flex; align-items: center; gap: 6px; }
+.row-item .rarity-label { justify-self: end; }
+.row-item { grid-template-columns: 2.4em minmax(0, 1fr); }
+.crypt li > * { grid-area: auto; grid-column: 1; }
+.crypt .crypt-bar { grid-row: 1; } .crypt .crypt-n { grid-row: 2; } .crypt .crypt-level { grid-row: 3; }
+.crypt .crypt-n.is-fixed { width: auto !important; justify-self: center; }
