@@ -1066,10 +1066,20 @@ export class ChamberView {
     const name = this.chosenName(c);
     const info = (beast || c.pick) && !c.split ? this.infoBtn(name) : "";
     const pickFor = c.options && d.typed[c.choiceKey] == null ? this.pickRow(c.choiceKey, c.options, c.options.map((o) => T("optionLabel")(o)), T("mmChooses")) : "";
-    const tools = c.pick && v != null ? `<p class="row-picks">${Array.from({ length: c.formula.total(v) }, (_, i) => {
-      const k = d.typed[`${c.key}.kind${i + 1}`];
-      return `<span>${h(k ? T("toolKinds")[c.pick[k - 1]] ?? c.pick[k - 1] : "—")}</span>`;
-    }).join("")}</p>` : "";
+    // Cada pieza elegida al azar es un ítem: «Builder's Tool (Hammer)» con su ficha y rareza, las iguales juntas (×2).
+    let tools = "";
+    if (c.pick && v != null) {
+      const got = new Map();
+      for (let i = 1; i <= c.formula.total(v); i++) {
+        const k = d.typed[`${c.key}.kind${i}`];
+        const item = k ? `${name} (${c.pick[k - 1]})` : name;
+        got.set(item, (got.get(item) ?? 0) + 1);
+      }
+      tools = `<ul class="row-items">${[...got].map(([item, n]) => {
+        const r = this.rarityOf(this.lookup(item));
+        return `<li class="row-item${r ? ` rarity-${r.slug}` : ""}"><span class="entity-mark" aria-hidden="true"></span><span class="row-item-name">${h(item)}</span>${this.infoBtn(item)}${r ? `<span class="rarity-label">${h(r.label)}</span>` : ""}${n > 1 ? `<span class="stack-count">×${n}</span>` : ""}</li>`;
+      }).join("")}</ul>`;
+    }
     const split = c.split && v != null ? this.splitRow(c) : "";
     const extra = pickFor || tools || c.hint || split ? `<div class="row-extra">${pickFor}${tools}${c.hint ? `<p class="row-context">${h(c.hint)}</p>` : ""}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
