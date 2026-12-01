@@ -13,6 +13,8 @@ const READING_NOTES = { C: ["*", "plain", "ore"], D: ["†"] };
 
 /** «Arma 2 · 4.8» → «Arma»; «diez tiradas extra · 3 · C» → «diez tiradas extra». */
 const groupTitle = (of) => of.replace(/\s·\s[\w.]+$/, "").replace(/(\s·\s|\s)\d+$/, "");
+// Numerales romanos para los pisos de una tumba (hasta 39 de sobra).
+const ROMAN_ALL = (n) => { let out = ""; for (const [v, r] of [[10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]]) while (n >= v) { out += r; n -= v; } return out; };
 const REPEATED = /^(.*)\.(item|w)(\d+)$/;
 const NOT_AMOUNTS = /^(Magical Infection|none|ninguno)$/i;
 const DM_BOX = () => `<span class="dm-box" title="${h(T("dmCall"))}" aria-label="${h(T("dmCall"))}">DM</span>`;
@@ -550,7 +552,10 @@ export class ChamberView {
     // Arriba el total, como cualquier otra fila; debajo, en pequeño, cuántos hay en cada nivel.
     return `<div class="derived-row level-row${this.isNew("lv:" + first.levels + cs.length)}">${label}
       <span class="derived-value is-fixed level-total">${h(total ?? "—")}</span>
-      <ol class="level-cells" aria-label="${h(T("perLevelWord"))}">${cs.map((c) => `<li><span class="level-n">${c.level}</span>${this.input(c, "dice-cell", `aria-label="${h(T("levelN")(c.level))}"`)}</li>`).join("")}</ol>
+      <ol class="crypt" aria-label="${h(T("perLevelWord"))}">${cs.map((c) => {
+        const v = this.d.typed[c.key], n = v != null ? c.formula.total(v) : 0;
+        return `<li style="--h:${Math.max(4, Math.round(n / Math.max(1, c.formula.max + c.formula.plus) * 100))}%"><span class="crypt-bar" aria-hidden="true"></span>${this.input(c, "dice-cell crypt-n", `aria-label="${h(T("levelN")(c.level))}"`)}<span class="crypt-level">${h(ROMAN_ALL(c.level))}</span></li>`;
+      }).join("")}</ol>
     </div>`;
   }
 
@@ -1077,11 +1082,11 @@ export class ChamberView {
       }
       tools = `<ul class="row-items">${[...got].map(([item, n]) => {
         const r = this.rarityOf(this.lookup(item));
-        return `<li class="row-item${r ? ` rarity-${r.slug}` : ""}"><span class="entity-mark" aria-hidden="true"></span><span class="row-item-name">${h(item)}</span>${this.infoBtn(item)}${r ? `<span class="rarity-label">${h(r.label)}</span>` : ""}${n > 1 ? `<span class="stack-count">×${n}</span>` : ""}</li>`;
+        return `<li class="row-item${r ? ` rarity-${r.slug}` : ""}"${r ? ` title="${h(r.label)}"` : ""}><span class="row-item-n">${n}</span><span class="row-item-name">${h(item)}${this.infoBtn(item)}</span></li>`;
       }).join("")}</ul>`;
     }
     const split = c.split && v != null ? this.splitRow(c) : "";
-    const extra = pickFor || tools || c.hint || split ? `<div class="row-extra">${pickFor}${tools}${c.hint ? `<p class="row-context">${h(c.hint)}</p>` : ""}${split}</div>` : "";
+    const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
       <span class="derived-label"><label for="${idOf(c.key)}">${h(name)}</label>${info}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
       <span class="derived-die">${die}</span>
