@@ -772,3 +772,10 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .derived-row.dm-row.has-context { grid-template-areas: "label label input" "ctx ctx ctx" "note note note"; }
 .dm-row .row-context { grid-area: ctx; padding-left: 18px; font-weight: 400; }
 .ultimate-row .derived-label .row-context { font-size: 15px; }
+
+/* Derivadas fijas: el número ya tirado, grabado, sin casilla. */
+.derived-value.is-fixed { display: inline-grid; place-items: center; min-width: 2.6em; min-height: 34px; padding: 0 8px; font: 700 17px var(--title); color: var(--fg);
+  font-variant-numeric: lining-nums tabular-nums; border: 1px solid #6b5533; border-radius: 2px; background: rgba(168, 134, 79, .1); box-shadow: none !important; }
+.derived-row > .derived-value.is-fixed { justify-self: end; width: auto; }
+.dice-cell.derived-value.is-fixed, .path-input.derived-value.is-fixed { width: auto !important; min-width: 2.4em; }
+.pick.is-fixed { border-color: var(--gold); }
