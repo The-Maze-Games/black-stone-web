@@ -4364,10 +4364,11 @@
         {
           "kind": "exclusiveLoot",
           "of": {
-            "en": "the armor and weapons of the Punishments, if they fall",
-            "es": "la armadura y las armas de los Punishments, si caen"
+            "en": "Only if it is defeated",
+            "es": "Solo si lo derrotan"
           },
-          "id": "audit20260921-1"
+          "id": "audit20260921-1",
+          "name": "Punishment's armor and weapons"
         },
         {
           "kind": "ultimate",
@@ -4385,6 +4386,10 @@
       "note": {
         "en": "The entrance closes behind the party; the only exit is the second door inside the House, guarded by the Punishment. Leaving the Black Stone and falling into the clouds destroys both body and soul. Table 3.7 determines the Punishment and its component; equipment is loot only if it is defeated. Infernal Fire is always present. The Serpent Sun has no numbered d12 result and can appear only after the first Punishment has been killed; the Maze Master applies the Chess Board rules. See pp. 112–114.",
         "es": "La entrada se cierra detrás del grupo; la única salida es la segunda puerta dentro de la Casa, custodiada por el Castigo. Alejarse de la Piedra Negra y caer hasta las nubes destruye cuerpo y alma. La Tabla 3.7 determina al Castigo y su componente; su equipo solo se obtiene si es derrotado. Infernal Fire siempre está presente. Serpent Sun no tiene resultado numérico en el d12 y solo puede aparecer después de matar al primer Castigo; el Amo aplica las reglas del Tablero de Ajedrez. Ver pp. 112–114."
+      },
+      "description": {
+        "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
+        "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
       }
     },
     "3": {
@@ -4417,10 +4422,11 @@
         {
           "kind": "exclusiveLoot",
           "of": {
-            "en": "the armor and weapons of the Punishments, if they fall",
-            "es": "la armadura y las armas de los Punishments, si caen"
+            "en": "Only if it is defeated",
+            "es": "Solo si lo derrotan"
           },
-          "id": "audit20260921-1"
+          "id": "audit20260921-1",
+          "name": "Punishment's armor and weapons"
         },
         {
           "kind": "ultimate",
@@ -4438,6 +4444,10 @@
       "note": {
         "en": "The entrance closes behind the party; the only exit is the second door inside the House, guarded by the Punishment. Leaving the Black Stone and falling into the clouds destroys both body and soul. Table 3.7 determines the Punishment and its component; equipment is loot only if it is defeated. Infernal Fire is always present. The Serpent Sun has no numbered d12 result and can appear only after the first Punishment has been killed; the Maze Master applies the Chess Board rules. See pp. 112–114.",
         "es": "La entrada se cierra detrás del grupo; la única salida es la segunda puerta dentro de la Casa, custodiada por el Castigo. Alejarse de la Piedra Negra y caer hasta las nubes destruye cuerpo y alma. La Tabla 3.7 determina al Castigo y su componente; su equipo solo se obtiene si es derrotado. Infernal Fire siempre está presente. Serpent Sun no tiene resultado numérico en el d12 y solo puede aparecer después de matar al primer Castigo; el Amo aplica las reglas del Tablero de Ajedrez. Ver pp. 112–114."
+      },
+      "description": {
+        "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
+        "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
       }
     },
     "4": {
@@ -4470,10 +4480,11 @@
         {
           "kind": "exclusiveLoot",
           "of": {
-            "en": "the armor and weapons of the Punishments, if they fall",
-            "es": "la armadura y las armas de los Punishments, si caen"
+            "en": "Only if it is defeated",
+            "es": "Solo si lo derrotan"
           },
-          "id": "audit20260921-1"
+          "id": "audit20260921-1",
+          "name": "Punishment's armor and weapons"
         },
         {
           "kind": "ultimate",
@@ -4491,6 +4502,10 @@
       "note": {
         "en": "The entrance closes behind the party; the only exit is the second door inside the House, guarded by the Punishment. Leaving the Black Stone and falling into the clouds destroys both body and soul. Table 3.7 determines the Punishment and its component; equipment is loot only if it is defeated. Infernal Fire is always present. The Serpent Sun has no numbered d12 result and can appear only after the first Punishment has been killed; the Maze Master applies the Chess Board rules. See pp. 112–114.",
         "es": "La entrada se cierra detrás del grupo; la única salida es la segunda puerta dentro de la Casa, custodiada por el Castigo. Alejarse de la Piedra Negra y caer hasta las nubes destruye cuerpo y alma. La Tabla 3.7 determina al Castigo y su componente; su equipo solo se obtiene si es derrotado. Infernal Fire siempre está presente. Serpent Sun no tiene resultado numérico en el d12 y solo puede aparecer después de matar al primer Castigo; el Amo aplica las reglas del Tablero de Ajedrez. Ver pp. 112–114."
+      },
+      "description": {
+        "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
+        "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
       }
     },
     "5": {
