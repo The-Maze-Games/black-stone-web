@@ -36,6 +36,9 @@ const RULE_ICON = {
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
 const CORPSE = /\.corpse\d+\./;
+// La Decan House pregunta antes de tirar el Castigo si ya mataron al primero: entonces The Serpent Sun entra al sorteo.
+const FIRST_KILL = "chamber.decan.first-kill";
+const SERPENT = { full: "The Serpent Sun (Imbalance)", arch: "The Serpent Sun", sin: "Imbalance", comp: "Sapient Metal splinter", page: 114 };
 // Las tablas de metal común, metal especial y mineral: lo que sale de ellas va a una sola lista, por rareza.
 const ORE = new Set(["4.3", "4.4", "4.5"]);
 const TIERS = ["common", "uncommon", "rare", "very-rare", "legendary"];
@@ -118,11 +121,14 @@ export class ChamberView {
       let more = false;
       for (const c of this.children()) {
         if (d.typed[c.key] != null || c.extraction || c.kind === "inside" || skip.has(c.key) || !c.formula) continue;
+        if (this.isPunishment(c) && d.typed[FIRST_KILL] == null) continue;
         let v = null;
         for (let i = 0; i < 200 && v == null; i++) { const x = die(c.formula); if (E.answerValid(c, x, this.t)) v = x; }
         if (v == null) continue;
         d.typed[c.key] = v;
         delete d.buffers[c.key];
+        // Con el primer Castigo muerto, The Serpent Sun es una cara más del sorteo (1 de 13).
+        if (this.isPunishment(c) && d.typed[FIRST_KILL] === 1 && Math.random() < 1 / 13) d.typed[`${c.key}.serpent`] = 1;
         more = true;
       }
       // Lo que el libro deja elegir (Gigantes o Ángeles, Pico/Martillo/Hacha) también sale al azar.
@@ -359,10 +365,9 @@ export class ChamberView {
     // El Castigo de la Decan House trae su componente del Arma Definitiva (Tabla 3.7): va con el Arma Definitiva del Botín.
     if (id === "loot" && r.chamber != null) {
       for (const c of this.children().filter((x) => x.table === "3.7" && d.typed[x.key] != null)) {
-        const v = d.typed[c.key];
-        const comp = (/component:\s*([^.]+)\./i.exec(t.noteOf("3.7", v)?.en ?? "") ?? [])[1];
+        const { comp, arch } = this.archOf(c);
         if (comp && !fixedLines.some((e) => e.kind === "ultimate" && E.loc(e.of) === comp)) {
-          fixedLines.push({ kind: "ultimate", of: comp, ctx: T("heldBy")(t.name("3.7", v).replace(/\s*\(.*\)$/, "")), section: "loot" });
+          fixedLines.push({ kind: "ultimate", of: comp, ctx: T("heldBy")(arch), section: "loot" });
         }
       }
     }
@@ -1228,7 +1233,7 @@ export class ChamberView {
   derivedRow(c, page) {
     const t = this.t, d = this.d;
     if (c.kind === "inside") return `<p class="fixed-line">${h(c.of)}</p>`;
-    if (c.table === "3.7" && this.sectionOf(c) === "inhabitant" && d.typed[c.key] != null) return this.archfiendRow(c);
+    if (this.isPunishment(c)) return d.typed[c.key] != null ? this.archfiendRow(c) : this.archfiendAsk(c);
     if (c.secret && d.mimicHidden) return "";
     const v = d.typed[c.key];
     const raw = d.buffers[c.key] ?? "";
@@ -1298,22 +1303,54 @@ export class ChamberView {
   /** El Castigo de la Decan House (Tabla 3.7): su emblema, el Archfiend, el pecado que castiga y el componente que guarda.
    *  El emblema es un hueco con el número del d12 hasta que haya iconos propios (data-archfiend los identificará). */
   archfiendRow(c) {
-    const t = this.t, v = this.d.typed[c.key], full = t.name("3.7", v);
-    const [, arch, sin] = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(full) ?? [null, full, ""];
-    const comp = (/component:\s*([^.]+)\./i.exec(t.noteOf("3.7", v)?.en ?? "") ?? [])[1];
+    const { v, full, arch, sin, comp, page, serpent } = this.archOf(c);
     const slug = arch.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-    return `<div class="derived-row archfiend-row${this.isNew(c.key)}" data-key="${h(c.key)}">
+    const yes = this.d.typed[FIRST_KILL] === 1;
+    return `<div class="derived-row archfiend-row${serpent ? " is-serpent" : ""}${this.isNew(`${c.key}:${v}:${serpent ? 1 : 0}`)}" data-key="${h(c.key)}">
       <div class="archfiend-card">
-        <span class="archfiend-icon" data-archfiend="${h(slug)}" aria-hidden="true"><span>${h(ROMAN_ALL(v))}</span></span>
+        <span class="archfiend-icon" data-archfiend="${h(slug)}" aria-hidden="true"><span>${h(serpent ? "?" : ROMAN_ALL(v))}</span></span>
         <div class="archfiend-body">
-          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(t.page("3.7", v)))}</span></p>
+          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(page))}</span></p>
           <p class="archfiend-name">${this.named(full, null, arch)}</p>
           <dl class="archfiend-facts"><dt>${h(T("sinWord"))}</dt><dd>${h(sin)}</dd>${comp ? `<dt>${h(T("component"))}</dt><dd class="archfiend-comp">${this.named(comp)}</dd>` : ""}</dl>
         </div>
+        ${this.d.locked ? "" : `<button type="button" class="archfiend-reroll" data-action="arch-reroll" data-key="${h(c.key)}" title="${h(T("rerollPunishment"))}" aria-label="${h(T("rerollPunishment"))}"><span aria-hidden="true">↻</span> ${h(T("rerollShort"))}</button>`}
       </div>
-      ${this.input(c)}
-      <p class="archfiend-foot">${h(T("serpentSun"))}</p>
+      <div hidden>${this.input(c)}</div>
+      <p class="archfiend-foot">${h(yes ? T("firstKillYes") : T("firstKillNo"))}${this.d.locked ? "" : ` <button type="button" class="link-btn" data-action="first-kill" data-v="${yes ? 0 : 1}" data-key="${h(c.key)}">${h(T("changeAnswer"))}</button>`}</p>
     </div>`;
+  }
+
+  /** Antes de tirar el Castigo: ¿ya mataron al primero? Si sí, The Serpent Sun entra al sorteo. */
+  archfiendAsk(c) {
+    return `<div class="derived-row archfiend-row is-asking" data-key="${h(c.key)}">
+      <div class="archfiend-card">
+        <span class="archfiend-icon" aria-hidden="true"><span>?</span></span>
+        <div class="archfiend-body">
+          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(114))}</span></p>
+          <p class="archfiend-q">${h(T("firstKillQ"))}</p>
+          <p class="archfiend-hint">${h(T("firstKillHint"))}</p>
+          <div class="archfiend-answers">
+            <button type="button" class="archfiend-answer" data-action="first-kill" data-v="1" data-key="${h(c.key)}">${h(T("yesWord"))}</button>
+            <button type="button" class="archfiend-answer" data-action="first-kill" data-v="0" data-key="${h(c.key)}">${h(T("noWord"))}</button>
+          </div>
+        </div>
+      </div>
+      <div hidden>${this.input(c)}</div>
+    </div>`;
+  }
+
+  /** El Castigo de la Decan House (no el token del Myconid Market, que también usa la 3.7). */
+  isPunishment(c) { return c.table === "3.7" && this.sectionOf(c) === "inhabitant"; }
+
+  /** El Castigo que salió: el del d12, o The Serpent Sun si entró al sorteo y le tocó. */
+  archOf(c) {
+    const t = this.t, v = this.d.typed[c.key];
+    if (this.d.typed[`${c.key}.serpent`] === 1) return { v, serpent: true, ...SERPENT };
+    const full = t.name("3.7", v);
+    const [, arch, sin] = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(full) ?? [null, full, ""];
+    const comp = (/component:\s*([^.]+)\./i.exec(t.noteOf("3.7", v)?.en ?? "") ?? [])[1];
+    return { v, serpent: false, full, arch, sin, comp, page: t.page("3.7", v) };
   }
 
   /** Los componentes del Arma Definitiva, juntos al final del Botín. */
@@ -1533,7 +1570,7 @@ export class ChamberView {
             const g = kids.find((x) => x.key === k);
             if (g && typed[k] != null) { add({ name: withMetal(t.name(g.table, typed[k]), t.name(c.table, v)), page: t.page(g.table, typed[k]), stack: true }); continue; }
           }
-          const name = t.name(c.table, v);
+          const name = c.table === "3.7" && this.isPunishment(c) ? this.archOf(c).full : t.name(c.table, v);
           // Un Castigo (Tabla 3.7) es una criatura: cuenta como 1, no «DM».
           if (!NOT_AMOUNTS.test(name)) add({ name, page: t.page(c.table, v), stack: true, ...(c.table === "3.7" ? { qty: 1 } : {}) });
           continue;
@@ -1763,6 +1800,15 @@ export class ChamberView {
       else if (a === "doors-close") this.d.typed[E.DOORS] = 0;
       else if (a === "live") this.recordLive(el.dataset.key);
       else if (a === "live-roll") this.liveRoll(el.dataset.key);
+      else if (a === "first-kill" || a === "arch-reroll") {
+        // Responder (o cambiar) la pregunta, o volver a tirar: el Castigo se sortea otra vez.
+        const k = el.dataset.key;
+        if (a === "first-kill") this.d.typed[FIRST_KILL] = +el.dataset.v;
+        for (const x of Object.keys(this.d.typed)) if (x === k || x.startsWith(k + ".")) delete this.d.typed[x];
+        delete this.d.buffers[k];
+        this.d.noAuto = (this.d.noAuto ?? []).filter((x) => x !== k);
+        this.autoRoll();
+      }
       else if (a === "extract") el.dataset.keys.split(",").forEach((k) => this.recordExtract(k));
       else if (a === "tab") this.d.tab = el.dataset.tab;
       else if (a === "info") { this.popFor = { name: el.dataset.name, beast: el.dataset.beast ?? null }; this.popReturn = el.id || null; rerender(); root.querySelector(".pop-close")?.focus(); return; }
