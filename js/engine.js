@@ -387,6 +387,18 @@ export function lootChildren(raw, typed, t, { prefix = "loot", directTable = nul
 }
 
 /** Lo que añade una cámara o una condición. Con probabilidad o con dado, es una fila hija. */
+/** El equipo de cada cuerpo de un dado («1d4 Raiders», «1d6+1 cadáveres»): una tarjeta por cada uno, como los cadáveres
+ *  del botín (p. 188). `kind`: "dead" (cadáver), "alive" (Incursor que no pelea) o "fighter" (Incursor que pelea: su
+ *  tarjeta lleva además la ficha de combate). */
+function bodyGear(list, key, formula, typed, t, kind, from = null) {
+  if (!formula || typed[key] == null) return;
+  const alive = kind !== "dead";
+  list.push(...lootChildren("", typed, t, { prefix: key, bodies: { count: formula.total(typed[key]), alive } })
+    .map((c) => ({ ...c, alive, fighter: kind === "fighter", ...(from ? { from } : {}) })));
+}
+/** Un nombre de la tabla que son Incursores de verdad (con equipo): «Raiders», no «Myconid Raiders» ni «Zombie Raiders». */
+const PLAIN_RAIDERS = /^raiders?(?: in distress)?$/i;
+
 function addExtra(list, key, e, page, from, typed, t) {
   const what = loc(e.of);
   const chance = Chance.of(e.chance ?? "");
@@ -412,6 +424,7 @@ function addExtra(list, key, e, page, from, typed, t) {
       const other = e.differentFrom ? typed[`chamber.extra.${e.differentFrom}`] : null;
       list.push(child(key, "extra", formula, what, page,
         { required: e.required === true, table, from, excluded: other != null ? [other] : [] }));
+      if (e.gear) bodyGear(list, key, formula, typed, t, e.gear, from);
       if (table && typed[key] != null) {
         const n = typed[key];
         countsOf(t.entry(table, n).result).filter((c) => c.formula.sides > 0).forEach(({ formula: f, what: label }, i) =>
@@ -453,8 +466,11 @@ export function children(r, d, t, typed = {}) {
     const raw = t.entry(table, n).result;
     // En el botín, el asterisco dice que el dado es cuántas veces se tira su tabla (p. 167).
     const kind = roll === "loot" && raw.startsWith("*") ? "times" : "count";
-    countsOf(raw).forEach(({ formula, what }, i) =>
-      list.push(child(`${roll}.${i}`, kind, formula, what, t.page(table, n), { from: roll })));
+    countsOf(raw).forEach(({ formula, what }, i) => {
+      list.push(child(`${roll}.${i}`, kind, formula, what, t.page(table, n), { from: roll }));
+      // «Veteran Raider (Rook) & 1d6 Raiders», «Raiders in Distress (1d4+1)»: cada Incursor trae su equipo y pelea.
+      if (["inhabitant", "condition"].includes(roll) && PLAIN_RAIDERS.test(String(what).trim())) bodyGear(list, `${roll}.${i}`, formula, typed, t, "fighter", roll);
+    });
     if (roll === "loot") list.push(...lootChildren(raw, typed, t));
   }
   const extras = d.rule?.extras ?? [];
@@ -489,12 +505,6 @@ export function children(r, d, t, typed = {}) {
           { required: false, from, levels: e.id, base: loc(e.of), waitingFor: parent.id }));
       }
     } else addExtra(list, key, e, e.page ?? d.rule.page, from, typed, t);
-    // «gear»: cada Incursor que sale en el dado trae su equipo, como un cadáver del botín (p. 188).
-    const many = e.gear && formulaOf(e.die ?? "");
-    if (many && typed[key] != null) {
-      list.push(...lootChildren("", typed, t, { prefix: key, bodies: { count: many.total(typed[key]), alive: e.gear === "alive" } })
-        .map((c) => ({ ...c, alive: e.gear === "alive" })));
-    }
     for (let k = start; k < list.length; k++) {
       list[k].section ??= sectionOf(e.kind);
       if (e.kind === "ultimate") list[k].group = "ultimate";
@@ -533,7 +543,8 @@ export function children(r, d, t, typed = {}) {
       addExtra(list, "condition.torcher.encounter", { die: "1d%", table: "D", of: { en: "Inhabitant drawn by the Torcher · Table D", es: "Habitante atraído por Torcher · Tabla D" } }, 92, "condition", typed, t);
     }
     if (inRange(r.condition, 70, 74)) {
-      const count = typed["condition.fx.0"];
+      // El 2d10 viene en el nombre («Myconid Market (2d10)»), así que se pide una vez: en «condition.0».
+      const count = typed["condition.fx.0"] ?? typed["condition.0"];
       if (inRange(count, 2, 20)) {
         for (let i = 0; i < count; i++) {
           const prefix = `condition.market.vendor${i + 1}`;
@@ -550,8 +561,11 @@ export function children(r, d, t, typed = {}) {
           }
           if (trinket === 59) addExtra(list, `${prefix}.trinket.archfiend`, { die: "1d12", table: "3.7", of: { en: "Punishment this token comes from", es: "Castigo del que procede el token" } }, 170, "condition", typed, t);
         }
-        if (count > 10) list.push(child("condition.market.visitors", "extra", new Formula(1, 4, 0),
-          loc({ en: "Raiders visiting from another Bonfire", es: "Incursores de visita de otra Hoguera" }), 93, { required: false, from: "condition" }));
+        if (count > 10) {
+          list.push(child("condition.market.visitors", "extra", new Formula(1, 4, 0),
+            loc({ en: "Raiders visiting from another Bonfire", es: "Incursores de visita de otra Hoguera" }), 93, { required: false, from: "condition" }));
+          bodyGear(list, "condition.market.visitors", new Formula(1, 4, 0), typed, t, "fighter", "condition");
+        }
       }
     }
   }

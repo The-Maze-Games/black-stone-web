@@ -45,6 +45,7 @@ const RULE_ICON = {
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
 const CORPSE = /\.corpse\d+\./;
+const ICON_SWORD = RULE_ICON.sword.replace("<svg", '<svg class="corpse-combat-icon"');
 // La Decan House pregunta antes de tirar el Castigo si ya mataron al primero: entonces The Serpent Sun entra al sorteo.
 const FIRST_KILL = "chamber.decan.first-kill";
 // ¿Falta responder la pregunta del Serpent Sun? Mientras tanto no se puede entrar.
@@ -1214,7 +1215,9 @@ export class ChamberView {
     const cards = [...byCorpse].map(([n, g]) => {
       const items = [g.supplies ? `<li class="loot-item is-supplies"><span class="result-name">${this.named(T("supplies"))}</span> <span class="stack-count">×${g.supplies}</span></li>` : "",
         ...[...g.items.values()].map((l) => this.lootItem(l.name, l.n, "", "li", l.magic))].join("");
-      return `<li class="corpse-card"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T(own[0]?.alive ? "raiderWord" : "corpseWord"))}</p><ul class="corpse-items">${items}</ul></li>`;
+      // Un Incursor que pelea: su ficha de combate es la del Common Raider (p. 314).
+      const fight = own[0]?.fighter ? `<p class="corpse-combat">${ICON_SWORD}<span>${h(T("fightsAs"))}</span> ${this.named("Common Raider")}</p>` : "";
+      return `<li class="corpse-card${own[0]?.alive ? " is-alive" : ""}"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T(own[0]?.alive ? "raiderWord" : "corpseWord"))}</p><ul class="corpse-items">${items}</ul>${fight}</li>`;
     }).join("");
     return `${cards ? `<ol class="corpse-cards">${cards}</ol>` : ""}
       <div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(own, kidsOf, page).join(""))}</div>
