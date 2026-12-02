@@ -29,6 +29,7 @@ const ICON = {
 };
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
+const CORPSE = /\.corpse\d+\./;
 const short = (x) => String(x ?? "")
   .replace(/^(ten extra Chamber loot rolls|diez tiradas extra de botín de cámara)$/i, (m) => (/^ten/i.test(m) ? "+10 loot rolls" : "+10 de botín"))
   .replace(/\s*\((?:p\.|pp\.)[^)]*\)/g, "").replace(/\s*\([^)]*p\. \d+[^)]*\)/g, "")
@@ -395,7 +396,7 @@ export class ChamberView {
     };
     switch (id) {
       case "chamber":
-        return line(t.chamberName(n), t.page("A", n)) + note(T("chamberRules"), E.loc(der.rule?.note));
+        return line(t.chamberName(n), t.page("A", n)) + (der.rule?.description ? `<blockquote class="chamber-desc"><p>${h(E.loc(der.rule.description))}</p></blockquote>` : "") + note(T("chamberRules"), E.loc(der.rule?.note));
       case "condition": {
         if (der.conditionExcluded) {
           return line(t.name("B", n), null, " is-invalid") + `<p class="result-hint">${h(der.rule?.reroll ? E.loc(der.rule.reroll) : T("excluded"))}</p>`;
@@ -434,13 +435,10 @@ export class ChamberView {
     const bad = String(raw).trim() !== "" && v == null;
     const ops = der.steps.slice(1).map((s) => ({ extended: "×2", reduced: "÷2", "one-entry": T("oneEntry") })[s.kind]).filter(Boolean);
     const jam = der.steps.some((s) => s.kind === "jammed");
+    // Dos esferas de reloj: cuánto falta para que cierre y cuánto queda abierta la entrada.
     return `<div class="timer-line${this.isNew(`r:timer:${der.timer}`)}">
-      <p class="timer-total"><span class="timer-n">${h(der.timer)}</span> <span class="timer-unit">${h(T("roundsWord"))}</span>${ops.length ? ` <span class="result-hint">${h(der.steps[0].value)} ${h(ops.join(" "))}</span>` : ""}</p>
-      <span class="timer-sep" aria-hidden="true"></span>
-      <p class="timer-window${c.required ? " is-required" : ""}${c.required && v == null ? " is-needed" : ""}">
-        <label class="derived-label" for="${idOf(c.key)}">${h(T("window"))}</label>
-        ${this.input(c)} <span class="timer-unit">${h(T("roundsWord"))}</span>
-      </p>
+      <div class="timer-stat"><span class="timer-n">${h(der.timer)}</span><span class="timer-cap">${h(T("timerCap"))}${ops.length ? `<span class="timer-ops">${h(der.steps[0].value)} ${h(ops.join(" "))}</span>` : ""}</span></div>
+      <div class="timer-stat is-window"><span class="timer-n">${this.input(c)}</span><span class="timer-cap"><label for="${idOf(c.key)}">${h(T("windowCap"))}</label></span></div>
     </div>${jam ? `<p class="result-hint">${h(T("jammed"))}</p>` : ""}`;
   }
 
@@ -850,16 +848,16 @@ export class ChamberView {
         // Las ramas con el mismo resultado se apilan: «Common Metal Ore ×7», una línea compacta por dado.
         const stacks = new Map();
         group.forEach((x, i) => {
-          if (!kidsOf(x.key).length) return;
+          if (!kidsOf(x.key).length || this.onlyMetal(x, kidsOf)) return;
           const name = this.withMetalOf(x, kidsOf);
           if (!stacks.has(name)) stacks.set(name, []);
           stacks.get(name).push([x, i + 1]);
         });
         const branches = [...stacks].map(([name, xs]) => (xs.length > 1 ? this.stack(name, xs, kidsOf, page)
           : `<div class="node branch" data-node="${h(xs[0][0].key)}">
-            <p class="branch-title"><span class="dice-n">${xs[0][1]}</span> <span class="result-name">${h(name)}</span></p>
+            <p class="branch-title"><span class="result-name">${h(name)}</span></p>
             <div class="derived">${this.nodes(kidsOf(xs[0][0].key), kidsOf, page).join("")}</div></div>`)).join("");
-        rows.push(this.diceRow(group, page, new Set([...stacks.values()].flat().map(([x]) => x.key))) + branches);
+        rows.push(this.diceRow(group, page, new Set([...stacks.values()].flat().map(([x]) => x.key)), kidsOf) + branches);
         continue;
       }
       const path = this.pathOf(c, kidsOf);
@@ -867,6 +865,7 @@ export class ChamberView {
       done.add(c.key);
       const sub = kidsOf(c.key);
       if (sub.length === 1 && sub[0].metal) { rows.push(`<div class="node" data-node="${h(c.key)}">${this.derivedRow(c, page)}${this.metalRow(sub[0], kidsOf)}</div>`); continue; }
+      if (sub.some((x) => CORPSE.test(x.key))) { rows.push(`<div class="node" data-node="${h(c.key)}">${this.derivedRow(c, page)}<div class="derived">${this.corpses(sub, kidsOf, page)}</div></div>`); continue; }
       rows.push(sub.length
         ? `<div class="node" data-node="${h(c.key)}">${this.derivedRow(c, page)}<div class="derived">${this.nodes(sub, kidsOf, page).join("")}</div></div>`
         : this.derivedRow(c, page));
@@ -926,7 +925,7 @@ export class ChamberView {
       leaves.forEach((l) => { const k = l.name; tally.set(k, { ...l, n: (tally.get(k)?.n ?? 0) + 1 }); });
       return `<div class="stack-line" data-node="${h(x.key)}"><span class="dice-n">${n}</span>${cells}</div>`;
     }).join("");
-    const sum = [...tally.values()].map((l) => `<li><span class="result-name">${h(l.name)}</span>${l.page ? ` <span class="page">${h(T("page")(l.page))}</span>` : ""}${l.n > 1 ? ` <span class="stack-count">×${l.n}</span>` : ""}</li>`).join("");
+    const sum = [...tally.values()].map((l) => `<li>${this.lootItem(l.name, l.n, l.page ? ` <span class="page">${h(T("page")(l.page))}</span>` : "", "span")}</li>`).join("");
     const key = xs[0][0].key;
     const title = `<span class="result-name">${h(name)}</span> <span class="stack-count">×${xs.length}</span>`;
     const head = `<p class="stack-head${first.required ? " is-required" : " is-optional"}"><span class="derived-label">${h(base)}</span>${first.page ? ` <span class="page">${h(T("page")(first.page))}</span>` : ""}</p>`;
@@ -1000,6 +999,47 @@ export class ChamberView {
   }
 
   /** El nombre de una pieza con su metal ya tirado: «One-handed Axe (Gold)». */
+  /** Una pieza que sólo lleva debajo la tirada de su metal (y la del metal de éste): va en la lista con el metal en el nombre. */
+  onlyMetal(x, kidsOf) {
+    if (x.metal || this.d.typed[x.key] == null) return false;
+    let ks = kidsOf(x.key);
+    if (!ks.length) return false;
+    while (ks.length) {
+      if (ks.length > 1 || !ks[0].metal) return false;
+      ks = kidsOf(ks[0].key);
+    }
+    return true;
+  }
+
+  /** Un ítem de una lista de botín: su nombre (con ficha si la hay), la página y «×N» si se repite. */
+  lootItem(name, n, pageHtml = "", tag = "li") {
+    return `<${tag} class="loot-item"><span class="result-name">${this.named(name)}</span>${pageHtml}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}</${tag}>`;
+  }
+
+  /** Los cadáveres: una tarjeta por cadáver con todo lo que lleva junto («Supplies ×4», la ropa, la armadura y el arma,
+   *  con el metal ya en el nombre); cada tirada, plegada debajo. */
+  corpses(sub, kidsOf, page) {
+    const d = this.d, own = sub.filter((x) => CORPSE.test(x.key)), rest = sub.filter((x) => !CORPSE.test(x.key));
+    const byCorpse = new Map();
+    for (const x of own) {
+      const n = +/\.corpse(\d+)\./.exec(x.key)[1];
+      if (!byCorpse.has(n)) byCorpse.set(n, { supplies: 0, items: new Map() });
+      const g = byCorpse.get(n);
+      if (x.key.endsWith(".supplies")) { const v = d.typed[x.key]; if (v != null) g.supplies += x.formula.total(v); continue; }
+      const leaves = [];
+      this.chain([x], kidsOf, "", leaves, { empty: 0 });
+      leaves.forEach((l) => g.items.set(l.name, { ...l, n: (g.items.get(l.name)?.n ?? 0) + 1 }));
+    }
+    const cards = [...byCorpse].map(([n, g]) => {
+      const items = [g.supplies ? `<li class="loot-item is-supplies"><span class="result-name">${this.named(T("supplies"))}</span> <span class="stack-count">×${g.supplies}</span></li>` : "",
+        ...[...g.items.values()].map((l) => this.lootItem(l.name, l.n))].join("");
+      return `<li class="corpse-card"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T("corpseWord"))}</p><ul class="corpse-items">${items}</ul></li>`;
+    }).join("");
+    return `${cards ? `<ol class="corpse-cards">${cards}</ol>` : ""}
+      <details class="corpse-rolls"><summary>${h(T("seeRolls"))}</summary>${this.nodes(own, kidsOf, page).join("")}</details>
+      ${this.nodes(rest, kidsOf, page).join("")}`;
+  }
+
   withMetalOf(x, kidsOf) {
     let name = this.t.name(x.table, this.d.typed[x.key]);
     for (let c = kidsOf(x.key).find((y) => y.metal); c; c = kidsOf(c.key).find((y) => y.metal)) {
@@ -1071,6 +1111,7 @@ export class ChamberView {
     const beast = this.sectionOf(c) === "inhabitant";
     const name = this.chosenName(c);
     const linked = (beast || c.pick) && !c.split;
+    const ctx = c.name ? `<span class="row-context">${h(name)}</span>` : "";
     const pickFor = c.options && d.typed[c.choiceKey] == null ? this.pickRow(c.choiceKey, c.options, c.options.map((o) => T("optionLabel")(o)), T("mmChooses")) : "";
     // Cada pieza elegida al azar es un ítem: «Builder's Tool (Hammer)» con su ficha y rareza, las iguales juntas (×2).
     let tools = "";
@@ -1089,7 +1130,7 @@ export class ChamberView {
     const split = c.split && v != null ? this.splitRow(c) : "";
     const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
-      <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, name) : `<label for="${idOf(c.key)}">${h(name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
+      <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${ctx}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}
       <span class="derived-result">${this.answer(c)}${this.page(resultPage, page)}</span>
@@ -1099,7 +1140,7 @@ export class ChamberView {
   }
 
   /** Las repetidas: «+10 tiradas de la Tabla C» en una fila de casillas, con lo que salió debajo. */
-  diceRow(items, page, branched = new Set()) {
+  diceRow(items, page, branched = new Set(), kidsOf = null) {
     const t = this.t, d = this.d;
     const first = items[0];
     const title = short(groupTitle(first.of));
@@ -1108,15 +1149,17 @@ export class ChamberView {
     items.forEach((c, i) => {
       const v = d.typed[c.key];
       if (v == null || branched.has(c.key)) return;
-      const name = t.name(c.table, v);
+      const name = kidsOf && this.onlyMetal(c, kidsOf) ? this.withMetalOf(c, kidsOf) : t.name(c.table, v);
       if (!same.has(name)) same.set(name, { ns: [], page: t.page(c.table, v) });
       same.get(name).ns.push(i + 1);
     });
-    const results = [...same].map(([name, { ns, page: p }]) => `<li><span class="dice-n">${ns.join(" · ")}</span> <span class="result-name">${h(name)}</span>${this.page(p, page)}${ns.length > 1 ? ` <span class="stack-count">×${ns.length}</span>` : ""}</li>`).join("");
+    const results = [...same].map(([name, { ns, page: p }]) => this.lootItem(name, ns.length, this.page(p, page))).join("");
+    // La tirada de metal de cada pieza no se ve (ya va en el nombre), pero sigue colgando de su pieza.
+    const metals = kidsOf ? items.filter((c) => !branched.has(c.key) && this.onlyMetal(c, kidsOf)).map((c) => `<div class="node" data-node="${h(c.key)}" hidden>${this.metalRow(kidsOf(c.key)[0], kidsOf)}</div>`).join("") : "";
     return `<div class="dice-row${items.some((c) => c.required) ? " is-required" : " is-optional"}${this.isNew(first.key)}" data-group="${h(first.key.replace(REPEATED, "$1"))}">
-      <p class="derived-label">${h(title)}${this.page(first.page, page)}</p>
+      ${results ? "" : `<p class="derived-label">${h(title)}${this.page(first.page, page)}</p>`}
       <div class="dice-cells">${items.map((c, i) => this.input(c, "dice-cell", `aria-label="${h(title)} ${i + 1}"`)).join("")}</div>
-      ${results ? `<ol class="dice-results">${results}</ol>` : ""}
+      ${results ? `<ul class="dice-results loot-list">${results}</ul>` : ""}${metals}
     </div>`;
   }
 
@@ -1132,7 +1175,7 @@ export class ChamberView {
         <span class="derived-label">${this.named(name)}${ctx && !shared ? `<span class="row-context">${h(ctx)}</span>` : ""}</span>
         <span class="derived-die">${c.chance ? `<span class="chance-seal">${h(c.chance.label.replace(/<$/, ""))}</span>` : h(c.formula.label)}</span>
         ${this.input(c)}
-        <span class="derived-result">${this.answer(c)}</span>
+        <span class="derived-result">${this.answer(c)}${c.chance && v != null ? `<span class="roll-got">${h(T("rolledN")(v))}</span>` : ""}</span>
       </div>`;
     };
     // «X.chance» es la tirada de si sale; «X», cuánto sale: va debajo de la suya.

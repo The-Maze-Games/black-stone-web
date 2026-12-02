@@ -4211,23 +4211,25 @@
           "kind": "inhabitant",
           "die": "10d%",
           "of": {
-            "en": "Hydras in the Chamber",
-            "es": "Hydras en la cámara"
+            "en": "In the Chamber",
+            "es": "En la cámara"
           },
           "id": "audit20260921-0",
           "beast": "Hydra",
-          "page": 288
+          "page": 288,
+          "name": "Hydras"
         },
         {
           "kind": "inhabitant",
           "die": "1d10",
           "of": {
-            "en": "Hydras near the entry",
-            "es": "Hydras cerca de la entrada"
+            "en": "Near the Entry",
+            "es": "Cerca de la entrada"
           },
           "id": "audit20260921-1",
           "beast": "Hydra",
-          "page": 288
+          "page": 288,
+          "name": "Hydras"
         },
         {
           "kind": "loot",
@@ -4326,6 +4328,10 @@
       "note": {
         "en": "Hydras near the entrance attack as soon as they notice the party. Finding any Ultimate Weapon component requires exploring the nest; make a separate chance roll for each component. Ten additional Table C rolls mean eleven including the normal roll. The 10d% population can reach 1,000. See pp. 111–112.",
         "es": "Las Hydras cercanas atacan al detectar al grupo. Encontrar cualquier componente del Arma Definitiva exige explorar el nido; se hace una prueba independiente por componente. Las diez tiradas adicionales de la Tabla C suman once con la normal. La población de 10d% puede alcanzar 1,000. Ver pp. 111–112."
+      },
+      "description": {
+        "en": "The Infernal Nest lies in the deepest reaches of the Maze, farthest from the Gods: an endless, unmapped Chamber of rock and tunnels with a primordial air. More than a thousand hungry, unusually aggressive Hydras nest and breed here, coiled together for warmth. Few Raiders survive. The best hope is to stay at the Entry until the Timer runs out.",
+        "es": "El Nido Infernal está en lo más profundo del Laberinto, lejos de los Dioses: una Cámara sin fin, imposible de cartografiar, llena de rocas y túneles con un aire primordial. Más de mil Hidras hambrientas y más agresivas de lo normal anidan y se reproducen aquí, enroscadas unas con otras en busca de calor. Casi nadie sale con vida, y la mejor opción es quedarse junto a la Entrada hasta que se acabe el Temporizador."
       }
     },
     "2": {
