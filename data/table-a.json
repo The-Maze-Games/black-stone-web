@@ -5889,7 +5889,8 @@
             "en": "Raiders",
             "es": "Incursores"
           },
-          "id": "audit20260921-1"
+          "id": "audit20260921-1",
+          "gear": "fighter"
         },
         {
           "kind": "inhabitant",
@@ -6388,6 +6389,7 @@
             "es": "Incursores"
           },
           "id": "audit20260921-0",
+          "gear": "fighter",
           "required": true
         },
         {

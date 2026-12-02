@@ -1120,3 +1120,9 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .rule-steps { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
 .rule-steps li { position: relative; padding-left: 24px; font: 400 15px/1.45 var(--text); color: #ddd0b8; }
 .rule-steps li::before { content: ""; position: absolute; left: 8px; top: .55em; width: 8px; height: 8px; background: var(--c); clip-path: var(--star); }
+
+/* Incursores vivos: la misma tarjeta de equipo, con el borde en carmesí; los que pelean llevan su ficha de combate. */
+.corpse-card.is-alive { border-top-color: var(--accent); }
+.corpse-combat { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; padding-top: 7px; border-top: 1px solid rgba(168, 134, 79, .2); font: italic 400 14px/1.3 var(--text); color: var(--dim); }
+.corpse-combat-icon { flex: none; width: 15px; height: 15px; color: var(--accent); }
+.corpse-combat .name-link { font-style: normal; }
