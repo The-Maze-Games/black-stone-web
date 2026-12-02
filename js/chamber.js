@@ -37,7 +37,6 @@ const short = (x) => String(x ?? "")
   .replace(/;\s*(?:requires exploring the nest|requiere explorar el nido)$/i, "")
   .replace(/^(?:rolls on|tiradas en la)\s+(?:Table|Tabla)\s+/i, (m) => (/^rolls/i.test(m) ? "Table " : "Tabla "))
   .trim();
-const ICON_INFO = svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/>');
 const fold = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
   .replace(/\badamantium\b/g, "adamantine"); // las tablas dicen Adamantium; el capítulo de materiales, Adamantine
 /** El metal de un arma o armadura: «Helmet (special metal)» + «Mithral (1d6 units)» → «Helmet (Mithral)».
@@ -236,6 +235,7 @@ export class ChamberView {
           ${Object.keys(d.rolls).length ? askButton(this.asking, "new", T("newChamber"), T("confirmNew"), T("yes"), T("cancel")) : ""}
         </div>
       </div>
+      ${this.pop()}
     </div>`;
   }
 
@@ -496,7 +496,7 @@ export class ChamberView {
     const label = title.charAt(0).toUpperCase() + title.slice(1);
     const sure = ["loot", "exclusiveLoot", "ultimate"].includes(e.kind);
     return `<div class="derived-row dm-row${sure ? " is-sure" : ""}${ctx ? " has-context" : ""}${this.isNew("dm:" + label)}"${sure ? ` title="${h(T("sure"))}"` : ""}>
-      <p class="derived-label">${h(label)}${this.infoBtn(label)}${e.page ? this.page(e.page, page) : ""}</p>${DM_BOX()}
+      <p class="derived-label">${this.named(label)}${e.page ? this.page(e.page, page) : ""}</p>${DM_BOX()}
       ${ctx ? `<p class="row-context">${h(ctx.charAt(0).toUpperCase() + ctx.slice(1))}</p>` : ""}</div>`;
   }
 
@@ -504,7 +504,7 @@ export class ChamberView {
   oneRow(e) {
     const p = this.creaturePage(e.of);
     return `<div class="derived-row dm-row${this.isNew("one:" + e.of)}">
-      <p class="derived-label">${h(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}</p><span class="derived-value is-fixed">1</span></div>`;
+      <p class="derived-label">${this.named(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}</p><span class="derived-value is-fixed">1</span></div>`;
   }
 
   /** Cuántos salieron de una tirada por nivel («1d% Dwarven Skeletons por nivel»), o null si falta algún nivel. */
@@ -537,7 +537,7 @@ export class ChamberView {
     const n = this.countOf(e.perKill, e.part);
     return `<div class="derived-row perkill-row${this.isNew("perkill:" + E.loc(e.of))}" title="${h(T("perKillHint"))}">
       <p class="derived-label">${h(E.loc(e.of))}</p>
-      <ul class="perkill-items">${e.items.map((x) => `<li>${h(x)}${this.infoBtn(x)}</li>`).join("")}</ul>
+      <ul class="perkill-items">${e.items.map((x) => `<li>${this.named(x)}</li>`).join("")}</ul>
       <span class="perkill-n">${n != null ? `<span class="perkill-x">×</span>${h(n)}` : `<span class="perkill-wait">${h(T(e.part ? "perKillWaitRoll" : "perKillWait"))}</span>`}</span>
     </div>`;
   }
@@ -546,7 +546,7 @@ export class ChamberView {
   levelRow(cs, page) {
     const first = cs[0];
     const name = first.beast ?? first.base;
-    const label = `<p class="derived-label">${h(name)}${this.infoBtn(name)} <span class="page">${h(T("page")(first.page))}</span></p>`;
+    const label = `<p class="derived-label">${this.named(name)} <span class="page">${h(T("page")(first.page))}</span></p>`;
     if (first.kind === "inside") return `<div class="derived-row level-row is-waiting${this.isNew("lv:" + first.key)}">${label}<p class="level-wait">${h(T("levelsFirst"))}</p></div>`;
     const total = this.levelTotal(first.levels);
     // Arriba el total, como cualquier otra fila; debajo, en pequeño, cuántos hay en cada nivel.
@@ -570,14 +570,14 @@ export class ChamberView {
   /** El reparto de los no muertos: cada criatura con su ficha y cuántos; los gigantes con − y +. */
   splitRow(c) {
     const sp = this.splitOf(c), S = c.split, key = `${c.key}.giants`;
-    const beast = (name, q) => `<li class="split-beast${q ? "" : " is-zero"}"><span class="split-q">${q}</span> <span>${h(name)}</span>${this.infoBtn(name)}</li>`;
+    const beast = (name, q) => `<li class="split-beast${q ? "" : " is-zero"}"><span class="split-q">${q}</span> <span>${this.named(name)}</span></li>`;
     return `<ul class="split">
       ${beast(S.main, sp.main - sp.giant)}${beast(S.extra, sp.extra)}
       <li class="split-beast split-step${sp.giant ? "" : " is-zero"}">
         <button type="button" class="round-btn" data-action="step" data-key="${h(key)}" data-d="-1" data-max="${sp.main}" aria-label="−1 ${h(S.giant)}" ${sp.giant ? "" : "disabled"}>−</button>
         <span class="split-q">${sp.giant}</span>
         <button type="button" class="round-btn is-next" data-action="step" data-key="${h(key)}" data-d="1" data-max="${sp.main}" aria-label="+1 ${h(S.giant)}" ${sp.giant < sp.main ? "" : "disabled"}>+</button>
-        <span>${h(S.giant)}</span>${this.infoBtn(S.giant)} <span class="row-hint">${h(T("giantHint"))}</span></li>
+        <span>${this.named(S.giant)}</span> <span class="row-hint">${h(T("giantHint"))}</span></li>
     </ul>`;
   }
 
@@ -647,9 +647,10 @@ export class ChamberView {
     return null;
   }
 
-  infoBtn(name, beastId = null) {
-    if (!this.lookup(name, beastId)) return "";
-    return `<button type="button" class="icon-btn info-btn" data-action="info" data-name="${h(name)}"${beastId ? ` data-beast="${h(beastId)}"` : ""} aria-label="${h(T("infoAbout")(name))}" title="${h(T("infoAbout")(name))}">${ICON_INFO}</button>`;
+  /** El nombre de algo con ficha (bestia, ítem): se pulsa el propio nombre para abrirla. Sin ficha, texto normal. */
+  named(name, beastId = null, text = name) {
+    if (!this.lookup(name, beastId)) return h(text);
+    return `<button type="button" class="name-link" data-action="info" data-name="${h(name)}"${beastId ? ` data-beast="${h(beastId)}"` : ""} title="${h(T("infoAbout")(name))}">${h(text)}</button>`;
   }
 
   /** La ventana con la ficha: arriba lo que sirve en la partida, el resto plegado en «Ficha completa». */
@@ -1069,7 +1070,7 @@ export class ChamberView {
     const luck = c.chance && v != null ? (c.chance.passes(v) ? " is-found" : " is-missed") : "";
     const beast = this.sectionOf(c) === "inhabitant";
     const name = this.chosenName(c);
-    const info = (beast || c.pick) && !c.split ? this.infoBtn(name) : "";
+    const linked = (beast || c.pick) && !c.split;
     const pickFor = c.options && d.typed[c.choiceKey] == null ? this.pickRow(c.choiceKey, c.options, c.options.map((o) => T("optionLabel")(o)), T("mmChooses")) : "";
     // Cada pieza elegida al azar es un ítem: «Builder's Tool (Hammer)» con su ficha y rareza, las iguales juntas (×2).
     let tools = "";
@@ -1082,13 +1083,13 @@ export class ChamberView {
       }
       tools = `<ul class="row-items">${[...got].map(([item, n]) => {
         const r = this.rarityOf(this.lookup(item));
-        return `<li class="row-item${r ? ` rarity-${r.slug}` : ""}"${r ? ` title="${h(r.label)}"` : ""}><span class="row-item-n">${n}</span><span class="row-item-name">${h(item)}${this.infoBtn(item)}</span></li>`;
+        return `<li class="row-item${r ? ` rarity-${r.slug}` : ""}"${r ? ` title="${h(r.label)}"` : ""}><span class="row-item-n">${n}</span><span class="row-item-name">${this.named(item)}</span></li>`;
       }).join("")}</ul>`;
     }
     const split = c.split && v != null ? this.splitRow(c) : "";
     const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
-      <span class="derived-label"><label for="${idOf(c.key)}">${h(name)}</label>${info}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
+      <span class="derived-label">${linked ? this.named(name) : `<label for="${idOf(c.key)}">${h(name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}
       <span class="derived-result">${this.answer(c)}${this.page(resultPage, page)}</span>
@@ -1128,7 +1129,7 @@ export class ChamberView {
       const v = this.d.typed[c.key];
       const state = c.chance && v != null ? (c.chance.passes(v) ? this.isNew(`found:${c.key}`).replace("is-new", "is-revealed") + " is-found" : " is-missed") : "";
       return `<div class="derived-row is-inline ultimate-row${this.isNew(c.key)}${state}">
-        <span class="derived-label"><label for="${idOf(c.key)}">${h(name)}</label>${this.infoBtn(name)}${ctx && !shared ? `<span class="row-context">${h(ctx)}</span>` : ""}</span>
+        <span class="derived-label">${this.named(name)}${ctx && !shared ? `<span class="row-context">${h(ctx)}</span>` : ""}</span>
         <span class="derived-die">${c.chance ? `<span class="chance-seal">${h(c.chance.label.replace(/<$/, ""))}</span>` : h(c.formula.label)}</span>
         ${this.input(c)}
         <span class="derived-result">${this.answer(c)}</span>
@@ -1141,7 +1142,7 @@ export class ChamberView {
       return amount ? `<div class="node" data-node="${h(c.key)}">${row(c)}<div class="derived">${row(amount)}</div></div>` : row(c);
     }).join("");
     const fixed = fixedLines.map((e) => this.dmRow(e, {})).join("");
-    return `<div class="ultimate-group"><p class="group-title"><span class="relic-mark" aria-hidden="true"></span>${h(T("ultimate"))}${shared ? ` <span class="group-hint">${h(shared.charAt(0).toUpperCase() + shared.slice(1))}</span>` : ""}</p>${rows}${fixed}</div>`;
+    return `<div class="ultimate-group"><p class="group-title"><span class="relic-mark" aria-hidden="true"></span>${h(T("ultimate"))}${shared ? ` <span class="group-hint">${h(shared.charAt(0).toUpperCase() + shared.slice(1))}</span>` : ""}</p>${rows ? `<div class="ultimate-cards">${rows}</div>` : ""}${fixed}</div>`;
   }
 
   /** Dentro de la cámara: la barra de la ronda arriba y tres pestañas. «La sala» dice lo que hay,
@@ -1219,7 +1220,7 @@ export class ChamberView {
     const qty = (it) => (it.qty === "DM" ? DM_BOX() : it.qty != null ? `<span class="m-qty">${h(it.qty)}</span>` : "");
     const cards = groups.map((g) => `<div class="m-card m-${g.id}">
       <h3 class="m-title"><span class="roll-n">${ROMAN[ids.indexOf(g.id)] ?? ""}</span>${h(g.title)}</h3>
-      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${h(it.name)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${this.infoBtn(it.name, it.beastId)}</span>${qty(it)}</li>`).join("")}</ul>
+      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</span>${qty(it)}</li>`).join("")}</ul>
     </div>`).join("");
     return `${E.circle(r, t) ? `<p class="circle-note">${h(T("circle"))}</p>` : ""}
       ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded ? `<fieldset class="choice"><legend>${h(T("torcherTitle"))}</legend>
@@ -1238,7 +1239,7 @@ export class ChamberView {
       const cleared = n != null && k >= n;
       return `<li class="beast${cleared ? " is-cleared" : ""}" style="--i:${i}">
         <div class="beast-id">
-          <p class="beast-name">${h(it.name)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${this.infoBtn(it.name, it.beastId)}</p>
+          <p class="beast-name">${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</p>
           ${it.notes?.length ? `<p class="beast-note">${it.notes.map(h).join(" · ")}</p>` : ""}
         </div>
         <p class="beast-count">${n != null ? `<span class="beast-left${this.isNew(`left:${it.name}:${n - k}`)}">${Math.max(0, n - k)}</span><span class="beast-of">/ ${n}</span>` : DM_BOX()}</p>
@@ -1258,7 +1259,7 @@ export class ChamberView {
       const r = this.rarityOf(this.lookup(it.name));
       return `<li class="entity${it.kind ? ` is-${it.kind}` : ""}${r ? ` rarity-${r.slug}` : ""}" style="--i:${i}">
       <span class="entity-mark" aria-hidden="true"></span>${r ? `<span class="rarity-label">${h(r.label)}</span>` : ""}
-      <p class="entity-name">${h(it.name)}${this.infoBtn(it.name)}</p>
+      <p class="entity-name">${this.named(it.name)}</p>
       ${it.page ? `<p class="page">${h(T("page")(it.page))}</p>` : ""}
       ${qty(it)}
     </li>`;

@@ -835,3 +835,41 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .crypt li > * { grid-area: auto; grid-column: 1; }
 .crypt .crypt-bar { grid-row: 1; } .crypt .crypt-n { grid-row: 2; } .crypt .crypt-level { grid-row: 3; }
 .crypt .crypt-n.is-fixed { width: auto !important; justify-self: center; }
+/* Sin barras: el número de cada piso sobre su numeral, en una fila de sellos pequeños. */
+.crypt .crypt-bar { display: none; }
+.crypt li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 0 4px; border: 1px solid rgba(168, 134, 79, .22); border-radius: 2px; background: rgba(168, 134, 79, .05); }
+.crypt li > .crypt-n.is-fixed { display: block; height: auto; min-height: 0 !important; margin: 0; line-height: 1.1; }
+.crypt li > .crypt-level { border-top: 0; padding-top: 0; line-height: 1.1; }
+.crypt { gap: 6px; }
+
+/* Nombres con ficha: se pulsa el nombre, sin icono aparte. */
+.name-link { all: unset; cursor: pointer; color: inherit; font: inherit; text-decoration: underline dotted rgba(201, 162, 94, .55); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color .15s, text-decoration-color .15s; }
+.name-link:hover { color: var(--gold); text-decoration-color: var(--gold); }
+.name-link:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+
+/* Arma Definitiva: cada componente es una reliquia en su vitrina, una al lado de otra. */
+.ultimate-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; margin-top: 10px; }
+.ultimate-cards > .node { display: grid; gap: 6px; }
+.ultimate-cards > .node > .derived { margin: 0; padding: 0; border: 0; }
+.ultimate-row, .ultimate-row.is-inline { margin: 0; padding: 12px 14px !important; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "die label input" "die result input"; gap: 3px 14px; align-items: center;
+  border: 1px solid rgba(168, 134, 79, .32); border-radius: 3px; background: linear-gradient(180deg, rgba(168, 134, 79, .07), rgba(0, 0, 0, 0) 70%), #0a0706; }
+.ultimate-row > .derived-die { grid-area: die; display: grid !important; }
+.ultimate-row > .derived-label { grid-area: label; align-self: end; font: 600 17px var(--title); letter-spacing: .03em; color: var(--fg); }
+.ultimate-row > .derived-result { grid-area: result; align-self: start; }
+.ultimate-row .derived-label .row-context { margin-top: 1px; font: italic 400 15px var(--text); letter-spacing: 0; color: #a99d89; }
+.ultimate-row .chance-seal { width: 54px; height: 54px; min-width: 0; padding: 0; border: 0; border-radius: 50%; font-size: 15px; color: var(--gold);
+  background: radial-gradient(circle at 50% 35%, #1b1410, #070505 70%); box-shadow: inset 0 0 0 1px rgba(168, 134, 79, .5), inset 0 0 0 4px #070505, inset 0 0 0 5px rgba(168, 134, 79, .45); }
+.ultimate-row .derived-yes { font-size: 13px; }
+.ultimate-row .derived-no { font-size: 14px; }
+/* La que sale: marco doble en oro, brasa carmesí detrás del sello y el brillo que pasa. */
+.ultimate-row.is-found { border-color: rgba(233, 195, 122, .75);
+  background: radial-gradient(70px 70px at 41px 50%, rgba(233, 195, 122, .28), transparent 70%), linear-gradient(120deg, rgba(150, 14, 24, .55), rgba(60, 8, 12, .55) 55%, rgba(20, 6, 6, .8));
+  box-shadow: 0 0 26px rgba(179, 18, 30, .35), inset 0 0 0 3px rgba(10, 4, 4, .7), inset 0 0 0 4px rgba(233, 195, 122, .35); }
+.ultimate-row.is-found > .derived-label { font: 700 19px var(--title); color: #f6e2b0; text-shadow: 0 0 14px rgba(230, 170, 70, .5); }
+.ultimate-row.is-found .derived-label .row-context { color: #e3cfa6; text-shadow: none; }
+.ultimate-row.is-found .chance-seal { color: #1a0f08; background: radial-gradient(circle at 50% 30%, #fbe6b4, #e0b45f 70%); box-shadow: 0 0 0 1px #e9c37a, 0 0 0 4px rgba(10, 4, 4, .9), 0 0 0 5px rgba(233, 195, 122, .7), 0 0 18px rgba(233, 195, 122, .55); }
+/* La que no sale: vitrina vacía, en gris y con el borde roto. */
+.ultimate-row.is-missed { opacity: .55; border-style: dashed; border-color: rgba(142, 135, 124, .3); background: #070505; filter: grayscale(.6); }
+.ultimate-row.is-missed .derived-label { text-decoration: none; color: #8e877c; }
+.ultimate-row.is-missed .chance-seal { color: #7d7468; box-shadow: inset 0 0 0 1px rgba(142, 135, 124, .35); }
+.ultimate-group .derived-row.dm-row { grid-column: 1 / -1; }

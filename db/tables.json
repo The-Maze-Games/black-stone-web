@@ -2190,17 +2190,6 @@
    {
     "range": [
      30,
-     30
-    ],
-    "label": "Dark Stalker (Black Horse",
-    "page": 348,
-    "refs": [
-     "creature:dark-hunter-black-horse"
-    ]
-   },
-   {
-    "range": [
-     31,
      31
     ],
     "label": "Dark Stalker (Black Horse)",

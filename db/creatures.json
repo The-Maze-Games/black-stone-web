@@ -723,13 +723,6 @@
     "table": "table:d",
     "range": [
      30,
-     30
-    ]
-   },
-   {
-    "table": "table:d",
-    "range": [
-     31,
      31
     ]
    }
