@@ -781,7 +781,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .pick.is-fixed { border-color: var(--gold); }
 
 /* Sólo el resultado: sin dados ni «= N», el número final en su sello y las elecciones como texto. */
-.chamber .derived-die:empty, .chamber .chain-cell .derived-die, .chamber .metal-row > .derived-die { display: none; }
+.chamber .derived-result:empty, .chamber .derived-die:empty, .chamber .chain-cell .derived-die, .chamber .metal-row > .derived-die { display: none; }
 .chamber .is-required > .derived-label::before { display: none; }
 /* Una tabla sin número que enseñar: el nombre a la izquierda y lo que salió a la derecha, en una línea. */
 .derived-row:has(> .roll-tip):not(:has(> .derived-die .chance-seal)) { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "label result" "note note" "extra extra"; }

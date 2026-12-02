@@ -1089,7 +1089,7 @@ export class ChamberView {
     const split = c.split && v != null ? this.splitRow(c) : "";
     const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
-      <span class="derived-label">${linked ? this.named(name) : `<label for="${idOf(c.key)}">${h(name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
+      <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, name) : `<label for="${idOf(c.key)}">${h(name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}
       <span class="derived-result">${this.answer(c)}${this.page(resultPage, page)}</span>
