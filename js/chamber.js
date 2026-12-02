@@ -27,6 +27,12 @@ const ICON = {
   anvil: svg('<path d="M4 7h13a3 3 0 0 1-3 3h-1v3l3 4H7l3-4v-3H8a4 4 0 0 1-4-3z"/>'),
   warn: svg('<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/>'),
 };
+/** Los iconos de las reglas especiales de una cámara: puerta falsa, luz que muere, infección. */
+const RULE_ICON = {
+  door: svg('<path d="M6 21V9a6 6 0 0 1 12 0v12"/><path d="M3 21h18"/><path d="M10 21v-6a2 2 0 0 1 4 0v6" stroke-dasharray="2 2"/><path d="M15.5 13.5h.01"/>'),
+  flame: svg('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3.5C11 9 11 6 12 3z"/><path d="M4 4l16 16"/>'),
+  infection: svg('<circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 20v-5M9 12H4M20 12h-5M9.9 9.9 6.3 6.3M17.7 17.7l-3.6-3.6M14.1 9.9l3.6-3.6M6.3 17.7l3.6-3.6"/><circle cx="12" cy="3.5" r="1"/><circle cx="12" cy="20.5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/>'),
+};
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
 const CORPSE = /\.corpse\d+\./;
@@ -194,6 +200,21 @@ export class ChamberView {
     if (!r) return;
     this.d.live.push({ key, round: this.d.round, label: E.loc(item.extra.of), ...r });
     this.d.liveBuffers[key] = {};
+    this.save();
+  }
+
+  /** Tirar una ocurrencia desde su tarjeta: la web tira el dado y lo anota en el registro de la cámara. */
+  liveRoll(key) {
+    const item = E.live(this.d.rolls, E.derive(this.d.rolls, this.t)).find((x) => x.key === key);
+    if (!item) return;
+    const e = item.extra, ch = E.Chance.of(e.chance ?? ""), f = E.formulaOf(e.die ?? "");
+    const roll = (n) => 1 + Math.floor(Math.random() * n);
+    const chance = ch ? roll(100) : null;
+    let total = null;
+    if (f) { total = 0; for (let i = 0; i < f.times; i++) total += roll(f.sides); }
+    const r = E.resolveLive(item, { chance, total }, this.t);
+    if (!r) return;
+    this.d.live.push({ key, round: this.d.round, label: E.loc(e.of), ...r, roll: chance ?? total });
     this.save();
   }
 
@@ -399,7 +420,7 @@ export class ChamberView {
     if (n == null) return "";
     if (id === "mimic" && this.d.mimicHidden) return `<p class="result is-hidden">${h(T("hidden"))}</p>`;
     // Con `ref` (tabla, número) el nombre lleva a su ficha en la Referencia.
-    const line = (name, page, cls = "") => `<p class="result${cls}${this.isNew(`r:${id}:${n}:${name}`)}"><span class="result-name">${h(name)}</span>${page ? ` <span class="page">${h(T("page")(page))}</span>` : ""}</p>`;
+    const line = (name, page, cls = "", extra = "") => `<p class="result${cls}${this.isNew(`r:${id}:${n}:${name}`)}"><span class="result-name">${h(name)}</span>${page ? ` <span class="page">${h(T("page")(page))}</span>` : ""}${extra}</p>`;
     const note = (title, ...texts) => {
       const body = texts.filter(Boolean).map((x) => `<p>${h(x)}</p>`).join("");
       return body ? `<details class="roll-note"><summary>${h(title)}</summary>${body}</details>` : "";
@@ -409,7 +430,7 @@ export class ChamberView {
         {
         // El nombre y la descripción en un mismo cartel enmarcado.
         const desc = der.rule?.description ? `<p class="chamber-desc">${h(E.loc(der.rule.description))}</p>` : "";
-        return `<div class="chamber-plate${desc ? " has-desc" : ""}">${line(t.chamberName(n), t.page("A", n), " chamber-name")}${desc}</div>`;
+        return `<div class="chamber-plate${desc ? " has-desc" : ""}">${line(t.chamberName(n), t.page("A", n), " chamber-name")}${desc}</div>${this.chamberRules(der)}`;
       }
       case "condition": {
         if (der.conditionExcluded) {
@@ -434,13 +455,37 @@ export class ChamberView {
         const mark = /^\*+|[†ª]+$/.exec(raw)?.[0] ?? (raw.includes("(") ? "plain" : null);
         const foot = mark && !(READING_NOTES[tb] ?? []).includes(mark) && !(tb === "C" && mark === "*") ? t.footnote(tb, n) : null;
         // En Habitantes no van descripciones: cada criatura lleva su página del bestiario (petición de Giovani).
-        if (tb === "D") return line(t.name(tb, n), t.page(tb, n));
+        if (tb === "D") return line(t.name(tb, n), t.page(tb, n), "", der.rule?.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : "");
         return line(t.name(tb, n), t.page(tb, n)) + note(T("note"), E.loc(t.noteOf(tb, n)), E.loc(foot));
       }
       case "mimic":
         return E.mimicKind(n) === "none" ? `<p class="result-hint">${h(T("mimic").none)}</p>` : "";
     }
     return "";
+  }
+
+  /** Las reglas especiales de la cámara, en tarjetas con su icono. Las que se tiran jugando llevan su botón
+   *  (después de entrar) y la última tirada; abajo, las condiciones que aquí no aplican. */
+  chamberRules(der) {
+    const rule = der.rule, d = this.d;
+    const specials = rule?.specials ?? [];
+    const excl = rule?.excludes ?? [];
+    if (!specials.length && !excl.length) return "";
+    const cards = specials.map((s) => {
+      const text = E.loc(s.text);
+      const body = s.link ? text.split("Magical Infection").map((x) => h(x)).join(this.named(s.link, null, "Magical Infection")) : h(text);
+      const key = s.live ? `chamber.extra.${s.live}` : null;
+      const last = key ? [...d.live].reverse().find((x) => x.key === key) : null;
+      const u = s.unit ? E.loc(s.unit) : null;
+      const unit = (n) => (u ? ` ${Array.isArray(u) ? u[n === 1 ? 0 : 1] : u}` : "");
+      const said = last ? (last.value != null ? `${last.value}${unit(last.value)}` : last.text) : "";
+      const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${last ? `<span class="rule-last${this.isNew(`live:${key}:${d.live.length}`)}"><span class="event-round">${h(T("roundShort"))}${last.round}</span> ${h(said)}${last.roll != null ? ` <span class="rule-got">(${h(last.roll)})</span>` : ""}</span>` : ""}</div>`
+        : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(T("rollWhilePlaying"))}</p>` : "";
+      return `<article class="rule-card rule-${h(s.icon ?? "x")}"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? ICON.warn}</span>
+        <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3><p class="rule-text">${body}</p>${live}</div></article>`;
+    }).join("");
+    const no = excl.length ? `<p class="rule-excl"><span class="rule-excl-label">${h(T("notHere"))}</span>${excl.map((x) => `<span class="rule-excl-item">${this.named(x)}</span>`).join("")}</p>` : "";
+    return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p><div class="rule-cards">${cards}</div>` : ""}${no}</div>`;
   }
 
   timerLine(der, c) {
@@ -883,7 +928,7 @@ export class ChamberView {
       if (c.table && ORE.has(c.table) && !this.mute) {
         const steps = path ?? [c], last = steps[steps.length - 1], v = this.d.typed[last.key];
         steps.forEach((x) => done.add(x.key));
-        if (v != null && !isRedirect(this.t.name(last.table, v))) this.addOre(last);
+        if (v != null && !isRedirect(this.t.name(last.table, v))) this.addOre(last, !!c.vein);
         rows.push(`<div class="ore-src" hidden>${this.quiet(() => (path ? this.pathRow(path, kidsOf, page) : this.nodes([c], kidsOf, page).join("")))}</div>`);
         continue;
       }
@@ -1075,24 +1120,25 @@ export class ChamberView {
   }
 
   /** Un metal o mineral para la lista de la sección, con su rareza según lo raro que es en su tabla. */
-  addOre(c) {
+  addOre(c, vein = false) {
     const v = this.d.typed[c.key], name = this.t.name(c.table, v);
     const rows = Object.values(this.t.source(c.table)?.results ?? {}).map((r) => r.result);
     const freq = rows.filter((r) => r === name).length, max = Math.max(...rows.map((r) => rows.filter((x) => x === r).length));
     const ratio = max ? freq / max : 1;
     const step = ratio >= 0.75 ? 0 : ratio >= 0.45 ? 1 : ratio >= 0.25 ? 2 : 4;
     const tier = TIERS[Math.min(TIERS.length - 1, (c.table === "4.4" ? 2 : 0) + step)];
-    (this.ores ??= []).push({ name, tier, page: this.t.page(c.table, v), special: c.table === "4.4", mineral: c.table === "4.5" });
+    (this.ores ??= []).push({ name, tier, page: this.t.page(c.table, v), special: c.table === "4.4", mineral: c.table === "4.5", vein });
   }
 
   /** La lista de metales y minerales: de la más épica a la más común, cada una con su color de rareza. */
   oreList() {
     const got = new Map();
-    for (const o of this.ores ?? []) got.set(o.name, { ...o, n: (got.get(o.name)?.n ?? 0) + 1 });
+    // Una veta (se extrae en la cámara) no se junta con el mismo metal suelto del botín.
+    for (const o of this.ores ?? []) { const k = `${o.name}|${o.vein ? 1 : 0}`; got.set(k, { ...o, n: (got.get(k)?.n ?? 0) + 1 }); }
     if (!got.size) return "";
     const R = T("rarities");
     const items = [...got.values()].sort((a, b) => TIERS.indexOf(b.tier) - TIERS.indexOf(a.tier))
-      .map((o) => `<li class="ore rarity-${o.tier}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(o.name)}${o.n > 1 ? ` <span class="stack-count">×${o.n}</span>` : ""}</span><span class="ore-kind">${h(T("oreKind")[o.special ? "special" : o.mineral ? "mineral" : "common"])}</span><span class="ore-tier">${h(R[o.tier])}</span></li>`).join("");
+      .map((o) => `<li class="ore rarity-${o.tier}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(o.name)}${o.n > 1 ? ` <span class="stack-count">×${o.n}</span>` : ""}${o.vein ? ` <span class="vein-tag" title="${h(T("veinHint"))}">${h(T("veinTag"))}</span>` : ""}</span><span class="ore-kind">${h(T("oreKind")[o.special ? "special" : o.mineral ? "mineral" : "common"])}</span><span class="ore-tier">${h(R[o.tier])}</span></li>`).join("");
     return `<div class="ore-block"><p class="group-title ore-title">${h(T("oresTitle"))}</p><ul class="ore-list">${items}</ul></div>`;
   }
 
@@ -1387,7 +1433,7 @@ export class ChamberView {
       <h3 class="m-title"><span class="roll-n">${ROMAN[ids.indexOf(g.id)] ?? ""}</span>${h(g.title)}</h3>
       <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</span>${qty(it)}</li>`).join("")}</ul>
     </div>`).join("");
-    return `${E.circle(r, t) ? `<p class="circle-note">${h(T("circle"))}</p>` : ""}
+    return `${this.chamberRules(der)}${E.circle(r, t) ? `<p class="circle-note">${h(T("circle"))}</p>` : ""}
       ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded ? `<fieldset class="choice"><legend>${h(T("torcherTitle"))}</legend>
         <label class="choice-option"><input type="radio" name="torcher" data-choice="${E.TORCHER_TRIGGER}" value="1" ${d.typed[E.TORCHER_TRIGGER] === 1 ? "checked" : ""}> ${h(T("torcherYes"))}</label>
         <label class="choice-option"><input type="radio" name="torcher" data-choice="${E.TORCHER_TRIGGER}" value="0" ${d.typed[E.TORCHER_TRIGGER] === 0 ? "checked" : ""}> ${h(T("torcherNo"))}</label></fieldset>` : ""}
@@ -1716,6 +1762,7 @@ export class ChamberView {
       else if (a === "doors-open") this.d.typed[E.DOORS] = 1;
       else if (a === "doors-close") this.d.typed[E.DOORS] = 0;
       else if (a === "live") this.recordLive(el.dataset.key);
+      else if (a === "live-roll") this.liveRoll(el.dataset.key);
       else if (a === "extract") el.dataset.keys.split(",").forEach((k) => this.recordExtract(k));
       else if (a === "tab") this.d.tab = el.dataset.tab;
       else if (a === "info") { this.popFor = { name: el.dataset.name, beast: el.dataset.beast ?? null }; this.popReturn = el.id || null; rerender(); root.querySelector(".pop-close")?.focus(); return; }
