@@ -4208,22 +4208,26 @@
       "timerDefaulted": true,
       "extras": [
         {
-          "kind": "special",
+          "kind": "inhabitant",
           "die": "10d%",
           "of": {
             "en": "Hydras in the Chamber",
             "es": "Hydras en la cámara"
           },
-          "id": "audit20260921-0"
+          "id": "audit20260921-0",
+          "beast": "Hydra",
+          "page": 288
         },
         {
-          "kind": "special",
+          "kind": "inhabitant",
           "die": "1d10",
           "of": {
             "en": "Hydras near the entry",
             "es": "Hydras cerca de la entrada"
           },
-          "id": "audit20260921-1"
+          "id": "audit20260921-1",
+          "beast": "Hydra",
+          "page": 288
         },
         {
           "kind": "loot",
@@ -4311,10 +4315,11 @@
         {
           "kind": "loot",
           "of": {
-            "en": "plenty of water",
-            "es": "agua abundante"
+            "en": "Plenty",
+            "es": "Abundante"
           },
-          "id": "audit20260921-11"
+          "id": "audit20260921-11",
+          "name": "Water"
         }
       ],
       "special": 111,
