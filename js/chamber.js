@@ -130,7 +130,7 @@ export class ChamberView {
         delete d.buffers[c.key];
         // The Serpent Sun es una cara más del sorteo (1 de 13). Si sale, se pregunta si ya mataron a su primer Castigo;
         // con «No» se queda el resultado del d12, que ya está tirado.
-        if (this.isPunishment(c) && d.typed[FIRST_KILL] !== 0 && Math.random() < 1 / 13) d.typed[`${c.key}.serpent`] = 1;
+        if (this.isPunishment(c) && Math.random() < 1 / 13) { d.typed[`${c.key}.serpent`] = 1; delete d.typed[FIRST_KILL]; }
         more = true;
       }
       // Lo que el libro deja elegir (Gigantes o Ángeles, Pico/Martillo/Hacha) también sale al azar.
@@ -1312,16 +1312,25 @@ export class ChamberView {
    *  El emblema es un hueco con el número del d12 hasta que haya iconos propios (data-archfiend los identificará). */
   archfiendRow(c) {
     const { v, full, arch, sin, comp, page, serpent, pending } = this.archOf(c);
+    // Salió The Serpent Sun: antes de mostrar nada, la pregunta y Sí/No. Sin responder no se avanza.
+    if (pending) {
+      return `<div class="derived-row archfiend-row is-asking is-needed" data-key="${h(c.key)}">
+      <div class="archfiend-card">
+        <span class="archfiend-icon" aria-hidden="true"><span>?</span></span>
+        <div class="archfiend-body">
+          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(page))}</span></p>
+          <p class="archfiend-q">${h(T("firstKillQ"))}</p>
+          <div class="archfiend-answers">
+            <button type="button" class="archfiend-answer" data-action="first-kill" data-v="1" data-key="${h(c.key)}">${h(T("yesWord"))}</button>
+            <button type="button" class="archfiend-answer" data-action="first-kill" data-v="0" data-key="${h(c.key)}">${h(T("noWord"))}</button>
+          </div>
+        </div>
+      </div>
+      <div hidden>${this.input(c)}</div>
+    </div>`;
+    }
     const slug = arch.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-    // Salió The Serpent Sun: sólo vale si ya mataron a su primer Castigo. Se pregunta ahí mismo.
-    const ask = pending ? `<div class="archfiend-ask">
-        <p class="archfiend-q">${h(T("firstKillQ"))}</p>
-        <p class="archfiend-hint">${h(T("firstKillHint"))}</p>
-        <div class="archfiend-answers">
-          <button type="button" class="archfiend-answer" data-action="first-kill" data-v="1" data-key="${h(c.key)}">${h(T("yesWord"))}</button>
-          <button type="button" class="archfiend-answer" data-action="first-kill" data-v="0" data-key="${h(c.key)}">${h(T("noWord"))}</button>
-        </div></div>` : "";
-    return `<div class="derived-row archfiend-row${pending ? " is-asking is-needed" : ""}${this.isNew(`${c.key}:${v}:${serpent ? 1 : 0}`)}" data-key="${h(c.key)}">
+    return `<div class="derived-row archfiend-row${this.isNew(`${c.key}:${v}:${serpent ? 1 : 0}`)}" data-key="${h(c.key)}">
       <div class="archfiend-card">
         <span class="archfiend-icon" data-archfiend="${h(slug)}" aria-hidden="true"><span>${h(serpent ? "?" : ROMAN_ALL(v))}</span></span>
         <div class="archfiend-body">
@@ -1331,7 +1340,6 @@ export class ChamberView {
           </div>
           <p class="archfiend-name">${this.named(full, null, arch)}</p>
           <dl class="archfiend-facts"><dt>${h(T("sinWord"))}</dt><dd>${h(sin)}</dd>${comp ? `<dt>${h(T("component"))}</dt><dd class="archfiend-comp">${this.named(comp)}</dd>` : ""}</dl>
-          ${ask}
         </div>
       </div>
       <div hidden>${this.input(c)}</div>
@@ -1807,6 +1815,7 @@ export class ChamberView {
           if (+el.dataset.v === 0) delete this.d.typed[`${k}.serpent`];
         } else {
           for (const x of Object.keys(this.d.typed)) if (x === k || x.startsWith(k + ".")) delete this.d.typed[x];
+          delete this.d.typed[FIRST_KILL];
           delete this.d.buffers[k];
           this.d.noAuto = (this.d.noAuto ?? []).filter((x) => x !== k);
           this.autoRoll();

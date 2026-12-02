@@ -1064,3 +1064,4 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .archfiend-facts { grid-template-columns: 1fr; gap: 0; }
   .archfiend-facts dd { margin-bottom: 6px; }
 }
+.archfiend-row.is-asking .archfiend-q { margin: 2px 0 14px; font-size: 24px; }
