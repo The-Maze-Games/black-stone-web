@@ -31,6 +31,7 @@ const ICON = {
 const RULE_ICON = {
   door: svg('<path d="M6 21V9a6 6 0 0 1 12 0v12"/><path d="M3 21h18"/><path d="M10 21v-6a2 2 0 0 1 4 0v6" stroke-dasharray="2 2"/><path d="M15.5 13.5h.01"/>'),
   flame: svg('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3.5C11 9 11 6 12 3z"/><path d="M4 4l16 16"/>'),
+  stairs: svg('<path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20v1M21 5v15"/>'),
   infection: svg('<circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 20v-5M9 12H4M20 12h-5M9.9 9.9 6.3 6.3M17.7 17.7l-3.6-3.6M14.1 9.9l3.6-3.6M6.3 17.7l3.6-3.6"/><circle cx="12" cy="3.5" r="1"/><circle cx="12" cy="20.5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/>'),
 };
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
@@ -350,7 +351,10 @@ export class ChamberView {
     // En Habitantes, si las filas de abajo ya nombran a cada criatura, el renglón de arriba repetía lo mismo.
     const covered = id === "inhabitant" && (own.some((c) => c.from === "inhabitant") || fixedLines.some((e) => e.kind === "one"));
     const body = skip && !fixed ? "" : win ? this.timerLine(der, win) : covered ? "" : this.result(id, der);
-    const derived = own.length || fixedLines.length ? this.derivedList(own, fixedLines, page) : "";
+    // Las tiradas que ya se ven dentro de su tarjeta de regla («niveles») no dejan rama vacía en el árbol.
+    const ruled = new Set((der.rule?.specials ?? []).filter((x) => x.value).map((x) => `chamber.extra.${x.value}`));
+    const onlyRuled = own.length > 0 && !fixedLines.length && own.every((c) => ruled.has(c.key));
+    const derived = own.length || fixedLines.length ? (onlyRuled ? `<div style="display:none">${this.derivedList(own, fixedLines, page)}</div>` : this.derivedList(own, fixedLines, page)) : "";
     const current = !d.locked && (r.chamber == null ? id === "chamber" : E.pending(r, t)[0] === id);
     const waiting = r[id] == null && !fixed && !skip;
     // Sin condición no hay nada que leer abajo: la lista de arriba ya dice el número y la carta lo nombra.
@@ -489,9 +493,13 @@ export class ChamberView {
     const rule = der.rule, d = this.d;
     const specials = rule?.specials ?? [];
     const excl = rule?.excludes ?? [];
-    if (!specials.length && !excl.length) return "";
+    if (!specials.length) return "";
     const cards = specials.map((s) => {
       const text = E.loc(s.text);
+      // Una regla con su tirada ya hecha («1d10+5 niveles»): el número va grande dentro de la tarjeta.
+      const vc = s.value ? this.children().find((x) => x.key === `chamber.extra.${s.value}`) : null;
+      const vv = vc && d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null;
+      const value = vc ? `<p class="rule-value"><span class="rule-value-n">${vv ?? "—"}</span><span class="rule-value-cap">${h(E.loc(s.valueLabel))}</span><span class="rule-dice">${h(vc.formula.label)}</span></p>` : "";
       const body = s.link ? text.split("Magical Infection").map((x) => h(x)).join(this.named(s.link, null, "Magical Infection")) : h(text);
       const key = s.live ? `chamber.extra.${s.live}` : null;
       const last = key ? [...d.live].reverse().find((x) => x.key === key) : null;
@@ -502,8 +510,8 @@ export class ChamberView {
       const fresh = last && Date.now() - (last.at ?? 0) < 5000;
       const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${fresh ? `<span class="rule-flash" role="status">${h(said)}</span>` : `<span class="rule-where">${h(T("loggedInExtract"))}</span>`}</div>`
         : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(E.loc(s.when) || T("rollWhilePlaying"))}</p>` : "";
-      return `<article class="rule-card rule-${h(s.icon ?? "x")}"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? ICON.warn}</span>
-        <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3><p class="rule-text">${body}</p>${live}</div></article>`;
+      return `<article class="rule-card rule-${h(s.icon ?? "x")}${value ? " has-value" : ""}"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? ICON.warn}</span>
+        <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3>${value}<p class="rule-text">${body}</p>${live}</div></article>`;
     }).join("");
     const no = ""; // «Aquí no aplican»: Giovani lo quitó; la condición ya se re-tira sola.
     return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p><div class="rule-cards">${cards}</div>` : ""}${no}</div>`;
@@ -1254,6 +1262,8 @@ export class ChamberView {
     const t = this.t, d = this.d;
     if (c.kind === "inside") return `<p class="fixed-line">${h(c.of)}</p>`;
     if (this.isPunishment(c) && d.typed[c.key] != null) return this.archfiendRow(c);
+    // Una tirada que muestra su tarjeta de regla especial («niveles»): aquí sólo queda la casilla, escondida.
+    if ((E.derive(d.rolls, t).rule?.specials ?? []).some((x) => x.value && c.key === `chamber.extra.${x.value}`)) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
     if (c.secret && d.mimicHidden) return "";
     const v = d.typed[c.key];
     const raw = d.buffers[c.key] ?? "";
