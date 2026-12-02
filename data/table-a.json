@@ -4537,16 +4537,6 @@
           "id": "audit20260921-0"
         },
         {
-          "kind": "special",
-          "die": "1d6",
-          "of": {
-            "en": "rounds magical fire or light lasts; mundane light dies in one",
-            "es": "rondas que aguanta el fuego o la luz mágica; la mundana muere en una"
-          },
-          "repeat": "magical-light-created",
-          "id": "audit20260921-1"
-        },
-        {
           "kind": "loot",
           "of": {
             "en": "From the stalactites, with patience; sometimes large pools",
@@ -4607,12 +4597,12 @@
       ],
       "special": 114,
       "note": {
-        "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; roll 1d6 for each magical fire/light source. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
-        "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; se tira 1d6 por cada fuente de fuego/luz mágica. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
+        "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; magical fire/light lasts 1d6 rounds. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
+        "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; el fuego/luz mágica, 1d6 rondas. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
       },
       "description": {
-        "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and hunts whoever carries that glow.",
-        "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y cazan a quien lleve ese brillo."
+        "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and attacks anyone using Raw Magic on sight.",
+        "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y atacan en cuanto ven a quien use la Raw Magic."
       },
       "specials": [
         {
@@ -4626,7 +4616,11 @@
             "es": "Cada vez que los Incursores encuentran una Entrada, hay 75%< de que sea falsa. Solo lo descubren al cruzar el puente falso y aparecer otra vez en la Cueva Más Oscura."
           },
           "live": "audit20260921-0",
-          "dice": "75%<"
+          "dice": "75%<",
+          "when": {
+            "en": "each time they find an Entry: once inside the chamber, a «Roll» button appears here",
+            "es": "cada vez que encuentren una Entrada: al entrar a la cámara aparece aquí el botón «Tirar»"
+          }
         },
         {
           "icon": "flame",
@@ -4637,18 +4631,6 @@
           "text": {
             "en": "Any mundane torch, candle or light source dies after one round. Magical fire and light last only 1d6 rounds.",
             "es": "Toda antorcha, vela o luz mundana se apaga tras una ronda. El fuego y la luz mágicos duran solo 1d6 rondas."
-          },
-          "live": "audit20260921-1",
-          "dice": "1d6",
-          "unit": {
-            "en": [
-              "round of magical light",
-              "rounds of magical light"
-            ],
-            "es": [
-              "ronda de luz mágica",
-              "rondas de luz mágica"
-            ]
           }
         },
         {
@@ -4658,8 +4640,8 @@
             "es": "Magical Infection"
           },
           "text": {
-            "en": "Every opposing creature in the Cave has the Magical Infection, Pieces and Inquisitors included. They attack anyone using Raw Magic on sight.",
-            "es": "Toda criatura enemiga de la Cueva tiene la Magical Infection, incluidas las Piezas y los Inquisidores. Atacan en cuanto ven a quien use Raw Magic."
+            "en": "Every opposing creature in the Cave has the Magical Infection, Pieces and Inquisitors included.",
+            "es": "Toda criatura enemiga de la Cueva tiene la Magical Infection, incluidas las Piezas y los Inquisidores."
           },
           "link": "Magically Infected Monster"
         }
@@ -4695,16 +4677,6 @@
           "id": "audit20260921-0"
         },
         {
-          "kind": "special",
-          "die": "1d6",
-          "of": {
-            "en": "rounds magical fire or light lasts; mundane light dies in one",
-            "es": "rondas que aguanta el fuego o la luz mágica; la mundana muere en una"
-          },
-          "repeat": "magical-light-created",
-          "id": "audit20260921-1"
-        },
-        {
           "kind": "loot",
           "of": {
             "en": "From the stalactites, with patience; sometimes large pools",
@@ -4765,12 +4737,12 @@
       ],
       "special": 114,
       "note": {
-        "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; roll 1d6 for each magical fire/light source. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
-        "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; se tira 1d6 por cada fuente de fuego/luz mágica. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
+        "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; magical fire/light lasts 1d6 rounds. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
+        "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; el fuego/luz mágica, 1d6 rondas. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
       },
       "description": {
-        "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and hunts whoever carries that glow.",
-        "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y cazan a quien lleve ese brillo."
+        "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and attacks anyone using Raw Magic on sight.",
+        "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y atacan en cuanto ven a quien use la Raw Magic."
       },
       "specials": [
         {
@@ -4784,7 +4756,11 @@
             "es": "Cada vez que los Incursores encuentran una Entrada, hay 75%< de que sea falsa. Solo lo descubren al cruzar el puente falso y aparecer otra vez en la Cueva Más Oscura."
           },
           "live": "audit20260921-0",
-          "dice": "75%<"
+          "dice": "75%<",
+          "when": {
+            "en": "each time they find an Entry: once inside the chamber, a «Roll» button appears here",
+            "es": "cada vez que encuentren una Entrada: al entrar a la cámara aparece aquí el botón «Tirar»"
+          }
         },
         {
           "icon": "flame",
@@ -4795,18 +4771,6 @@
           "text": {
             "en": "Any mundane torch, candle or light source dies after one round. Magical fire and light last only 1d6 rounds.",
             "es": "Toda antorcha, vela o luz mundana se apaga tras una ronda. El fuego y la luz mágicos duran solo 1d6 rondas."
-          },
-          "live": "audit20260921-1",
-          "dice": "1d6",
-          "unit": {
-            "en": [
-              "round of magical light",
-              "rounds of magical light"
-            ],
-            "es": [
-              "ronda de luz mágica",
-              "rondas de luz mágica"
-            ]
           }
         },
         {
@@ -4816,8 +4780,8 @@
             "es": "Magical Infection"
           },
           "text": {
-            "en": "Every opposing creature in the Cave has the Magical Infection, Pieces and Inquisitors included. They attack anyone using Raw Magic on sight.",
-            "es": "Toda criatura enemiga de la Cueva tiene la Magical Infection, incluidas las Piezas y los Inquisidores. Atacan en cuanto ven a quien use Raw Magic."
+            "en": "Every opposing creature in the Cave has the Magical Infection, Pieces and Inquisitors included.",
+            "es": "Toda criatura enemiga de la Cueva tiene la Magical Infection, incluidas las Piezas y los Inquisidores."
           },
           "link": "Magically Infected Monster"
         }
@@ -4853,16 +4817,6 @@
           "id": "audit20260921-0"
         },
         {
-          "kind": "special",
-          "die": "1d6",
-          "of": {
-            "en": "rounds magical fire or light lasts; mundane light dies in one",
-            "es": "rondas que aguanta el fuego o la luz mágica; la mundana muere en una"
-          },
-          "repeat": "magical-light-created",
-          "id": "audit20260921-1"
-        },
-        {
           "kind": "loot",
           "of": {
             "en": "From the stalactites, with patience; sometimes large pools",
@@ -4923,12 +4877,12 @@
       ],
       "special": 114,
       "note": {
-        "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; roll 1d6 for each magical fire/light source. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
-        "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; se tira 1d6 por cada fuente de fuego/luz mágica. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
+        "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; magical fire/light lasts 1d6 rounds. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
+        "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; el fuego/luz mágica, 1d6 rondas. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
       },
       "description": {
-        "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and hunts whoever carries that glow.",
-        "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y cazan a quien lleve ese brillo."
+        "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and attacks anyone using Raw Magic on sight.",
+        "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y atacan en cuanto ven a quien use la Raw Magic."
       },
       "specials": [
         {
@@ -4942,7 +4896,11 @@
             "es": "Cada vez que los Incursores encuentran una Entrada, hay 75%< de que sea falsa. Solo lo descubren al cruzar el puente falso y aparecer otra vez en la Cueva Más Oscura."
           },
           "live": "audit20260921-0",
-          "dice": "75%<"
+          "dice": "75%<",
+          "when": {
+            "en": "each time they find an Entry: once inside the chamber, a «Roll» button appears here",
+            "es": "cada vez que encuentren una Entrada: al entrar a la cámara aparece aquí el botón «Tirar»"
+          }
         },
         {
           "icon": "flame",
@@ -4953,18 +4911,6 @@
           "text": {
             "en": "Any mundane torch, candle or light source dies after one round. Magical fire and light last only 1d6 rounds.",
             "es": "Toda antorcha, vela o luz mundana se apaga tras una ronda. El fuego y la luz mágicos duran solo 1d6 rondas."
-          },
-          "live": "audit20260921-1",
-          "dice": "1d6",
-          "unit": {
-            "en": [
-              "round of magical light",
-              "rounds of magical light"
-            ],
-            "es": [
-              "ronda de luz mágica",
-              "rondas de luz mágica"
-            ]
           }
         },
         {
@@ -4974,8 +4920,8 @@
             "es": "Magical Infection"
           },
           "text": {
-            "en": "Every opposing creature in the Cave has the Magical Infection, Pieces and Inquisitors included. They attack anyone using Raw Magic on sight.",
-            "es": "Toda criatura enemiga de la Cueva tiene la Magical Infection, incluidas las Piezas y los Inquisidores. Atacan en cuanto ven a quien use Raw Magic."
+            "en": "Every opposing creature in the Cave has the Magical Infection, Pieces and Inquisitors included.",
+            "es": "Toda criatura enemiga de la Cueva tiene la Magical Infection, incluidas las Piezas y los Inquisidores."
           },
           "link": "Magically Infected Monster"
         }
