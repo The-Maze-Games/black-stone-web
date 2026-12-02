@@ -974,3 +974,25 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .ultimate-cards .ultimate-row > .derived-label { align-self: center; }
 .ultimate-cards .ultimate-row.is-found { background: radial-gradient(60px 60px at 37px 50%, rgba(233, 195, 122, .3), transparent 70%), linear-gradient(120deg, rgba(150, 14, 24, .55), rgba(60, 8, 12, .55) 55%, rgba(20, 6, 6, .8)); }
 .ultimate-cards .derived-row.ultimate-row.is-found, .ultimate-cards .derived-row.ultimate-row.is-found:has(> .roll-tip) { grid-template-areas: "die label"; min-height: 76px; }
+
+/* El Castigo de la Decan House: emblema, nombre, lo que castiga y el componente que guarda. */
+.archfiend-row { display: block !important; padding: 6px 0 4px; }
+.archfiend-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; max-width: 640px; padding: 18px 22px; border: 1px solid rgba(179, 18, 30, .6);
+  background: radial-gradient(120px 120px at 70px 50%, rgba(179, 18, 30, .35), transparent 70%), linear-gradient(135deg, #1a0507, #070303 70%);
+  box-shadow: inset 0 0 0 3px #070303, inset 0 0 0 4px rgba(168, 134, 79, .3), 0 0 30px rgba(179, 18, 30, .2); }
+.archfiend-card::before, .archfiend-card::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4px; background: var(--accent); clip-path: var(--star); }
+.archfiend-card::before { top: -5px; } .archfiend-card::after { bottom: -5px; }
+.archfiend-icon { display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 50% 40%, #2b0a0d, #0a0303 70%); box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 6px #0a0303, inset 0 0 0 7px rgba(179, 18, 30, .8), 0 0 24px rgba(179, 18, 30, .45); }
+.archfiend-icon::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(168, 134, 79, .35); transform: rotate(45deg); }
+.archfiend-icon > span { position: relative; font: 700 22px var(--title); color: #f1e6cf; letter-spacing: .04em; text-shadow: 0 0 10px rgba(179, 18, 30, .9); }
+.archfiend-kicker { margin: 0 0 2px; font: 600 11px var(--title); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.archfiend-kicker .page { letter-spacing: 0; text-transform: none; }
+.archfiend-name { margin: 0 0 8px; font: 700 28px/1.15 var(--title); letter-spacing: .04em; color: #f6e8cf; text-shadow: 0 0 18px rgba(179, 18, 30, .6); }
+.archfiend-facts { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 0; }
+.archfiend-facts dt { font: 600 11px/1.9 var(--title); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.archfiend-facts dd { margin: 0; font: italic 400 17px var(--text); color: #e3d4b8; }
+.archfiend-comp .name-link { color: #f3d9a0; text-shadow: 0 0 10px rgba(230, 170, 70, .5); }
+.archfiend-foot { margin: 10px 0 0; max-width: 640px; font: italic 400 14px/1.5 var(--text); color: #7d7468; }
+@media (max-width: 520px) { .archfiend-card { grid-template-columns: 1fr; justify-items: start; } .archfiend-name { font-size: 24px; } }
+.ultimate-row.is-sure { cursor: default; }

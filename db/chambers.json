@@ -205,10 +205,11 @@
      {
       "kind": "exclusiveLoot",
       "of": {
-       "en": "the armor and weapons of the Punishments, if they fall",
-       "es": "la armadura y las armas de los Punishments, si caen"
+       "en": "Only if it is defeated",
+       "es": "Solo si lo derrotan"
       },
-      "id": "audit20260921-1"
+      "id": "audit20260921-1",
+      "name": "Punishment's armor and weapons"
      },
      {
       "kind": "ultimate",
@@ -258,10 +259,11 @@
      {
       "kind": "exclusiveLoot",
       "of": {
-       "en": "the armor and weapons of the Punishments, if they fall",
-       "es": "la armadura y las armas de los Punishments, si caen"
+       "en": "Only if it is defeated",
+       "es": "Solo si lo derrotan"
       },
-      "id": "audit20260921-1"
+      "id": "audit20260921-1",
+      "name": "Punishment's armor and weapons"
      },
      {
       "kind": "ultimate",
@@ -311,10 +313,11 @@
      {
       "kind": "exclusiveLoot",
       "of": {
-       "en": "the armor and weapons of the Punishments, if they fall",
-       "es": "la armadura y las armas de los Punishments, si caen"
+       "en": "Only if it is defeated",
+       "es": "Solo si lo derrotan"
       },
-      "id": "audit20260921-1"
+      "id": "audit20260921-1",
+      "name": "Punishment's armor and weapons"
      },
      {
       "kind": "ultimate",

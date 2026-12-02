@@ -341,7 +341,7 @@ export class ChamberView {
         const v = d.typed[c.key];
         const comp = (/component:\s*([^.]+)\./i.exec(t.noteOf("3.7", v)?.en ?? "") ?? [])[1];
         if (comp && !fixedLines.some((e) => e.kind === "ultimate" && E.loc(e.of) === comp)) {
-          fixedLines.push({ kind: "ultimate", of: `${comp} (${t.name("3.7", v).replace(/\s*\(.*\)$/, "")})`, section: "loot" });
+          fixedLines.push({ kind: "ultimate", of: comp, ctx: T("heldBy")(t.name("3.7", v).replace(/\s*\(.*\)$/, "")), section: "loot" });
         }
       }
     }
@@ -622,7 +622,7 @@ export class ChamberView {
     const sin = /^The\s+\w+\s+\((\w+)\)$/.exec(String(name).trim())?.[1];
     if (sin) {
       const want = fold({ Lust: "Luxury" }[sin] ?? sin);
-      const c = db.creatures.find((y) => fold(y.name).endsWith(`archfiend of ${want}`));
+      const c = db.creatures.find((y) => fold(y.name).endsWith(`archfiend of ${want}`) || fold(y.name).endsWith(`demon of ${want}`));
       if (c) return { entry: c };
     }
     const tries = [name];
@@ -1048,8 +1048,11 @@ export class ChamberView {
     const t = this.t, d = this.d;
     if (d.typed[x.key] == null || !x.table) return null;
     const steps = [x];
+    let qty = null;
     for (let ks = kidsOf(x.key); ks.length; ks = kidsOf(ks[0].key)) {
-      if (ks.length > 1 || !ks[0].table || d.typed[ks[0].key] == null) return null;
+      if (ks.length > 1 || d.typed[ks[0].key] == null) return null;
+      // Una cantidad al final de la cadena («1d6 vials» → 3) va dentro del nombre.
+      if (!ks[0].table) { if (!ks[0].formula || kidsOf(ks[0].key).length) return null; qty = ks[0].formula.total(d.typed[ks[0].key]); break; }
       steps.push(ks[0]);
     }
     const last = steps[steps.length - 1], lastName = t.name(last.table, d.typed[last.key]);
@@ -1060,7 +1063,8 @@ export class ChamberView {
     this.chain(steps.slice(1), kidsOf, "", leaves, { empty: 0 }, t.name(x.table, d.typed[x.key]), t.page(x.table, d.typed[x.key]));
     if (leaves.length !== 1) return null;
     // «Magical clothing · Cap (Fabric)» → «Cap (Fabric)» con su sello de mágico.
-    const name = magic ? leaves[0].name.split(" · ").pop() : leaves[0].name;
+    let name = magic ? leaves[0].name.split(" · ").pop() : leaves[0].name;
+    if (qty != null) name = /\(\s*\d*d\d+(?:[+-]\d+)?\s+([^)]*)\)/.test(name) ? name.replace(/\(\s*\d*d\d+(?:[+-]\d+)?\s+([^)]*)\)/, `(${qty} $1)`) : `${name} ×${qty}`;
     return { name, page: magic ? t.page(last.table, d.typed[last.key]) : leaves[0].page, magic };
   }
 
@@ -1178,6 +1182,7 @@ export class ChamberView {
   derivedRow(c, page) {
     const t = this.t, d = this.d;
     if (c.kind === "inside") return `<p class="fixed-line">${h(c.of)}</p>`;
+    if (c.table === "3.7" && this.sectionOf(c) === "inhabitant" && d.typed[c.key] != null) return this.archfiendRow(c);
     if (c.secret && d.mimicHidden) return "";
     const v = d.typed[c.key];
     const raw = d.buffers[c.key] ?? "";
@@ -1244,6 +1249,27 @@ export class ChamberView {
     </div>`;
   }
 
+  /** El Castigo de la Decan House (Tabla 3.7): su emblema, el Archfiend, el pecado que castiga y el componente que guarda.
+   *  El emblema es un hueco con el número del d12 hasta que haya iconos propios (data-archfiend los identificará). */
+  archfiendRow(c) {
+    const t = this.t, v = this.d.typed[c.key], full = t.name("3.7", v);
+    const [, arch, sin] = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(full) ?? [null, full, ""];
+    const comp = (/component:\s*([^.]+)\./i.exec(t.noteOf("3.7", v)?.en ?? "") ?? [])[1];
+    const slug = arch.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+    return `<div class="derived-row archfiend-row${this.isNew(c.key)}" data-key="${h(c.key)}">
+      <div class="archfiend-card">
+        <span class="archfiend-icon" data-archfiend="${h(slug)}" aria-hidden="true"><span>${h(ROMAN_ALL(v))}</span></span>
+        <div class="archfiend-body">
+          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(t.page("3.7", v)))}</span></p>
+          <p class="archfiend-name">${this.named(full, null, arch)}</p>
+          <dl class="archfiend-facts"><dt>${h(T("sinWord"))}</dt><dd>${h(sin)}</dd>${comp ? `<dt>${h(T("component"))}</dt><dd class="archfiend-comp">${this.named(comp)}</dd>` : ""}</dl>
+        </div>
+      </div>
+      ${this.input(c)}
+      <p class="archfiend-foot">${h(T("serpentSun"))}</p>
+    </div>`;
+  }
+
   /** Los componentes del Arma Definitiva, juntos al final del Botín. */
   ultimateGroup(items, fixedLines) {
     const reasons = items.filter((c) => c.chance).map((c) => splitContext(c.of)[1]);
@@ -1270,8 +1296,18 @@ export class ChamberView {
     const wrap = (c, inner) => { const a = amountOf(c); return a ? `<div class="node" data-node="${h(c.key)}">${inner}<div class="derived">${row(a)}</div></div>` : inner; };
     const cards = heads.filter((c) => !missed(c)).map((c) => wrap(c, row(c))).join("");
     const lost = heads.filter(missed).map((c) => (amountOf(c) ? `<span class="node" data-node="${h(c.key)}">${miss(c)}<span hidden>${this.input(amountOf(c))}</span></span>` : miss(c))).join("");
-    const fixed = fixedLines.map((e) => this.dmRow(e, {})).join("");
-    return `<div class="ultimate-group${cards ? "" : " is-empty"}"><p class="group-title"><span class="relic-mark" aria-hidden="true"></span>${h(T("ultimate"))}${shared ? ` <span class="group-hint">${h(shared.charAt(0).toUpperCase() + shared.slice(1))}</span>` : ""}</p>${cards ? `<div class="ultimate-cards">${cards}</div>` : ""}${lost ? `<p class="ultimate-lost"><span class="ultimate-lost-label">${h(T("notFound"))}</span>${lost}</p>` : ""}${fixed}</div>`;
+    // Los que están seguro (sin tirada): reliquias halladas también, con quién las guarda debajo.
+    const sure = fixedLines.map((e) => {
+      const of = typeof e.of === "string" ? e.of : E.loc(e.of);
+      const [name, ctx] = e.ctx ? [of, e.ctx] : splitContext(of);
+      return `<div class="derived-row is-inline ultimate-row is-found is-sure${this.isNew("dm:" + name)}" title="${h(T("sure"))}">
+        <span class="derived-die"><span class="relic-gem" aria-hidden="true"></span></span>
+        <span class="derived-label">${this.named(name)}${ctx ? `<span class="row-context">${h(ctx.charAt(0).toUpperCase() + ctx.slice(1))}</span>` : ""}</span>
+      </div>`;
+    }).join("");
+    const all = sure + cards;
+    const fixed = "";
+    return `<div class="ultimate-group${all ? "" : " is-empty"}"><p class="group-title"><span class="relic-mark" aria-hidden="true"></span>${h(T("ultimate"))}${shared ? ` <span class="group-hint">${h(shared.charAt(0).toUpperCase() + shared.slice(1))}</span>` : ""}</p>${all ? `<div class="ultimate-cards">${all}</div>` : ""}${lost ? `<p class="ultimate-lost"><span class="ultimate-lost-label">${h(T("notFound"))}</span>${lost}</p>` : ""}${fixed}</div>`;
   }
 
   /** Dentro de la cámara: la barra de la ronda arriba y tres pestañas. «La sala» dice lo que hay,
