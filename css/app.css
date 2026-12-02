@@ -1017,7 +1017,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .rule-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
 .rule-title { margin: 0; font: 700 15px/1.2 var(--title); letter-spacing: .06em; color: color-mix(in srgb, var(--c) 55%, var(--fg)); }
 .rule-text { margin: 0; font: 400 15.5px/1.5 var(--text); color: #d6cab4; }
-.rule-text .name-link { color: #cdbfff; }
+.rule-text .name-link { color: color-mix(in srgb, var(--c) 65%, #fff); }
 .rule-live { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: auto; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--c) 22%, transparent); }
 .rule-live.is-idle { margin: auto 0 0; font: italic 400 14px var(--text); color: var(--dim); }
 .rule-dice { font: 600 12px var(--title); letter-spacing: .08em; color: var(--c); font-style: normal; }
@@ -1108,3 +1108,15 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .split-master .row-hint { margin: 8px 0 0; font: italic 400 14px var(--text); color: #a89c86; }
 .rule-value { flex-wrap: wrap; row-gap: 2px; }
 .rule-value-cap { flex: 1 1 7em; line-height: 1.3; }
+
+/* Autor de la cámara («by Daniel Ortiz»): subtítulo bajo el nombre, como en el libro. */
+.chamber-author { margin: 2px 0 0; font: italic 400 16px/1.3 var(--text); color: var(--gold); letter-spacing: .01em; }
+.chamber-plate.has-desc .chamber-name:has(+ .chamber-author) { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+.chamber-plate.has-desc .chamber-author { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(168, 134, 79, .28); }
+.poster-author { margin: 6px 0 0; font: italic 400 16px/1.3 var(--text); color: #d8cbb2; }
+
+/* La ilusión de Vaugrelokht: un violeta rosado, de sueño. Los pasos de una regla, en orden. */
+.rule-card.rule-mind { --c: #c98bd6; }
+.rule-steps { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.rule-steps li { position: relative; padding-left: 24px; font: 400 15px/1.45 var(--text); color: #ddd0b8; }
+.rule-steps li::before { content: ""; position: absolute; left: 8px; top: .55em; width: 8px; height: 8px; background: var(--c); clip-path: var(--star); }

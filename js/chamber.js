@@ -37,6 +37,8 @@ const RULE_ICON = {
   fall: svg('<path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 4-1.5"/>'),
   drop: svg('<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>'),
   skull: svg('<path d="M5 11a7 7 0 0 1 14 0v3l-2 1v3H7v-3l-2-1z"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><path d="M10 18v2M14 18v2M12 15l-.8 1.4h1.6z"/>'),
+  mind: svg('<path d="M12 12c0-1.2 1-2 2-2s2.5 1 2.5 2.6c0 2.3-2 4-4.5 4s-5-2.2-5-5.2C7 8 9.5 5.5 12.5 5.5S19 8 19 12"/><path d="M4 18c1.2-.6 2.2-.6 3.4 0M17 18.5c1-.5 2-.5 3 0M3 6.5c1-.4 1.8-.4 2.6 0"/>'),
+  sword: svg('<path d="M20 4l-1 4-9.5 9.5-2-2L17 6z"/><path d="M6 13.5l4.5 4.5"/><path d="M7.5 16.5L4 20"/>'),
   stairs: svg('<path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20v1M21 5v15"/>'),
   infection: svg('<circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 20v-5M9 12H4M20 12h-5M9.9 9.9 6.3 6.3M17.7 17.7l-3.6-3.6M14.1 9.9l3.6-3.6M6.3 17.7l3.6-3.6"/><circle cx="12" cy="3.5" r="1"/><circle cx="12" cy="20.5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/>'),
 };
@@ -336,7 +338,7 @@ export class ChamberView {
     if (!E.skipped("inhabitant", r, t) && r.inhabitant != null) facts.push(["inhabitant", t.name("D", r.inhabitant)]);
     return `<header class="poster${this.isNew("poster:" + r.chamber)}">
       <p class="poster-n">${h(String(r.chamber).padStart(2, "0"))}</p>
-      <h1 class="poster-name">${h(t.chamberName(r.chamber))} <span class="page">${h(T("page")(t.page("A", r.chamber)))}</span></h1>
+      <h1 class="poster-name">${h(t.chamberName(r.chamber))} <span class="page">${h(T("page")(t.page("A", r.chamber)))}</span></h1>${t.chamberAuthor(r.chamber) ? `<p class="poster-author">${h(T("byAuthor")(t.chamberAuthor(r.chamber)))}</p>` : ""}
       ${facts.length ? `<dl class="poster-facts">${facts.map(([k, v]) => `<div class="fact${this.isNew(`fact:${k}:${v}`)}"><dt>${h(T(`roll_${k}`))}</dt><dd>${h(v)}</dd></div>`).join("")}</dl>` : ""}
     </header>`;
   }
@@ -378,7 +380,9 @@ export class ChamberView {
   /** Lo que una tirada trae sin dado. Lo que no trae dado lleva la ficha «DM»: la cantidad la decide el Máster. */
   fixedLinesOf(id, der, skip) {
     const d = this.d, t = this.t, r = d.rolls;
-    const fixedLines = r.chamber != null ? E.fixedExtras(der.rule).filter((e) => e.section === id) : [];
+    // «single»: el habitante propio de la cámara (Vaugrelokht) va como uno más de la tropa, con su «1» y su ficha.
+    const fixedLines = r.chamber != null ? E.fixedExtras(der.rule).filter((e) => e.section === id)
+      .map((e) => (e.single ? { kind: "one", of: E.loc(e.of) } : e)) : [];
     // Mímicos: con menos de 50 hay un Common Mimic; dónde y cómo aparece es cosa suya (p. 85).
     if (id === "mimic" && r.mimic != null && !d.mimicHidden && E.mimicKind(r.mimic) !== "none") fixedLines.unshift({ kind: "dm", of: "Common Mimic", page: 296 });
     // Habitantes sin dado («Evil Whisperer plus 1d4+2 Ghouls», «Vampire»): una fila con su página y «1».
@@ -459,7 +463,9 @@ export class ChamberView {
         {
         // El nombre y la descripción en un mismo cartel enmarcado.
         const desc = der.rule?.description ? `<p class="chamber-desc">${h(E.loc(der.rule.description))}</p>` : "";
-        return `<div class="chamber-plate${desc ? " has-desc" : ""}">${line(t.chamberName(n), t.page("A", n), " chamber-name")}${desc}</div>${this.chamberRules(der)}`;
+        const by = t.chamberAuthor(n);
+        const author = by ? `<p class="chamber-author">${h(T("byAuthor")(by))}</p>` : "";
+        return `<div class="chamber-plate${desc ? " has-desc" : ""}">${line(t.chamberName(n), t.page("A", n), " chamber-name")}${author}${desc}</div>${this.chamberRules(der)}`;
       }
       case "condition": {
         if (der.conditionExcluded) {
@@ -506,7 +512,10 @@ export class ChamberView {
       const vc = s.value ? this.children().find((x) => x.key === `chamber.extra.${s.value}`) : null;
       const vv = vc && d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null;
       const value = vc ? `<p class="rule-value"><span class="rule-value-n">${vv ?? "—"}</span><span class="rule-value-cap">${h(E.loc(s.valueLabel))}</span><span class="rule-dice">${h(vc.formula.label)}</span></p>` : "";
-      const body = s.link ? text.split("Magical Infection").map((x) => h(x)).join(this.named(s.link, null, "Magical Infection")) : h(text);
+      const said0 = s.linkText ?? "Magical Infection";
+      const body = s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
+      // Una regla por pasos (1.º, 2.º y 3.er éxito): una lista numerada, porque sí es una secuencia.
+      const steps = s.steps?.length ? `<ol class="rule-steps">${s.steps.map((x) => `<li>${h(E.loc(x))}</li>`).join("")}</ol>` : "";
       const key = s.live ? `chamber.extra.${s.live}` : null;
       const last = key ? [...d.live].reverse().find((x) => x.key === key) : null;
       const u = s.unit ? E.loc(s.unit) : null;
@@ -517,7 +526,7 @@ export class ChamberView {
       const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${fresh ? `<span class="rule-flash" role="status">${h(said)}</span>` : `<span class="rule-where">${h(T("loggedInExtract"))}</span>`}</div>`
         : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(E.loc(s.when) || T("rollWhilePlaying"))}</p>` : "";
       return `<article class="rule-card rule-${h(s.icon ?? "x")}${value ? " has-value" : ""}"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? ICON.warn}</span>
-        <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3>${value}<p class="rule-text">${body}</p>${live}</div></article>`;
+        <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3>${value}<p class="rule-text">${body}</p>${steps}${live}</div></article>`;
     }).join("");
     const no = ""; // «Aquí no aplican»: Giovani lo quitó; la condición ya se re-tira sola.
     return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p><div class="rule-cards">${cards}</div>` : ""}${no}</div>`;
@@ -1205,7 +1214,7 @@ export class ChamberView {
     const cards = [...byCorpse].map(([n, g]) => {
       const items = [g.supplies ? `<li class="loot-item is-supplies"><span class="result-name">${this.named(T("supplies"))}</span> <span class="stack-count">×${g.supplies}</span></li>` : "",
         ...[...g.items.values()].map((l) => this.lootItem(l.name, l.n, "", "li", l.magic))].join("");
-      return `<li class="corpse-card"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T("corpseWord"))}</p><ul class="corpse-items">${items}</ul></li>`;
+      return `<li class="corpse-card"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T(own[0]?.alive ? "raiderWord" : "corpseWord"))}</p><ul class="corpse-items">${items}</ul></li>`;
     }).join("");
     return `${cards ? `<ol class="corpse-cards">${cards}</ol>` : ""}
       <div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(own, kidsOf, page).join(""))}</div>

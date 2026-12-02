@@ -143,7 +143,10 @@ export class Tables {
   die(t) { return this.files[t]?.die ?? "d%"; }
   /** Cuántos resultados tiene: 100 en las d%, 12 en la 3.7. */
   size(t) { return Object.keys(this.files[t]?.results ?? {}).length; }
-  chamberName(n) { return this.name("A", n).replace(/\s*\(\d+d10\)/, "").replace(/\s*\[([^\]]+)\]/, "").trim(); }
+  /** El nombre de la cámara, sin dados, sin corchetes y sin su autor («… by Daniel Ortiz» va aparte, de subtítulo). */
+  chamberName(n) { return this.chamberFull(n).replace(/\s+by\s+[^()]+$/, "").trim(); }
+  chamberAuthor(n) { return /\s+by\s+([^()]+)$/.exec(this.chamberFull(n))?.[1].trim() ?? null; }
+  chamberFull(n) { return this.name("A", n).replace(/\s*\(\d+d10\)/, "").replace(/\s*\[([^\]]+)\]/, "").trim(); }
   /** Lo que está en la cámara al 100%, entre corchetes en la Tabla A (p. 81): Cuzgulda, Water, Circle. */
   inside(n) { return n == null ? null : (/\s*\[([^\]]+)\]/.exec(this.name("A", n))?.[1] ?? null); }
   ruleOf(n) { return n == null ? null : this.files.A.rules?.[String(n)] ?? null; }
@@ -295,7 +298,7 @@ function lootTableFor(result) {
 
 /** El botín encadenado: armas, menas, cadáveres. Cada tabla nueva pide su propio d%. */
 export function lootChildren(raw, typed, t, { prefix = "loot", directTable = null, directKey = `${prefix}.detail`,
-  title = null, mine = false } = {}) {
+  title = null, mine = false, bodies = null } = {}) {
   const list = [];
   const queue = [];
   const enqueue = (key, table, label, isMine = false, gear = false) => queue.push({ key, table, title: label, mine: isMine, gear });
@@ -314,15 +317,21 @@ export function lootChildren(raw, typed, t, { prefix = "loot", directTable = nul
       }
     }
   }
+  // El equipo de cada cuerpo (p. 188): provisiones, ropa, armadura y arma. Lo usan los cadáveres del botín y los
+  // Incursores de una cámara (vivos o muertos), que llevan lo mismo.
+  const gear = (count, alive) => {
+    for (let i = 0; i < count; i++) {
+      const key = `${prefix}.0.corpse${i + 1}`;
+      const who = loc(alive ? { en: `Raider ${i + 1}`, es: `Incursor ${i + 1}` } : { en: `Corpse ${i + 1}`, es: `Cadáver ${i + 1}` });
+      amount(`${key}.supplies`, new Formula(1, 4, 0), `${who} · ${loc({ en: "Supplies", es: "Provisiones" })}`);
+      for (const table of ["4.6", "4.7", "4.8"]) enqueue(`${key}.${table}`, table, `${who} · ${lootLabel(table)}`);
+    }
+  };
+  if (bodies) gear(bodies.count, bodies.alive);
   if (raw.startsWith("Old Corpses") || raw.startsWith("Fresh Corpses")) {
     const count = typed[`${prefix}.0`];
     if (count != null) {
-      for (let i = 0; i < count; i++) {
-        const key = `${prefix}.0.corpse${i + 1}`;
-        const corpse = loc({ en: `Corpse ${i + 1}`, es: `Cadáver ${i + 1}` });
-        amount(`${key}.supplies`, new Formula(1, 4, 0), `${corpse} · ${loc({ en: "Supplies", es: "Provisiones" })}`);
-        for (const table of ["4.6", "4.7", "4.8"]) enqueue(`${key}.${table}`, table, `${corpse} · ${lootLabel(table)}`);
-      }
+      gear(count, false);
       list.push(child(`${prefix}.0.alcohol`, "chance", D100, loc({ en: "One unit of alcohol", es: "Una unidad de alcohol" }), 188,
         { chance: new Chance(10, false), required: false, from: "loot" }));
     }
@@ -429,7 +438,7 @@ export function sectionOf(kind) {
 /** Lo que la cámara trae sin tirar nada: «agua abundante», «Tears of the Gods». Va como línea fija en su tirada. */
 export function fixedExtras(rule) {
   return (rule?.extras ?? []).filter((e) => !e.die && !e.chance && !e.repeat)
-    .map((e) => ({ of: e.of, kind: e.kind, section: sectionOf(e.kind), ...(e.name ? { name: e.name } : {}), ...(e.perKill ? { perKill: e.perKill, part: e.part ?? null, items: e.items, beast: e.beast } : {}) }));
+    .map((e) => ({ of: e.of, kind: e.kind, section: sectionOf(e.kind), ...(e.name ? { name: e.name } : {}), ...(e.single ? { single: true } : {}), ...(e.perKill ? { perKill: e.perKill, part: e.part ?? null, items: e.items, beast: e.beast } : {}) }));
 }
 
 /** Las filas hijas de la cámara, en orden: la ventana de la entrada y cada dado que traen los resultados. */
@@ -480,6 +489,12 @@ export function children(r, d, t, typed = {}) {
           { required: false, from, levels: e.id, base: loc(e.of), waitingFor: parent.id }));
       }
     } else addExtra(list, key, e, e.page ?? d.rule.page, from, typed, t);
+    // «gear»: cada Incursor que sale en el dado trae su equipo, como un cadáver del botín (p. 188).
+    const many = e.gear && formulaOf(e.die ?? "");
+    if (many && typed[key] != null) {
+      list.push(...lootChildren("", typed, t, { prefix: key, bodies: { count: many.total(typed[key]), alive: e.gear === "alive" } })
+        .map((c) => ({ ...c, alive: e.gear === "alive" })));
+    }
     for (let k = start; k < list.length; k++) {
       list[k].section ??= sectionOf(e.kind);
       if (e.kind === "ultimate") list[k].group = "ultimate";
