@@ -31,6 +31,12 @@ const ICON = {
 const RULE_ICON = {
   door: svg('<path d="M6 21V9a6 6 0 0 1 12 0v12"/><path d="M3 21h18"/><path d="M10 21v-6a2 2 0 0 1 4 0v6" stroke-dasharray="2 2"/><path d="M15.5 13.5h.01"/>'),
   flame: svg('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3.5C11 9 11 6 12 3z"/><path d="M4 4l16 16"/>'),
+  eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
+  nest: svg('<path d="M3 14c3 4 15 4 18 0"/><path d="M4 12c3 3 13 3 16 0"/><ellipse cx="9" cy="10" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="10" rx="2.2" ry="2.8"/>'),
+  lock: svg('<rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>'),
+  fall: svg('<path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 4-1.5"/>'),
+  drop: svg('<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>'),
+  skull: svg('<path d="M5 11a7 7 0 0 1 14 0v3l-2 1v3H7v-3l-2-1z"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><path d="M10 18v2M14 18v2M12 15l-.8 1.4h1.6z"/>'),
   stairs: svg('<path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20v1M21 5v15"/>'),
   infection: svg('<circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 20v-5M9 12H4M20 12h-5M9.9 9.9 6.3 6.3M17.7 17.7l-3.6-3.6M14.1 9.9l3.6-3.6M6.3 17.7l3.6-3.6"/><circle cx="12" cy="3.5" r="1"/><circle cx="12" cy="20.5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/>'),
 };
@@ -597,7 +603,7 @@ export class ChamberView {
 
   oneRow(e) {
     const p = this.creaturePage(e.of);
-    return `<div class="derived-row dm-row${this.isNew("one:" + e.of)}">
+    return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}">
       <p class="derived-label">${this.named(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">1</span></div>`;
   }
 
@@ -644,7 +650,7 @@ export class ChamberView {
     if (first.kind === "inside") return `<div class="derived-row level-row is-waiting${this.isNew("lv:" + first.key)}">${label}<p class="level-wait">${h(T("levelsFirst"))}</p></div>`;
     const total = this.levelTotal(first.levels);
     // Arriba el total, como cualquier otra fila; debajo, en pequeño, cuántos hay en cada nivel.
-    return `<div class="derived-row level-row${this.isNew("lv:" + first.levels + cs.length)}">${label}
+    return `<div class="derived-row level-row is-count${this.isNew("lv:" + first.levels + cs.length)}">${label}
       <span class="derived-value is-fixed level-total">${h(total ?? "—")}</span>
       <ol class="crypt" aria-label="${h(T("perLevelWord"))}">${cs.map((c) => {
         const v = this.d.typed[c.key], n = v != null ? c.formula.total(v) : 0;
@@ -667,11 +673,15 @@ export class ChamberView {
     const beast = (name, q) => `<li class="split-beast${q ? "" : " is-zero"}"><span class="split-q">${q}</span> <span>${this.named(name)}</span></li>`;
     return `<ul class="split">
       ${beast(S.main, sp.main - sp.giant)}${beast(S.extra, sp.extra)}
-      <li class="split-beast split-step${sp.giant ? "" : " is-zero"}">
-        <button type="button" class="round-btn" data-action="step" data-key="${h(key)}" data-d="-1" data-max="${sp.main}" aria-label="−1 ${h(S.giant)}" ${sp.giant ? "" : "disabled"}>−</button>
-        <span class="split-q">${sp.giant}</span>
-        <button type="button" class="round-btn is-next" data-action="step" data-key="${h(key)}" data-d="1" data-max="${sp.main}" aria-label="+1 ${h(S.giant)}" ${sp.giant < sp.main ? "" : "disabled"}>+</button>
-        <span>${this.named(S.giant)}</span> <span class="row-hint">${h(T("giantHint"))}</span></li>
+      <li class="split-master${sp.giant ? "" : " is-zero"}">
+        <p class="split-master-q"><span class="split-master-mark" aria-hidden="true">${RULE_ICON.skull}</span>${h(T("giantQ"))}</p>
+        <div class="split-master-ctl">
+          <button type="button" class="round-btn" data-action="step" data-key="${h(key)}" data-d="-1" data-max="${sp.main}" aria-label="−1 ${h(S.giant)}" ${sp.giant ? "" : "disabled"}>−</button>
+          <span class="split-q">${sp.giant}</span>
+          <button type="button" class="round-btn is-next" data-action="step" data-key="${h(key)}" data-d="1" data-max="${sp.main}" aria-label="+1 ${h(S.giant)}" ${sp.giant < sp.main ? "" : "disabled"}>+</button>
+          <span class="split-master-name">${this.named(S.giant)}</span>
+        </div>
+        <p class="row-hint">${h(T("giantHint"))}</p></li>
     </ul>`;
   }
 
@@ -1294,7 +1304,9 @@ export class ChamberView {
     }
     const split = c.split && v != null ? this.splitRow(c) : "";
     const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
-    return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
+    // En Habitantes, una fila que dice cuántos son (sin tabla ni probabilidad) va como lista de tropa.
+    const count = beast && !c.table && !c.chance && v != null ? " is-count" : "";
+    return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
       <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}

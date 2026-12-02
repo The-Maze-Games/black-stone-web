@@ -828,7 +828,51 @@
       "note": {
         "en": "Roll 1d4 levels and 1d% undead for the entire tomb, not per level. Include one Vampire per ten undead; the Maze Master chooses ordinary or giant Skeletons. They carry poor weapons, not armor. Noise wakes the Skeletons; Vampires may pose as Raiders and follow them to their Bonfire. Coffins and weapons match the Skeleton count; bone uses the medium-creature yield, plus Vampire Blood from Vampires. See pp. 97–98.",
         "es": "Se tiran 1d4 niveles y 1d% no muertos para toda la tumba, no por nivel. Se incluye un Vampire por cada diez no muertos; el Amo elige Skeletons normales o gigantes. Llevan armas de baja calidad, sin armadura. El ruido despierta a los Skeletons; los Vampires pueden hacerse pasar por Incursores y seguirlos hasta su Hoguera. Los ataúdes y armas corresponden al número de Skeletons; el hueso usa el rendimiento de una criatura mediana y los Vampires aportan Vampire Blood. Ver pp. 97–98."
-      }
+      },
+      "description": {
+        "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+        "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
+            "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
+          }
+        },
+        {
+          "icon": "drop",
+          "title": {
+            "en": "Vampires",
+            "es": "Vampires"
+          },
+          "text": {
+            "en": "One in every ten undead is a Vampire.",
+            "es": "Uno de cada diez no muertos es un Vampire."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "Giant Skeletons",
+            "es": "Giant Skeletons"
+          },
+          "text": {
+            "en": "The Maze Master chooses whether the Skeletons are ordinary or giant. Set how many are giants in Inhabitants.",
+            "es": "El Máster elige si los Skeletons son normales o gigantes. Cuántos son gigantes se marca en Habitantes."
+          }
+        }
+      ]
     },
     "12": {
       "chamber": "TOMBS",
@@ -901,7 +945,51 @@
       "note": {
         "en": "Roll 1d4 levels and 1d% undead for the entire tomb, not per level. Include one Vampire per ten undead; the Maze Master chooses ordinary or giant Skeletons. They carry poor weapons, not armor. Noise wakes the Skeletons; Vampires may pose as Raiders and follow them to their Bonfire. Coffins and weapons match the Skeleton count; bone uses the medium-creature yield, plus Vampire Blood from Vampires. See pp. 97–98.",
         "es": "Se tiran 1d4 niveles y 1d% no muertos para toda la tumba, no por nivel. Se incluye un Vampire por cada diez no muertos; el Amo elige Skeletons normales o gigantes. Llevan armas de baja calidad, sin armadura. El ruido despierta a los Skeletons; los Vampires pueden hacerse pasar por Incursores y seguirlos hasta su Hoguera. Los ataúdes y armas corresponden al número de Skeletons; el hueso usa el rendimiento de una criatura mediana y los Vampires aportan Vampire Blood. Ver pp. 97–98."
-      }
+      },
+      "description": {
+        "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+        "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
+            "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
+          }
+        },
+        {
+          "icon": "drop",
+          "title": {
+            "en": "Vampires",
+            "es": "Vampires"
+          },
+          "text": {
+            "en": "One in every ten undead is a Vampire.",
+            "es": "Uno de cada diez no muertos es un Vampire."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "Giant Skeletons",
+            "es": "Giant Skeletons"
+          },
+          "text": {
+            "en": "The Maze Master chooses whether the Skeletons are ordinary or giant. Set how many are giants in Inhabitants.",
+            "es": "El Máster elige si los Skeletons son normales o gigantes. Cuántos son gigantes se marca en Habitantes."
+          }
+        }
+      ]
     },
     "14": {
       "chamber": "TOMBS",
@@ -974,7 +1062,51 @@
       "note": {
         "en": "Roll 1d4 levels and 1d% undead for the entire tomb, not per level. Include one Vampire per ten undead; the Maze Master chooses ordinary or giant Skeletons. They carry poor weapons, not armor. Noise wakes the Skeletons; Vampires may pose as Raiders and follow them to their Bonfire. Coffins and weapons match the Skeleton count; bone uses the medium-creature yield, plus Vampire Blood from Vampires. See pp. 97–98.",
         "es": "Se tiran 1d4 niveles y 1d% no muertos para toda la tumba, no por nivel. Se incluye un Vampire por cada diez no muertos; el Amo elige Skeletons normales o gigantes. Llevan armas de baja calidad, sin armadura. El ruido despierta a los Skeletons; los Vampires pueden hacerse pasar por Incursores y seguirlos hasta su Hoguera. Los ataúdes y armas corresponden al número de Skeletons; el hueso usa el rendimiento de una criatura mediana y los Vampires aportan Vampire Blood. Ver pp. 97–98."
-      }
+      },
+      "description": {
+        "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+        "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
+            "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
+          }
+        },
+        {
+          "icon": "drop",
+          "title": {
+            "en": "Vampires",
+            "es": "Vampires"
+          },
+          "text": {
+            "en": "One in every ten undead is a Vampire.",
+            "es": "Uno de cada diez no muertos es un Vampire."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "Giant Skeletons",
+            "es": "Giant Skeletons"
+          },
+          "text": {
+            "en": "The Maze Master chooses whether the Skeletons are ordinary or giant. Set how many are giants in Inhabitants.",
+            "es": "El Máster elige si los Skeletons son normales o gigantes. Cuántos son gigantes se marca en Habitantes."
+          }
+        }
+      ]
     },
     "15": {
       "chamber": "TOMBS",
@@ -1047,7 +1179,51 @@
       "note": {
         "en": "Roll 1d4 levels and 1d% undead for the entire tomb, not per level. Include one Vampire per ten undead; the Maze Master chooses ordinary or giant Skeletons. They carry poor weapons, not armor. Noise wakes the Skeletons; Vampires may pose as Raiders and follow them to their Bonfire. Coffins and weapons match the Skeleton count; bone uses the medium-creature yield, plus Vampire Blood from Vampires. See pp. 97–98.",
         "es": "Se tiran 1d4 niveles y 1d% no muertos para toda la tumba, no por nivel. Se incluye un Vampire por cada diez no muertos; el Amo elige Skeletons normales o gigantes. Llevan armas de baja calidad, sin armadura. El ruido despierta a los Skeletons; los Vampires pueden hacerse pasar por Incursores y seguirlos hasta su Hoguera. Los ataúdes y armas corresponden al número de Skeletons; el hueso usa el rendimiento de una criatura mediana y los Vampires aportan Vampire Blood. Ver pp. 97–98."
-      }
+      },
+      "description": {
+        "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+        "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
+            "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
+          }
+        },
+        {
+          "icon": "drop",
+          "title": {
+            "en": "Vampires",
+            "es": "Vampires"
+          },
+          "text": {
+            "en": "One in every ten undead is a Vampire.",
+            "es": "Uno de cada diez no muertos es un Vampire."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "Giant Skeletons",
+            "es": "Giant Skeletons"
+          },
+          "text": {
+            "en": "The Maze Master chooses whether the Skeletons are ordinary or giant. Set how many are giants in Inhabitants.",
+            "es": "El Máster elige si los Skeletons son normales o gigantes. Cuántos son gigantes se marca en Habitantes."
+          }
+        }
+      ]
     },
     "17": {
       "chamber": "TOMBS",
@@ -1120,7 +1296,51 @@
       "note": {
         "en": "Roll 1d4 levels and 1d% undead for the entire tomb, not per level. Include one Vampire per ten undead; the Maze Master chooses ordinary or giant Skeletons. They carry poor weapons, not armor. Noise wakes the Skeletons; Vampires may pose as Raiders and follow them to their Bonfire. Coffins and weapons match the Skeleton count; bone uses the medium-creature yield, plus Vampire Blood from Vampires. See pp. 97–98.",
         "es": "Se tiran 1d4 niveles y 1d% no muertos para toda la tumba, no por nivel. Se incluye un Vampire por cada diez no muertos; el Amo elige Skeletons normales o gigantes. Llevan armas de baja calidad, sin armadura. El ruido despierta a los Skeletons; los Vampires pueden hacerse pasar por Incursores y seguirlos hasta su Hoguera. Los ataúdes y armas corresponden al número de Skeletons; el hueso usa el rendimiento de una criatura mediana y los Vampires aportan Vampire Blood. Ver pp. 97–98."
-      }
+      },
+      "description": {
+        "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+        "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
+            "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
+          }
+        },
+        {
+          "icon": "drop",
+          "title": {
+            "en": "Vampires",
+            "es": "Vampires"
+          },
+          "text": {
+            "en": "One in every ten undead is a Vampire.",
+            "es": "Uno de cada diez no muertos es un Vampire."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "Giant Skeletons",
+            "es": "Giant Skeletons"
+          },
+          "text": {
+            "en": "The Maze Master chooses whether the Skeletons are ordinary or giant. Set how many are giants in Inhabitants.",
+            "es": "El Máster elige si los Skeletons son normales o gigantes. Cuántos son gigantes se marca en Habitantes."
+          }
+        }
+      ]
     },
     "18": {
       "chamber": "TOMBS",
@@ -1193,7 +1413,51 @@
       "note": {
         "en": "Roll 1d4 levels and 1d% undead for the entire tomb, not per level. Include one Vampire per ten undead; the Maze Master chooses ordinary or giant Skeletons. They carry poor weapons, not armor. Noise wakes the Skeletons; Vampires may pose as Raiders and follow them to their Bonfire. Coffins and weapons match the Skeleton count; bone uses the medium-creature yield, plus Vampire Blood from Vampires. See pp. 97–98.",
         "es": "Se tiran 1d4 niveles y 1d% no muertos para toda la tumba, no por nivel. Se incluye un Vampire por cada diez no muertos; el Amo elige Skeletons normales o gigantes. Llevan armas de baja calidad, sin armadura. El ruido despierta a los Skeletons; los Vampires pueden hacerse pasar por Incursores y seguirlos hasta su Hoguera. Los ataúdes y armas corresponden al número de Skeletons; el hueso usa el rendimiento de una criatura mediana y los Vampires aportan Vampire Blood. Ver pp. 97–98."
-      }
+      },
+      "description": {
+        "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+        "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
+            "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
+          }
+        },
+        {
+          "icon": "drop",
+          "title": {
+            "en": "Vampires",
+            "es": "Vampires"
+          },
+          "text": {
+            "en": "One in every ten undead is a Vampire.",
+            "es": "Uno de cada diez no muertos es un Vampire."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "Giant Skeletons",
+            "es": "Giant Skeletons"
+          },
+          "text": {
+            "en": "The Maze Master chooses whether the Skeletons are ordinary or giant. Set how many are giants in Inhabitants.",
+            "es": "El Máster elige si los Skeletons son normales o gigantes. Cuántos son gigantes se marca en Habitantes."
+          }
+        }
+      ]
     },
     "22": {
       "chamber": "CAVES",
@@ -4398,7 +4662,31 @@
       "description": {
         "en": "The Infernal Nest lies in the deepest reaches of the Maze, farthest from the Gods: an endless, unmapped Chamber of rock and tunnels with a primordial air. More than a thousand hungry, unusually aggressive Hydras nest and breed here, coiled together for warmth. Few Raiders survive. The best hope is to stay at the Entry until the Timer runs out.",
         "es": "El Nido Infernal está en lo más profundo del Laberinto, lejos de los Dioses: una Cámara sin fin, imposible de cartografiar, llena de rocas y túneles con un aire primordial. Más de mil Hidras hambrientas y más agresivas de lo normal anidan y se reproducen aquí, enroscadas unas con otras en busca de calor. Casi nadie sale con vida, y la mejor opción es quedarse junto a la Entrada hasta que se acabe el Temporizador."
-      }
+      },
+      "specials": [
+        {
+          "icon": "eye",
+          "title": {
+            "en": "At the Entry",
+            "es": "En la Entrada"
+          },
+          "text": {
+            "en": "The Hydras near the Entry attack as soon as they notice the party.",
+            "es": "Las Hydras que están cerca de la Entrada atacan en cuanto detectan al grupo."
+          }
+        },
+        {
+          "icon": "nest",
+          "title": {
+            "en": "Explore the nest",
+            "es": "Explorar el nido"
+          },
+          "text": {
+            "en": "Finding any Ultimate Weapon component requires exploring the nest. Each component has its own chance.",
+            "es": "Encontrar cualquier componente del Arma Definitiva exige explorar el nido. Cada componente tiene su propia probabilidad."
+          }
+        }
+      ]
     },
     "2": {
       "chamber": "DECAN HOUSE",
@@ -4456,7 +4744,31 @@
       "description": {
         "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
         "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
-      }
+      },
+      "specials": [
+        {
+          "icon": "lock",
+          "title": {
+            "en": "No way back",
+            "es": "Sin vuelta atrás"
+          },
+          "text": {
+            "en": "The entrance closes behind the party. The only exit is the second door inside the House, guarded by the Punishment.",
+            "es": "La entrada se cierra detrás del grupo. La única salida es la segunda puerta de la Casa, custodiada por el Castigo."
+          }
+        },
+        {
+          "icon": "fall",
+          "title": {
+            "en": "The void",
+            "es": "El vacío"
+          },
+          "text": {
+            "en": "Anyone who leaves the Black Stone and falls into the clouds is destroyed, body and soul.",
+            "es": "Quien se aleja de la Piedra Negra y cae hacia las nubes se destruye en cuerpo y alma."
+          }
+        }
+      ]
     },
     "3": {
       "chamber": "DECAN HOUSE",
@@ -4514,7 +4826,31 @@
       "description": {
         "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
         "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
-      }
+      },
+      "specials": [
+        {
+          "icon": "lock",
+          "title": {
+            "en": "No way back",
+            "es": "Sin vuelta atrás"
+          },
+          "text": {
+            "en": "The entrance closes behind the party. The only exit is the second door inside the House, guarded by the Punishment.",
+            "es": "La entrada se cierra detrás del grupo. La única salida es la segunda puerta de la Casa, custodiada por el Castigo."
+          }
+        },
+        {
+          "icon": "fall",
+          "title": {
+            "en": "The void",
+            "es": "El vacío"
+          },
+          "text": {
+            "en": "Anyone who leaves the Black Stone and falls into the clouds is destroyed, body and soul.",
+            "es": "Quien se aleja de la Piedra Negra y cae hacia las nubes se destruye en cuerpo y alma."
+          }
+        }
+      ]
     },
     "4": {
       "chamber": "DECAN HOUSE",
@@ -4572,7 +4908,31 @@
       "description": {
         "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
         "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
-      }
+      },
+      "specials": [
+        {
+          "icon": "lock",
+          "title": {
+            "en": "No way back",
+            "es": "Sin vuelta atrás"
+          },
+          "text": {
+            "en": "The entrance closes behind the party. The only exit is the second door inside the House, guarded by the Punishment.",
+            "es": "La entrada se cierra detrás del grupo. La única salida es la segunda puerta de la Casa, custodiada por el Castigo."
+          }
+        },
+        {
+          "icon": "fall",
+          "title": {
+            "en": "The void",
+            "es": "El vacío"
+          },
+          "text": {
+            "en": "Anyone who leaves the Black Stone and falls into the clouds is destroyed, body and soul.",
+            "es": "Quien se aleja de la Piedra Negra y cae hacia las nubes se destruye en cuerpo y alma."
+          }
+        }
+      ]
     },
     "5": {
       "chamber": "THE DARKEST CAVE",
