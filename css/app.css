@@ -1069,3 +1069,9 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 @keyframes rule-flash { 0% { opacity: 0; transform: translateY(3px); } 8%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .rule-where { font: italic 400 14px var(--text); color: var(--dim); }
 @media (prefers-reduced-motion: reduce) { .rule-flash { animation: none; } }
+/* Una regla con su número: «6 niveles». */
+.rule-value { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 2px; }
+.rule-value-n { font: 700 40px/1 var(--title); color: #f6e8cf; text-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
+.rule-value-cap { font: 600 12px var(--title); letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 70%, var(--fg)); }
+.rule-value .rule-dice { margin-left: auto; color: var(--dim); }
+.derived-row.is-ruled { display: none !important; }

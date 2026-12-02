@@ -499,7 +499,29 @@
       "note": {
         "en": "Darkness without the usual glow. Roll 1d10+5 levels and a separate 1d% Dwarven Skeletons for EACH level; sum them for the chamber total. Roll 1d4 giant OR angel Skeletons only once, at the bottom, with the type chosen by the Maze Master. Noise wakes the skeletons; only great turmoil reaches other levels. Coffins, light armor and steel hammers or axes match the Dwarven Skeleton count; bone follows the yield for a medium creature. See pp. 96–97.",
         "es": "Oscuridad sin el brillo habitual. Se tiran 1d10+5 niveles y 1d% Dwarven Skeletons independiente por CADA nivel; se suman para el total de la cámara. Solo se tira una vez 1d4 Skeletons gigantes O ángeles, al fondo; el Amo elige el tipo. El ruido los despierta; solo un gran estruendo alcanza otros niveles. Ataúdes, armaduras ligeras y martillos o hachas de acero corresponden al número de Dwarven Skeletons; el hueso usa el rendimiento de una criatura mediana. Ver pp. 96–97."
-      }
+      },
+      "description": {
+        "en": "The Deep Tombs are colossal Chambers buried deep in the Maze, carved by the Builders, the mysterious dwarven race that helped raise parts of it. No cerulean glow reaches them: only darkness, and level after level joined by Black Stone stairs, lined with endless crypts of black Marble and Granite. In them, Dwarven Skeletons lie dormant in flawless armor and wake at the slightest noise. In the deepest part rest the great coffins of giants or angels.",
+        "es": "Las Tumbas Profundas son Cámaras colosales enterradas en lo hondo del Laberinto, talladas por los Constructores, la misteriosa raza enana que ayudó a levantar partes de él. Aquí no llega el brillo cerúleo: solo oscuridad y nivel tras nivel unidos por escaleras de Piedra Negra, con hileras sin fin de criptas de Mármol negro y Granito. En ellas duermen Dwarven Skeletons con armaduras intactas, que despiertan al menor ruido. En lo más hondo descansan los grandes ataúdes de gigantes o ángeles."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d10+5 levels joined by Black Stone stairs. Each level holds its own 1d% Dwarven Skeletons.",
+            "es": "La Tumba tiene 1d10+5 niveles unidos por escaleras de Piedra Negra. Cada nivel tiene sus propios 1d% Dwarven Skeletons."
+          }
+        }
+      ]
     },
     "9": {
       "chamber": "DEEP TOMBS",
@@ -594,7 +616,29 @@
       "note": {
         "en": "Darkness without the usual glow. Roll 1d10+5 levels and a separate 1d% Dwarven Skeletons for EACH level; sum them for the chamber total. Roll 1d4 giant OR angel Skeletons only once, at the bottom, with the type chosen by the Maze Master. Noise wakes the skeletons; only great turmoil reaches other levels. Coffins, light armor and steel hammers or axes match the Dwarven Skeleton count; bone follows the yield for a medium creature. See pp. 96–97.",
         "es": "Oscuridad sin el brillo habitual. Se tiran 1d10+5 niveles y 1d% Dwarven Skeletons independiente por CADA nivel; se suman para el total de la cámara. Solo se tira una vez 1d4 Skeletons gigantes O ángeles, al fondo; el Amo elige el tipo. El ruido los despierta; solo un gran estruendo alcanza otros niveles. Ataúdes, armaduras ligeras y martillos o hachas de acero corresponden al número de Dwarven Skeletons; el hueso usa el rendimiento de una criatura mediana. Ver pp. 96–97."
-      }
+      },
+      "description": {
+        "en": "The Deep Tombs are colossal Chambers buried deep in the Maze, carved by the Builders, the mysterious dwarven race that helped raise parts of it. No cerulean glow reaches them: only darkness, and level after level joined by Black Stone stairs, lined with endless crypts of black Marble and Granite. In them, Dwarven Skeletons lie dormant in flawless armor and wake at the slightest noise. In the deepest part rest the great coffins of giants or angels.",
+        "es": "Las Tumbas Profundas son Cámaras colosales enterradas en lo hondo del Laberinto, talladas por los Constructores, la misteriosa raza enana que ayudó a levantar partes de él. Aquí no llega el brillo cerúleo: solo oscuridad y nivel tras nivel unidos por escaleras de Piedra Negra, con hileras sin fin de criptas de Mármol negro y Granito. En ellas duermen Dwarven Skeletons con armaduras intactas, que despiertan al menor ruido. En lo más hondo descansan los grandes ataúdes de gigantes o ángeles."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d10+5 levels joined by Black Stone stairs. Each level holds its own 1d% Dwarven Skeletons.",
+            "es": "La Tumba tiene 1d10+5 niveles unidos por escaleras de Piedra Negra. Cada nivel tiene sus propios 1d% Dwarven Skeletons."
+          }
+        }
+      ]
     },
     "10": {
       "chamber": "DEEP TOMBS",
@@ -689,7 +733,29 @@
       "note": {
         "en": "Darkness without the usual glow. Roll 1d10+5 levels and a separate 1d% Dwarven Skeletons for EACH level; sum them for the chamber total. Roll 1d4 giant OR angel Skeletons only once, at the bottom, with the type chosen by the Maze Master. Noise wakes the skeletons; only great turmoil reaches other levels. Coffins, light armor and steel hammers or axes match the Dwarven Skeleton count; bone follows the yield for a medium creature. See pp. 96–97.",
         "es": "Oscuridad sin el brillo habitual. Se tiran 1d10+5 niveles y 1d% Dwarven Skeletons independiente por CADA nivel; se suman para el total de la cámara. Solo se tira una vez 1d4 Skeletons gigantes O ángeles, al fondo; el Amo elige el tipo. El ruido los despierta; solo un gran estruendo alcanza otros niveles. Ataúdes, armaduras ligeras y martillos o hachas de acero corresponden al número de Dwarven Skeletons; el hueso usa el rendimiento de una criatura mediana. Ver pp. 96–97."
-      }
+      },
+      "description": {
+        "en": "The Deep Tombs are colossal Chambers buried deep in the Maze, carved by the Builders, the mysterious dwarven race that helped raise parts of it. No cerulean glow reaches them: only darkness, and level after level joined by Black Stone stairs, lined with endless crypts of black Marble and Granite. In them, Dwarven Skeletons lie dormant in flawless armor and wake at the slightest noise. In the deepest part rest the great coffins of giants or angels.",
+        "es": "Las Tumbas Profundas son Cámaras colosales enterradas en lo hondo del Laberinto, talladas por los Constructores, la misteriosa raza enana que ayudó a levantar partes de él. Aquí no llega el brillo cerúleo: solo oscuridad y nivel tras nivel unidos por escaleras de Piedra Negra, con hileras sin fin de criptas de Mármol negro y Granito. En ellas duermen Dwarven Skeletons con armaduras intactas, que despiertan al menor ruido. En lo más hondo descansan los grandes ataúdes de gigantes o ángeles."
+      },
+      "specials": [
+        {
+          "icon": "stairs",
+          "title": {
+            "en": "Levels",
+            "es": "Niveles"
+          },
+          "value": "audit20260921-0",
+          "valueLabel": {
+            "en": "levels in this Tomb",
+            "es": "niveles en esta Tumba"
+          },
+          "text": {
+            "en": "The Tomb has 1d10+5 levels joined by Black Stone stairs. Each level holds its own 1d% Dwarven Skeletons.",
+            "es": "La Tumba tiene 1d10+5 niveles unidos por escaleras de Piedra Negra. Cada nivel tiene sus propios 1d% Dwarven Skeletons."
+          }
+        }
+      ]
     },
     "11": {
       "chamber": "TOMBS",
