@@ -923,3 +923,54 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .ultimate-row > .derived-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
 .roll-got { font: italic 400 14px var(--text); color: var(--dim); }
 .ultimate-row.is-found .roll-got { color: #d9c497; }
+
+/* El cartel de la cámara: nombre y descripción en el mismo marco. */
+.chamber-plate { position: relative; margin: 4px 0 6px; padding: 14px 20px 12px; max-width: 72ch; border: 1px solid rgba(168, 134, 79, .4);
+  background: linear-gradient(180deg, rgba(120, 14, 22, .2), transparent 55%), #070505; box-shadow: inset 0 0 0 3px #070505, inset 0 0 0 4px rgba(168, 134, 79, .2); }
+.chamber-plate::before, .chamber-plate::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4px; background: var(--gold); clip-path: var(--star); }
+.chamber-plate::before { top: -5px; } .chamber-plate::after { bottom: -5px; }
+.chamber-plate .result.chamber-name { margin: 0; font: 700 22px/1.25 var(--title); letter-spacing: .05em; color: #f1e6cf; font-style: normal; }
+.chamber-plate .chamber-name .result-name { font: inherit; font-style: normal; }
+.chamber-plate .chamber-name .page { font: italic 400 15px var(--text); letter-spacing: 0; }
+.chamber-plate.has-desc .chamber-name { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(168, 134, 79, .28); }
+.chamber-plate .chamber-desc { all: unset; display: block; font: italic 400 17px/1.6 var(--text); color: #ddd0b8; }
+.chamber-plate .chamber-desc::before, .chamber-plate .chamber-desc::after { display: none; }
+.chamber-plate .chamber-desc::first-letter { float: left; margin: 6px 10px 0 0; font: 700 58px/.8 var(--title); font-style: normal; color: var(--accent); }
+
+/* Lo mágico: brillo arcano y su sello. */
+.loot-item.is-magic .result-name, .loot-item.is-magic .name-link { color: #cdb8ff; text-shadow: 0 0 10px rgba(150, 110, 255, .55); text-decoration-color: rgba(190, 160, 255, .6); }
+.loot-item.is-magic::before { background: #a98bff !important; box-shadow: 0 0 8px #a98bff; }
+.magic-tag { display: inline-block; margin-left: 6px; padding: 0 6px; font: 600 10px/1.7 var(--title); letter-spacing: .14em; text-transform: uppercase; color: #e3d8ff;
+  border: 1px solid rgba(169, 139, 255, .6); border-radius: 2px; background: linear-gradient(90deg, rgba(120, 80, 220, .35), rgba(60, 160, 220, .2)); vertical-align: 2px;
+  animation: arcane 3.2s ease-in-out infinite; }
+@keyframes arcane { 0%, 100% { box-shadow: 0 0 4px rgba(150, 110, 255, .35); } 50% { box-shadow: 0 0 12px rgba(150, 110, 255, .75); } }
+@media (prefers-reduced-motion: reduce) { .magic-tag { animation: none; } }
+
+/* Metales y minerales: una lista de la más épica a la más común. */
+.ore-block { margin: 4px 0 10px; }
+.ore-title { margin: 0 0 6px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.ore-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-width: 640px; }
+.ore { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 7px 12px; border: 1px solid color-mix(in srgb, var(--r) 30%, transparent); border-left: 3px solid var(--r);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--r) 14%, transparent), transparent 75%), #070505; }
+.ore-gem { width: 12px; height: 12px; transform: rotate(45deg); background: linear-gradient(135deg, #fff8, var(--r) 45%, color-mix(in srgb, var(--r) 50%, #000)); box-shadow: 0 0 8px color-mix(in srgb, var(--r) 60%, transparent); justify-self: center; }
+.ore-name { font-size: 17px; color: color-mix(in srgb, var(--r) 45%, var(--fg)); }
+.ore-kind { font: italic 400 14px var(--text); color: var(--dim); }
+.ore-tier { font: 600 11px var(--title); letter-spacing: .12em; text-transform: uppercase; color: var(--r); min-width: 7em; text-align: right; }
+.ore.rarity-legendary { box-shadow: 0 0 18px rgba(233, 195, 122, .25); }
+.ore.rarity-legendary .ore-name { text-shadow: 0 0 12px rgba(233, 195, 122, .5); }
+
+/* Arma Definitiva: sólo lo que sale, como reliquia; lo que no, en una línea discreta. */
+.ultimate-row .relic-gem { display: block; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #e9c37a 0 7px, transparent 8px), radial-gradient(circle at 50% 35%, #2a1a10, #070505 70%);
+  box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 4px #070505, inset 0 0 0 5px rgba(233, 195, 122, .5), 0 0 18px rgba(233, 195, 122, .35); position: relative; }
+.ultimate-row .relic-gem::after { content: ""; position: absolute; inset: 11px; background: #f6e2b0; clip-path: var(--star); filter: drop-shadow(0 0 4px #e9c37a); }
+.ultimate-row > .derived-result:empty { display: none; }
+.ultimate-row.is-found { grid-template-areas: "die label input" "die label input"; }
+.ultimate-lost { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin: 10px 0 2px; font: italic 400 15px var(--text); color: #6f675c; }
+.ultimate-lost-label { margin-right: 10px; font: 600 11px var(--title); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #7d7468; }
+.ultimate-miss + .ultimate-miss::before, .node + .ultimate-miss::before, .ultimate-miss + .node::before { content: "·"; margin: 0 8px; }
+.ultimate-miss .name-link { color: #8e877c; text-decoration-color: rgba(142, 135, 124, .4); }
+.ultimate-group.is-empty .group-title { color: #8e877c; }
+.ultimate-cards .derived-row.ultimate-row, .ultimate-cards .derived-row.ultimate-row:has(> .roll-tip) { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "die label" "die result"; align-items: center; }
+.ultimate-cards .ultimate-row > .derived-label { align-self: center; }
+.ultimate-cards .ultimate-row.is-found { background: radial-gradient(60px 60px at 37px 50%, rgba(233, 195, 122, .3), transparent 70%), linear-gradient(120deg, rgba(150, 14, 24, .55), rgba(60, 8, 12, .55) 55%, rgba(20, 6, 6, .8)); }
+.ultimate-cards .derived-row.ultimate-row.is-found, .ultimate-cards .derived-row.ultimate-row.is-found:has(> .roll-tip) { grid-template-areas: "die label"; min-height: 76px; }

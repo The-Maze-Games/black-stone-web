@@ -30,6 +30,16 @@ const ICON = {
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
 const CORPSE = /\.corpse\d+\./;
+// Las tablas de metal común, metal especial y mineral: lo que sale de ellas va a una sola lista, por rareza.
+const ORE = new Set(["4.3", "4.4", "4.5"]);
+const TIERS = ["common", "uncommon", "rare", "very-rare", "legendary"];
+const MAGIC = /^magical\s+(?!infection)/i;
+/** «Magical clothing · Cap (Fabric)» → { name: «Cap (Fabric)», magic: true }; «Magical heavy armor» sigue igual, pero mágica. */
+const magicOf = (full) => {
+  const parts = full.split(" · ");
+  const magic = parts.some((x) => MAGIC.test(x));
+  return { name: magic && parts.length > 1 ? parts[parts.length - 1] : full, magic };
+};
 const short = (x) => String(x ?? "")
   .replace(/^(ten extra Chamber loot rolls|diez tiradas extra de botín de cámara)$/i, (m) => (/^ten/i.test(m) ? "+10 loot rolls" : "+10 de botín"))
   .replace(/\s*\((?:p\.|pp\.)[^)]*\)/g, "").replace(/\s*\([^)]*p\. \d+[^)]*\)/g, "")
@@ -396,7 +406,11 @@ export class ChamberView {
     };
     switch (id) {
       case "chamber":
-        return line(t.chamberName(n), t.page("A", n)) + (der.rule?.description ? `<blockquote class="chamber-desc"><p>${h(E.loc(der.rule.description))}</p></blockquote>` : "") + note(T("chamberRules"), E.loc(der.rule?.note));
+        {
+        // El nombre y la descripción en un mismo cartel enmarcado.
+        const desc = der.rule?.description ? `<p class="chamber-desc">${h(E.loc(der.rule.description))}</p>` : "";
+        return `<div class="chamber-plate${desc ? " has-desc" : ""}">${line(t.chamberName(n), t.page("A", n), " chamber-name")}${desc}</div>`;
+      }
       case "condition": {
         if (der.conditionExcluded) {
           return line(t.name("B", n), null, " is-invalid") + `<p class="result-hint">${h(der.rule?.reroll ? E.loc(der.rule.reroll) : T("excluded"))}</p>`;
@@ -480,7 +494,12 @@ export class ChamberView {
     rows.push(...fixedLines.filter((e) => e.perKill && this.countOf(e.perKill, e.part) !== 0).map((e) => this.perKillRow(e)));
     // Primero lo seguro (lo que está sin tirar), luego lo que hace falta para entrar y al final lo opcional.
     const top = kidsOf(null).filter((c) => c.group !== "ultimate");
-    rows.push(...this.nodes([...top.filter((c) => c.required), ...top.filter((c) => !c.required)], kidsOf, page));
+    const saved = this.ores;
+    this.ores = [];
+    const tree = this.nodes([...top.filter((c) => c.required), ...top.filter((c) => !c.required)], kidsOf, page);
+    rows.unshift(this.oreList());
+    this.ores = saved;
+    rows.push(...tree);
     if (ultimate.length || fixedLines.some((e) => e.kind === "ultimate")) rows.push(this.ultimateGroup(ultimate, fixedLines.filter((e) => e.kind === "ultimate")));
     fixedLines.filter((e) => e.kind !== "ultimate" && e.kind !== "one" && !e.perKill && !isDm(e)).forEach((e) => rows.push(`<p class="fixed-line">${h(E.loc(e.of))}</p>`));
     return `<div class="derived">${rows.join("")}</div>`;
@@ -848,7 +867,7 @@ export class ChamberView {
         // Las ramas con el mismo resultado se apilan: «Common Metal Ore ×7», una línea compacta por dado.
         const stacks = new Map();
         group.forEach((x, i) => {
-          if (!kidsOf(x.key).length || this.onlyMetal(x, kidsOf)) return;
+          if (!kidsOf(x.key).length || this.flatLeaf(x, kidsOf)) return;
           const name = this.withMetalOf(x, kidsOf);
           if (!stacks.has(name)) stacks.set(name, []);
           stacks.get(name).push([x, i + 1]);
@@ -861,6 +880,13 @@ export class ChamberView {
         continue;
       }
       const path = this.pathOf(c, kidsOf);
+      if (c.table && ORE.has(c.table) && !this.mute) {
+        const steps = path ?? [c], last = steps[steps.length - 1], v = this.d.typed[last.key];
+        steps.forEach((x) => done.add(x.key));
+        if (v != null && !isRedirect(this.t.name(last.table, v))) this.addOre(last);
+        rows.push(`<div class="ore-src" hidden>${this.quiet(() => (path ? this.pathRow(path, kidsOf, page) : this.nodes([c], kidsOf, page).join("")))}</div>`);
+        continue;
+      }
       if (path) { path.forEach((x) => done.add(x.key)); rows.push(this.pathRow(path, kidsOf, page)); continue; }
       done.add(c.key);
       const sub = kidsOf(c.key);
@@ -922,10 +948,10 @@ export class ChamberView {
     const lines = xs.map(([x, n]) => {
       const leaves = [];
       const cells = this.chain(kidsOf(x.key), kidsOf, base, leaves, state);
-      leaves.forEach((l) => { const k = l.name; tally.set(k, { ...l, n: (tally.get(k)?.n ?? 0) + 1 }); });
+      leaves.forEach((l) => { const { name: k, magic } = magicOf(l.name); tally.set(k, { ...l, name: k, magic, n: (tally.get(k)?.n ?? 0) + 1 }); });
       return `<div class="stack-line" data-node="${h(x.key)}"><span class="dice-n">${n}</span>${cells}</div>`;
     }).join("");
-    const sum = [...tally.values()].map((l) => `<li>${this.lootItem(l.name, l.n, l.page ? ` <span class="page">${h(T("page")(l.page))}</span>` : "", "span")}</li>`).join("");
+    const sum = [...tally.values()].map((l) => `<li>${this.lootItem(l.name, l.n, l.page ? ` <span class="page">${h(T("page")(l.page))}</span>` : "", "span", l.magic)}</li>`).join("");
     const key = xs[0][0].key;
     const title = `<span class="result-name">${h(name)}</span> <span class="stack-count">×${xs.length}</span>`;
     const head = `<p class="stack-head${first.required ? " is-required" : " is-optional"}"><span class="derived-label">${h(base)}</span>${first.page ? ` <span class="page">${h(T("page")(first.page))}</span>` : ""}</p>`;
@@ -1012,8 +1038,58 @@ export class ChamberView {
   }
 
   /** Un ítem de una lista de botín: su nombre (con ficha si la hay), la página y «×N» si se repite. */
-  lootItem(name, n, pageHtml = "", tag = "li") {
-    return `<${tag} class="loot-item"><span class="result-name">${this.named(name)}</span>${pageHtml}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}</${tag}>`;
+  lootItem(name, n, pageHtml = "", tag = "li", magic = false) {
+    return `<${tag} class="loot-item${magic ? " is-magic" : ""}"><span class="result-name">${this.named(name)}</span>${magic ? ` <span class="magic-tag">${h(T("magicTag"))}</span>` : ""}${pageHtml}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}</${tag}>`;
+  }
+
+  /** Una pieza cuya rama es una sola cadena de tablas ya tiradas («Magical clothing → Cap», «Ring mail → Brass»,
+   *  «Special Metal Ore → Sapient Metal»): cabe en la lista con un nombre. Sin cadena así, null. */
+  flatLeaf(x, kidsOf) {
+    const t = this.t, d = this.d;
+    if (d.typed[x.key] == null || !x.table) return null;
+    const steps = [x];
+    for (let ks = kidsOf(x.key); ks.length; ks = kidsOf(ks[0].key)) {
+      if (ks.length > 1 || !ks[0].table || d.typed[ks[0].key] == null) return null;
+      steps.push(ks[0]);
+    }
+    const last = steps[steps.length - 1], lastName = t.name(last.table, d.typed[last.key]);
+    if (isRedirect(lastName)) return null;
+    if (ORE.has(last.table) && !last.metal) return { ore: last };
+    const magic = steps.some((s) => MAGIC.test(t.name(s.table, d.typed[s.key])));
+    const leaves = [];
+    this.chain(steps.slice(1), kidsOf, "", leaves, { empty: 0 }, t.name(x.table, d.typed[x.key]), t.page(x.table, d.typed[x.key]));
+    if (leaves.length !== 1) return null;
+    // «Magical clothing · Cap (Fabric)» → «Cap (Fabric)» con su sello de mágico.
+    const name = magic ? leaves[0].name.split(" · ").pop() : leaves[0].name;
+    return { name, page: magic ? t.page(last.table, d.typed[last.key]) : leaves[0].page, magic };
+  }
+
+  /** Pinta sin apuntar metales a la lista (las tiradas escondidas que ya están en otro sitio). */
+  quiet(fn) {
+    this.mute = (this.mute ?? 0) + 1;
+    try { return fn(); } finally { this.mute--; }
+  }
+
+  /** Un metal o mineral para la lista de la sección, con su rareza según lo raro que es en su tabla. */
+  addOre(c) {
+    const v = this.d.typed[c.key], name = this.t.name(c.table, v);
+    const rows = Object.values(this.t.source(c.table)?.results ?? {}).map((r) => r.result);
+    const freq = rows.filter((r) => r === name).length, max = Math.max(...rows.map((r) => rows.filter((x) => x === r).length));
+    const ratio = max ? freq / max : 1;
+    const step = ratio >= 0.75 ? 0 : ratio >= 0.45 ? 1 : ratio >= 0.25 ? 2 : 4;
+    const tier = TIERS[Math.min(TIERS.length - 1, (c.table === "4.4" ? 2 : 0) + step)];
+    (this.ores ??= []).push({ name, tier, page: this.t.page(c.table, v), special: c.table === "4.4", mineral: c.table === "4.5" });
+  }
+
+  /** La lista de metales y minerales: de la más épica a la más común, cada una con su color de rareza. */
+  oreList() {
+    const got = new Map();
+    for (const o of this.ores ?? []) got.set(o.name, { ...o, n: (got.get(o.name)?.n ?? 0) + 1 });
+    if (!got.size) return "";
+    const R = T("rarities");
+    const items = [...got.values()].sort((a, b) => TIERS.indexOf(b.tier) - TIERS.indexOf(a.tier))
+      .map((o) => `<li class="ore rarity-${o.tier}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(o.name)}${o.n > 1 ? ` <span class="stack-count">×${o.n}</span>` : ""}</span><span class="ore-kind">${h(T("oreKind")[o.special ? "special" : o.mineral ? "mineral" : "common"])}</span><span class="ore-tier">${h(R[o.tier])}</span></li>`).join("");
+    return `<div class="ore-block"><p class="group-title ore-title">${h(T("oresTitle"))}</p><ul class="ore-list">${items}</ul></div>`;
   }
 
   /** Los cadáveres: una tarjeta por cadáver con todo lo que lleva junto («Supplies ×4», la ropa, la armadura y el arma,
@@ -1028,15 +1104,18 @@ export class ChamberView {
       if (x.key.endsWith(".supplies")) { const v = d.typed[x.key]; if (v != null) g.supplies += x.formula.total(v); continue; }
       const leaves = [];
       this.chain([x], kidsOf, "", leaves, { empty: 0 });
-      leaves.forEach((l) => g.items.set(l.name, { ...l, n: (g.items.get(l.name)?.n ?? 0) + 1 }));
+      leaves.forEach((l) => {
+        const { name, magic } = magicOf(l.name);
+        g.items.set(name, { ...l, name, magic, n: (g.items.get(name)?.n ?? 0) + 1 });
+      });
     }
     const cards = [...byCorpse].map(([n, g]) => {
       const items = [g.supplies ? `<li class="loot-item is-supplies"><span class="result-name">${this.named(T("supplies"))}</span> <span class="stack-count">×${g.supplies}</span></li>` : "",
-        ...[...g.items.values()].map((l) => this.lootItem(l.name, l.n))].join("");
+        ...[...g.items.values()].map((l) => this.lootItem(l.name, l.n, "", "li", l.magic))].join("");
       return `<li class="corpse-card"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T("corpseWord"))}</p><ul class="corpse-items">${items}</ul></li>`;
     }).join("");
     return `${cards ? `<ol class="corpse-cards">${cards}</ol>` : ""}
-      <details class="corpse-rolls"><summary>${h(T("seeRolls"))}</summary>${this.nodes(own, kidsOf, page).join("")}</details>
+      <div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(own, kidsOf, page).join(""))}</div>
       ${this.nodes(rest, kidsOf, page).join("")}`;
   }
 
@@ -1149,13 +1228,15 @@ export class ChamberView {
     items.forEach((c, i) => {
       const v = d.typed[c.key];
       if (v == null || branched.has(c.key)) return;
-      const name = kidsOf && this.onlyMetal(c, kidsOf) ? this.withMetalOf(c, kidsOf) : t.name(c.table, v);
-      if (!same.has(name)) same.set(name, { ns: [], page: t.page(c.table, v) });
+      const flat = kidsOf && kidsOf(c.key).length ? this.flatLeaf(c, kidsOf) : null;
+      if (flat?.ore && !this.mute) { this.addOre(flat.ore); return; }
+      const name = flat?.ore ? t.name(flat.ore.table, d.typed[flat.ore.key]) : flat ? flat.name : t.name(c.table, v);
+      if (!same.has(name)) same.set(name, { ns: [], page: flat ? flat.page : t.page(c.table, v), magic: flat ? flat.magic : MAGIC.test(name) });
       same.get(name).ns.push(i + 1);
     });
-    const results = [...same].map(([name, { ns, page: p }]) => this.lootItem(name, ns.length, this.page(p, page))).join("");
-    // La tirada de metal de cada pieza no se ve (ya va en el nombre), pero sigue colgando de su pieza.
-    const metals = kidsOf ? items.filter((c) => !branched.has(c.key) && this.onlyMetal(c, kidsOf)).map((c) => `<div class="node" data-node="${h(c.key)}" hidden>${this.metalRow(kidsOf(c.key)[0], kidsOf)}</div>`).join("") : "";
+    const results = [...same].map(([name, { ns, page: p, magic }]) => this.lootItem(name, ns.length, this.page(p, page), "li", magic)).join("");
+    // Las tiradas que llevaron a cada pieza (su metal, la tabla mágica…) no se ven: ya van en el nombre. Siguen colgando de su pieza.
+    const metals = kidsOf ? items.filter((c) => !branched.has(c.key) && kidsOf(c.key).length && this.flatLeaf(c, kidsOf)).map((c) => `<div class="node" data-node="${h(c.key)}" hidden>${this.quiet(() => this.nodes(kidsOf(c.key), kidsOf, {}).join(""))}</div>`).join("") : "";
     return `<div class="dice-row${items.some((c) => c.required) ? " is-required" : " is-optional"}${this.isNew(first.key)}" data-group="${h(first.key.replace(REPEATED, "$1"))}">
       ${results ? "" : `<p class="derived-label">${h(title)}${this.page(first.page, page)}</p>`}
       <div class="dice-cells">${items.map((c, i) => this.input(c, "dice-cell", `aria-label="${h(title)} ${i + 1}"`)).join("")}</div>
@@ -1167,25 +1248,30 @@ export class ChamberView {
   ultimateGroup(items, fixedLines) {
     const reasons = items.filter((c) => c.chance).map((c) => splitContext(c.of)[1]);
     const shared = reasons.length > 1 && reasons.every((x) => x && x === reasons[0]) ? reasons[0] : "";
+    const missed = (c) => c.chance && this.d.typed[c.key] != null && !c.chance.passes(this.d.typed[c.key]);
+    // Lo que sale es una reliquia: su tarjeta, sin porcentaje ni dado (quedan en el título, al pasar el ratón).
     const row = (c) => {
       const [name, ctx] = splitContext(c.of);
       const v = this.d.typed[c.key];
-      const state = c.chance && v != null ? (c.chance.passes(v) ? this.isNew(`found:${c.key}`).replace("is-new", "is-revealed") + " is-found" : " is-missed") : "";
-      return `<div class="derived-row is-inline ultimate-row${this.isNew(c.key)}${state}">
+      const found = c.chance && v != null && c.chance.passes(v);
+      const tip = c.chance && v != null ? ` title="${h(`${c.chance.label.replace(/<$/, "")} · d% ${v}`)}"` : "";
+      return `<div class="derived-row is-inline ultimate-row${this.isNew(c.key)}${found ? this.isNew(`found:${c.key}`).replace("is-new", "is-revealed") + " is-found" : ""}"${tip}>
+        <span class="derived-die"><span class="relic-gem" aria-hidden="true"></span></span>
         <span class="derived-label">${this.named(name)}${ctx && !shared ? `<span class="row-context">${h(ctx)}</span>` : ""}</span>
-        <span class="derived-die">${c.chance ? `<span class="chance-seal">${h(c.chance.label.replace(/<$/, ""))}</span>` : h(c.formula.label)}</span>
         ${this.input(c)}
-        <span class="derived-result">${this.answer(c)}${c.chance && v != null ? `<span class="roll-got">${h(T("rolledN")(v))}</span>` : ""}</span>
+        <span class="derived-result">${c.chance ? "" : this.answer(c)}</span>
       </div>`;
     };
+    const miss = (c) => `<span class="ultimate-miss">${this.named(splitContext(c.of)[0])}${this.input(c)}</span>`;
     // «X.chance» es la tirada de si sale; «X», cuánto sale: va debajo de la suya.
     const gated = new Set(items.filter((c) => items.some((g) => g.key === `${c.key}.chance`)).map((c) => c.key));
-    const rows = items.filter((c) => !gated.has(c.key)).map((c) => {
-      const amount = c.key.endsWith(".chance") ? items.find((x) => `${x.key}.chance` === c.key) : null;
-      return amount ? `<div class="node" data-node="${h(c.key)}">${row(c)}<div class="derived">${row(amount)}</div></div>` : row(c);
-    }).join("");
+    const heads = items.filter((c) => !gated.has(c.key));
+    const amountOf = (c) => (c.key.endsWith(".chance") ? items.find((x) => `${x.key}.chance` === c.key) : null);
+    const wrap = (c, inner) => { const a = amountOf(c); return a ? `<div class="node" data-node="${h(c.key)}">${inner}<div class="derived">${row(a)}</div></div>` : inner; };
+    const cards = heads.filter((c) => !missed(c)).map((c) => wrap(c, row(c))).join("");
+    const lost = heads.filter(missed).map((c) => (amountOf(c) ? `<span class="node" data-node="${h(c.key)}">${miss(c)}<span hidden>${this.input(amountOf(c))}</span></span>` : miss(c))).join("");
     const fixed = fixedLines.map((e) => this.dmRow(e, {})).join("");
-    return `<div class="ultimate-group"><p class="group-title"><span class="relic-mark" aria-hidden="true"></span>${h(T("ultimate"))}${shared ? ` <span class="group-hint">${h(shared.charAt(0).toUpperCase() + shared.slice(1))}</span>` : ""}</p>${rows ? `<div class="ultimate-cards">${rows}</div>` : ""}${fixed}</div>`;
+    return `<div class="ultimate-group${cards ? "" : " is-empty"}"><p class="group-title"><span class="relic-mark" aria-hidden="true"></span>${h(T("ultimate"))}${shared ? ` <span class="group-hint">${h(shared.charAt(0).toUpperCase() + shared.slice(1))}</span>` : ""}</p>${cards ? `<div class="ultimate-cards">${cards}</div>` : ""}${lost ? `<p class="ultimate-lost"><span class="ultimate-lost-label">${h(T("notFound"))}</span>${lost}</p>` : ""}${fixed}</div>`;
   }
 
   /** Dentro de la cámara: la barra de la ronda arriba y tres pestañas. «La sala» dice lo que hay,
