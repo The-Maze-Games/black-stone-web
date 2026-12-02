@@ -410,17 +410,18 @@
      {
       "kind": "loot",
       "of": {
-       "en": "water gathered from stalactites or pools",
-       "es": "agua recogida de estalactitas o lagos"
+       "en": "From the stalactites, with patience; sometimes large pools",
+       "es": "De las estalactitas, con paciencia; a veces hay grandes lagos"
       },
-      "id": "audit20260921-2"
+      "id": "audit20260921-2",
+      "name": "Water"
      },
      {
       "kind": "ultimate",
       "chance": "90%<",
       "of": {
-       "en": "Raw Magic",
-       "es": "Raw Magic"
+       "en": "Raw Magic; sprouts from an underground lake at the heart of the Cave",
+       "es": "Raw Magic; brota de un lago subterráneo en el centro de la Cueva"
       },
       "id": "audit20260921-3"
      },
@@ -450,7 +451,8 @@
        "en": "Mineral that can be mined — Table 4.5",
        "es": "Mineral que puede extraerse — Tabla 4.5"
       },
-      "id": "audit20260921-6"
+      "id": "audit20260921-6",
+      "vein": true
      },
      {
       "kind": "loot",
@@ -460,7 +462,8 @@
        "en": "Common metal that can be mined — Table 4.3",
        "es": "Metal común que puede extraerse — Tabla 4.3"
       },
-      "id": "audit20260921-7"
+      "id": "audit20260921-7",
+      "vein": true
      }
     ],
     "note": {

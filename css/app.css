@@ -996,3 +996,43 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .archfiend-foot { margin: 10px 0 0; max-width: 640px; font: italic 400 14px/1.5 var(--text); color: #7d7468; }
 @media (max-width: 520px) { .archfiend-card { grid-template-columns: 1fr; justify-items: start; } .archfiend-name { font-size: 24px; } }
 .ultimate-row.is-sure { cursor: default; }
+
+/* Reglas especiales de la cámara: tarjetas con icono, cada una con su color. */
+.chamber-rules { margin: 14px 0 4px; max-width: 72ch; }
+.chamber-rules .rules-title { margin: 0 0 8px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+.rule-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.rule-card { --c: var(--gold); position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px; border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  background: radial-gradient(120% 70% at 0 0, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), #080606; }
+.rule-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: linear-gradient(var(--c), transparent); }
+.rule-card.rule-flame { --c: #d9772b; }
+.rule-card.rule-infection { --c: #8f7bff; }
+.rule-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+  background: color-mix(in srgb, var(--c) 10%, #000); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent); }
+.rule-icon svg { width: 22px; height: 22px; }
+.rule-flame .rule-icon svg { animation: rule-flicker 2.6s steps(1) infinite; }
+.rule-infection .rule-icon { animation: rule-pulse 3.2s ease-in-out infinite; }
+@keyframes rule-flicker { 0%, 100% { opacity: 1; } 47% { opacity: .35; } 52% { opacity: .9; } 74% { opacity: .55; } }
+@keyframes rule-pulse { 0%, 100% { box-shadow: 0 0 10px color-mix(in srgb, var(--c) 25%, transparent); } 50% { box-shadow: 0 0 24px color-mix(in srgb, var(--c) 55%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .rule-flame .rule-icon svg, .rule-infection .rule-icon { animation: none; } }
+.rule-body { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.rule-title { margin: 0; font: 700 15px/1.2 var(--title); letter-spacing: .06em; color: color-mix(in srgb, var(--c) 55%, var(--fg)); }
+.rule-text { margin: 0; font: 400 15.5px/1.5 var(--text); color: #d6cab4; }
+.rule-text .name-link { color: #cdbfff; }
+.rule-live { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: auto; padding-top: 8px; border-top: 1px solid color-mix(in srgb, var(--c) 22%, transparent); }
+.rule-live.is-idle { margin: auto 0 0; font: italic 400 14px var(--text); color: var(--dim); }
+.rule-dice { font: 600 12px var(--title); letter-spacing: .08em; color: var(--c); font-style: normal; }
+.rule-roll { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; font: 700 12px var(--title); letter-spacing: .14em; text-transform: uppercase; color: var(--fg);
+  background: color-mix(in srgb, var(--c) 16%, #000); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); cursor: pointer; }
+.rule-roll:hover { background: color-mix(in srgb, var(--c) 30%, #000); }
+.rule-last { font: 400 15px var(--text); color: #efe4cf; }
+.rule-last .event-round { font: 600 11px var(--title); color: var(--dim); }
+.rule-got { font-style: italic; color: var(--dim); }
+.rule-excl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 10px 0 0; font: italic 400 15px var(--text); color: var(--dim); }
+.rule-excl-label { font: 600 11px var(--title); font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: #8e877c; }
+.rule-excl-item { text-decoration: line-through; text-decoration-color: rgba(179, 18, 30, .7); }
+.rule-excl-item + .rule-excl-item::before { content: "·"; margin-right: 8px; color: var(--gold-dim); text-decoration: none; display: inline-block; }
+
+/* Habitantes infectados y vetas de mineral. */
+.infect-tag, .vein-tag { display: inline-block; margin-left: 8px; padding: 0 7px; font: 600 10px/1.8 var(--title); font-style: normal; letter-spacing: .14em; text-transform: uppercase; vertical-align: 3px; border-radius: 2px; }
+.infect-tag { color: #e4dcff; border: 1px solid rgba(143, 123, 255, .6); background: linear-gradient(90deg, rgba(90, 60, 200, .4), rgba(40, 120, 90, .25)); box-shadow: 0 0 10px rgba(143, 123, 255, .3); }
+.vein-tag { color: #e9d6a8; border: 1px solid rgba(168, 134, 79, .6); background: rgba(168, 134, 79, .12); }

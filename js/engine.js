@@ -488,6 +488,7 @@ export function children(r, d, t, typed = {}) {
       if (e.hint) list[k].hint = loc(e.hint);
       if (e.beast) list[k].beast = e.beast;
       if (e.name) list[k].name = e.name;
+      if (e.vein) list[k].vein = true;
       if (e.split) list[k].split = e.split;
     }
   });
