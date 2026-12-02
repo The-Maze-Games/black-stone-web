@@ -851,17 +851,6 @@
           }
         },
         {
-          "icon": "drop",
-          "title": {
-            "en": "Vampires",
-            "es": "Vampires"
-          },
-          "text": {
-            "en": "One in every ten undead is a Vampire.",
-            "es": "Uno de cada diez no muertos es un Vampire."
-          }
-        },
-        {
           "icon": "skull",
           "title": {
             "en": "Giant Skeletons",
@@ -965,17 +954,6 @@
           "text": {
             "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
             "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
-          }
-        },
-        {
-          "icon": "drop",
-          "title": {
-            "en": "Vampires",
-            "es": "Vampires"
-          },
-          "text": {
-            "en": "One in every ten undead is a Vampire.",
-            "es": "Uno de cada diez no muertos es un Vampire."
           }
         },
         {
@@ -1085,17 +1063,6 @@
           }
         },
         {
-          "icon": "drop",
-          "title": {
-            "en": "Vampires",
-            "es": "Vampires"
-          },
-          "text": {
-            "en": "One in every ten undead is a Vampire.",
-            "es": "Uno de cada diez no muertos es un Vampire."
-          }
-        },
-        {
           "icon": "skull",
           "title": {
             "en": "Giant Skeletons",
@@ -1199,17 +1166,6 @@
           "text": {
             "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
             "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
-          }
-        },
-        {
-          "icon": "drop",
-          "title": {
-            "en": "Vampires",
-            "es": "Vampires"
-          },
-          "text": {
-            "en": "One in every ten undead is a Vampire.",
-            "es": "Uno de cada diez no muertos es un Vampire."
           }
         },
         {
@@ -1319,17 +1275,6 @@
           }
         },
         {
-          "icon": "drop",
-          "title": {
-            "en": "Vampires",
-            "es": "Vampires"
-          },
-          "text": {
-            "en": "One in every ten undead is a Vampire.",
-            "es": "Uno de cada diez no muertos es un Vampire."
-          }
-        },
-        {
           "icon": "skull",
           "title": {
             "en": "Giant Skeletons",
@@ -1433,17 +1378,6 @@
           "text": {
             "en": "The Tomb has 1d4 levels. The 1d% undead are rolled once for the whole Tomb, not per level.",
             "es": "La Tumba tiene 1d4 niveles. Los 1d% no muertos se tiran una vez para toda la Tumba, no por nivel."
-          }
-        },
-        {
-          "icon": "drop",
-          "title": {
-            "en": "Vampires",
-            "es": "Vampires"
-          },
-          "text": {
-            "en": "One in every ten undead is a Vampire.",
-            "es": "Uno de cada diez no muertos es un Vampire."
           }
         },
         {
