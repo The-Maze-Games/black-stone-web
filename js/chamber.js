@@ -38,6 +38,8 @@ const RULE_ICON = {
 const CORPSE = /\.corpse\d+\./;
 // La Decan House pregunta antes de tirar el Castigo si ya mataron al primero: entonces The Serpent Sun entra al sorteo.
 const FIRST_KILL = "chamber.decan.first-kill";
+// ¿Falta responder la pregunta del Serpent Sun? Mientras tanto no se puede entrar.
+const serpentPending = (typed) => typed[FIRST_KILL] == null && Object.keys(typed).some((k) => k.endsWith(".serpent") && typed[k] === 1);
 const SERPENT = { full: "The Serpent Sun (Imbalance)", arch: "The Serpent Sun", sin: "Imbalance", comp: "Sapient Metal splinter", page: 114 };
 // Las tablas de metal común, metal especial y mineral: lo que sale de ellas va a una sola lista, por rareza.
 const ORE = new Set(["4.3", "4.4", "4.5"]);
@@ -121,14 +123,14 @@ export class ChamberView {
       let more = false;
       for (const c of this.children()) {
         if (d.typed[c.key] != null || c.extraction || c.kind === "inside" || skip.has(c.key) || !c.formula) continue;
-        if (this.isPunishment(c) && d.typed[FIRST_KILL] == null) continue;
         let v = null;
         for (let i = 0; i < 200 && v == null; i++) { const x = die(c.formula); if (E.answerValid(c, x, this.t)) v = x; }
         if (v == null) continue;
         d.typed[c.key] = v;
         delete d.buffers[c.key];
-        // Con el primer Castigo muerto, The Serpent Sun es una cara más del sorteo (1 de 13).
-        if (this.isPunishment(c) && d.typed[FIRST_KILL] === 1 && Math.random() < 1 / 13) d.typed[`${c.key}.serpent`] = 1;
+        // The Serpent Sun es una cara más del sorteo (1 de 13). Si sale, se pregunta si ya mataron a su primer Castigo;
+        // con «No» se queda el resultado del d12, que ya está tirado.
+        if (this.isPunishment(c) && d.typed[FIRST_KILL] !== 0 && Math.random() < 1 / 13) d.typed[`${c.key}.serpent`] = 1;
         more = true;
       }
       // Lo que el libro deja elegir (Gigantes o Ángeles, Pico/Martillo/Hacha) también sale al azar.
@@ -184,6 +186,12 @@ export class ChamberView {
 
   /** Entra si ya está todo; si no, lleva el foco a lo primero que falta. */
   enter(root) {
+    if (serpentPending(this.d.typed)) {
+      const q = root.querySelector(".archfiend-row.is-asking .archfiend-answer");
+      q?.focus();
+      q?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return false;
+    }
     if (E.blockers(this.d.rolls, this.d.typed, this.t).ready) {
       this.d.locked = true;
       this.d.round = 0;
@@ -365,8 +373,8 @@ export class ChamberView {
     // El Castigo de la Decan House trae su componente del Arma Definitiva (Tabla 3.7): va con el Arma Definitiva del Botín.
     if (id === "loot" && r.chamber != null) {
       for (const c of this.children().filter((x) => x.table === "3.7" && d.typed[x.key] != null)) {
-        const { comp, arch } = this.archOf(c);
-        if (comp && !fixedLines.some((e) => e.kind === "ultimate" && E.loc(e.of) === comp)) {
+        const { comp, arch, pending } = this.archOf(c);
+        if (comp && !pending && !fixedLines.some((e) => e.kind === "ultimate" && E.loc(e.of) === comp)) {
           fixedLines.push({ kind: "ultimate", of: comp, ctx: T("heldBy")(arch), section: "loot" });
         }
       }
@@ -1233,7 +1241,7 @@ export class ChamberView {
   derivedRow(c, page) {
     const t = this.t, d = this.d;
     if (c.kind === "inside") return `<p class="fixed-line">${h(c.of)}</p>`;
-    if (this.isPunishment(c)) return d.typed[c.key] != null ? this.archfiendRow(c) : this.archfiendAsk(c);
+    if (this.isPunishment(c) && d.typed[c.key] != null) return this.archfiendRow(c);
     if (c.secret && d.mimicHidden) return "";
     const v = d.typed[c.key];
     const raw = d.buffers[c.key] ?? "";
@@ -1303,37 +1311,27 @@ export class ChamberView {
   /** El Castigo de la Decan House (Tabla 3.7): su emblema, el Archfiend, el pecado que castiga y el componente que guarda.
    *  El emblema es un hueco con el número del d12 hasta que haya iconos propios (data-archfiend los identificará). */
   archfiendRow(c) {
-    const { v, full, arch, sin, comp, page, serpent } = this.archOf(c);
+    const { v, full, arch, sin, comp, page, serpent, pending } = this.archOf(c);
     const slug = arch.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
-    const yes = this.d.typed[FIRST_KILL] === 1;
-    return `<div class="derived-row archfiend-row${serpent ? " is-serpent" : ""}${this.isNew(`${c.key}:${v}:${serpent ? 1 : 0}`)}" data-key="${h(c.key)}">
+    // Salió The Serpent Sun: sólo vale si ya mataron a su primer Castigo. Se pregunta ahí mismo.
+    const ask = pending ? `<div class="archfiend-ask">
+        <p class="archfiend-q">${h(T("firstKillQ"))}</p>
+        <p class="archfiend-hint">${h(T("firstKillHint"))}</p>
+        <div class="archfiend-answers">
+          <button type="button" class="archfiend-answer" data-action="first-kill" data-v="1" data-key="${h(c.key)}">${h(T("yesWord"))}</button>
+          <button type="button" class="archfiend-answer" data-action="first-kill" data-v="0" data-key="${h(c.key)}">${h(T("noWord"))}</button>
+        </div></div>` : "";
+    return `<div class="derived-row archfiend-row${pending ? " is-asking is-needed" : ""}${this.isNew(`${c.key}:${v}:${serpent ? 1 : 0}`)}" data-key="${h(c.key)}">
       <div class="archfiend-card">
         <span class="archfiend-icon" data-archfiend="${h(slug)}" aria-hidden="true"><span>${h(serpent ? "?" : ROMAN_ALL(v))}</span></span>
         <div class="archfiend-body">
-          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(page))}</span></p>
+          <div class="archfiend-top">
+            <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(page))}</span></p>
+            ${this.d.locked ? "" : `<button type="button" class="archfiend-reroll" data-action="arch-reroll" data-key="${h(c.key)}" title="${h(T("rerollPunishment"))}" aria-label="${h(T("rerollPunishment"))}"><span aria-hidden="true">↻</span> ${h(T("rerollShort"))}</button>`}
+          </div>
           <p class="archfiend-name">${this.named(full, null, arch)}</p>
           <dl class="archfiend-facts"><dt>${h(T("sinWord"))}</dt><dd>${h(sin)}</dd>${comp ? `<dt>${h(T("component"))}</dt><dd class="archfiend-comp">${this.named(comp)}</dd>` : ""}</dl>
-        </div>
-        ${this.d.locked ? "" : `<button type="button" class="archfiend-reroll" data-action="arch-reroll" data-key="${h(c.key)}" title="${h(T("rerollPunishment"))}" aria-label="${h(T("rerollPunishment"))}"><span aria-hidden="true">↻</span> ${h(T("rerollShort"))}</button>`}
-      </div>
-      <div hidden>${this.input(c)}</div>
-      <p class="archfiend-foot">${h(yes ? T("firstKillYes") : T("firstKillNo"))}${this.d.locked ? "" : ` <button type="button" class="link-btn" data-action="first-kill" data-v="${yes ? 0 : 1}" data-key="${h(c.key)}">${h(T("changeAnswer"))}</button>`}</p>
-    </div>`;
-  }
-
-  /** Antes de tirar el Castigo: ¿ya mataron al primero? Si sí, The Serpent Sun entra al sorteo. */
-  archfiendAsk(c) {
-    return `<div class="derived-row archfiend-row is-asking" data-key="${h(c.key)}">
-      <div class="archfiend-card">
-        <span class="archfiend-icon" aria-hidden="true"><span>?</span></span>
-        <div class="archfiend-body">
-          <p class="archfiend-kicker">${h(T("punishmentWord"))} <span class="page">${h(T("page")(114))}</span></p>
-          <p class="archfiend-q">${h(T("firstKillQ"))}</p>
-          <p class="archfiend-hint">${h(T("firstKillHint"))}</p>
-          <div class="archfiend-answers">
-            <button type="button" class="archfiend-answer" data-action="first-kill" data-v="1" data-key="${h(c.key)}">${h(T("yesWord"))}</button>
-            <button type="button" class="archfiend-answer" data-action="first-kill" data-v="0" data-key="${h(c.key)}">${h(T("noWord"))}</button>
-          </div>
+          ${ask}
         </div>
       </div>
       <div hidden>${this.input(c)}</div>
@@ -1346,7 +1344,7 @@ export class ChamberView {
   /** El Castigo que salió: el del d12, o The Serpent Sun si entró al sorteo y le tocó. */
   archOf(c) {
     const t = this.t, v = this.d.typed[c.key];
-    if (this.d.typed[`${c.key}.serpent`] === 1) return { v, serpent: true, ...SERPENT };
+    if (this.d.typed[`${c.key}.serpent`] === 1) return { v, serpent: true, pending: this.d.typed[FIRST_KILL] == null, ...SERPENT };
     const full = t.name("3.7", v);
     const [, arch, sin] = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(full) ?? [null, full, ""];
     const comp = (/component:\s*([^.]+)\./i.exec(t.noteOf("3.7", v)?.en ?? "") ?? [])[1];
@@ -1803,11 +1801,16 @@ export class ChamberView {
       else if (a === "first-kill" || a === "arch-reroll") {
         // Responder (o cambiar) la pregunta, o volver a tirar: el Castigo se sortea otra vez.
         const k = el.dataset.key;
-        if (a === "first-kill") this.d.typed[FIRST_KILL] = +el.dataset.v;
-        for (const x of Object.keys(this.d.typed)) if (x === k || x.startsWith(k + ".")) delete this.d.typed[x];
-        delete this.d.buffers[k];
-        this.d.noAuto = (this.d.noAuto ?? []).filter((x) => x !== k);
-        this.autoRoll();
+        if (a === "first-kill") {
+          // «Sí»: se queda The Serpent Sun. «No»: se queda el Castigo del d12 que ya estaba tirado.
+          this.d.typed[FIRST_KILL] = +el.dataset.v;
+          if (+el.dataset.v === 0) delete this.d.typed[`${k}.serpent`];
+        } else {
+          for (const x of Object.keys(this.d.typed)) if (x === k || x.startsWith(k + ".")) delete this.d.typed[x];
+          delete this.d.buffers[k];
+          this.d.noAuto = (this.d.noAuto ?? []).filter((x) => x !== k);
+          this.autoRoll();
+        }
       }
       else if (a === "extract") el.dataset.keys.split(",").forEach((k) => this.recordExtract(k));
       else if (a === "tab") this.d.tab = el.dataset.tab;
