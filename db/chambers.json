@@ -34,23 +34,25 @@
       "kind": "inhabitant",
       "die": "10d%",
       "of": {
-       "en": "Hydras in the Chamber",
-       "es": "Hydras en la cámara"
+       "en": "In the Chamber",
+       "es": "En la cámara"
       },
       "id": "audit20260921-0",
       "beast": "Hydra",
-      "page": 288
+      "page": 288,
+      "name": "Hydras"
      },
      {
       "kind": "inhabitant",
       "die": "1d10",
       "of": {
-       "en": "Hydras near the entry",
-       "es": "Hydras cerca de la entrada"
+       "en": "Near the Entry",
+       "es": "Cerca de la entrada"
       },
       "id": "audit20260921-1",
       "beast": "Hydra",
-      "page": 288
+      "page": 288,
+      "name": "Hydras"
      },
      {
       "kind": "loot",

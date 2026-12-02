@@ -487,6 +487,7 @@ export function children(r, d, t, typed = {}) {
       if (e.pick) list[k].pick = e.pick;
       if (e.hint) list[k].hint = loc(e.hint);
       if (e.beast) list[k].beast = e.beast;
+      if (e.name) list[k].name = e.name;
       if (e.split) list[k].split = e.split;
     }
   });

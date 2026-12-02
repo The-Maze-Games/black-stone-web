@@ -873,3 +873,53 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .ultimate-row.is-missed .derived-label { text-decoration: none; color: #8e877c; }
 .ultimate-row.is-missed .chance-seal { color: #7d7468; box-shadow: inset 0 0 0 1px rgba(142, 135, 124, .35); }
 .ultimate-group .derived-row.dm-row { grid-column: 1 / -1; }
+
+/* Listas de botín: lo que salió, sin los números de tirada; «×N» si se repite. */
+.dice-cells:not(:has(> :not([hidden]))) { display: none; }
+.loot-list { list-style: none; margin: 4px 0 2px; padding: 8px 12px; columns: 2 15em; column-gap: 28px; border-left: 2px solid var(--gold-dim); background: linear-gradient(90deg, rgba(168, 134, 79, .07), transparent 80%); }
+.loot-list .loot-item { break-inside: avoid; position: relative; padding: 3px 0 3px 16px; font-size: 16px; }
+.loot-list .loot-item::before, .corpse-items .loot-item::before { content: ""; position: absolute; left: 0; top: .78em; width: 6px; height: 6px; background: var(--gold-dim); clip-path: var(--star); }
+.loot-item .result-name { font-style: italic; }
+.loot-item .stack-count { margin-left: 4px; vertical-align: 1px; }
+.stack-tally .loot-item::before { display: none; }
+.stack-tally .loot-item { padding: 0; }
+
+/* Cadáveres: una tarjeta por cada uno, con todo lo suyo junto. */
+.corpse-cards { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.corpse-card { padding: 10px 12px 8px; border: 1px solid rgba(168, 134, 79, .28); border-top: 2px solid var(--gold-dim); border-radius: 2px; background: linear-gradient(180deg, rgba(168, 134, 79, .08), transparent 70%), #080605; }
+.corpse-title { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font: 600 12px var(--title); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.corpse-n { display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--gold-dim); transform: rotate(45deg); font: 700 12px var(--title); letter-spacing: 0; }
+.corpse-n::first-letter { }
+.corpse-items { list-style: none; margin: 0; padding: 0; }
+.corpse-items .loot-item { position: relative; padding: 2px 0 2px 14px; font-size: 15px; line-height: 1.35; }
+.corpse-items .loot-item.is-supplies .result-name { font-style: normal; color: var(--fg); }
+.corpse-rolls { margin: 2px 0 6px; }
+.corpse-rolls > summary { color: var(--dim); font: italic 400 14px var(--text); cursor: pointer; padding: 2px 0; }
+.corpse-rolls > summary::marker { color: var(--gold); }
+
+/* Temporizador: dos esferas, cuánto falta para que cierre y cuánto queda abierta la entrada. */
+.timer-line { gap: 12px; align-items: stretch; }
+.timer-stat { display: flex; align-items: center; gap: 14px; min-width: 230px; padding: 10px 16px 10px 12px; border: 1px solid rgba(168, 134, 79, .3); border-radius: 2px; background: radial-gradient(60px 60px at 40px 50%, rgba(168, 134, 79, .12), transparent 70%), #080605; }
+.timer-stat .timer-n { display: grid; place-items: center; width: 58px; height: 58px; flex: none; border-radius: 50%; font: 900 26px/1 var(--title); color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--gold), inset 0 0 0 4px #080605, inset 0 0 0 5px rgba(168, 134, 79, .5); }
+.timer-stat.is-window .timer-n { font-size: 24px; color: var(--gold); }
+.timer-stat .timer-n > .derived-value.is-fixed { all: unset; font: inherit; color: inherit; }
+.timer-cap { display: flex; flex-direction: column; gap: 2px; font: 600 12px/1.35 var(--title); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); max-width: 13em; }
+.timer-cap label { cursor: default; }
+.timer-ops { font: italic 400 14px var(--text); letter-spacing: 0; text-transform: none; color: var(--dim); }
+
+/* La descripción de la cámara: un cartel enmarcado, con capitular. */
+.chamber-desc { position: relative; margin: 10px 0 8px; padding: 16px 20px 14px; max-width: 70ch; border: 1px solid rgba(168, 134, 79, .35); background: linear-gradient(180deg, rgba(120, 14, 22, .16), transparent 60%), #070505;
+  box-shadow: inset 0 0 0 3px #070505, inset 0 0 0 4px rgba(168, 134, 79, .18); }
+.chamber-desc::before, .chamber-desc::after { content: ""; position: absolute; width: 9px; height: 9px; background: var(--gold); clip-path: var(--star); }
+.chamber-desc::before { top: -5px; left: 50%; margin-left: -4px; }
+.chamber-desc::after { bottom: -5px; left: 50%; margin-left: -4px; }
+.chamber-desc p { margin: 0; font: italic 400 17px/1.6 var(--text); color: #ddd0b8; }
+.chamber-desc p::first-letter { float: left; margin: 4px 8px 0 0; font: 700 44px/.85 var(--title); font-style: normal; color: var(--accent); }
+.timer-stat .timer-n > .derived-value.is-fixed { display: block; line-height: 1; min-height: 0 !important; height: auto !important; padding: 0 !important; width: auto !important; min-width: 0 !important; }
+.chamber-desc p::first-letter { margin: 6px 10px 0 0; font-size: 58px; line-height: .8; }
+.corpse-n { position: relative; transform: none; border: 0; color: var(--fg); }
+.corpse-n::before { content: ""; position: absolute; inset: 2px; border: 1px solid var(--gold-dim); transform: rotate(45deg); }
+.ultimate-row > .derived-result { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+.roll-got { font: italic 400 14px var(--text); color: var(--dim); }
+.ultimate-row.is-found .roll-got { color: #d9c497; }
