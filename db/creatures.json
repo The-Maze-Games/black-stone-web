@@ -3644,6 +3644,30 @@
   ]
  },
  {
+  "id": "creature:vaugrelokht",
+  "type": "creature",
+  "name": "Vaugrelokht",
+  "page": 116,
+  "family": null,
+  "shared": null,
+  "stats": {
+   "Chamber": "Vaugrelokht's Garden",
+   "Special": [
+    "Garden illusion: traps everyone who enters",
+    "Appears in it as Vesall",
+    "Feeds on brains",
+    "Senses weakened while holding the illusion",
+    "Each hit he takes: trapped Raiders save again",
+    "His death dispels the illusion"
+   ]
+  },
+  "appears_in": [
+   {
+    "chamber": "chamber:vaugrelokhts-garden"
+   }
+  ]
+ },
+ {
   "id": "creature:veteran-raider",
   "type": "creature",
   "name": "Veteran Raider",

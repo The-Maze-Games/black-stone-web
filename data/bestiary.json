@@ -2475,6 +2475,21 @@
     "Light shape",
     "Innate Magic"
    ]
+  },
+  {
+   "name": "Vaugrelokht",
+   "family": null,
+   "page": 116,
+   "shared": null,
+   "Chamber": "Vaugrelokht's Garden",
+   "Special": [
+    "Garden illusion: traps everyone who enters",
+    "Appears in it as Vesall",
+    "Feeds on brains",
+    "Senses weakened while holding the illusion",
+    "Each hit he takes: trapped Raiders save again",
+    "His death dispels the illusion"
+   ]
   }
  ]
 }

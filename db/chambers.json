@@ -1166,33 +1166,28 @@
        "en": "Vaugrelokht",
        "es": "Vaugrelokht"
       },
-      "id": "audit20260921-0"
+      "id": "audit20260921-0",
+      "single": true
      },
      {
       "kind": "loot",
       "die": "1d4",
       "of": {
-       "en": "Raiders captured alive",
-       "es": "Incursores capturados vivos"
+       "en": "Raiders from other Bonfires, alive and catatonic",
+       "es": "Incursores de otras Hogueras, vivos y catatónicos"
       },
-      "id": "audit20260921-1"
+      "id": "audit20260921-1",
+      "gear": "alive"
      },
      {
       "kind": "loot",
       "die": "1d6+1",
       "of": {
-       "en": "dead Raiders",
-       "es": "Incursores muertos"
+       "en": "Raiders with their brains eaten",
+       "es": "Incursores con el cerebro devorado"
       },
-      "id": "audit20260921-2"
-     },
-     {
-      "kind": "loot",
-      "of": {
-       "en": "Weapons, armor, clothes, supplies and fresh corpses according to the living and dead Raiders rolled; their equipment is in a separate container",
-       "es": "Armas, armaduras, ropa, provisiones y cadáveres frescos según los Incursores vivos y muertos obtenidos; su equipo está en un contenedor aparte"
-      },
-      "id": "audit20260921-3"
+      "id": "audit20260921-2",
+      "gear": "dead"
      }
     ],
     "note": {
@@ -1200,6 +1195,9 @@
      "es": "Entrar atrapa a cada Incursor a solas en una ilusión placentera. Cuando cambia la ilusión se permite una salvación Mental Hard: tres éxitos antes de tres fallos liberan al Incursor. Las visiones muestran la entrada, la última puerta y luego la cámara real. Tres fallos lo atrapan, pero cada golpe que acierta a Vaugrelokht permite otra salvación sin importar fallos anteriores; matarlo libera a todos. Las víctimas no están atadas; su equipo está en un contenedor aparte. Ver pp. 116–117."
     }
    }
+  ],
+  "creatures": [
+   "creature:vaugrelokht"
   ],
   "appears_in": [
    {

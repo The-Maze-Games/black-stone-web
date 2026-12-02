@@ -5315,40 +5315,101 @@
             "en": "Vaugrelokht",
             "es": "Vaugrelokht"
           },
-          "id": "audit20260921-0"
+          "id": "audit20260921-0",
+          "single": true
         },
         {
           "kind": "loot",
           "die": "1d4",
           "of": {
-            "en": "Raiders captured alive",
-            "es": "Incursores capturados vivos"
+            "en": "Raiders from other Bonfires, alive and catatonic",
+            "es": "Incursores de otras Hogueras, vivos y catatónicos"
           },
-          "id": "audit20260921-1"
+          "id": "audit20260921-1",
+          "gear": "alive"
         },
         {
           "kind": "loot",
           "die": "1d6+1",
           "of": {
-            "en": "dead Raiders",
-            "es": "Incursores muertos"
+            "en": "Raiders with their brains eaten",
+            "es": "Incursores con el cerebro devorado"
           },
-          "id": "audit20260921-2"
-        },
-        {
-          "kind": "loot",
-          "of": {
-            "en": "Weapons, armor, clothes, supplies and fresh corpses according to the living and dead Raiders rolled; their equipment is in a separate container",
-            "es": "Armas, armaduras, ropa, provisiones y cadáveres frescos según los Incursores vivos y muertos obtenidos; su equipo está en un contenedor aparte"
-          },
-          "id": "audit20260921-3"
+          "id": "audit20260921-2",
+          "gear": "dead"
         }
       ],
       "special": 116,
       "note": {
         "en": "Entering traps each Raider alone in a pleasing illusion. Whenever the illusion changes, a Hard Mental save is allowed: three successes before three failures free that Raider. Successful visions reveal the entrance, the last door, then the real chamber. Three failures trap the Raider, but each successful hit on Vaugrelokht permits a new save regardless of previous failures; killing him releases everyone. Victims are unbound, with their equipment in a separate container. See pp. 116–117.",
         "es": "Entrar atrapa a cada Incursor a solas en una ilusión placentera. Cuando cambia la ilusión se permite una salvación Mental Hard: tres éxitos antes de tres fallos liberan al Incursor. Las visiones muestran la entrada, la última puerta y luego la cámara real. Tres fallos lo atrapan, pero cada golpe que acierta a Vaugrelokht permite otra salvación sin importar fallos anteriores; matarlo libera a todos. Las víctimas no están atadas; su equipo está en un contenedor aparte. Ver pp. 116–117."
-      }
+      },
+      "description": {
+        "en": "Vaugrelokht, a lonely and ancient being driven mad by the Maze, feeds on minds. His illusion drops each Raider, alone and without memory, into an endless sunlit garden of flowers and fruit trees, where a being called Vesall, in whatever form the Raider finds attractive, grants every wish for power, knowledge or pleasure. The truth is a clean, quiet Chamber of surgical tables, stained with the blood of his latest meals: the victims lie there unbound, their gear stored apart, while he waits to eat their brains.",
+        "es": "Vaugrelokht, un ser antiguo y solitario al que el Laberinto volvió loco, se alimenta de mentes. Su ilusión deja a cada Incursor, solo y sin memoria, en un jardín soleado sin fin, de flores y árboles frutales, donde un ser llamado Vesall, con la forma que al Incursor le resulte atractiva, cumple todo deseo de poder, saber o placer. La verdad es una Cámara limpia y callada de mesas quirúrgicas, manchada con la sangre de sus últimas comidas: las víctimas yacen ahí sin ataduras, con su equipo guardado aparte, mientras él espera para comerse sus cerebros."
+      },
+      "specials": [
+        {
+          "icon": "mind",
+          "title": {
+            "en": "The illusion",
+            "es": "La ilusión"
+          },
+          "text": {
+            "en": "Each time the illusion changes, the Raider may make a Mental save (Hard DC). On a failure, they stay trapped and forget where they are.",
+            "es": "Cada vez que la ilusión cambia, el Incursor puede hacer una salvación Mental (Hard DC). Si falla, sigue atrapado y olvida dónde está."
+          }
+        },
+        {
+          "icon": "door",
+          "title": {
+            "en": "Breaking free",
+            "es": "Escapar"
+          },
+          "text": {
+            "en": "Three successes before three failures break the illusion. Three failures first leave the Raider trapped until Vaugrelokht eats their brain.",
+            "es": "Tres éxitos antes de tres fallos rompen la ilusión. Si llegan primero tres fallos, el Incursor queda atrapado hasta que Vaugrelokht se coma su cerebro."
+          },
+          "steps": [
+            {
+              "en": "1st success: a vision of themselves entering the Chamber.",
+              "es": "1.er éxito: se ve a sí mismo entrando a la Cámara."
+            },
+            {
+              "en": "2nd success: a vision of the group at the last door or Entry they saw.",
+              "es": "2.º éxito: ve a su grupo en la última puerta o Entrada que vio."
+            },
+            {
+              "en": "3rd success: the true Chamber and Vaugrelokht's true form. They are free.",
+              "es": "3.er éxito: ve la Cámara real y la verdadera forma de Vaugrelokht. Queda libre."
+            }
+          ]
+        },
+        {
+          "icon": "sword",
+          "title": {
+            "en": "Striking Vaugrelokht",
+            "es": "Golpear a Vaugrelokht"
+          },
+          "link": "Vaugrelokht",
+          "linkText": "Vaugrelokht",
+          "text": {
+            "en": "With each successful hit on Vaugrelokht, every Raider still trapped may attempt the Mental save again, no matter how many they have failed.",
+            "es": "Con cada golpe que acierta a Vaugrelokht, todo Incursor aún atrapado puede volver a intentar la salvación Mental, sin importar cuántas haya fallado."
+          }
+        },
+        {
+          "icon": "skull",
+          "title": {
+            "en": "If he dies",
+            "es": "Si muere"
+          },
+          "text": {
+            "en": "The illusion is dispelled and every Raider still trapped is freed at once.",
+            "es": "La ilusión se disipa y todo Incursor aún atrapado queda libre al instante."
+          }
+        }
+      ]
     },
     "16": {
       "chamber": "GRAVEYARD OF THE BEHEMOTHS (BY NELL RABAN)",
