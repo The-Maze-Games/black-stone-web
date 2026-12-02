@@ -1065,3 +1065,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .archfiend-facts dd { margin-bottom: 6px; }
 }
 .archfiend-row.is-asking .archfiend-q { margin: 2px 0 14px; font-size: 24px; }
+.rule-flash { font: 600 15px var(--text); color: #f3e7cf; animation: rule-flash 5s ease forwards; }
+@keyframes rule-flash { 0% { opacity: 0; transform: translateY(3px); } 8%, 75% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.rule-where { font: italic 400 14px var(--text); color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .rule-flash { animation: none; } }

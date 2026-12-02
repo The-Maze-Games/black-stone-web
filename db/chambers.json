@@ -398,16 +398,6 @@
       "id": "audit20260921-0"
      },
      {
-      "kind": "special",
-      "die": "1d6",
-      "of": {
-       "en": "rounds magical fire or light lasts; mundane light dies in one",
-       "es": "rondas que aguanta el fuego o la luz mágica; la mundana muere en una"
-      },
-      "repeat": "magical-light-created",
-      "id": "audit20260921-1"
-     },
-     {
       "kind": "loot",
       "of": {
        "en": "From the stalactites, with patience; sometimes large pools",
@@ -467,8 +457,8 @@
      }
     ],
     "note": {
-     "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; roll 1d6 for each magical fire/light source. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
-     "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; se tira 1d6 por cada fuente de fuego/luz mágica. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
+     "en": "All opposing creatures have Magical Infection, including Pieces and Inquisitors. Each newly found entry has a separate 75%< chance of being false; the party learns this only after crossing the fake Bridge and returning here. Mundane light lasts one round; magical fire/light lasts 1d6 rounds. These are play events, not one-time setup rolls. Infected creatures attack users of Raw Magic on sight. See pp. 114–115.",
+     "es": "Toda criatura enemiga tiene Magical Infection, incluidas las Piezas y los Inquisitors. Cada entrada encontrada tiene una prueba independiente de 75%< de ser falsa; el grupo solo lo descubre al cruzar el puente falso y volver aquí. La luz mundana dura una ronda; el fuego/luz mágica, 1d6 rondas. Son eventos durante la partida, no tiradas únicas de preparación. Las criaturas infectadas atacan al ver usuarios de Raw Magic. Ver pp. 114–115."
     }
    }
   ],

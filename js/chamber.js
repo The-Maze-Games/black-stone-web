@@ -228,7 +228,10 @@ export class ChamberView {
     if (f) { total = 0; for (let i = 0; i < f.times; i++) total += roll(f.sides); }
     const r = E.resolveLive(item, { chance, total }, this.t);
     if (!r) return;
-    this.d.live.push({ key, round: this.d.round, label: E.loc(e.of), ...r, roll: chance ?? total });
+    this.d.live.push({ key, round: this.d.round, label: E.loc(e.of), ...r, roll: chance ?? total, at: Date.now() });
+    // Pasado el momento, la tarjeta vuelve a su pista.
+    clearTimeout(this.flashTimer);
+    this.flashTimer = setTimeout(() => this.rerender?.(), 5200);
     this.save();
   }
 
@@ -343,7 +346,10 @@ export class ChamberView {
     const own = all.filter((c) => c !== win);
     const fixedLines = this.fixedLinesOf(id, der, skip);
     const lootDm = id === "loot" && r.loot != null && !skip && !own.some((c) => c.from === "loot") && !NOT_AMOUNTS.test(t.name("C", r.loot));
-    const body = skip && !fixed ? "" : win ? this.timerLine(der, win) : this.result(id, der);
+    if (id === "inhabitant") this.infected = !!der.rule?.infected;
+    // En Habitantes, si las filas de abajo ya nombran a cada criatura, el renglón de arriba repetía lo mismo.
+    const covered = id === "inhabitant" && (own.some((c) => c.from === "inhabitant") || fixedLines.some((e) => e.kind === "one"));
+    const body = skip && !fixed ? "" : win ? this.timerLine(der, win) : covered ? "" : this.result(id, der);
     const derived = own.length || fixedLines.length ? this.derivedList(own, fixedLines, page) : "";
     const current = !d.locked && (r.chamber == null ? id === "chamber" : E.pending(r, t)[0] === id);
     const waiting = r[id] == null && !fixed && !skip;
@@ -492,12 +498,14 @@ export class ChamberView {
       const u = s.unit ? E.loc(s.unit) : null;
       const unit = (n) => (u ? ` ${Array.isArray(u) ? u[n === 1 ? 0 : 1] : u}` : "");
       const said = last ? (last.value != null ? `${last.value}${unit(last.value)}` : last.text) : "";
-      const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${last ? `<span class="rule-last${this.isNew(`live:${key}:${d.live.length}`)}"><span class="event-round">${h(T("roundShort"))}${last.round}</span> ${h(said)}${last.roll != null ? ` <span class="rule-got">(${h(last.roll)})</span>` : ""}</span>` : ""}</div>`
-        : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(T("rollWhilePlaying"))}</p>` : "";
+      // Lo que sale se ve un momento junto al botón y se desvanece: queda anotado en Extraer.
+      const fresh = last && Date.now() - (last.at ?? 0) < 5000;
+      const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${fresh ? `<span class="rule-flash" role="status">${h(said)}</span>` : `<span class="rule-where">${h(T("loggedInExtract"))}</span>`}</div>`
+        : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(E.loc(s.when) || T("rollWhilePlaying"))}</p>` : "";
       return `<article class="rule-card rule-${h(s.icon ?? "x")}"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? ICON.warn}</span>
         <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3><p class="rule-text">${body}</p>${live}</div></article>`;
     }).join("");
-    const no = excl.length ? `<p class="rule-excl"><span class="rule-excl-label">${h(T("notHere"))}</span>${excl.map((x) => `<span class="rule-excl-item">${this.named(x)}</span>`).join("")}</p>` : "";
+    const no = ""; // «Aquí no aplican»: Giovani lo quitó; la condición ya se re-tira sola.
     return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p><div class="rule-cards">${cards}</div>` : ""}${no}</div>`;
   }
 
@@ -576,10 +584,13 @@ export class ChamberView {
   }
 
   /** Un habitante que viene solo: su nombre, su página del bestiario y una ficha fija «1». */
+  /** La etiqueta «Infectado» de las criaturas de una cámara donde todas tienen la Magical Infection. */
+  infectTag() { return this.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : ""; }
+
   oneRow(e) {
     const p = this.creaturePage(e.of);
     return `<div class="derived-row dm-row${this.isNew("one:" + e.of)}">
-      <p class="derived-label">${this.named(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}</p><span class="derived-value is-fixed">1</span></div>`;
+      <p class="derived-label">${this.named(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">1</span></div>`;
   }
 
   /** Cuántos salieron de una tirada por nivel («1d% Dwarven Skeletons por nivel»), o null si falta algún nivel. */
@@ -891,7 +902,8 @@ export class ChamberView {
     let best = null;
     for (const x of items) {
       const k = norm(x.name);
-      if (k && (key.includes(k) || k.includes(key)) && (!best || k.length > norm(best.name).length)) best = x;
+      // Una sola palabra no basta para tomar un nombre más largo: «Water» no es «Water Elemental».
+      if (k && (key.includes(k) || (k.includes(key) && key.includes(" "))) && (!best || k.length > norm(best.name).length)) best = x;
     }
     if (best) return best.page;
     // «Black Pawn», «Dark Stalker (Black Horse)»: la ficha se llama por su pieza de ajedrez, entre paréntesis.
@@ -1273,7 +1285,7 @@ export class ChamberView {
     const split = c.split && v != null ? this.splitRow(c) : "";
     const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
     return `<div class="derived-row${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
-      <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${ctx}</span>
+      <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}
       <span class="derived-result">${this.answer(c)}${this.page(resultPage, page)}</span>
@@ -1745,6 +1757,7 @@ export class ChamberView {
   // ---------------------------------------------------------------- eventos
 
   bind(root, rerender) {
+    this.rerender = rerender;
     this.ensureDb(rerender);
     root.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && this.popFor) { this.popFor = null; rerender(); } });
     root.addEventListener("input", (ev) => {
