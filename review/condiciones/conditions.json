@@ -1,0 +1,1809 @@
+{
+ "source": {
+  "en": "The Maze, Chapter 3, Chamber Conditions, pp. 86-95; Table B also on p. 451",
+  "es": "The Maze, Capítulo 3, Condiciones de cámara, pp. 86-95; Tabla B también en la p. 451"
+ },
+ "audited": "2026-12-06",
+ "conditions": [
+  {
+   "name": "Sealed Chamber",
+   "range": [
+    1,
+    1
+   ],
+   "page": 87,
+   "icon": "lock",
+   "tone": "blood",
+   "affects": [
+    "exit"
+   ],
+   "summary": {
+    "en": "The Chamber never opens again: the whole party dies of starvation inside.",
+    "es": "La cámara no vuelve a abrirse: todo el grupo muere de hambre dentro."
+   },
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "The Chamber is sealed and will not open again any time soon. The Raiders die of starvation.",
+      "es": "La cámara está sellada y no se abrirá en mucho tiempo. Los Incursores mueren de hambre."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "It is a deliberate, unfair Total Party Kill: everyone makes new characters. Players should know it can happen.",
+      "es": "Es una muerte total del grupo, injusta a propósito: todos hacen personajes nuevos. Los jugadores deben saber que puede pasar."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book.",
+      "es": "Coincide con el libro."
+     }
+    }
+   ],
+   "id": "condition:sealed-chamber"
+  },
+  {
+   "name": "Jammed Entrance",
+   "range": [
+    2,
+    6
+   ],
+   "page": 87,
+   "icon": "door",
+   "tone": "gold",
+   "affects": [
+    "exit"
+   ],
+   "summary": {
+    "en": "Every exit is jammed; each one needs a check to open.",
+    "es": "Todas las salidas están atascadas; cada una pide una prueba para abrirse."
+   },
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "Any Raider, per exit",
+      "es": "Cualquier Incursor, por salida"
+     },
+     "test": {
+      "en": "Disable device, Dexterity or Strength skill check",
+      "es": "Prueba de desactivar mecanismos, Destreza o Fuerza"
+     },
+     "dc": "Hard"
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app says 'a check' but not which ones: disable device, Dexterity or Strength.",
+      "es": "La app dice «una prueba» pero no cuáles: desactivar mecanismos, Destreza o Fuerza."
+     }
+    }
+   ],
+   "id": "condition:jammed-entrance"
+  },
+  {
+   "name": "Extended Time",
+   "range": [
+    7,
+    11
+   ],
+   "page": 87,
+   "icon": "hourglass-plus",
+   "tone": "gold",
+   "affects": [
+    "timer"
+   ],
+   "summary": {
+    "en": "The Timer lasts twice as many rounds.",
+    "es": "El Temporizador dura el doble de rondas."
+   },
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Double the number of rounds of the Timer.",
+      "es": "Dobla el número de rondas del Temporizador."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book; the app already doubles the Timer.",
+      "es": "Coincide con el libro; la app ya dobla el Temporizador."
+     }
+    }
+   ],
+   "id": "condition:extended-time"
+  },
+  {
+   "name": "Wild Magic",
+   "range": [
+    12,
+    16
+   ],
+   "page": 87,
+   "icon": "spark",
+   "tone": "violet",
+   "affects": [
+    "magic"
+   ],
+   "summary": {
+    "en": "Every use of magic triggers an unexpected effect from Table 3.1.",
+    "es": "Cada uso de magia provoca un efecto inesperado de la Tabla 3.1."
+   },
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": {
+      "en": "Every time magic is used",
+      "es": "Cada vez que se usa magia"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "Trigger",
+        "es": "Dispara"
+       },
+       "text": {
+        "en": "A magic-user casts a spell, a creature uses a magical ability, or a magic item is activated.",
+        "es": "Alguien lanza un conjuro, una criatura usa una habilidad mágica o se activa un objeto mágico."
+       }
+      },
+      {
+       "label": {
+        "en": "Effect",
+        "es": "Efecto"
+       },
+       "text": {
+        "en": "Roll d% on Table 3.1 and apply the result instead of (or on top of) the normal effect.",
+        "es": "Tira d% en la Tabla 3.1 y aplica el resultado en lugar del efecto normal (o además de él)."
+       }
+      },
+      {
+       "label": {
+        "en": "Recognize",
+        "es": "Reconocer"
+       },
+       "text": {
+        "en": "Arcana or Intelligence skill check (Average DC) to know what happened.",
+        "es": "Prueba de Arcanos o Inteligencia (CD Media) para saber qué pasó."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "roll",
+     "die": "d%",
+     "of": {
+      "en": "Wild magic effect",
+      "es": "Efecto de magia salvaje"
+     },
+     "table": "3.1",
+     "when": {
+      "en": "each use of magic",
+      "es": "cada uso de magia"
+     }
+    },
+    {
+     "kind": "table",
+     "ref": "3.1"
+    },
+    {
+     "kind": "lore",
+     "text": {
+      "en": "Some want to believe this comes from the disappearance of the Goddess of Magic.",
+      "es": "Hay quien quiere creer que es efecto de la desaparición de la Diosa de la Magia."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The recognition check (Arcana or Intelligence, Average DC) is missing in the app.",
+      "es": "Falta en la app la prueba para reconocer el efecto (Arcanos o Inteligencia, CD Media)."
+     }
+    },
+    {
+     "level": "book",
+     "text": {
+      "en": "Table 3.1 skips 51-59 and 81-87 in the book itself (checked in the PDF, p. 88). The app marks them 'To review'.",
+      "es": "La Tabla 3.1 se salta 51-59 y 81-87 en el propio libro (comprobado en el PDF, p. 88). La app los marca «To review»."
+     }
+    },
+    {
+     "level": "system",
+     "text": {
+      "en": "Sistema de Incursión: magic is rune shaping, so what triggers Table 3.1 must be matched.",
+      "es": "Sistema de Incursión: la magia es moldear runas; hay que cuadrar qué dispara la Tabla 3.1."
+     }
+    }
+   ],
+   "id": "condition:wild-magic"
+  },
+  {
+   "name": "Magically Infected Monster",
+   "range": [
+    17,
+    21
+   ],
+   "page": 89,
+   "icon": "infection",
+   "tone": "violet",
+   "affects": [
+    "inhabitants",
+    "raiders"
+   ],
+   "summary": {
+    "en": "The Inhabitants carry the Magical Infection and can pass it to the Raiders they hit.",
+    "es": "Los habitantes tienen la Infección Mágica y pueden contagiar a los Incursores que golpean."
+   },
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "A Raider hit by an infected creature",
+      "es": "Incursor golpeado por una criatura infectada"
+     },
+     "test": {
+      "en": "Stamina save",
+      "es": "Salvación de Stamina"
+     },
+     "dc": "Very Easy",
+     "text": {
+      "en": "+5 to the DC for every further hit by an infected creature in the same Raid. Failure: infected.",
+      "es": "+5 a la CD por cada golpe más de una criatura infectada en la misma incursión. Si falla, queda infectado."
+     }
+    },
+    {
+     "kind": "steps",
+     "title": {
+      "en": "How the infection advances",
+      "es": "Cómo avanza la infección"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "After 1 Raid Time unit",
+        "es": "Tras 1 unidad de tiempo"
+       },
+       "text": {
+        "en": "Stage one: the eyes turn completely black.",
+        "es": "Primera etapa: los ojos se vuelven completamente negros."
+       }
+      },
+      {
+       "label": {
+        "en": "After 2 Raid Time units",
+        "es": "Tras 2 unidades de tiempo"
+       },
+       "text": {
+        "en": "Stage two: a yellowish-green fire hovers over the head (violet for Myconids) and the creature starts to go mad.",
+        "es": "Segunda etapa: un fuego verde amarillento flota sobre la cabeza (violeta en los Myconids) y la criatura empieza a enloquecer."
+       }
+      },
+      {
+       "label": {
+        "en": "In stage two",
+        "es": "En la segunda etapa"
+       },
+       "text": {
+        "en": "Critical threat range doubles (stacks with keen and similar) and attacks deal +1d6 fire damage.",
+        "es": "El rango de crítico se dobla (se acumula con keen y similares) y los ataques hacen +1d6 de daño de fuego."
+       }
+      },
+      {
+       "label": {
+        "en": "Every Raid",
+        "es": "Cada incursión"
+       },
+       "text": {
+        "en": "Stamina save (Easy DC, +5 per Raid Time unit). Failure: lose 1d4 Intelligence, Wisdom and Charisma for good. At 0 in any of them, the creature dies.",
+        "es": "Salvación de Stamina (CD Fácil, +5 por unidad de tiempo). Si falla, pierde para siempre 1d4 de Inteligencia, Sabiduría y Carisma. Si alguna llega a 0, muere."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "cure",
+     "text": {
+      "en": "A high-level enchantment breaking spell, or a dose of Maze Tea (Chapter 4).",
+      "es": "Un conjuro de romper encantamientos de nivel alto, o una dosis de Maze Tea (Capítulo 4)."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Infected creatures hate Raw Magic and attack any user of it on sight.",
+      "es": "Las criaturas infectadas odian la Raw Magic y atacan a la vista a quien la use."
+     }
+    },
+    {
+     "kind": "lore",
+     "text": {
+      "en": "The original source of the Magical Infection is unknown.",
+      "es": "Se desconoce el origen de la Infección Mágica."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app only says 'they infect whoever they hit unless they save'. Missing: DC (Very Easy, +5 per hit), both stages, crit and fire bonus, the per-Raid save with ability loss, the cures, and the hatred of Raw Magic.",
+      "es": "La app solo dice «contagian a quien golpeen salvo con salvación». Faltan: la CD (Muy fácil, +5 por golpe), las dos etapas, el crítico y el fuego extra, la salvación por incursión con pérdida de características, las curas y el odio a la Raw Magic."
+     }
+    },
+    {
+     "level": "system",
+     "text": {
+      "en": "Sistema de Incursión: which of its saves replaces Stamina, and which rune school breaks the infection.",
+      "es": "Sistema de Incursión: qué salvación sustituye a Stamina y qué escuela de runas rompe la infección."
+     }
+    }
+   ],
+   "id": "condition:magically-infected-monster"
+  },
+  {
+   "name": "Necromantic Mist",
+   "range": [
+    22,
+    26
+   ],
+   "page": 89,
+   "icon": "skull",
+   "tone": "green",
+   "affects": [
+    "inhabitants",
+    "raiders"
+   ],
+   "summary": {
+    "en": "A mist raises everyone who dies inside as a Zombie, and some Zombies are already there.",
+    "es": "Una niebla levanta como Zombie a todo el que muere dentro, y ya hay algunos Zombies."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "1d4-1",
+     "of": {
+      "en": "Zombies that attack the Raiders",
+      "es": "Zombies que atacan a los Incursores"
+     }
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Any dead character or creature in the mist rises as a Zombie 1d4 rounds after dying. The mist grows each time it raises one.",
+      "es": "Todo personaje o criatura que muere en la niebla se levanta como Zombie 1d4 rondas después. La niebla crece cada vez que levanta a uno."
+     }
+    },
+    {
+     "kind": "roll",
+     "die": "1d4",
+     "of": {
+      "en": "Rounds until each body rises",
+      "es": "Rondas hasta que cada cuerpo se levanta"
+     },
+     "when": {
+      "en": "each death",
+      "es": "cada muerte"
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "The Raiders notice it at once: some mist leaks into the Bridge when they enter.",
+      "es": "Los Incursores lo notan al instante: algo de niebla se escapa al Puente al entrar."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book, including both rolls.",
+      "es": "Coincide con el libro, con las dos tiradas."
+     }
+    }
+   ],
+   "id": "condition:necromantic-mist"
+  },
+  {
+   "name": "Polymorphic Field",
+   "range": [
+    27,
+    31
+   ],
+   "page": 89,
+   "icon": "mask",
+   "tone": "violet",
+   "affects": [
+    "raiders",
+    "magic"
+   ],
+   "summary": {
+    "en": "A hidden field turns whoever enters it into a Beast of the Maze, body and mind.",
+    "es": "Un campo oculto convierte en Bestia del Laberinto a quien entra, en cuerpo y mente."
+   },
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "A Raider entering the field",
+      "es": "Incursor que entra al campo"
+     },
+     "test": {
+      "en": "Stamina save: the body",
+      "es": "Salvación de Stamina: el cuerpo"
+     },
+     "dc": "Hard"
+    },
+    {
+     "kind": "check",
+     "who": {
+      "en": "Same Raider",
+      "es": "El mismo Incursor"
+     },
+     "test": {
+      "en": "Spiritual save: the mind",
+      "es": "Salvación Spiritual: la mente"
+     },
+     "dc": "Average",
+     "text": {
+      "en": "If the body is not transformed, the mind is not either. A transformed Raider forgets who they were.",
+      "es": "Si el cuerpo no se transforma, la mente tampoco. Quien se transforma olvida quién era."
+     }
+    },
+    {
+     "kind": "roll",
+     "die": "d%",
+     "of": {
+      "en": "Which beast",
+      "es": "Qué bestia"
+     },
+     "table": "5.1"
+    },
+    {
+     "kind": "cure",
+     "text": {
+      "en": "Usually permanent. A high-level enchantment breaking spell, or magic of similar or higher level, undoes it.",
+      "es": "Suele ser permanente. Lo deshace un conjuro de romper encantamientos de nivel alto o magia de nivel igual o mayor."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app has no DCs (Stamina Hard, Spiritual Average), no rule that the mind needs the body to fail first, and no cure.",
+      "es": "La app no tiene las CD (Stamina Difícil, Spiritual Media), ni que la mente solo cambia si el cuerpo cambió, ni la cura."
+     }
+    },
+    {
+     "level": "gap",
+     "text": {
+      "en": "The beast roll on Table 5.1 is not set up as a roll.",
+      "es": "La tirada de bestia en la Tabla 5.1 no está como tirada."
+     }
+    },
+    {
+     "level": "system",
+     "text": {
+      "en": "Sistema de Incursión: its own saves for Stamina and Spiritual.",
+      "es": "Sistema de Incursión: sus salvaciones equivalentes a Stamina y Spiritual."
+     }
+    }
+   ],
+   "id": "condition:polymorphic-field"
+  },
+  {
+   "name": "Mistchamber",
+   "author": "Rob Donoghue",
+   "range": [
+    32,
+    36
+   ],
+   "page": 90,
+   "icon": "mist",
+   "tone": "bone",
+   "affects": [
+    "vision"
+   ],
+   "summary": {
+    "en": "The Chamber is full of a sight-blocking mist; Table 3.2 says which kind.",
+    "es": "La cámara está llena de una niebla que impide ver; la Tabla 3.2 dice de qué tipo."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "d%",
+     "of": {
+      "en": "Kind of mist",
+      "es": "Tipo de niebla"
+     },
+     "table": "3.2"
+    },
+    {
+     "kind": "steps",
+     "title": {
+      "en": "The four mists",
+      "es": "Las cuatro nieblas"
+     },
+     "ordered": false,
+     "items": [
+      {
+       "label": {
+        "en": "Greymist",
+        "es": "Greymist"
+       },
+       "text": {
+        "en": "Visibility only at very close range; light, darkvision, truesight, blindsight and echolocation do not pierce it. Muffles sound; detecting anything is at disadvantage; cardinal directions become guesswork. Every other mist also has these traits. Only an Oktar's Mask ignores it.",
+        "es": "Solo se ve a muy corta distancia; ni la luz, la visión en la oscuridad, la visión verdadera, la vista ciega ni la ecolocalización la atraviesan. Ahoga el sonido; detectar cualquier cosa es con desventaja; orientarse es adivinar. Las demás nieblas también tienen esto. Solo una Oktar's Mask la ignora."
+       }
+      },
+      {
+       "label": {
+        "en": "Sparkmist",
+        "es": "Sparkmist"
+       },
+       "text": {
+        "en": "Faint flashes give it away: perception check (Average DC, Easy if you know what to look for). Nothing happens for 3 rounds; from round 4, 1 electric damage per round to every living target (Stamina save halves, Easy DC), +1 damage every 3 rounds. 1d6 variant: 1, 3, 5 sparkmist (electricity), 2 flaremist (fire), 4 hoarmist (cold), 6 blackmist (necrotic).",
+        "es": "Unos destellos la delatan: prueba de percepción (CD Media, Fácil si sabes qué buscar). 3 rondas sin efecto; desde la 4.ª, 1 de daño eléctrico por ronda a todo ser vivo (salvación de Stamina para la mitad, CD Fácil), +1 de daño cada 3 rondas. Variante 1d6: 1, 3, 5 sparkmist (electricidad), 2 flaremist (fuego), 4 hoarmist (frío), 6 blackmist (necrótico)."
+       }
+      },
+      {
+       "label": {
+        "en": "Mistwalls",
+        "es": "Mistwalls"
+       },
+       "text": {
+        "en": "Looks like greymist but is hard as stone. Each wall has an elemental key (1d6: fire, cold, electricity, force, thunder, Maze Master's choice): 1 damage of that type disperses the whole wall for one hour, leaving a tunnel.",
+        "es": "Parece greymist pero es dura como la piedra. Cada muro tiene una llave elemental (1d6: fuego, frío, electricidad, fuerza, trueno, elección del Máster): 1 de daño de ese tipo disuelve todo el muro una hora y deja un túnel."
+       }
+      },
+      {
+       "label": {
+        "en": "Misttides",
+        "es": "Misttides"
+       },
+       "text": {
+        "en": "Thick moments: speed very slow; Stamina save (Easy DC) to move twice in a round. Currents: carry anything in a straight line (medium distance if random); Stamina save (Average DC) to resist, small creatures at disadvantage.",
+        "es": "Momentos espesos: velocidad muy lenta; salvación de Stamina (CD Fácil) para moverse dos veces en una ronda. Corrientes: arrastran todo en línea recta (distancia media si es al azar); salvación de Stamina (CD Media) para resistir, las criaturas pequeñas con desventaja."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "table",
+     "ref": "3.2"
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Every Mistchamber has a safe route, but crossing it means knowing exactly which steps to take.",
+      "es": "Toda Mistchamber tiene una ruta segura, pero cruzarla exige saber exactamente qué pasos dar."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The author credit (by Rob Donoghue) is not shown; chambers already show it as a subtitle.",
+      "es": "No se muestra el autor (by Rob Donoghue); las cámaras ya lo llevan como subtítulo."
+     }
+    },
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app's Table 3.2 notes summarize the mists but drop numbers: Sparkmist DCs and damage growth, Misttides DCs.",
+      "es": "Las notas de la Tabla 3.2 en la app resumen las nieblas pero pierden números: CD y daño creciente de Sparkmist, CD de Misttides."
+     }
+    }
+   ],
+   "id": "condition:mistchamber"
+  },
+  {
+   "name": "Double Monster",
+   "range": [
+    37,
+    41
+   ],
+   "page": 92,
+   "icon": "twin",
+   "tone": "blood",
+   "affects": [
+    "inhabitants"
+   ],
+   "summary": {
+    "en": "Twice the Inhabitants: roll again or double the result.",
+    "es": "El doble de habitantes: se tira otra vez o se dobla el resultado."
+   },
+   "blocks": [
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Choose: roll the Inhabitants roll a second time, or multiply the result by two.",
+      "es": "Elige: tirar Habitantes una segunda vez o multiplicar el resultado por dos."
+     }
+    },
+    {
+     "kind": "roll",
+     "die": "d%",
+     "of": {
+      "en": "Second Inhabitants roll",
+      "es": "Segunda tirada de Habitantes"
+     },
+     "table": "D"
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Depending on the Chamber, the two groups fight each other or join forces against the Raid Pack.",
+      "es": "Según la cámara, los dos grupos pelean entre sí o se unen contra el grupo."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book. It stays manual in the app (Maze Master's choice).",
+      "es": "Coincide con el libro. En la app sigue siendo manual (lo elige el Máster)."
+     }
+    }
+   ],
+   "id": "condition:double-monster"
+  },
+  {
+   "name": "Ghoul Pack",
+   "range": [
+    42,
+    45
+   ],
+   "page": 92,
+   "icon": "claw",
+   "tone": "green",
+   "affects": [
+    "inhabitants"
+   ],
+   "summary": {
+    "en": "A pack of Ghoul scavengers is raiding the Chamber.",
+    "es": "Una manada de Ghouls carroñeros saquea la cámara."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "1d4+1",
+     "of": {
+      "en": "Ghouls",
+      "es": "Ghouls"
+     }
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Their Black Spot ability lets them show up again in later Raids (Chapter 5).",
+      "es": "Su habilidad Black Spot les permite aparecer en incursiones posteriores (Capítulo 5)."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book.",
+      "es": "Coincide con el libro."
+     }
+    },
+    {
+     "level": "gap",
+     "text": {
+      "en": "Table B prints it as '*Ghoul Pack (1d4+1)'; the asterisk is the table's footnote mark and should not show in the name.",
+      "es": "La Tabla B lo imprime «*Ghoul Pack (1d4+1)»; el asterisco es la nota al pie de la tabla y no debe verse en el nombre."
+     }
+    }
+   ],
+   "id": "condition:ghoul-pack"
+  },
+  {
+   "name": "No condition",
+   "range": [
+    46,
+    55
+   ],
+   "page": 86,
+   "icon": "none",
+   "tone": "dim",
+   "affects": [],
+   "summary": {
+    "en": "No condition: the Chamber is as its entry describes it.",
+    "es": "Sin condición: la cámara es como la describe su entrada."
+   },
+   "blocks": [],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app has no page for it; Table B is on p. 86 (and p. 451 in Appendix A).",
+      "es": "La app no le da página; la Tabla B está en la p. 86 (y en la p. 451 del Apéndice A)."
+     }
+    }
+   ],
+   "id": "condition:no-condition"
+  },
+  {
+   "name": "Raiders in Distress",
+   "range": [
+    56,
+    59
+   ],
+   "page": 92,
+   "icon": "banner",
+   "tone": "gold",
+   "affects": [
+    "inhabitants"
+   ],
+   "summary": {
+    "en": "A group of Raiders is in trouble somewhere in the Chamber.",
+    "es": "Un grupo de Incursores está en apuros en algún lugar de la cámara."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "1d4+1",
+     "of": {
+      "en": "Raiders in distress",
+      "es": "Incursores en apuros"
+     }
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "They are fighting the Inhabitants or struggling against another threat of the Chamber.",
+      "es": "Pelean contra los habitantes o contra otra amenaza de la cámara."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Helping them brings new recruits or contact with another Bonfire.",
+      "es": "Ayudarlos da nuevos reclutas o contacto con otra Hoguera."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book.",
+      "es": "Coincide con el libro."
+     }
+    }
+   ],
+   "id": "condition:raiders-in-distress"
+  },
+  {
+   "name": "Torcher",
+   "range": [
+    60,
+    64
+   ],
+   "page": 92,
+   "icon": "flame",
+   "tone": "violet",
+   "affects": [
+    "inhabitants"
+   ],
+   "summary": {
+    "en": "A mad, infected Myconid with a violet flame alerts the whole Chamber.",
+    "es": "Un Myconid infectado y loco, con llama violeta, alerta a toda la cámara."
+   },
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": {
+      "en": "What happens",
+      "es": "Qué pasa"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "When it sees them",
+        "es": "Al verlos"
+       },
+       "text": {
+        "en": "It runs screeching around the Chamber and alerts every creature inside.",
+        "es": "Corre chillando por la cámara y alerta a todas las criaturas."
+       }
+      },
+      {
+       "label": {
+        "en": "Deadline",
+        "es": "Plazo"
+       },
+       "text": {
+        "en": "Roll 1d10: the Raiders have that many rounds to kill it.",
+        "es": "Tira 1d10: son las rondas que tienen los Incursores para matarlo."
+       }
+      },
+      {
+       "label": {
+        "en": "If it escapes or lives",
+        "es": "Si escapa o sigue vivo"
+       },
+       "text": {
+        "en": "Another opponent enters the Chamber: roll the Inhabitants roll again.",
+        "es": "Entra otro enemigo a la cámara: se vuelve a tirar Habitantes."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "roll",
+     "die": "1d10",
+     "of": {
+      "en": "Rounds before it draws another Inhabitant",
+      "es": "Rondas antes de que atraiga otro habitante"
+     }
+    },
+    {
+     "kind": "roll",
+     "die": "d%",
+     "of": {
+      "en": "Extra Inhabitant, if it was not killed in time",
+      "es": "Habitante extra, si no lo mataron a tiempo"
+     },
+     "table": "D"
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book. The extra Inhabitants roll is manual in the app.",
+      "es": "Coincide con el libro. La tirada extra de Habitantes es manual en la app."
+     }
+    }
+   ],
+   "id": "condition:torcher"
+  },
+  {
+   "name": "Legendary Raider",
+   "range": [
+    65,
+    69
+   ],
+   "page": 92,
+   "icon": "crown",
+   "tone": "gold",
+   "affects": [
+    "inhabitants"
+   ],
+   "summary": {
+    "en": "The Raiders meet one of the famous (or infamous) Legendary Raiders.",
+    "es": "Los Incursores se topan con uno de los famosos (o infames) Legendary Raiders."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "1d12",
+     "of": {
+      "en": "Which Legendary Raider",
+      "es": "Qué Legendary Raider"
+     },
+     "table": "3.3"
+    },
+    {
+     "kind": "table",
+     "ref": "3.3"
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "They can help or threaten the party. Once found, they may join the Raid Pack and the Bonfire.",
+      "es": "Pueden ayudar o amenazar al grupo. Una vez encontrados, pueden unirse al grupo y a la Hoguera."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Whether they join is up to the Maze Master. Instead, the result can bring Horse, Bishop or Rook Raiders, or a Bonfire Leader from another Bonfire.",
+      "es": "Si se unen lo decide el Máster. En su lugar, el resultado puede traer Incursores Caballo, Alfil o Torre, o el Líder de otra Hoguera."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app does not mention the alternative (Horse, Bishop, Rook Raiders or another Bonfire Leader).",
+      "es": "La app no menciona la alternativa (Incursores Caballo, Alfil, Torre o el Líder de otra Hoguera)."
+     }
+    },
+    {
+     "level": "book",
+     "text": {
+      "en": "Their descriptions are in Chapter 1: Characters.",
+      "es": "Sus descripciones están en el Capítulo 1: Personajes."
+     }
+    }
+   ],
+   "id": "condition:legendary-raider"
+  },
+  {
+   "name": "Myconid Market",
+   "range": [
+    70,
+    74
+   ],
+   "page": 93,
+   "icon": "coins",
+   "tone": "gold",
+   "affects": [
+    "loot",
+    "inhabitants"
+   ],
+   "summary": {
+    "en": "A Myconid market: goods to trade, if the Myconids agree.",
+    "es": "Un mercado de Myconids: hay mercancía, si los Myconids aceptan comerciar."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "2d10",
+     "of": {
+      "en": "Myconids",
+      "es": "Myconids"
+     }
+    },
+    {
+     "kind": "steps",
+     "title": {
+      "en": "Building the market",
+      "es": "Armar el mercado"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "Per Myconid",
+        "es": "Por Myconid"
+       },
+       "text": {
+        "en": "One roll on Table C (Chamber Loot) and one on Table 4.1 (Trinkets): that is what the market has.",
+        "es": "Una tirada en la Tabla C (botín) y otra en la 4.1 (baratijas): eso tiene el mercado."
+       }
+      },
+      {
+       "label": {
+        "en": "More than 10 Myconids",
+        "es": "Más de 10 Myconids"
+       },
+       "text": {
+        "en": "1d4 Raiders from another Bonfire are visiting the market.",
+        "es": "1d4 Incursores de otra Hoguera están de visita en el mercado."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "The Myconids would hardly trade.",
+      "es": "Los Myconids casi nunca quieren comerciar."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book, including the rolls per Myconid and the visitors.",
+      "es": "Coincide con el libro, con las tiradas por Myconid y los visitantes."
+     }
+    }
+   ],
+   "id": "condition:myconid-market"
+  },
+  {
+   "name": "Circle",
+   "range": [
+    75,
+    79
+   ],
+   "page": 93,
+   "icon": "runes",
+   "tone": "violet",
+   "affects": [
+    "exit",
+    "map"
+   ],
+   "summary": {
+    "en": "A violet Circle of runes lets the Raiders teleport out of the Chamber.",
+    "es": "Un Círculo violeta de runas permite teletransportarse fuera de la cámara."
+   },
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "Whoever activates it",
+      "es": "Quien lo activa"
+     },
+     "test": {
+      "en": "Arcana or magic device skill check, takes 2d4 rounds",
+      "es": "Prueba de Arcanos o de uso de objetos mágicos, tarda 2d4 rondas"
+     },
+     "dc": "Hard"
+    },
+    {
+     "kind": "roll",
+     "die": "2d4",
+     "of": {
+      "en": "Rounds to activate",
+      "es": "Rondas para activarlo"
+     }
+    },
+    {
+     "kind": "steps",
+     "title": {
+      "en": "Outcome",
+      "es": "Resultado"
+     },
+     "ordered": false,
+     "items": [
+      {
+       "label": {
+        "en": "Success",
+        "es": "Éxito"
+       },
+       "text": {
+        "en": "The Raid Captain or the Maze Master makes a new Chamber roll: that is the destination (random, or a previously marked Chamber).",
+        "es": "El Capitán o el Máster hace una nueva tirada de Cámara: ese es el destino (al azar, o una cámara marcada antes)."
+       }
+      },
+      {
+       "label": {
+        "en": "Failure",
+        "es": "Fallo"
+       },
+       "text": {
+        "en": "That Circle cannot be used for the rest of the Raid Time unit.",
+        "es": "Ese Círculo no se puede usar el resto de la unidad de tiempo."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "It only links Chambers that also have a Circle. It glows violet; Arrival Circles glow cerulean.",
+      "es": "Solo conecta cámaras que también tienen Círculo. Brilla violeta; los Círculos de Llegada brillan cerúleo."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app does not have the activation check (Arcana or magic device, Hard DC, 2d4 rounds) or what success and failure do.",
+      "es": "La app no tiene la prueba de activación (Arcanos o uso de objetos mágicos, CD Difícil, 2d4 rondas) ni qué pasa con éxito y fallo."
+     }
+    }
+   ],
+   "id": "condition:circle"
+  },
+  {
+   "name": "School Forbiddance",
+   "range": [
+    80,
+    84
+   ],
+   "page": 94,
+   "icon": "ban",
+   "tone": "violet",
+   "affects": [
+    "magic"
+   ],
+   "summary": {
+    "en": "Runes cancel one school of magic inside the Chamber.",
+    "es": "Unas runas anulan una escuela de magia dentro de la cámara."
+   },
+   "blocks": [
+    {
+     "kind": "roll",
+     "die": "1d8",
+     "of": {
+      "en": "Which school is cancelled",
+      "es": "Qué escuela se anula"
+     },
+     "table": "3.4"
+    },
+    {
+     "kind": "table",
+     "ref": "3.4"
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "No spells, abilities or magic items of that school work, and active effects of that school are suppressed.",
+      "es": "No funcionan conjuros, habilidades ni objetos mágicos de esa escuela, y sus efectos activos quedan suprimidos."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Any magic-user recognizes it at once.",
+      "es": "Cualquier usuario de magia lo reconoce al instante."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "gap",
+     "text": {
+      "en": "The app does not say that active effects are suppressed or that magic-users recognize it.",
+      "es": "La app no dice que los efectos activos quedan suprimidos ni que los usuarios de magia lo reconocen."
+     }
+    },
+    {
+     "level": "system",
+     "text": {
+      "en": "Sistema de Incursión: Table 3.4 names D&D schools; the Sistema has its own rune schools (p. IV).",
+      "es": "Sistema de Incursión: la Tabla 3.4 nombra escuelas de D&D; el Sistema tiene sus propias escuelas de runas (p. IV)."
+     }
+    }
+   ],
+   "id": "condition:school-forbiddance"
+  },
+  {
+   "name": "Rain",
+   "range": [
+    85,
+    89
+   ],
+   "page": 94,
+   "icon": "rain",
+   "tone": "bone",
+   "affects": [
+    "loot"
+   ],
+   "summary": {
+    "en": "It rains inside: the Raiders can take all the water they can carry.",
+    "es": "Llueve dentro: los Incursores pueden llevarse toda el agua que puedan cargar."
+   },
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Thunderclouds over the Chamber. They can get as many units of water as they can carry.",
+      "es": "Nubes de tormenta sobre la cámara. Pueden juntar tantas unidades de agua como puedan cargar."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Light rain or a tempest, as the Maze Master decides.",
+      "es": "Llovizna o tempestad, lo decide el Máster."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book.",
+      "es": "Coincide con el libro."
+     }
+    }
+   ],
+   "id": "condition:rain"
+  },
+  {
+   "name": "Reduced Time",
+   "range": [
+    90,
+    94
+   ],
+   "page": 95,
+   "icon": "hourglass-minus",
+   "tone": "blood",
+   "affects": [
+    "timer"
+   ],
+   "summary": {
+    "en": "The Timer lasts half as many rounds, rounded down.",
+    "es": "El Temporizador dura la mitad de rondas, redondeando hacia abajo."
+   },
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Halve the number of rounds of the Timer, rounding down.",
+      "es": "Divide entre dos las rondas del Temporizador, redondeando hacia abajo."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book; the app already halves the Timer.",
+      "es": "Coincide con el libro; la app ya divide el Temporizador."
+     }
+    }
+   ],
+   "id": "condition:reduced-time"
+  },
+  {
+   "name": "Open Entrance",
+   "range": [
+    95,
+    99
+   ],
+   "page": 95,
+   "icon": "door-open",
+   "tone": "bone",
+   "affects": [
+    "exit"
+   ],
+   "summary": {
+    "en": "They can leave whenever they want through an entry that opens at will.",
+    "es": "Pueden salir cuando quieran por una entrada que se abre a voluntad."
+   },
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "The Timer allows the Raiders to exit whenever they want, through an entry that opens at will.",
+      "es": "El Temporizador deja salir a los Incursores cuando quieran, por una entrada que se abre a voluntad."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "If there is more than one entry, they still have to find the one that opens.",
+      "es": "Si hay más de una entrada, igual tienen que encontrar la que abre."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "diff",
+     "text": {
+      "en": "The app says 'no countdown'. The book only says they can leave at will; it does not say the Timer disappears. Worth confirming.",
+      "es": "La app dice «no hay cuenta atrás». El libro solo dice que pueden salir cuando quieran; no dice que el Temporizador desaparezca. Conviene confirmarlo."
+     }
+    }
+   ],
+   "id": "condition:open-entrance"
+  },
+  {
+   "name": "Check Point Chamber",
+   "range": [
+    100,
+    100
+   ],
+   "page": 95,
+   "icon": "pin",
+   "tone": "gold",
+   "affects": [
+    "map"
+   ],
+   "summary": {
+    "en": "A Chamber they can mark on the map for good and come back to.",
+    "es": "Una cámara que pueden marcar en el mapa para siempre y volver a ella."
+   },
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Marked permanently on the maps; the Raiders can return whenever they want.",
+      "es": "Queda marcada para siempre en los mapas; los Incursores pueden volver cuando quieran."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "If it suits, it can become an advanced post, storage or headquarters, besides Old Don's Bonfire.",
+      "es": "Si conviene, puede ser puesto avanzado, almacén o cuartel, además de la Hoguera de Old Don."
+     }
+    }
+   ],
+   "audit": [
+    {
+     "level": "ok",
+     "text": {
+      "en": "Matches the book.",
+      "es": "Coincide con el libro."
+     }
+    }
+   ],
+   "id": "condition:check-point-chamber"
+  }
+ ],
+ "tables": {
+  "3.1": {
+   "title": {
+    "en": "Table 3.1 · Wild Magic effects",
+    "es": "Tabla 3.1 · Efectos de magia salvaje"
+   },
+   "die": "d%",
+   "page": 88,
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "Calling the Punishment",
+     "text": {
+      "en": "A signal reaches the nearest Decan House: next Raid, one of the Twelve Punishments appears and fights the Raiders in every Chamber they visit. Roll once on Table 3.7.",
+      "es": "Una señal llega a la Decan House más cercana: en la siguiente incursión aparece uno de los Doce Castigos y pelea con los Incursores en cada cámara que visiten. Tira una vez en la Tabla 3.7."
+     }
+    },
+    {
+     "range": [
+      2,
+      6
+     ],
+     "name": "Forbiddance",
+     "text": {
+      "en": "School Forbiddance activates twice: roll twice on Table 3.4 and apply both.",
+      "es": "School Forbiddance se activa dos veces: tira dos veces en la Tabla 3.4 y aplica ambas."
+     }
+    },
+    {
+     "range": [
+      7,
+      13
+     ],
+     "name": "Strong Rebound",
+     "text": {
+      "en": "It rebounds on the caster with double effect (damage, area, duration), no save. If it cannot rebound, it fails.",
+      "es": "Rebota sobre quien lo lanzó con efecto doble (daño, área, duración), sin salvación. Si no puede rebotar, falla."
+     }
+    },
+    {
+     "range": [
+      14,
+      20
+     ],
+     "name": "Rebound",
+     "text": {
+      "en": "It rebounds on the caster with normal effect, save allowed. If it cannot rebound, it fails.",
+      "es": "Rebota sobre quien lo lanzó con efecto normal, con salvación. Si no puede rebotar, falla."
+     }
+    },
+    {
+     "range": [
+      21,
+      27
+     ],
+     "name": "Harm",
+     "text": {
+      "en": "It fails and turns into necrotic energy: everyone within medium range takes 1d8 per caster level. Stamina halves (Average DC).",
+      "es": "Falla y se vuelve energía necrótica: todos a distancia media reciben 1d8 por nivel del lanzador. Stamina para la mitad (CD Media)."
+     }
+    },
+    {
+     "range": [
+      28,
+      34
+     ],
+     "name": "Quench and Consumption",
+     "text": {
+      "en": "It fails and everything used to cast it is spent; an item loses charges.",
+      "es": "Falla y se gasta todo lo usado para lanzarlo; un objeto pierde cargas."
+     }
+    },
+    {
+     "range": [
+      35,
+      50
+     ],
+     "name": "Normal",
+     "text": {
+      "en": "It works normally.",
+      "es": "Funciona normal."
+     }
+    },
+    {
+     "range": [
+      51,
+      59
+     ],
+     "name": null,
+     "text": {
+      "en": "Not in the book.",
+      "es": "No está en el libro."
+     }
+    },
+    {
+     "range": [
+      60,
+      66
+     ],
+     "name": "Quench",
+     "text": {
+      "en": "It fails, but nothing is spent; an item uses no charges.",
+      "es": "Falla, pero no se gasta nada; un objeto no usa cargas."
+     }
+    },
+    {
+     "range": [
+      67,
+      73
+     ],
+     "name": "Heal",
+     "text": {
+      "en": "It fails and turns into radiant energy: everyone within medium range heals 1d8 per caster level. Stamina halves (Average DC). Counts as radiant damage for the undead.",
+      "es": "Falla y se vuelve energía radiante: todos a distancia media curan 1d8 por nivel del lanzador. Stamina para la mitad (CD Media). Es daño radiante para los no muertos."
+     }
+    },
+    {
+     "range": [
+      74,
+      80
+     ],
+     "name": "Random",
+     "text": {
+      "en": "It affects a random target or area.",
+      "es": "Afecta a un objetivo o área al azar."
+     }
+    },
+    {
+     "range": [
+      81,
+      87
+     ],
+     "name": null,
+     "text": {
+      "en": "Not in the book.",
+      "es": "No está en el libro."
+     }
+    },
+    {
+     "range": [
+      88,
+      94
+     ],
+     "name": "Double effect",
+     "text": {
+      "en": "Double effect (damage, area, duration). If it cannot, it fails.",
+      "es": "Efecto doble (daño, área, duración). Si no puede, falla."
+     }
+    },
+    {
+     "range": [
+      95,
+      99
+     ],
+     "name": "No Save",
+     "text": {
+      "en": "It works normally and targets get no saving throw.",
+      "es": "Funciona normal y los objetivos no tienen salvación."
+     }
+    },
+    {
+     "range": [
+      100,
+      100
+     ],
+     "name": "Calling the Zephyr",
+     "text": {
+      "en": "A signal reaches the nearest Zephyr: next Raid, one of the Ten Zephyr appears and attends a Raiders' request. Roll once on Table 5.5.",
+      "es": "Una señal llega al Zephyr más cercano: en la siguiente incursión aparece uno de los Diez Zephyr y atiende una petición de los Incursores. Tira una vez en la Tabla 5.5."
+     }
+    }
+   ]
+  },
+  "3.2": {
+   "title": {
+    "en": "Table 3.2 · Mistchamber",
+    "es": "Tabla 3.2 · Mistchamber"
+   },
+   "die": "d%",
+   "page": 92,
+   "rows": [
+    {
+     "range": [
+      1,
+      25
+     ],
+     "name": "Greymist",
+     "text": {
+      "en": "Default mist.",
+      "es": "La niebla base."
+     }
+    },
+    {
+     "range": [
+      26,
+      50
+     ],
+     "name": "Sparkmist",
+     "text": {
+      "en": "1d6: 1 sparkmist, 2 flaremist, 3 sparkmist, 4 hoarmist, 5 sparkmist, 6 blackmist",
+      "es": "1d6: 1 sparkmist, 2 flaremist, 3 sparkmist, 4 hoarmist, 5 sparkmist, 6 blackmist"
+     }
+    },
+    {
+     "range": [
+      51,
+      75
+     ],
+     "name": "Mistwalls",
+     "text": {
+      "en": "1d6 key: 1 fire, 2 cold, 3 electricity, 4 force, 5 thunder, 6 Maze Master's choice",
+      "es": "Llave 1d6: 1 fuego, 2 frío, 3 electricidad, 4 fuerza, 5 trueno, 6 elección del Máster"
+     }
+    },
+    {
+     "range": [
+      76,
+      100
+     ],
+     "name": "Misttides",
+     "text": {
+      "en": "Thick moments and currents.",
+      "es": "Momentos espesos y corrientes."
+     }
+    }
+   ]
+  },
+  "3.3": {
+   "title": {
+    "en": "Table 3.3 · Legendary Raiders",
+    "es": "Tabla 3.3 · Legendary Raiders"
+   },
+   "die": "d12",
+   "page": 93,
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "Bookburner",
+     "text": {
+      "en": "by Alastor Guzman · Chapter 1, p. 57",
+      "es": "por Alastor Guzman · Capítulo 1, p. 57"
+     }
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "Bonebreaker",
+     "text": {
+      "en": "by Nadia Ramírez · Chapter 1, p. 58",
+      "es": "por Nadia Ramírez · Capítulo 1, p. 58"
+     }
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "Braids the Smith",
+     "text": {
+      "en": "by Luis N. Jaime · Chapter 1, p. 60",
+      "es": "por Luis N. Jaime · Capítulo 1, p. 60"
+     }
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "Epick Henpc",
+     "text": {
+      "en": "by Daniel Maximiliano Ruiz Cruz · Chapter 1, p. 61",
+      "es": "por Daniel Maximiliano Ruiz Cruz · Capítulo 1, p. 61"
+     }
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "Gliblis",
+     "text": {
+      "en": "by Güs Siska · Chapter 1, p. 63",
+      "es": "por Güs Siska · Capítulo 1, p. 63"
+     }
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "Jim Foulweather",
+     "text": {
+      "en": "by Rafael Falcón · Chapter 1, p. 65",
+      "es": "por Rafael Falcón · Capítulo 1, p. 65"
+     }
+    },
+    {
+     "range": [
+      7,
+      7
+     ],
+     "name": "Nutcrusher",
+     "text": {
+      "en": "by Diego Dozal · Chapter 1, p. 67",
+      "es": "por Diego Dozal · Capítulo 1, p. 67"
+     }
+    },
+    {
+     "range": [
+      8,
+      8
+     ],
+     "name": "Pawndissolver",
+     "text": {
+      "en": "by Olive You · Chapter 1, p. 68",
+      "es": "por Olive You · Capítulo 1, p. 68"
+     }
+    },
+    {
+     "range": [
+      9,
+      9
+     ],
+     "name": "Petra Moor",
+     "text": {
+      "en": "Chapter 1, p. 69",
+      "es": "Capítulo 1, p. 69"
+     }
+    },
+    {
+     "range": [
+      10,
+      10
+     ],
+     "name": "Pike Jumper",
+     "text": {
+      "en": "by Hugo Larrañaga · Chapter 1, p. 71",
+      "es": "por Hugo Larrañaga · Capítulo 1, p. 71"
+     }
+    },
+    {
+     "range": [
+      11,
+      11
+     ],
+     "name": "Ser Failures",
+     "text": {
+      "en": "by Jaime Hernández · Chapter 1, p. 73",
+      "es": "por Jaime Hernández · Capítulo 1, p. 73"
+     }
+    },
+    {
+     "range": [
+      12,
+      12
+     ],
+     "name": "Spell-Eater",
+     "text": {
+      "en": "by Duamn · Chapter 1, p. 75",
+      "es": "por Duamn · Capítulo 1, p. 75"
+     }
+    }
+   ]
+  },
+  "3.4": {
+   "title": {
+    "en": "Table 3.4 · School Forbiddance",
+    "es": "Tabla 3.4 · School Forbiddance"
+   },
+   "die": "d8",
+   "page": 94,
+   "rows": [
+    {
+     "range": [
+      1,
+      1
+     ],
+     "name": "Abjuration",
+     "text": {
+      "en": "Abjuration",
+      "es": "Abjuración"
+     }
+    },
+    {
+     "range": [
+      2,
+      2
+     ],
+     "name": "Conjuration",
+     "text": {
+      "en": "Conjuration",
+      "es": "Conjuración"
+     }
+    },
+    {
+     "range": [
+      3,
+      3
+     ],
+     "name": "Divination",
+     "text": {
+      "en": "Divination",
+      "es": "Adivinación"
+     }
+    },
+    {
+     "range": [
+      4,
+      4
+     ],
+     "name": "Enchantment",
+     "text": {
+      "en": "Enchantment",
+      "es": "Encantamiento"
+     }
+    },
+    {
+     "range": [
+      5,
+      5
+     ],
+     "name": "Evocation",
+     "text": {
+      "en": "Evocation",
+      "es": "Evocación"
+     }
+    },
+    {
+     "range": [
+      6,
+      6
+     ],
+     "name": "Illusion",
+     "text": {
+      "en": "Illusion",
+      "es": "Ilusión"
+     }
+    },
+    {
+     "range": [
+      7,
+      7
+     ],
+     "name": "Necromancy",
+     "text": {
+      "en": "Necromancy",
+      "es": "Nigromancia"
+     }
+    },
+    {
+     "range": [
+      8,
+      8
+     ],
+     "name": "Transmutation",
+     "text": {
+      "en": "Transmutation",
+      "es": "Transmutación"
+     }
+    }
+   ]
+  }
+ }
+}

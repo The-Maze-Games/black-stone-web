@@ -1,0 +1,136 @@
+/* Vista de condiciones: una ficha por condición. A la izquierda el rango del d% como en la Tabla B,
+   a la derecha la regla ordenada (tiradas, pruebas con su CD, pasos, lo que decide el Máster) y la auditoría. */
+.cn-main { --blood: #b3121e; --violet: #8f7bff; --green: #7fa05e; --bone: #b8ae9c; }
+.tone-blood { --c: #c8323d; } .tone-gold { --c: var(--gold); } .tone-violet { --c: #8f7bff; }
+.tone-green { --c: #7fa05e; } .tone-bone { --c: #b8ae9c; } .tone-dim { --c: #5a544c; }
+
+/* La franja del d% */
+.cn-strip-wrap { margin: 0 0 28px; }
+.cn-strip-h { margin: 0 0 10px; font: 600 13px var(--title); letter-spacing: .08em; color: var(--gold); }
+.cn-strip { display: flex; gap: 2px; height: 46px; }
+.cn-seg { position: relative; flex-basis: 0; min-width: 4px; background: color-mix(in srgb, var(--c) 55%, #000); outline-offset: 2px; transition: background .15s; }
+.cn-seg:hover, .cn-seg:focus-visible { background: var(--c); }
+.cn-seg.has-issue::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--danger); }
+.cn-seg-tip { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 5; padding: 6px 10px; white-space: nowrap; pointer-events: none;
+  font: 600 13px var(--title); letter-spacing: .04em; color: var(--fg); background: #0b0908; border: 1px solid var(--c); opacity: 0; transition: opacity .12s; }
+.cn-seg-tip b { margin-left: 8px; color: var(--c); }
+.cn-seg:hover .cn-seg-tip, .cn-seg:focus-visible .cn-seg-tip { opacity: 1; }
+.cn-scale { display: flex; justify-content: space-between; margin-top: 14px; font: 600 11px var(--title); color: var(--dim); font-variant-numeric: lining-nums; }
+
+/* Herramientas */
+.cn-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding: 14px 0; margin-bottom: 8px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cn-tally { flex: 1; color: var(--dim); font-style: italic; }
+.cn-filter, .cn-lang { display: flex; }
+.cn-filter button, .cn-lang button { min-height: 36px; padding: 4px 14px; cursor: pointer; font: 600 13px var(--title); letter-spacing: .06em;
+  color: var(--dim); background: transparent; border: 1px solid var(--line); margin-left: -1px; }
+.cn-filter button[aria-pressed="true"], .cn-lang button[aria-pressed="true"] { color: var(--fg); border-color: var(--gold-dim); background: rgba(168, 134, 79, .1); position: relative; }
+.cn-filter button:hover, .cn-lang button:hover { color: var(--fg); }
+
+/* La ficha */
+.cn-list { display: grid; }
+.cn-card { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 36px; padding: 34px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+.cn-card:target .cn-name { color: var(--c); }
+.cn-side { position: sticky; top: 76px; align-self: start; display: grid; justify-items: start; gap: 4px; }
+.cn-range { margin: 0; font: 700 40px/1 var(--title); color: var(--c); font-variant-numeric: lining-nums; letter-spacing: -.01em; }
+.cn-pct { display: block; margin-bottom: 4px; font: 600 11px var(--title); letter-spacing: .12em; color: var(--dim); }
+.cn-odds { margin: 0 0 10px; font: italic 400 15px var(--text); color: var(--dim); }
+.cn-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--c);
+  border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 10%, #000);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c) 28%, transparent); }
+.cn-icon svg { width: 24px; height: 24px; }
+.cn-aff-h { margin: 14px 0 2px; font: 600 11px var(--title); letter-spacing: .1em; color: var(--dim); }
+.cn-aff { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cn-aff li { padding: 0 8px; font: 400 14px/1.7 var(--text); color: #cfc4b0; border: 1px solid var(--line); }
+
+.cn-body { display: grid; gap: 14px; max-width: 78ch; }
+.cn-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0; font: 700 clamp(24px, 2.6vw, 32px)/1.1 var(--title); letter-spacing: .02em; }
+.cn-page { font: 600 13px var(--title); letter-spacing: .06em; color: var(--dim); text-decoration: none; }
+.cn-page:hover { color: var(--fg); }
+.cn-author { margin-top: -10px; font: italic 400 16px var(--text); color: var(--gold); }
+.cn-summary { font: 400 20px/1.45 var(--text); color: var(--fg); }
+
+/* Tiradas: el dado como ficha, lo que sale al lado. */
+.cn-rolls { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.cn-roll { display: flex; align-items: center; gap: 12px; padding: 8px 12px 8px 8px; border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); background: #070605; }
+.cn-dice { flex: none; min-width: 64px; padding: 6px 8px; text-align: center; font: 700 17px/1 var(--title); color: var(--boxink); background: var(--box);
+  box-shadow: inset 0 -3px 0 rgba(60, 40, 20, .28); font-variant-numeric: lining-nums; }
+.cn-roll p { font: 400 16px/1.35 var(--text); }
+.cn-when, .cn-tref { display: block; font: italic 400 14px var(--text); color: var(--dim); }
+.cn-tref { font-style: normal; font-size: 13px; color: var(--c); }
+
+.cn-blocks { display: grid; gap: 12px; }
+.cn-effect { padding-left: 14px; border-left: 2px solid var(--c); font-size: 17.5px; color: #e2d8c6; }
+.cn-lore { font: italic 400 16px/1.5 var(--text); color: var(--dim); }
+.cn-k { display: inline-block; margin-right: 10px; font: 700 12px var(--title); letter-spacing: .08em; color: var(--c); }
+.cn-note { font-size: 17px; color: #d6cab4; }
+.cn-mm .cn-k { color: var(--gold); }
+.cn-cure .cn-k { color: #7fa05e; }
+
+/* Pruebas y salvaciones: quién, qué, y la CD como cinco marcas. */
+.cn-check { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 6px 14px; padding: 12px 14px;
+  background: radial-gradient(100% 120% at 0 0, color-mix(in srgb, var(--c) 10%, transparent), transparent 70%), #080606;
+  border: 1px solid color-mix(in srgb, var(--c) 30%, var(--line)); }
+.cn-check .cn-k { padding-top: 3px; }
+.cn-check-test { font: 600 17px/1.35 var(--text); color: var(--fg); }
+.cn-check-who { font: italic 400 15px var(--text); color: var(--dim); }
+.cn-check-more { margin-top: 6px; font-size: 16px; color: #d6cab4; }
+.cn-dc { display: grid; justify-items: end; gap: 5px; font: 600 12px var(--title); letter-spacing: .04em; color: #efe4cf; white-space: nowrap; }
+.cn-dc-pips { display: flex; gap: 3px; }
+.cn-dc-pips i { width: 9px; height: 9px; transform: rotate(45deg); border: 1px solid var(--gold-dim); }
+.cn-dc-pips i.on { background: var(--blood); border-color: var(--blood); }
+
+/* Pasos: numerados solo si son una secuencia. */
+.cn-steps { padding: 12px 0 2px; border-top: 1px solid var(--line); }
+.cn-steps-h { margin-bottom: 8px; font: 700 14px var(--title); letter-spacing: .05em; color: color-mix(in srgb, var(--c) 60%, var(--fg)); }
+.cn-steps ol, .cn-steps ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.cn-steps ol { counter-reset: st; }
+.cn-steps li { position: relative; display: grid; gap: 2px; padding-left: 40px; font-size: 16.5px; color: #d6cab4; }
+.cn-steps li b { font: 700 14px var(--title); letter-spacing: .03em; color: var(--fg); }
+.cn-steps ol li::before { counter-increment: st; content: counter(st); position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 26px; height: 26px;
+  font: 700 13px var(--title); color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 50%; }
+.cn-steps ol li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: -8px; width: 1px; background: color-mix(in srgb, var(--c) 30%, transparent); }
+.cn-steps ul li::before { content: ""; position: absolute; left: 9px; top: 7px; width: 8px; height: 8px; transform: rotate(45deg); background: var(--c); }
+
+/* Subtablas */
+.cn-table { border: 1px solid var(--line); background: #060505; }
+.cn-table summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 10px 12px; cursor: pointer; font: 600 15px var(--title); letter-spacing: .03em; }
+.cn-table summary small { font: italic 400 14px var(--text); color: var(--dim); letter-spacing: 0; }
+.cn-die { padding: 2px 7px; font: 700 12px var(--title); color: var(--boxink); background: var(--box); }
+.cn-table table { width: 100%; border-collapse: collapse; }
+.cn-table th, .cn-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.cn-table th { width: 72px; font: 700 14px var(--title); color: var(--c); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.cn-table td { font-size: 16px; color: #d6cab4; }
+.cn-table td b { display: block; font-weight: 700; color: var(--fg); }
+.cn-table tr.is-missing td b { font-style: italic; font-weight: 400; color: var(--danger); }
+
+/* Auditoría */
+.cn-audit { margin-top: 6px; padding: 12px 14px; border: 1px dashed var(--gold-dim); }
+.cn-audit.is-open { border-color: rgba(224, 67, 77, .55); background: rgba(179, 18, 30, .05); }
+.cn-audit h3 { margin: 0 0 8px; font: 700 13px var(--title); letter-spacing: .08em; color: var(--gold); }
+.cn-audit ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.cn-audit li { font-size: 16px; line-height: 1.45; color: #cfc4b0; }
+.cn-mark { display: inline-block; margin-right: 8px; padding: 0 7px; font: 600 11px/1.8 var(--title); letter-spacing: .06em; border: 1px solid; vertical-align: 1px; }
+.is-ok .cn-mark { color: var(--gold); border-color: var(--gold-dim); }
+.is-gap .cn-mark { color: #fff; background: var(--blood); border-color: var(--blood); }
+.is-diff .cn-mark { color: var(--danger); border-color: var(--danger); }
+.is-system .cn-mark { color: #b9adff; border-color: rgba(143, 123, 255, .5); }
+.is-book .cn-mark { color: var(--dim); border-color: var(--line); }
+
+.cn-book summary { cursor: pointer; font: 600 13px var(--title); letter-spacing: .06em; color: var(--dim); }
+.cn-book summary:hover { color: var(--fg); }
+.cn-book p { margin-top: 10px; padding-left: 14px; border-left: 1px solid var(--line); font-size: 16px; color: #bdb29f; }
+
+@media (max-width: 760px) {
+  .cn-card { grid-template-columns: 1fr; gap: 14px; padding: 26px 0; }
+  .cn-side { position: static; grid-template-columns: auto auto 1fr; align-items: center; gap: 4px 14px; }
+  .cn-range { font-size: 32px; }
+  .cn-odds { margin: 0; }
+  .cn-icon { grid-column: 3; justify-self: end; grid-row: 1; }
+  .cn-aff-h { display: none; }
+  .cn-aff { grid-column: 1 / -1; }
+  .cn-strip { height: 36px; }
+  .cn-check { grid-template-columns: 1fr; }
+  .cn-dc { justify-items: start; }
+  .cn-summary { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .cn-seg, .cn-seg-tip { transition: none; } }
