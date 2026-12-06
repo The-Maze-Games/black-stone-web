@@ -21,8 +21,23 @@ No están enlazadas desde la app, llevan `noindex` y piden una clave (la tiene G
   (y a `"aprobada"` cuando la apruebe). Para añadir otra vista: una línea en `SECTIONS` y su carpeta.
 - No añadas `review/` a `sw.js`: no hace falta sin conexión.
 
+## Texto íntegro del libro: solo cifrado
+
+El repo y Pages son públicos. Lo que copia el libro palabra por palabra (descripciones completas,
+reglas íntegras) **no se sube en claro**, ni en `data/` ni en `review/`:
+
+1. Guarda el original en claro fuera del repo: `/mnt/project-files/revision-privada/<id>/`.
+2. Cífralo: `python tools/review_crypt.py cifrar original.json review/<id>/<nombre>.enc.json`
+   (la clave la lee de `/mnt/project-files/revision-privada/clave.txt`; no la escribas en el repo).
+3. En la página: `const datos = await BSReview.loadSecret("<nombre>.enc.json");`
+   (espera a que se pase la puerta y descifra en el navegador).
+
+Resúmenes y paráfrasis propias pueden ir en claro.
+
 ## Qué protege la clave (y qué no)
 
-GitHub Pages gratis es público y el repositorio también. La clave solo esconde las páginas a quien llegue
-por casualidad o por un buscador. Quien abra el código en GitHub puede leer todo. No pongas aquí nada
-que no pueda ser público.
+- Las páginas de `/review/` no están enlazadas, llevan `noindex` y piden la clave: quien llegue por
+  casualidad no ve nada. Pero su HTML y los datos en claro se pueden leer en GitHub.
+- Los `*.enc.json` sí están protegidos (AES-256-GCM, clave derivada con PBKDF2): sin la clave no se leen,
+  ni en GitHub.
+- Si la clave se filtra, se cambia: nueva huella en `shell.js` y volver a cifrar los `*.enc.json`.
