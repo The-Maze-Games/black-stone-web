@@ -141,21 +141,36 @@ function card(rule) {
 
 // ── Una cámara ──
 const ORDER = ["setup", "enter", "inside", "exit", "after"];
-function chamber(ch, live, book) {
+function chamber(ch, live, book, n) {
   const phases = ORDER.map((p) => [p, ch.rules.filter((x) => x.phase === p)]).filter(([, rs]) => rs.length);
   const lines = book?.[ch.key];
   const bookHtml = `<details class="sr-book"><summary>${h(u("book"))}</summary>${book == null ? `<p class="sr-dim">${h(u("locked"))}</p>`
     : lines?.length ? `<ul>${lines.map((l) => { const m = l.match(/^([^:]{2,40}):\s*(.*)$/); return `<li>${m ? `<b>${h(m[1])}.</b> ${h(m[2])}` : h(l)}</li>`; }).join("")}</ul>` : `<p class="sr-dim">${h(u("noBook"))}</p>`}</details>`;
-  return `<section class="sr-chamber" id="c-${ch.key}" data-key="${ch.key}">
+  const same = nums(ch.codes).filter((x) => x !== n).map(pad);
+  return `<section class="sr-chamber" id="c-${n}" data-key="${ch.key}">
     <header class="sr-ch-head">
-      <span class="sr-codes">${h(ch.codes)}</span>
-      <div><h2 class="sr-ch-name">${h(ch.name)}</h2>${ch.author ? `<p class="sr-author">by ${h(ch.author)}</p>` : ""}</div>
+      <span class="sr-codes">${pad(n)}</span>
+      <div><h2 class="sr-ch-name">${h(ch.name)}</h2>${ch.author ? `<p class="sr-author">by ${h(ch.author)}</p>` : ""}${same.length ? `<p class="sr-same">${lang === "es" ? "Misma cámara que" : "Same chamber as"} ${same.map((x) => `<a href="#c-${+x || 100}">${x}</a>`).join(" ")}</p>` : ""}</div>
       <span class="sr-ch-page">${u("page")} ${ch.page}</span>
     </header>
-    <div class="sr-meta">${engineChips(ch, live)}${bookHtml}</div>
+    <div class="sr-meta">${engineChips(ch, live)}${appNow(n)}${bookHtml}</div>
     ${ch.none ? `<p class="sr-none">${h(t(ch.none))}</p>` : ""}
     ${phases.map(([p, rs]) => `<div class="sr-phase ph-${p}"><h3 class="sr-phase-name">${h(t(PHASES[p]))}</h3><div class="sr-cards">${rs.map(card).join("")}</div></div>`).join("")}
   </section>`;
+}
+
+// ── Las 100 salas, en orden ──
+const nums = (codes) => codes.split(",").flatMap((x) => {
+  const [a, b] = x.trim().split("–").map((n) => (+n === 0 ? 100 : +n));
+  return b ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a];
+});
+const ROOMS = Array.from({ length: 100 }, (_, i) => i + 1).map((n) => ({ n, ch: CHAMBERS.find((c) => nums(c.codes).includes(n)) }));
+const pad = (n) => (n === 100 ? "00" : String(n).padStart(2, "0"));
+function appNow(n) {
+  const sp = live[n]?.specials ?? [];
+  const head = `<span class="sr-engine-cap">${lang === "es" ? "En la app hoy" : "In the app today"}</span>`;
+  if (!sp.length) return `<div class="sr-now">${head}<span class="sr-dim">${lang === "es" ? "Ninguna tarjeta de reglas todavía." : "No rule cards yet."}</span></div>`;
+  return `<div class="sr-now">${head}<ul>${sp.map((x) => `<li><b>${h(t(x.title))}.</b> ${h(t(x.text))}${x.steps ? ` <i>(${x.steps.length} ${lang === "es" ? "pasos" : "steps"})</i>` : ""}</li>`).join("")}</ul></div>`;
 }
 
 // ── Montaje ──
@@ -175,8 +190,8 @@ function renderTools() {
 }
 function render() {
   uid = 0;
-  $("#sr-list").innerHTML = CHAMBERS.map((ch) => chamber(ch, live[ch.key], book)).join("");
-  $("#sr-index").innerHTML = `<ol>${CHAMBERS.map((ch) => `<li><a href="#c-${ch.key}"><span>${h(ch.codes.split(",")[0])}</span>${h(ch.name)}<i>${ch.rules.map((x) => `<b class="dot is-${x.status}"></b>`).join("")}</i></a></li>`).join("")}</ol>`;
+  $("#sr-list").innerHTML = ROOMS.map(({ n, ch }) => chamber(ch, live[n], book, n)).join("");
+  $("#sr-index").innerHTML = `<ol>${ROOMS.map(({ n, ch }) => `<li><a href="#c-${n}"><span>${pad(n)}</span>${h(ch.name)}<i>${ch.rules.map((x) => `<b class="dot is-${x.status}"></b>`).join("")}</i></a></li>`).join("")}</ol>`;
   fillQuotes();
   applyFilters();
 }

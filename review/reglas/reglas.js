@@ -26,6 +26,7 @@ export const STATUS = {
   fix: L("Adjust", "Ajustar"),
   new: L("Missing", "Falta"),
   suggest: L("Suggested", "Sugerida"),
+  engine: L("App does it", "Ya lo hace la app"),
 };
 
 // Lo que el motor ya hace solo (sin tarjeta). La vista lo compara con data/table-a.json.
@@ -232,6 +233,10 @@ export const CHAMBERS = [
     key: "1", name: "Hydras' Infernal Nest", codes: "01", page: 111,
     engine: {},
     rules: [
+      { phase: "setup", icon: "nest", status: "engine", page: 112,
+        title: L("The Hydras", "Las Hydras"), value: { dice: "10d%", label: L("Hydras in the nest", "Hydras en el nido") },
+        text: L("Then roll 1d10: how many of them are close to the party's Entry.", "Luego se tira 1d10: cuántas están cerca de la Entrada del grupo."),
+        audit: "«Special» (p. 112). La app ya tira las dos cantidades, pero en Habitantes; aquí se vería como regla." },
       { phase: "enter", icon: "eye", status: "ok", page: 112,
         title: L("At the Entry", "En la Entrada"),
         text: L("The 1d10 Hydras near the Entry attack as soon as they notice the party.", "Las 1d10 Hydras que están cerca de la Entrada atacan en cuanto detectan al grupo."),
@@ -250,6 +255,10 @@ export const CHAMBERS = [
     key: "2", name: "Decan House", codes: "02–04", page: 112,
     engine: { skip: ["condition", "inhabitant"], entries: { fixed: 2 } },
     rules: [
+      { phase: "setup", icon: "door", status: "engine", page: 113,
+        title: L("No Conditions, no Inhabitants", "Sin Condición ni Habitantes"),
+        text: L("Do not roll the Conditions nor the Inhabitants: the Punishment of Table 3.7 is the inhabitant.", "No se tira Condición ni Habitantes: el habitante es el Castigo de la Tabla 3.7."),
+        audit: "«Special» (p. 113). Ya lo hace la app (salta esas tiradas y fija 2 puertas)." },
       { phase: "enter", icon: "lock", status: "ok", page: 113,
         title: L("No way back", "Sin vuelta atrás"),
         text: L("The entrance closes behind the party. The only exit is the second door inside the House, guarded by the Punishment.", "La entrada se cierra detrás del grupo. La única salida es la segunda puerta de la Casa, custodiada por el Castigo."),
@@ -284,6 +293,10 @@ export const CHAMBERS = [
     key: "13", name: "Vaugrelokht's Garden", author: "Daniel Ortiz", codes: "13", page: 116,
     engine: { entries: { dice: "1d3" } },
     rules: [
+      { phase: "setup", icon: "door", status: "engine", page: 117,
+        title: L("Entries", "Entradas"), value: { dice: "1d3", label: L("Entries in the Chamber", "Entradas de la Cámara") },
+        text: L("This roll replaces the normal Entries roll.", "Esta tirada reemplaza la tirada normal de Entradas."),
+        audit: "«Special» (p. 117). Ya lo hace la app." },
       { phase: "enter", icon: "mind", status: "fix", page: 116,
         title: L("The illusion", "La ilusión"),
         text: L("Each Raider wakes alone in an endless sunlit garden, with no memory of how they got there. Vesall, in whatever form the Raider finds attractive, grants their wishes and changes the illusion to please them.",
@@ -325,6 +338,10 @@ export const CHAMBERS = [
     key: "16", name: "Graveyard of the Behemoths", author: "Nell Raban", codes: "16", page: 118,
     engine: { entries: { fixed: 4 } },
     rules: [
+      { phase: "setup", icon: "door", status: "engine", page: 119,
+        title: L("Four Entries", "Cuatro Entradas"),
+        text: L("One on each side, none above or below.", "Una por lado, ninguna arriba ni abajo."),
+        audit: "«Special» (p. 119). Ya lo hace la app." },
       { phase: "enter", icon: "lock", status: "new", page: 118,
         title: L("The door vanishes", "La puerta desaparece"),
         text: L("The Entry they used seals and sinks into the wall. Following the wall to find another is futile: they would give up or die of exhaustion first.", "La Entrada que usaron se sella y se hunde en el muro. Seguir el muro buscando otra es inútil: antes se rinden o mueren de agotamiento."),
@@ -538,6 +555,10 @@ export const CHAMBERS = [
     key: "67", name: "The Broken Elevator", author: "Brandon Leon-Gambetta", codes: "67", page: 131,
     engine: { entries: { fixed: 2 } },
     rules: [
+      { phase: "setup", icon: "door", status: "engine", page: 132,
+        title: L("Two Entries", "Dos Entradas"),
+        text: L("An ornate door on each side of the Chamber, separated by the fissure.", "Una puerta adornada a cada lado de la Cámara, separadas por la grieta."),
+        audit: "«Special» (p. 132). Ya lo hace la app." },
       { phase: "inside", icon: "chains", status: "suggest", page: 132,
         title: L("Crossing", "Cruzar"),
         text: L("One Raider locks into the manacle and an ally pulls them across with the pulley. Hanging hurts: any action other than waiting has a penalty. A lucky hooked arrow can jam the mechanism; the one hanging must fix it.",
