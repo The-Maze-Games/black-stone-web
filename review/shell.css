@@ -27,7 +27,7 @@ html.rv-locked body > :not(.rv-gate) { display: none !important; }
 .rv-hub-head h1 { margin: 0; font: 700 clamp(44px, 8vw, 104px)/.95 var(--title); letter-spacing: .01em; }
 .rv-hub-head p { margin-top: 18px; max-width: 60ch; color: var(--dim); }
 .rv-hub { list-style: none; margin: 0; padding: 0; }
-.rv-hub a { display: grid; grid-template-columns: 3ch minmax(0, 15ch) minmax(0, 1fr) auto; align-items: baseline; gap: 4px 28px;
+.rv-hub a { display: grid; grid-template-columns: 3ch minmax(0, 1fr) minmax(0, 1.6fr) auto; align-items: baseline; gap: 4px 28px;
   padding: 26px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 .rv-hub-n { font: 600 15px var(--title); color: var(--gold); font-variant-numeric: lining-nums; }
 .rv-hub-name { font: 700 clamp(22px, 2.6vw, 32px)/1.1 var(--title); }
@@ -38,12 +38,16 @@ html.rv-locked body > :not(.rv-gate) { display: none !important; }
 .rv-hub a:hover .rv-hub-name, .rv-hub a:focus-visible .rv-hub-name { color: var(--danger); }
 .rv-hub a:hover .rv-hub-n { color: var(--accent); }
 @media (max-width: 760px) {
+  .rv-bar { gap: 2px 16px; }
+  .rv-tabs { order: 3; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; gap: 18px; scrollbar-width: none; }
+  .rv-tabs a { white-space: nowrap; flex: none; }
+  .rv-app { margin-left: auto; }
   .rv-hub a { grid-template-columns: 3ch 1fr; }
   .rv-hub-what, .rv-hub-status { grid-column: 2; }
 }
 
 /* La puerta */
-.rv-gate { display: grid; gap: 10px; width: min(360px, calc(100vw - 32px)); margin: 18vh auto 0; text-align: center; }
+.rv-gate { display: grid; gap: 10px; width: min(360px, calc(100vw - 32px)); margin: 0 auto; padding-top: 18vh; text-align: center; }
 .rv-gate-title { font: 700 44px/1 var(--title); letter-spacing: .04em; }
 .rv-gate-sub { color: var(--dim); margin-bottom: 22px; }
 .rv-gate label { font: 600 13px var(--title); letter-spacing: .08em; color: var(--gold); text-align: left; }
