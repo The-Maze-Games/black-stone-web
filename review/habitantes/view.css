@@ -1,0 +1,153 @@
+/* Habitantes (revisión). Cada ficha es un bloque de estadísticas como los del libro:
+   nombre en Cinzel, la escalera de las siete amenazas como único gesto fuerte, y lo demás quieto.
+   Rojo = lo que no coincide con la web. Oro = estructura. */
+.hb { --hb-off: var(--danger); }
+.hb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.hb-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.hb-tally { display: flex; flex-wrap: wrap; gap: 10px 40px; padding: 18px 0 22px; border-top: 1px solid var(--line); }
+.hb-tally div { display: grid; }
+.hb-tally strong { font: 700 34px/1 var(--title); font-variant-numeric: lining-nums; }
+.hb-tally span { color: var(--dim); font-size: 15px; }
+.hb-tally div:nth-child(3) strong, .hb-tally div:nth-child(5) strong { color: var(--danger); }
+
+.hb-tools { position: sticky; top: 52px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+  padding: 12px 0; background: rgba(0, 0, 0, .94); border-bottom: 1px solid var(--line); }
+.hb-search { flex: 1 1 280px; max-width: 460px; }
+.hb-search input { width: 100%; }
+.hb-filter { display: flex; border: 1px solid var(--line); }
+.hb-filter button { border: 0; background: none; color: var(--dim); padding: 8px 14px; min-height: 40px;
+  font: 600 13px var(--title); letter-spacing: .05em; cursor: pointer; }
+.hb-filter button + button { border-left: 1px solid var(--line); }
+.hb-filter button[aria-pressed="true"] { color: var(--fg); background: rgba(179, 18, 30, .22); }
+.hb-compare { border: 1px solid var(--line); padding: 6px 12px 6px 8px; background: none; color: var(--dim);
+  font: 600 13px var(--title); letter-spacing: .06em; min-height: 40px; }
+.hb-compare[aria-checked="true"] { color: var(--fg); border-color: var(--gold-dim); background: rgba(168, 134, 79, .08); }
+
+.hb-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; padding-top: 28px; }
+.hb-index { position: sticky; top: 124px; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--gold-dim) transparent; padding-right: 8px; }
+.hb-index-part { margin: 18px 0 6px; font: 700 13px var(--title); letter-spacing: .08em; }
+.hb-index-part:first-child { margin-top: 0; }
+.hb-index-part a { color: var(--gold); text-decoration: none; }
+.hb-index ul { list-style: none; margin: 0; padding: 0; }
+.hb-index li a { display: flex; align-items: center; gap: 8px; padding: 3px 0; font-size: 15px; line-height: 1.3;
+  color: var(--dim); text-decoration: none; }
+.hb-index li a:hover { color: var(--fg); }
+.hb-index li.is-child a { padding-left: 14px; font-size: 14px; }
+.hb-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--danger); }
+
+.hb-list { display: grid; gap: 28px; max-width: 920px; }
+.hb-loading, .hb-empty { color: var(--dim); padding: 24px 0; }
+.hb-part { margin: 28px 0 -6px; font: 700 clamp(26px, 3vw, 38px)/1.1 var(--title); color: var(--gold); scroll-margin-top: 130px; }
+.hb-part:first-child { margin-top: 0; }
+
+/* La ficha */
+.hb-card { position: relative; padding: 26px 30px 24px; background: linear-gradient(180deg, #0d0b0a, #070605);
+  border: 1px solid var(--line); scroll-margin-top: 130px; }
+.hb-card::before { content: ""; position: absolute; left: -1px; top: -1px; bottom: -1px; width: 3px; background: var(--gold-dim); }
+.hb-card.is-group::before { background: var(--gold); }
+.hb-card.has-issues::before { background: var(--accent); }
+.hb-card:target { border-color: var(--gold-dim); }
+.hb-card-head { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+.hb-card h2 { margin: 0; font: 700 clamp(24px, 2.4vw, 32px)/1.1 var(--title); letter-spacing: .01em; }
+.hb-group-tag { color: var(--gold); font: 600 13px var(--title); letter-spacing: .06em; margin-bottom: 6px; }
+.hb-sub { margin-top: 6px; color: var(--dim); font-style: italic; }
+.hb-sub span + span::before { content: " · "; font-style: normal; }
+.hb-sub .is-off { color: var(--danger); }
+.hb-fam { display: inline-block; margin-top: 8px; font-size: 15px; color: var(--gold); text-decoration-color: var(--gold-dim); }
+.hb-card-meta { display: grid; justify-items: end; gap: 6px; flex: none; }
+.hb-page { font: 600 13px var(--title); color: var(--dim); letter-spacing: .04em; white-space: nowrap; }
+.hb-count { font: 600 12px var(--title); letter-spacing: .04em; color: var(--fg); background: var(--accent); padding: 3px 8px; white-space: nowrap; }
+.hb-nostats { margin-top: 14px; padding: 10px 14px; border-left: 2px solid var(--gold); color: var(--dim); font-style: italic; }
+
+/* La escalera de amenaza: las siete del libro, de Baja a Archidemonio */
+.hb-threat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 18px; margin-top: 20px;
+  padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.hb-ladder { grid-row: span 2; display: flex; align-items: end; gap: 4px; margin: 0; padding: 0; list-style: none; height: 44px; }
+.hb-ladder li { width: 9px; background: #231f1b; }
+.hb-ladder li:nth-child(1) { height: 30%; } .hb-ladder li:nth-child(2) { height: 40%; } .hb-ladder li:nth-child(3) { height: 50%; }
+.hb-ladder li:nth-child(4) { height: 62%; } .hb-ladder li:nth-child(5) { height: 74%; } .hb-ladder li:nth-child(6) { height: 87%; }
+.hb-ladder li:nth-child(7) { height: 100%; }
+.hb-ladder li.on { background: var(--accent); }
+.hb-ladder li.is-at { background: var(--danger); box-shadow: 0 0 10px rgba(224, 67, 77, .55); }
+.hb-threat-name { font: 700 20px/1.1 var(--title); }
+.hb-threat-name span { font: 400 15px var(--text); font-style: italic; color: var(--dim); margin-left: 6px; }
+.hb-threat-dice { color: var(--dim); }
+.hb-threat-dice strong { color: var(--fg); font: 700 19px var(--text); font-variant-numeric: lining-nums; }
+.hb-threat-raw span { color: var(--gold); font: 600 13px var(--title); margin-right: 8px; }
+.hb-threat .hb-web { grid-column: 1 / -1; }
+
+/* Pares dato–valor */
+.hb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 28px; margin: 0; padding: 10px 0; }
+.hb-stats + .hb-stats { border-top: 1px dotted var(--line); }
+.hb-row { padding: 6px 0; }
+.hb-row dt, .hb-block h3, .hb-atk-grid dt, .hb-relic dt {
+  font: 600 12.5px var(--title); letter-spacing: .06em; color: var(--gold); }
+.hb-row dd { margin: 2px 0 0; line-height: 1.4; }
+.hb-def .hb-row { grid-column: 1 / -1; }
+.hb-foot { border-top: 1px solid var(--line); margin-top: 8px; }
+
+.hb-block { margin-top: 16px; }
+.hb-block h3 { margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.hb-block > p { line-height: 1.5; max-width: 72ch; }
+.hb-named { margin: 6px 0 0; padding-left: 18px; }
+.hb-named li { margin: 4px 0; max-width: 72ch; }
+.hb-named li::marker { color: var(--gold); }
+
+/* Ataques: nombre y tipo arriba, los datos en columnas y el daño grande a la derecha */
+.hb-atks { list-style: none; margin: 0; padding: 0; }
+.hb-atk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 18px; padding: 10px 0; border-bottom: 1px dotted var(--line); }
+.hb-atk:last-child { border-bottom: 0; }
+.hb-atk-head, .hb-atk-grid, .hb-atk-note, .hb-atk .hb-web { grid-column: 1; }
+.hb-atk-name { font: 700 17px var(--title); }
+.hb-atk em, .hb-atk-head em { color: var(--dim); }
+.hb-atk-grid { display: flex; flex-wrap: wrap; gap: 2px 26px; margin: 4px 0 0; }
+.hb-atk-grid dd { margin: 0; }
+.hb-die { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 800 28px/1 var(--text); color: var(--fg);
+  font-variant-numeric: lining-nums; white-space: nowrap; }
+.hb-atk-note { color: var(--dim); font-size: 16px; max-width: 70ch; margin-top: 4px; }
+.hb-atk.is-rule p { max-width: 72ch; }
+
+/* Habilidades especiales: nombre en versalitas, texto a renglón seguido */
+.hb-sps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hb-sp-name { font: 700 16px var(--title); letter-spacing: .02em; margin-bottom: 2px; }
+.hb-sp p { max-width: 72ch; }
+.hb-sp-sub { margin: 6px 0 0; padding-left: 18px; color: var(--fg); }
+.hb-sp-sub li::marker { content: "✦  "; color: var(--gold); font-size: 11px; }
+
+.hb-relic { margin-top: 18px; padding: 14px 18px; border: 1px solid var(--gold-dim); background: rgba(168, 134, 79, .05); }
+.hb-relic h4 { margin: 2px 0 6px; font: 700 19px var(--title); }
+.hb-relic-kind { font: 600 12.5px var(--title); letter-spacing: .06em; color: var(--gold); }
+.hb-relic-kind span { color: var(--dim); margin-left: 8px; }
+.hb-relic dl { margin: 10px 0 0; display: grid; gap: 6px; }
+.hb-relic dd { margin: 0; }
+
+.hb-table { margin-top: 16px; border-collapse: collapse; font-size: 15px; }
+.hb-table th, .hb-table td { padding: 4px 14px 4px 0; text-align: left; border-bottom: 1px dotted var(--line); }
+.hb-table th { font: 600 12.5px var(--title); color: var(--gold); }
+.hb-notes p { color: var(--dim); }
+
+.hb-desc { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
+.hb-desc summary { cursor: pointer; font: 600 13px var(--title); letter-spacing: .06em; color: var(--gold); padding: 4px 0; }
+.hb-desc p { font-style: italic; color: #cfc6b7; max-width: 72ch; margin-top: 8px; line-height: 1.55; }
+.hb-children { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.hb-children a { font: 600 15px var(--title); color: var(--fg); text-decoration-color: var(--gold-dim); }
+
+/* Comparación con la web */
+.hb .is-off { position: relative; }
+.hb .hb-row.is-off, .hb .hb-block.is-off, .hb .hb-atk.is-off, .hb .hb-sp.is-off, .hb .hb-threat.is-off {
+  box-shadow: inset 2px 0 0 var(--hb-off); padding-left: 12px; }
+.hb-web { margin-top: 4px; font-size: 15px; color: #e8a6ab; }
+.hb-web b { color: var(--danger); font-weight: 700; }
+.hb-web q { font-style: italic; }
+.hb-no-compare .hb-web { display: none; }
+
+@media (max-width: 900px) {
+  .hb-layout { grid-template-columns: 1fr; }
+  .hb-index { display: none; }
+  .hb-card { padding: 20px 18px; }
+  .hb-tools { top: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { scroll-behavior: smooth; }
