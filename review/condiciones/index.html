@@ -8,12 +8,35 @@
   <link rel="stylesheet" href="../../css/app.css">
   <link rel="stylesheet" href="../shell.css">
   <script src="../shell.js"></script>
+  <link rel="stylesheet" href="view.css">
 </head>
 <body data-section="condiciones">
-  <main class="rv-main">
-    <h1 class="rv-title">Condiciones</h1>
-    <p class="rv-lede">Esta vista todavía no está hecha.</p>
-    <p class="rv-empty">Aquí irá la vista de prueba. La prepara otro hilo de trabajo y aparecerá en cuanto se publique.</p>
+  <main class="rv-main cn-main">
+    <h1 class="rv-title" data-t="title"></h1>
+    <p class="rv-lede" data-t="lede"></p>
+
+    <!-- La franja del d%: las 100 caras de la Tabla B, cada condición con su ancho real. -->
+    <section class="cn-strip-wrap" aria-labelledby="cn-strip-h">
+      <h2 id="cn-strip-h" class="cn-strip-h" data-t="strip"></h2>
+      <div class="cn-strip" role="list"></div>
+      <div class="cn-scale" aria-hidden="true"><span>01</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+    </section>
+
+    <div class="cn-tools">
+      <p class="cn-tally"></p>
+      <div class="cn-filter" role="group" data-t-label="filter">
+        <button type="button" data-filter="all" aria-pressed="true"></button>
+        <button type="button" data-filter="issues" aria-pressed="false"></button>
+        <button type="button" data-filter="ok" aria-pressed="false"></button>
+      </div>
+      <div class="cn-lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <div class="cn-list"></div>
   </main>
+  <script src="view.js"></script>
 </body>
 </html>
