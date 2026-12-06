@@ -1,0 +1,127 @@
+/* Vista de revisión de ítems. Prefijo it-. Usa los colores y letras de ../../css/app.css y las rarezas (.rarity-*). */
+.it-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.it-lang { display: flex; border: 1px solid var(--line); flex: none; }
+.it-lang button { border: 0; background: none; color: var(--dim); font: 600 13px var(--title); letter-spacing: .1em; padding: 8px 12px; cursor: pointer; }
+.it-lang button[aria-pressed="true"] { color: var(--fg); background: rgba(179, 18, 30, .22); }
+
+/* Hallazgos generales: un registro numerado, el hallazgo manda y su origen va en cursiva. */
+.it-findings { margin: 0 0 28px; padding: 18px 22px 8px; border: 1px solid var(--gold-dim); background: linear-gradient(160deg, rgba(168, 134, 79, .07), transparent 55%); }
+.it-findings h2 { margin: 0 0 10px; font: 700 20px var(--title); }
+.it-findings ol { margin: 0; padding: 0; list-style: none; }
+.it-findings li, .it-audit li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+.it-findings li:first-child { border-top: 0; }
+.it-findings em, .it-audit em { color: var(--dim); font-size: 14px; }
+.it-lv { font: 600 12px/1.9 var(--title); letter-spacing: .04em; color: var(--dim); }
+.lv-gap .it-lv, .lv-data .it-lv { color: var(--danger); }
+.lv-book .it-lv { color: var(--gold); }
+.lv-ok .it-lv { color: #84a96f; }
+
+.it-bar { position: sticky; top: 52px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; padding: 12px 0; margin-bottom: 18px; background: rgba(0, 0, 0, .9); border-bottom: 1px solid var(--line); }
+.it-q { flex: 1 1 260px; max-width: 420px; }
+.it-check { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; cursor: pointer; }
+.it-check input { accent-color: var(--accent); width: 18px; height: 18px; }
+.it-count { margin-left: auto; color: var(--dim); font-size: 15px; }
+
+.it-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; }
+.it-toc { position: sticky; top: 130px; align-self: start; display: grid; gap: 2px; }
+.it-toc a { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; text-decoration: none; color: var(--dim); font: 600 14px/1.3 var(--title); border-bottom: 1px solid var(--line); }
+.it-toc a:hover { color: var(--fg); }
+.it-toc span { color: var(--gold); font-variant-numeric: lining-nums; }
+.it-group { margin-bottom: 44px; scroll-margin-top: 130px; }
+.it-gtitle { margin: 0 0 16px; font: 700 26px/1.1 var(--title); display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.it-gtitle small { font: italic 400 15px var(--text); color: var(--gold); }
+.it-grid { columns: 420px 2; column-gap: 20px; }
+
+/* La ficha: el mismo marco de la ventana de la app, con el color de la rareza en el filo superior. */
+.it-card { --r: var(--gold-dim); break-inside: avoid; margin: 0 0 20px; padding: 18px 20px 16px; position: relative; border: 1px solid var(--line); border-top: 2px solid var(--r);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--r) 9%, transparent), transparent 45%), #070505; scroll-margin-top: 130px; }
+.it-card.is-wide { column-span: all; }
+.it-card.is-wide .it-t410 ol { columns: 2 360px; column-gap: 28px; }
+.it-head { margin-bottom: 10px; }
+.it-kind { font: italic 400 15px var(--text); color: var(--gold); }
+.it-rar { font: 700 11px var(--title); letter-spacing: .1em; text-transform: uppercase; color: var(--r); }
+.it-name { margin: 2px 0 0; font: 700 23px/1.15 var(--title); color: color-mix(in srgb, var(--r) 45%, var(--fg)); }
+.g-material-common .it-name, .g-weapon .it-name, .g-armor .it-name, .g-forage .it-name { color: var(--fg); }
+.it-sub { margin-top: 2px; font: italic 400 16px var(--text); color: #c9bfae; }
+.it-seals { margin-top: 8px; display: flex; gap: 8px; }
+.it-seal { display: inline-block; padding: 1px 8px; border: 1px solid var(--r, var(--gold)); color: var(--r, var(--gold)); font: 700 11px/1.6 var(--title); letter-spacing: .08em; }
+.it-seal.is-fragile { --r: var(--danger); }
+
+.it-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.it-stat { padding: 6px 12px; border: 1px solid var(--line); background: #0c0a09; }
+.it-stat span { display: block; font: italic 400 13px var(--text); color: var(--gold); }
+.it-stat strong { font: 700 18px var(--title); font-variant-numeric: lining-nums; }
+.it-sum { font-size: 17px; line-height: 1.5; }
+
+.it-block { margin-top: 14px; }
+.it-block h4, .it-audit h4 { margin: 0 0 6px; font: 700 14px var(--title); letter-spacing: .04em; color: var(--fg); }
+.it-block ul, .it-block ol { margin: 0; padding: 0; list-style: none; }
+.it-block li { position: relative; padding: 3px 0 3px 22px; font-size: 16px; line-height: 1.45; }
+.is-how li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; background: var(--gold); clip-path: var(--star); }
+.is-cost h4 { color: var(--danger); }
+.is-cost li::before { content: "!"; position: absolute; left: 4px; top: 3px; font: 700 14px var(--title); color: var(--danger); }
+.is-cost { padding: 8px 12px 6px; margin-left: -12px; margin-right: -12px; background: rgba(179, 18, 30, .08); border-left: 2px solid var(--accent); }
+.is-cost li { padding-left: 18px; }
+.is-steps ol { counter-reset: st; }
+.is-steps li { counter-increment: st; padding-left: 30px; }
+.is-steps li::before { content: counter(st); position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--title); color: var(--gold); }
+
+.it-t410-note { font-size: 14px; color: var(--dim); margin-bottom: 6px; }
+.it-t410 li { display: grid; grid-template-columns: 3.4em 1.2em minmax(0, 1fr); gap: 6px; padding: 4px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.it-t410 .it-mark { color: var(--gold); }
+.it-t410 .k-curse .it-mark { color: var(--danger); }
+
+.it-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.it-facts dt { font: italic 400 15px var(--text); color: var(--gold); }
+.it-facts dd { margin: 0; line-height: 1.45; }
+.it-found { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; font-size: 14px; }
+.it-found > span:first-child { font: italic 400 14px var(--text); color: var(--gold); margin-right: 4px; }
+.it-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--line); color: #c9bfae; font-size: 14px; font-variant-numeric: lining-nums tabular-nums; }
+.it-tag.is-room { border-color: rgba(179, 18, 30, .5); }
+.it-web { margin-top: 12px; font-size: 14px; color: var(--dim); }
+.it-web span { font-style: italic; }
+
+.it-audit { margin-top: 14px; padding: 8px 12px 2px; border: 1px dashed var(--gold-dim); }
+.it-audit ul { margin: 0; padding: 0; list-style: none; }
+.it-audit li { grid-template-columns: 8.6em minmax(0, 1fr); font-size: 15px; padding: 6px 0; }
+.it-audit li:first-child { border-top: 0; }
+
+.it-book { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; font-size: 15px; color: #c9bfae; }
+.it-book summary { cursor: pointer; font: 600 13px var(--title); letter-spacing: .04em; color: var(--gold); }
+.it-book p { margin-top: 8px; line-height: 1.5; max-width: 75ch; }
+.it-book b { color: var(--fg); font-weight: 600; }
+.it-book-li { padding-left: 16px; }
+.it-book-err { margin-top: 10px; color: var(--danger); font-size: 15px; }
+
+/* Armas y armaduras: el dado es lo que se busca primero. */
+.it-die { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 10px; }
+.it-die strong { font: 700 40px/1 var(--title); font-variant-numeric: lining-nums; color: var(--fg); }
+.it-die span { color: var(--dim); font-size: 15px; }
+.it-approx { color: var(--gold); font-style: italic; cursor: help; border-bottom: 1px dotted var(--gold-dim); }
+.it-mats { width: 100%; border-collapse: collapse; font-size: 15px; }
+.it-mats th { text-align: left; font: italic 400 13px var(--text); color: var(--gold); padding: 4px 8px 4px 0; border-bottom: 1px solid var(--line); }
+.it-mats td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.4; }
+.it-roll { font-variant-numeric: lining-nums tabular-nums; color: var(--gold); white-space: nowrap; }
+.it-pen { color: var(--danger); margin-right: 6px; }
+.it-mats .it-seal { margin-right: 6px; }
+.it-armat { display: flex; flex-wrap: wrap; gap: 6px; }
+.it-armat b { color: var(--gold); font-weight: 400; }
+
+/* Tablas de lista (ropa, herramientas, baratijas): a lo ancho, en columnas. */
+.it-card.is-list { column-span: all; }
+.it-rows { margin: 12px 0 0; padding: 0; list-style: none; columns: 3 240px; column-gap: 28px; }
+.it-rows li { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 6px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.35; break-inside: avoid; }
+.it-mark-note { display: block; color: var(--dim); font-size: 13px; }
+
+@media (max-width: 900px) {
+  .it-layout { grid-template-columns: 1fr; }
+  .it-toc { position: static; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .it-toc a { border: 0; }
+  .it-grid { columns: 1; }
+  .it-bar { top: 0; position: static; }
+}
+@media (max-width: 600px) {
+  .it-findings li, .it-audit li { grid-template-columns: 1fr; }
+  .it-card { padding: 16px 14px 14px; }
+  .it-top { flex-direction: column; }
+}
