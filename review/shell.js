@@ -3,7 +3,7 @@
    Para añadir una vista: una línea en SECTIONS y su carpeta review/<id>/index.html. */
 const SECTIONS = [
   { id: "reglas",        name: "Reglas especiales", what: "Cómo se ven las reglas especiales de las 100 cámaras: orden, pasos y formato, contra el libro.", status: "revision" },
-  { id: "items",         name: "Ítems",             what: "Todos los ítems: ficha, datos y cómo se muestran en la sala.", status: "pendiente" },
+  { id: "items",         name: "Ítems",             what: "Todos los ítems: ficha, datos y cómo se muestran en la sala.", status: "revision" },
   { id: "habitantes",    name: "Habitantes",        what: "Todas las criaturas: ficha, estadísticas y lista de tropa.", status: "revision" },
   { id: "condiciones",   name: "Condiciones",       what: "Las 21 condiciones de cámara y cómo se ve cada una, con la auditoría contra el libro.", status: "revision" },
   { id: "descripciones", name: "Descripciones",     what: "El texto de cada sala: completo y resumido, en español e inglés.", status: "pendiente" },
