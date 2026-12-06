@@ -1,0 +1,88 @@
+/* Revisión interna de Black Stone: la puerta y la barra de pestañas que comparten todas las vistas de /review/.
+   Cada vista incluye este archivo y shell.css, y pone <body data-section="<id>">.
+   Para añadir una vista: una línea en SECTIONS y su carpeta review/<id>/index.html. */
+const SECTIONS = [
+  { id: "reglas",        name: "Reglas especiales", what: "Cómo se ven las reglas especiales de las 100 cámaras: orden, pasos y formato, contra el libro.", status: "pendiente" },
+  { id: "items",         name: "Ítems",             what: "Todos los ítems: ficha, datos y cómo se muestran en la sala.", status: "pendiente" },
+  { id: "habitantes",    name: "Habitantes",        what: "Todas las criaturas: ficha, estadísticas y lista de tropa.", status: "pendiente" },
+  { id: "condiciones",   name: "Condiciones",       what: "Las condiciones de cámara y cómo se ve cada una.", status: "pendiente" },
+  { id: "descripciones", name: "Descripciones",     what: "El texto de cada sala: completo y resumido, en español e inglés.", status: "pendiente" },
+];
+// status: "pendiente" (sin vista aún) · "revision" (lista para que Giovani la revise) · "aprobada"
+const STATUS = { pendiente: "Sin empezar", revision: "Por revisar", aprobada: "Aprobada" };
+
+// La clave no está escrita aquí, solo su huella SHA-256. Ver review/README.md sobre qué protege y qué no.
+const KEY_HASH = "cc112918c56b6ee22f80ddeb2b0e41913a74d1bd18736bb9c1fcbe014612daf8";
+const STORE = "bs-review-key";
+
+(function () {
+  const root = document.documentElement;
+  root.classList.add("rv-locked");
+  const base = new URL(".", document.currentScript.src).href; // .../review/
+
+  async function hash(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text.trim()));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function header() {
+    const current = document.body.dataset.section || "";
+    const bar = document.createElement("header");
+    bar.className = "rv-bar";
+    bar.innerHTML = `
+      <a class="rv-mark" href="${base}">Black Stone <span>Revisión</span></a>
+      <nav class="rv-tabs" aria-label="Vistas de revisión">
+        ${SECTIONS.map((s) => `<a href="${base}${s.id}/" class="is-${s.status}"${s.id === current ? ' aria-current="page"' : ""}>${s.name}</a>`).join("")}
+      </nav>
+      <a class="rv-app" href="${base}../">Abrir la app</a>`;
+    document.body.prepend(bar);
+  }
+
+  function hub() {
+    const list = document.querySelector("[data-rv-hub]");
+    if (!list) return;
+    list.innerHTML = SECTIONS.map((s, i) => `
+      <li class="is-${s.status}">
+        <a href="${base}${s.id}/">
+          <span class="rv-hub-n">${i + 1}</span>
+          <span class="rv-hub-name">${s.name}</span>
+          <span class="rv-hub-what">${s.what}</span>
+          <span class="rv-hub-status">${STATUS[s.status] || s.status}</span>
+        </a>
+      </li>`).join("");
+  }
+
+  function gate() {
+    const box = document.createElement("form");
+    box.className = "rv-gate";
+    box.innerHTML = `
+      <p class="rv-gate-title">Black Stone</p>
+      <p class="rv-gate-sub">Mesa de revisión. Solo para el Máster.</p>
+      <label for="rv-key">Clave</label>
+      <input id="rv-key" type="password" autocomplete="current-password" required>
+      <button type="submit">Entrar</button>
+      <p class="rv-gate-err" role="alert" hidden>Esa no es la clave. Revisa mayúsculas y guiones.</p>`;
+    box.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const val = box.querySelector("input").value;
+      if (await hash(val) === KEY_HASH) {
+        localStorage.setItem(STORE, KEY_HASH);
+        box.remove();
+        root.classList.remove("rv-locked");
+      } else {
+        box.querySelector(".rv-gate-err").hidden = false;
+      }
+    });
+    document.body.append(box);
+    box.querySelector("input").focus();
+  }
+
+  function start() {
+    header();
+    hub();
+    if (localStorage.getItem(STORE) === KEY_HASH) root.classList.remove("rv-locked");
+    else gate();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
+})();
