@@ -7,13 +7,30 @@
   <title>Reglas especiales · Revisión · Black Stone</title>
   <link rel="stylesheet" href="../../css/app.css">
   <link rel="stylesheet" href="../shell.css">
+  <link rel="stylesheet" href="view.css">
   <script src="../shell.js"></script>
 </head>
 <body data-section="reglas">
-  <main class="rv-main">
+  <main class="rv-main sr">
     <h1 class="rv-title">Reglas especiales</h1>
-    <p class="rv-lede">Esta vista todavía no está hecha.</p>
-    <p class="rv-empty">Aquí irá la vista de prueba. La prepara otro hilo de trabajo y aparecerá en cuanto se publique.</p>
+    <p class="rv-lede">Todas las reglas especiales de las 39 cámaras distintas, auditadas contra el libro y con el formato nuevo:
+      ordenadas por el momento de la partida en que se usan, con los pasos como secuencia y las tiradas a la vista.
+      Los dados de esta página son de prueba: tíralos para ver cómo se comporta cada tarjeta.</p>
+
+    <div class="sr-tools" role="toolbar" aria-label="Opciones de la vista">
+      <div class="sr-lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">Español</button>
+        <button type="button" data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <label class="sr-switch"><input type="checkbox" id="sr-audit" checked> Ver la auditoría</label>
+      <div class="sr-filters" role="group" aria-label="Filtrar por estado" id="sr-filters"></div>
+    </div>
+
+    <div class="sr-layout">
+      <nav class="sr-index" aria-label="Cámaras" id="sr-index"></nav>
+      <div class="sr-list" id="sr-list"></div>
+    </div>
   </main>
+  <script type="module" src="view.js"></script>
 </body>
 </html>
