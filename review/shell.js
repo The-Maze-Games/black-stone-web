@@ -11,9 +11,25 @@ const SECTIONS = [
 // status: "pendiente" (sin vista aún) · "revision" (lista para que Giovani la revise) · "aprobada"
 const STATUS = { pendiente: "Sin empezar", revision: "Por revisar", aprobada: "Aprobada" };
 
-// La clave no está escrita aquí, solo su huella SHA-256. Ver review/README.md sobre qué protege y qué no.
-const KEY_HASH = "cc112918c56b6ee22f80ddeb2b0e41913a74d1bd18736bb9c1fcbe014612daf8";
+// La clave no está escrita aquí, solo su huella SHA-256 (el navegador recuerda la clave para descifrar). Ver review/README.md sobre qué protege y qué no.
+const KEY_HASH = "9a1bd98df292b3e5c15dac0338b448ee73ca7060c105fa101a22aa414b12a597";
 const STORE = "bs-review-key";
+let unlock; // la promesa de la clave: se cumple al pasar la puerta
+const KEY = new Promise((ok) => { unlock = ok; });
+
+// Lee un JSON cifrado con tools/review_crypt.py (texto íntegro del libro). Espera a que se pase la puerta.
+window.BSReview = {
+  sections: SECTIONS,
+  async loadSecret(url) {
+    const [box, pass] = await Promise.all([fetch(url, { cache: "no-cache" }).then((r) => r.json()), KEY]);
+    const raw = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: raw(box.salt), iterations: box.iter },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: raw(box.iv) }, key, raw(box.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  },
+};
 
 (function () {
   const root = document.documentElement;
@@ -66,9 +82,10 @@ const STORE = "bs-review-key";
       ev.preventDefault();
       const val = box.querySelector("input").value;
       if (await hash(val) === KEY_HASH) {
-        localStorage.setItem(STORE, KEY_HASH);
+        localStorage.setItem(STORE, val.trim());
         box.remove();
         root.classList.remove("rv-locked");
+        unlock(val.trim());
       } else {
         box.querySelector(".rv-gate-err").hidden = false;
       }
@@ -80,7 +97,11 @@ const STORE = "bs-review-key";
   function start() {
     header();
     hub();
-    if (localStorage.getItem(STORE) === KEY_HASH) root.classList.remove("rv-locked");
+    const saved = localStorage.getItem(STORE);
+    if (saved) hash(saved).then((h) => {
+      if (h === KEY_HASH) { root.classList.remove("rv-locked"); unlock(saved); }
+      else { localStorage.removeItem(STORE); gate(); }
+    });
     else gate();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
