@@ -7,13 +7,35 @@
   <title>Habitantes · Revisión · Black Stone</title>
   <link rel="stylesheet" href="../../css/app.css">
   <link rel="stylesheet" href="../shell.css">
+  <link rel="stylesheet" href="view.css">
   <script src="../shell.js"></script>
+  <script src="view.js" defer></script>
 </head>
 <body data-section="habitantes">
-  <main class="rv-main">
-    <h1 class="rv-title">Habitantes</h1>
-    <p class="rv-lede">Esta vista todavía no está hecha.</p>
-    <p class="rv-empty">Aquí irá la vista de prueba. La prepara otro hilo de trabajo y aparecerá en cuanto se publique.</p>
+  <main class="rv-main hb">
+    <header class="hb-head">
+      <h1 class="rv-title">Habitantes</h1>
+      <p class="rv-lede">Las 113 fichas del capítulo 5 del libro (pp. 253–417), una por criatura, con todo lo que trae el libro.
+        Con «Comparar con la web» cada dato que la app tiene distinto, recortado o le falta queda marcado en rojo, con lo que hoy muestra la app debajo.</p>
+      <div class="hb-tally" data-tally></div>
+    </header>
+
+    <div class="hb-tools">
+      <label class="hb-search"><span class="hb-sr">Buscar</span>
+        <input type="search" placeholder="Buscar criatura, ataque o habilidad" data-q autocomplete="off"></label>
+      <div class="hb-filter" role="group" aria-label="Mostrar">
+        <button type="button" aria-pressed="true" data-f="all">Todas</button>
+        <button type="button" aria-pressed="false" data-f="issues">Con diferencias</button>
+        <button type="button" aria-pressed="false" data-f="missing">Faltan datos en la web</button>
+      </div>
+      <button type="button" class="agnostic-toggle hb-compare" role="switch" aria-checked="true" data-compare>
+        <span class="switch"><span></span></span>Comparar con la web</button>
+    </div>
+
+    <div class="hb-layout">
+      <nav class="hb-index" aria-label="Índice de habitantes" data-index></nav>
+      <div class="hb-list" data-list><p class="hb-loading">Cargando las fichas…</p></div>
+    </div>
   </main>
 </body>
 </html>
