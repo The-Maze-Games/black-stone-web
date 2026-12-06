@@ -1,0 +1,62 @@
+/* Descripciones de las salas: índice por tirada a la izquierda, entradas del libro a la derecha. */
+.ds-main { max-width: 1400px; }
+.ds-tools { position: sticky; top: 57px; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px;
+  padding: 12px 0; margin-bottom: 26px; background: #000; border-bottom: 1px solid var(--line); }
+.ds-group { display: flex; border: 1px solid var(--gold-dim); }
+.ds-group button { padding: 8px 14px; border: 0; background: none; color: var(--dim); font: 600 13px var(--title); letter-spacing: .05em; cursor: pointer; }
+.ds-group button + button { border-left: 1px solid var(--gold-dim); }
+.ds-group button[aria-pressed="true"] { background: var(--accent); color: var(--fg); }
+.ds-group button:focus-visible, .ds-search input:focus-visible, .ds-index a:focus-visible, .ds-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ds-search { display: flex; align-items: center; gap: 10px; margin-left: auto; font: 600 13px var(--title); color: var(--gold); }
+.ds-search input { width: min(280px, 60vw); }
+
+.ds-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; }
+.ds-index { position: sticky; top: 130px; align-self: start; max-height: calc(100vh - 150px); overflow-y: auto; scrollbar-width: thin; }
+.ds-index h2 { margin: 18px 0 6px; font: 600 14px var(--title); color: var(--gold); }
+.ds-index h2:first-child { margin-top: 0; }
+.ds-index a { display: grid; grid-template-columns: 52px 1fr; gap: 8px; padding: 4px 0; color: var(--dim); text-decoration: none; font-size: 15px; line-height: 1.25; }
+.ds-index a span { font: 600 13px var(--title); color: var(--gold-dim); font-variant-numeric: lining-nums; padding-top: 2px; }
+.ds-index a:hover, .ds-index a.is-here { color: var(--fg); }
+.ds-index a.is-here span { color: var(--accent); }
+.ds-index a[hidden] { display: none; }
+
+/* Cada cámara: la tirada grande es la marca de la entrada, como en la Tabla A. */
+.ds-entry { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 0 34px; padding: 40px 0 44px; border-bottom: 1px solid var(--line); scroll-margin-top: 130px; }
+.ds-entry[hidden] { display: none; }
+.ds-roll { font: 700 54px/0.95 var(--title); color: var(--accent); font-variant-numeric: lining-nums; letter-spacing: -.01em; }
+.ds-roll small { display: block; margin-top: 10px; font: 600 13px/1.5 var(--title); color: var(--dim); letter-spacing: .02em; }
+.ds-head h2 { margin: 0; font: 700 clamp(26px, 2.6vw, 36px)/1.1 var(--title); }
+.ds-by { margin: 6px 0 0; font-style: italic; color: var(--gold); }
+.ds-meta { margin: 8px 0 0; font-size: 15px; color: var(--dim); }
+.ds-meta b { color: var(--danger); font-weight: 600; }
+.ds-cols { display: grid; gap: 28px; }
+.ds-cols.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-block h3 { margin: 22px 0 0; font: 600 14px var(--title); color: var(--gold); letter-spacing: .04em; }
+.ds-lang { margin: 0 0 8px; font: 600 13px var(--title); color: var(--dim); letter-spacing: .04em; }
+.ds-sum { max-width: 72ch; font-size: 19px; line-height: 1.6; }
+.ds-full { max-width: 76ch; font-size: 16.5px; line-height: 1.65; color: #d6cdbd; }
+.ds-full p { margin: 0 0 1em; }
+.ds-full h4 { margin: 1.4em 0 .5em; font: 700 17px var(--title); color: var(--fg); }
+.ds-rule { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 2px 14px; padding: 8px 0; border-top: 1px solid var(--line); }
+.ds-rule dt { font: 600 14px/1.5 var(--title); color: var(--gold); }
+.ds-rule dd { margin: 0; }
+.ds-rule.is-bare { grid-template-columns: 1fr; }
+.ds-block + .ds-block { margin-top: 30px; padding-top: 4px; border-top: 1px dashed var(--gold-dim); }
+.ds-cols { margin-top: 10px; }
+.ds-wait { color: var(--dim); font-style: italic; }
+.ds-empty { padding: 40px 0; color: var(--dim); }
+mark { background: var(--ember); color: var(--fg); box-shadow: inset 0 -1px 0 var(--accent); }
+
+@media (max-width: 1000px) {
+  .ds-layout { grid-template-columns: 1fr; }
+  .ds-index { display: none; }
+  .ds-cols.is-two { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ds-tools { position: static; }
+  .ds-entry { grid-template-columns: 1fr; gap: 12px; }
+  .ds-roll { font-size: 40px; }
+  .ds-roll small { display: inline; margin-left: 10px; }
+  .ds-rule { grid-template-columns: 1fr; }
+  .ds-search { margin-left: 0; }
+}

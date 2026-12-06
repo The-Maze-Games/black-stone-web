@@ -1,0 +1,651 @@
+{
+ "source": "The Maze (The_Maze.md), Chapter 3: Chambers, pp. 96-145",
+ "chambers": [
+  {
+   "id": "deep-tombs",
+   "name": "Deep Tombs",
+   "author": null,
+   "rolls": [
+    8,
+    9,
+    10
+   ],
+   "page": 96,
+   "group": "generic",
+   "inApp": true,
+   "summary": {
+    "en": "The Deep Tombs are colossal Chambers buried deep in the Maze, carved by the Builders, the mysterious dwarven race that helped raise parts of it. No cerulean glow reaches them: only darkness, and level after level joined by Black Stone stairs, lined with endless crypts of black Marble and Granite. In them, Dwarven Skeletons lie dormant in flawless armor and wake at the slightest noise. In the deepest part rest the great coffins of giants or angels.",
+    "es": "Las Tumbas Profundas son Cámaras colosales enterradas en lo hondo del Laberinto, talladas por los Constructores, la misteriosa raza enana que ayudó a levantar partes de él. Aquí no llega el brillo cerúleo: solo oscuridad y nivel tras nivel unidos por escaleras de Piedra Negra, con hileras sin fin de criptas de Mármol negro y Granito. En ellas duermen Dwarven Skeletons con armaduras intactas, que despiertan al menor ruido. En lo más hondo descansan los grandes ataúdes de gigantes o ángeles."
+   }
+  },
+  {
+   "id": "tombs",
+   "name": "Tombs",
+   "author": null,
+   "rolls": [
+    11,
+    12,
+    14,
+    15,
+    17,
+    18
+   ],
+   "page": 97,
+   "group": "generic",
+   "inApp": true,
+   "summary": {
+    "en": "The Tombs are enormous, dark Chambers without the cerulean glow of the rest of the Maze. Their levels are packed with granite crypts and coffins, each holding a Skeleton or, worse, a Vampire. The dead keep their dried skin and hair, carry the same poor weapons Raiders use, and may be the first prisoners of the Maze. Noise wakes them, and they fight until they kill or are destroyed. Vampires pose as Raiders to follow them back and seize their Bonfire.",
+    "es": "Las Tumbas son Cámaras enormes y oscuras, sin el brillo cerúleo del resto del Laberinto. Sus niveles están llenos de criptas y ataúdes de granito, y en cada uno yace un Skeleton o, peor, un Vampire. Los muertos conservan la piel y el pelo resecos, llevan las mismas armas pobres que usan los Incursores y quizá sean los primeros prisioneros del Laberinto. El ruido los despierta y pelean hasta matar o ser destruidos. Los Vampires se hacen pasar por Incursores para seguirlos y adueñarse de su Hoguera."
+   }
+  },
+  {
+   "id": "caves",
+   "name": "Caves",
+   "author": null,
+   "rolls": [
+    22,
+    23,
+    25,
+    26,
+    75,
+    76,
+    78,
+    79
+   ],
+   "page": 98,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "Large, utterly dark Chambers of rock and minerals that seem to grow on their own, like a natural cavern. Nothing is carved: there is no clear path, only stalactites, stalagmites and hard ground, and the Entries are cracks the Raiders must squeeze through. Any Inhabitant can turn up here, along with metal ores and water from underground lakes.",
+    "es": "Cámaras grandes y totalmente oscuras, de roca y minerales que parecen crecer solos, como una caverna natural. Nada está tallado: no hay camino claro, solo estalactitas, estalagmitas y terreno difícil, y las Entradas son grietas por las que hay que pasar apretados. Aquí puede aparecer cualquier Habitante, además de menas de metal y agua de lagos subterráneos."
+   }
+  },
+  {
+   "id": "hitmen-outpost",
+   "name": "Hitmen Outpost",
+   "author": null,
+   "rolls": [
+    43,
+    58,
+    81
+   ],
+   "page": 99,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "An outpost of the Black King's Cartel, of any shape or size, full of hiding spots for ambushes. The Hitmen use it to control the Maze's trade routes and to train recruits. It holds supplies and fresh recruits not yet corrupted by Oktar's Mask, who can be taken prisoner or invited to Old Don's Bonfire. Sentries watch for intruders: the Raiders must silence them fast.",
+    "es": "Un puesto del Cártel del Rey Negro, de cualquier forma o tamaño, lleno de escondites para emboscadas. Los Hitmen lo usan para controlar las rutas comerciales del Laberinto y entrenar reclutas. Hay suministros y reclutas a los que aún no ha corrompido la Oktar's Mask, que se pueden tomar prisioneros o invitar a la Hoguera del Viejo Don. Hay centinelas: los Incursores deben silenciarlos rápido."
+   }
+  },
+  {
+   "id": "mazeknight-outpost",
+   "name": "Mazeknight Outpost",
+   "author": null,
+   "rolls": [
+    20,
+    39,
+    62
+   ],
+   "page": 101,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "An outpost of the Red Queen's Mazeknights and their zombie slaves, fortified with barricades and battlements of granite, marble and corpses. They drill here, train recruits and launch attacks on other Bonfires, so supplies and weapons are plentiful. Sentries watch for intruders: the Raiders must silence them fast.",
+    "es": "Un puesto de los Mazeknights de la Reina Roja y sus esclavos zombis, fortificado con barricadas y almenas de granito, mármol y cadáveres. Aquí hacen maniobras, entrenan reclutas y lanzan ataques contra otras Hogueras, así que abundan los suministros y las armas. Hay centinelas: los Incursores deben silenciarlos rápido."
+   }
+  },
+  {
+   "id": "bloody-trap-cube",
+   "name": "Bloody Trap Cube",
+   "author": null,
+   "rolls": [
+    21,
+    29,
+    31,
+    38
+   ],
+   "page": 101,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "The deadliest of the trap Chambers, built only to wipe out Raiders: its traps are meant to dismember and destroy body and soul. All of them are linked by a hypersensitive magical network. Once inside, the Entry closes and the party must find another way out past the traps. The only loot is the corpses of those who failed before.",
+    "es": "La más mortal de las Cámaras trampa, hecha solo para acabar con los Incursores: sus trampas buscan desmembrar y destruir cuerpo y alma. Todas están unidas por una red mágica hipersensible. Al entrar, la Entrada se cierra y el grupo debe encontrar otra salida esquivando las trampas. El único botín son los cadáveres de quienes fallaron antes."
+   }
+  },
+  {
+   "id": "trap-cube",
+   "name": "Trap Cube",
+   "author": null,
+   "rolls": [
+    63,
+    70,
+    72,
+    80
+   ],
+   "page": 102,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "A common Chamber full of minor traps and booby traps meant to cripple Raiders, not kill them. As if mischievously sentient, it baits them with supplies and water, some of them Mimics. The Entry closes behind the party, who must cross the whole Cube to escape. Its traps share a network of engraved runes but cannot be shut down at once.",
+    "es": "Una Cámara común llena de trampas menores pensadas para lisiar a los Incursores, no para matarlos. Como si tuviera una conciencia traviesa, los atrae con suministros y agua, y algunos son Mímicos. La Entrada se cierra tras el grupo, que debe cruzar todo el Cubo para escapar. Sus trampas comparten una red de runas grabadas, pero no se pueden desactivar todas a la vez."
+   }
+  },
+  {
+   "id": "the-river",
+   "name": "The River",
+   "author": null,
+   "rolls": [
+    83,
+    84,
+    86,
+    87,
+    89,
+    90
+   ],
+   "page": 103,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "A great mass of water flowing through linked Chambers, perhaps circling the center of the Maze or running beneath the Bridges: the root of the Maze's ecosystem. Waterfalls, lakes, forests or fully flooded rooms offer water, wood, soil and food, so these Chambers are prized, and creatures lie in ambush. The current at the edges is too strong to swim out.",
+    "es": "Una gran masa de agua que fluye por Cámaras conectadas, quizá rodeando el centro del Laberinto o corriendo bajo los Puentes: la base de su ecosistema. Cascadas, lagos, bosques o salas totalmente inundadas dan agua, madera, tierra y comida, así que estas Cámaras son muy apreciadas, y hay criaturas al acecho. En los bordes la corriente es demasiado fuerte para salir nadando."
+   }
+  },
+  {
+   "id": "standard-cube",
+   "name": "Standard Cube",
+   "author": null,
+   "rolls": [
+    35,
+    37,
+    41,
+    45,
+    47,
+    49,
+    52,
+    54,
+    56,
+    60,
+    64,
+    66,
+    74
+   ],
+   "page": 104,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "A general-purpose Chamber of any size and look, where almost anything can happen. The Maze Master decides its perils, loot and creatures, or uses another generic Chamber.",
+    "es": "Una Cámara de uso general, de cualquier tamaño y aspecto, donde puede pasar casi cualquier cosa. El Máster decide sus peligros, botín y criaturas, o usa otra Cámara genérica."
+   }
+  },
+  {
+   "id": "arena",
+   "name": "Arena",
+   "author": null,
+   "rolls": [
+    36,
+    40,
+    44,
+    48,
+    53,
+    57,
+    61,
+    65
+   ],
+   "page": 104,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "A small coliseum of Black Stone with a deep dirt pit and empty stands, where some say the souls of the fallen watch. It exists to make creatures fight to the death: the doors stay shut until someone dies, and the first soul lost here is destroyed. Blood stains the dirt, yet no corpse is ever found.",
+    "es": "Un pequeño coliseo de Piedra Negra con un foso hondo de tierra y gradas vacías, desde donde algunos dicen que miran las almas de los caídos. Existe para que las criaturas peleen a muerte: las puertas no se abren hasta que alguien muere, y la primera alma que se pierde aquí queda destruida. La tierra está manchada de sangre, pero nunca se encuentra un cadáver."
+   }
+  },
+  {
+   "id": "arrival-circle",
+   "name": "Arrival Circle",
+   "author": null,
+   "rolls": [
+    24,
+    46,
+    55,
+    77
+   ],
+   "page": 105,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "A small empty room with a Circle of runes on the floor, where new prisoners arrive in the Maze. The Circle glows cerulean when someone is coming, so other Bonfires and recruiters of the Red Queen and the Black King keep watch here. Newcomers can be won over as helpers, followers or slaves, and rival groups fight over them.",
+    "es": "Una sala pequeña y vacía con un Círculo de runas en el suelo, por donde llegan los nuevos prisioneros al Laberinto. El Círculo brilla en cerúleo cuando alguien va a llegar, así que otras Hogueras y los reclutadores de la Reina Roja y del Rey Negro vigilan aquí. A los recién llegados se los puede ganar como ayudantes, seguidores o esclavos, y los grupos rivales se pelean por ellos."
+   }
+  },
+  {
+   "id": "bonfire",
+   "name": "Bonfire",
+   "author": null,
+   "rolls": [
+    28,
+    30,
+    71,
+    73,
+    85,
+    88
+   ],
+   "page": 108,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "Fixed points in the shifting Maze: large, cold Chambers of two or three levels where Raiders can rest. They have fresh air and carved spaces for water, a furnace and crops, but no water, fire or food of their own, and the Hearth must be fed. Each Bonfire is unique: some trade, some are hostile, some are held by the Red Queen or the Black King, and their air limits how many can live there.",
+    "es": "Puntos fijos del Laberinto cambiante: Cámaras grandes y frías de dos o tres niveles donde los Incursores pueden descansar. Tienen aire fresco y espacios tallados para agua, horno y cultivos, pero no agua, fuego ni comida propios, y hay que alimentar el Hogar. Cada Hoguera es única: unas comercian, otras son hostiles, otras están en manos de la Reina Roja o el Rey Negro, y su aire limita cuántos pueden vivir ahí."
+   }
+  },
+  {
+   "id": "training-hall",
+   "name": "Training Hall",
+   "author": null,
+   "rolls": [
+    91,
+    92
+   ],
+   "page": 110,
+   "group": "generic",
+   "inApp": false,
+   "summary": {
+    "en": "The Raiders' Heaven: a warm, comfortable Chamber made for resting and training, with endless water, white flavorless pears, healing herbs and bandages. Butlers, illusions projected by the runes, train the Raiders and teach them new techniques, but know nothing of the Maze. It cannot be used as a Bonfire or found again on purpose. Butlers who like the party may give them Butler Beans.",
+    "es": "El Cielo de los Incursores: una Cámara cálida y cómoda hecha para descansar y entrenar, con agua sin fin, peras blancas sin sabor, hierbas curativas y vendas. Los Butlers, ilusiones que proyectan las runas, entrenan a los Incursores y les enseñan técnicas nuevas, pero no saben nada del Laberinto. No sirve de Hoguera ni se puede volver a encontrar a propósito. Si el grupo le cae bien, el Butler puede darles Butler Beans."
+   }
+  },
+  {
+   "id": "hydras-infernal-nest",
+   "name": "Hydras' Infernal Nest",
+   "author": null,
+   "rolls": [
+    1
+   ],
+   "page": 111,
+   "group": "special",
+   "inApp": true,
+   "summary": {
+    "en": "The Infernal Nest lies in the deepest reaches of the Maze, farthest from the Gods: an endless, unmapped Chamber of rock and tunnels with a primordial air. More than a thousand hungry, unusually aggressive Hydras nest and breed here, coiled together for warmth. Few Raiders survive. The best hope is to stay at the Entry until the Timer runs out.",
+    "es": "El Nido Infernal está en lo más profundo del Laberinto, lejos de los Dioses: una Cámara sin fin, imposible de cartografiar, llena de rocas y túneles con un aire primordial. Más de mil Hidras hambrientas y más agresivas de lo normal anidan y se reproducen aquí, enroscadas unas con otras en busca de calor. Casi nadie sale con vida, y la mejor opción es quedarse junto a la Entrada hasta que se acabe el Temporizador."
+   }
+  },
+  {
+   "id": "decan-house",
+   "name": "Decan House",
+   "author": null,
+   "rolls": [
+    2,
+    3,
+    4
+   ],
+   "page": 112,
+   "group": "special",
+   "inApp": true,
+   "summary": {
+    "en": "The Decan Houses are the second deadliest destination in the Maze: a starry, cosmic void where a wide stairway of Black Stone climbs to a floating temple. Gravity clings to the Black Stone, and anyone who falls into the clouds is destroyed body and soul. Inside waits one of the twelve Punishments, guarding the only way out.",
+    "es": "Las Casas Decanas son el segundo destino más mortal del Laberinto: un vacío cósmico y estrellado donde una gran escalinata de Piedra Negra sube hasta un templo flotante. La gravedad se aferra a la Piedra Negra, y quien cae hacia las nubes se desintegra en cuerpo y alma. Dentro espera uno de los doce Castigos, que guarda la única salida."
+   }
+  },
+  {
+   "id": "the-darkest-cave",
+   "name": "The Darkest Cave",
+   "author": null,
+   "rolls": [
+    5,
+    6,
+    7
+   ],
+   "page": 114,
+   "group": "special",
+   "inApp": true,
+   "summary": {
+    "en": "The Darkest Cave lies deep in the Maze, close to the Infernal Nest, and many believe it is not one Chamber but a web of them: every exit the Raiders find may be a fake that leads back inside. Its humid, absolute darkness smothers torches and light spells. At its heart, Raw Magic sprouts from an underground lake, a blue wildfire that can guide the way out. But legend says the Magical Infection was born here, and every creature in the Cave is infected and attacks anyone using Raw Magic on sight.",
+    "es": "La Cueva Más Oscura está en lo profundo del Laberinto, cerca del Nido Infernal, y muchos creen que no es una sola Cámara sino una red de ellas: cada salida que encuentran los Incursores puede ser falsa y devolverlos dentro. Su oscuridad, húmeda y absoluta, ahoga antorchas y hechizos de luz. En su centro, la Raw Magic brota de un lago subterráneo, un fuego azul que puede guiarlos fuera. Pero la leyenda dice que la Magical Infection nació aquí: todas las criaturas de la Cueva están infectadas y atacan en cuanto ven a quien use la Raw Magic."
+   }
+  },
+  {
+   "id": "vaugrelokhts-garden",
+   "name": "Vaugrelokht's Garden",
+   "author": "Daniel Ortiz",
+   "rolls": [
+    13
+   ],
+   "page": 116,
+   "group": "special",
+   "inApp": true,
+   "summary": {
+    "en": "Vaugrelokht, a lonely and ancient being driven mad by the Maze, feeds on minds. His illusion drops each Raider, alone and without memory, into an endless sunlit garden of flowers and fruit trees, where a being called Vesall, in whatever form the Raider finds attractive, grants every wish for power, knowledge or pleasure. The truth is a clean, quiet Chamber of surgical tables, stained with the blood of his latest meals: the victims lie there unbound, their gear stored apart, while he waits to eat their brains.",
+    "es": "Vaugrelokht, un ser antiguo y solitario al que el Laberinto volvió loco, se alimenta de mentes. Su ilusión deja a cada Incursor, solo y sin memoria, en un jardín soleado sin fin, de flores y árboles frutales, donde un ser llamado Vesall, con la forma que al Incursor le resulte atractiva, cumple todo deseo de poder, saber o placer. La verdad es una Cámara limpia y callada de mesas quirúrgicas, manchada con la sangre de sus últimas comidas: las víctimas yacen ahí sin ataduras, con su equipo guardado aparte, mientras él espera para comerse sus cerebros."
+   }
+  },
+  {
+   "id": "graveyard-of-the-behemoths",
+   "name": "Graveyard of the Behemoths",
+   "author": "Nell Raban",
+   "rolls": [
+    16
+   ],
+   "page": 118,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "An endless desert in perpetual twilight, resting place of lost Raiders and of ancient behemoths, perhaps familiars of the old gods. The entry seals behind the party and the walls vanish from sight. Giant undead wake to defend their graves, a dull red glow in their eye sockets. A giant ruby lies by a pedestal at the center: setting it back lays the giants to rest and reveals the four exits. Otherwise, only a sandstorm carries the Raiders out.",
+    "es": "Un desierto sin fin en crepúsculo perpetuo, tumba de Incursores perdidos y de antiguos behemots, quizá familiares de los viejos dioses. La entrada se sella tras el grupo y las paredes se pierden de vista. Gigantes no muertos despiertan para defender sus tumbas, con un brillo rojo apagado en las cuencas. Junto a un pedestal en el centro hay un rubí gigante: devolverlo a su sitio da descanso a los gigantes y revela las cuatro salidas. Si no, solo una tormenta de arena saca a los Incursores."
+   }
+  },
+  {
+   "id": "temples-of-hao",
+   "name": "The Temples of Ha'o",
+   "author": "Camdon Wright",
+   "rolls": [
+    19
+   ],
+   "page": 119,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "An underground city of ten temples, each devoted to an animal, carved from the Maze's indestructible stone and wrapped in light-eating shadow and a breathing gray haze. Ghosts of the faithful hunt Raiders as offerings to Ha'o, and undead beasts guard each temple. Climbing onto the rooftops means burning heat and blinding light, and the face of a flaming turtle. The main door locks: the way out is two hidden trapdoors.",
+    "es": "Una ciudad subterránea de diez templos, cada uno dedicado a un animal, tallada en la piedra indestructible del Laberinto y envuelta en sombras que devoran la luz y una bruma gris que respira. Los fantasmas de los fieles cazan Incursores como ofrenda a Ha'o, y bestias no muertas guardan cada templo. Subir a los tejados es calor abrasador, luz cegadora y el rostro de una tortuga en llamas. La puerta principal se cierra: la salida son dos trampillas ocultas."
+   }
+  },
+  {
+   "id": "the-hellmouth",
+   "name": "The Hellmouth",
+   "author": "Jason Pitre",
+   "rolls": [
+    27
+   ],
+   "page": 121,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "A Bonfire in a Black Stone amphitheater, ringed by binding circles that hold ancient fiends in silken cloaks. Other Raiders bargain with them for jewels charged with infernal magic. Each gift hides a curse the fiend never reveals: the fiends want to ride these pacts to other Bonfires, corrupt them, and open a gate to the nine hells.",
+    "es": "Una Hoguera en un anfiteatro de Piedra Negra, rodeada de círculos de atadura que retienen a demonios antiguos con capas de seda. Otros Incursores negocian con ellos joyas cargadas de magia infernal. Cada regalo esconde una maldición que el demonio nunca revela: quieren usar esos pactos para llegar a otras Hogueras, corromperlas y abrir una puerta a los nueve infiernos."
+   }
+  },
+  {
+   "id": "oktarion",
+   "name": "Oktarion: The Black King's Dominion",
+   "author": null,
+   "rolls": [
+    32
+   ],
+   "page": 123,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The Black King's home: a black castle lit by blue-fire torches, cold and sober, where he plans his next moves against the Red Queen. Without the key, taken from a Major Black Piece, the Raiders only find a Sapient Wood door with his symbol and must roll another Chamber. Black Pieces come and go for orders, so several may be inside at once.",
+    "es": "El hogar del Rey Negro: un castillo negro iluminado con antorchas de fuego azul, frío y sobrio, donde planea sus próximos movimientos contra la Reina Roja. Sin la llave, que hay que quitarle a una Pieza Negra Mayor, los Incursores solo encuentran una puerta de Sapient Wood con su símbolo y deben tirar otra Cámara. Las Piezas Negras van y vienen por órdenes, así que puede haber varias dentro."
+   }
+  },
+  {
+   "id": "black-square",
+   "name": "Black Square: The Black King's Headquarters",
+   "author": null,
+   "rolls": [
+    33
+   ],
+   "page": 124,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "One of the largest Bonfires in the Maze and the heart of the Black King's Cartel: hundreds of Hitmen, years of stockpiled supplies, and the Eight Black Pawns planning raids and ambushes. It is silent and hollow, since most Hitmen are empty husks, livened only by executions of hated Raiders. One of its three Entries leads straight to Oktarion.",
+    "es": "Una de las Hogueras más grandes del Laberinto y el corazón del Cártel del Rey Negro: cientos de Hitmen, años de suministros acumulados y los Ocho Peones Negros planeando incursiones y emboscadas. Es silenciosa y hueca, porque la mayoría de los Hitmen son carcasas vacías, y solo la animan las ejecuciones de Incursores odiados. Una de sus tres Entradas lleva directamente a Oktarion."
+   }
+  },
+  {
+   "id": "the-sandbox",
+   "name": "The Sandbox",
+   "author": "AMMR",
+   "rolls": [
+    34
+   ],
+   "page": 125,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "A huge, scorching desert Chamber. The door turns to sandstone behind the party, with a warning to follow the solid path and the palm trees. Off the path, quicksand and gems stuck to dangerous beasts; at the forks, deadly mirage oases. The real oasis is home to Ash, Keeper of the Oasis, a shifting being of heat: lighting its fire, with Ash's blessing or by defeating it, reveals the exit.",
+    "es": "Una Cámara desértica enorme y abrasadora. La puerta se vuelve arenisca tras el grupo, con un aviso: seguir el camino firme y las palmeras. Fuera del sendero hay arenas movedizas y gemas pegadas a bestias peligrosas; en las bifurcaciones, oasis espejismo mortales. El oasis real es el hogar de Ash, Guardián del Oasis, un ser cambiante de calor: encender su fuego, con su favor o venciéndolo, revela la salida."
+   }
+  },
+  {
+   "id": "old-dons-bonfire",
+   "name": "Old Don's Bonfire",
+   "author": null,
+   "rolls": [
+    42
+   ],
+   "page": 127,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The players' home base: a small, cold Bonfire where Raiders and Mazeborn live under Old Don, an old, wise half-elf, and the Council of the Three (Blacksmith, Cook and Librarian). It has foundations for a Hearth, furnace, well and crop field, but fire, water and soil must all be brought back from the Raids. If the fire dies, the cold kills everyone. Landing here means creatures are attacking it.",
+    "es": "La base de los jugadores: una Hoguera pequeña y fría donde viven Incursores y Mazeborn bajo el Viejo Don, un semielfo viejo y sabio, y el Consejo de los Tres (Herrero, Cocinero y Bibliotecario). Tiene cimientos para Hogar, horno, pozo y campo de cultivo, pero el fuego, el agua y la tierra hay que traerlos de las Incursiones. Si el fuego se apaga, el frío los mata a todos. Caer aquí significa que hay criaturas atacándola."
+   }
+  },
+  {
+   "id": "old-gods-temple",
+   "name": "Old Gods Temple",
+   "author": null,
+   "rolls": [
+    50
+   ],
+   "page": 128,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "A temple to forgotten Gods tied to the Maze. Three trials, for body, mind and soul, test whether the Raiders are worthy. At the center, damaged statues, really Stone Golems, guard a pond of Tears of the Gods. Once they fall, an old Butler lets the worthy take a vial or drink from the pond, which can grant great permanent gifts, or curses to the disrespectful.",
+    "es": "Un templo a Dioses olvidados ligados al Laberinto. Tres pruebas, para el cuerpo, la mente y el alma, ponen a prueba si los Incursores son dignos. En el centro, estatuas dañadas, que en realidad son Stone Golems, guardan un estanque de Tears of the Gods. Si caen, un viejo Butler deja a los dignos llevarse un frasco o beber del estanque, que puede dar grandes dones permanentes, o maldiciones a los irrespetuosos."
+   }
+  },
+  {
+   "id": "builders-hall",
+   "name": "The Builder's Hall",
+   "author": null,
+   "rolls": [
+    51
+   ],
+   "page": 129,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "Like the Deep Tombs, but its coffins hold living Builders in magical sleep, keepers perhaps of the Maze's origin. Many coffins were broken open by Raiders; some Builders are awake and roam the Maze reclaiming their stolen Builder's Tools, the only tools that can carve the Black Stone. At the center, a pillar ringed by water bears a Manifest in a lost language that only the Book of Roots can unlock.",
+    "es": "Como las Tumbas Profundas, pero sus ataúdes guardan Constructores vivos en un sueño mágico, quizá guardianes del origen del Laberinto. Muchos ataúdes fueron forzados por Incursores; algunos Constructores están despiertos y recorren el Laberinto recuperando sus Builder's Tools robadas, las únicas que pueden tallar la Piedra Negra. En el centro, un pilar rodeado de agua tiene un Manifiesto en una lengua perdida que solo el Book of Roots permite descifrar."
+   }
+  },
+  {
+   "id": "chamber-of-dreams-and-wishes",
+   "name": "The Chamber of Dreams and Wishes",
+   "author": "Daniel Maximiliano Ruiz Cruz",
+   "rolls": [
+    59
+   ],
+   "page": 130,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The Chamber becomes each Raider's deepest wish and separates the party. Seeing through the dream is only the start: whoever wakes first is hunted by the Lord of Dreams, and the only way out is together. Leaving alone means a hard fall into a false next Chamber. A Raider may stay to free the others, and be forgotten by them forever. Those who leave together keep a bond in their dreams.",
+    "es": "La Cámara se convierte en el deseo más profundo de cada Incursor y separa al grupo. Darse cuenta del sueño es solo el principio: al primero que despierta lo caza el Señor de los Sueños, y la única salida es juntos. Salir solo es una caída dura a una Cámara siguiente falsa. Un Incursor puede quedarse para liberar a los demás y ser olvidado por ellos para siempre. Quienes salen juntos conservan un vínculo en sueños."
+   }
+  },
+  {
+   "id": "broken-elevator",
+   "name": "The Broken Elevator",
+   "author": "Brandon Leon-Gambetta",
+   "rolls": [
+    67
+   ],
+   "page": 131,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "An ancient ballroom of turquoise and coral mosaics, split by a deep fissure. A birdcage elevator once crossed it; now only a single manacle hangs from the working mechanism, pulled painfully across by an ally on a pulley. The way down is sharp, crumbling rock. Starving imps in ill-fitting royal uniforms guard the far side, demanding tribute or shooting hooked arrows.",
+    "es": "Un antiguo salón de baile de mosaicos turquesa y coral, partido por una grieta profunda. Antes la cruzaba un ascensor en forma de jaula; ahora del mecanismo solo cuelga un grillete, y un aliado en una polea tira de quien se engancha, de forma dolorosa. Bajar es roca afilada que se desmorona. Al otro lado esperan diablillos hambrientos con uniformes de guardia real, que exigen tributo o disparan flechas con gancho."
+   }
+  },
+  {
+   "id": "blood-chrysanthemum",
+   "name": "Blood Chrysanthemum: The Red Queen's Dominion",
+   "author": null,
+   "rolls": [
+    68
+   ],
+   "page": 133,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The Red Queen's home: a Black Stone manor of red curtains and art, lively with undead servants, gleaming magic and strange guests. Without the key, taken from a Major Red Piece, the Raiders only find a Sapient Wood door with her symbol and must roll another Chamber. She often throws Masquerades that end in bloody executions; attending one is the easiest way in, and to a fatal end.",
+    "es": "El hogar de la Reina Roja: una mansión de Piedra Negra con cortinas rojas y obras de arte, animada por sirvientes no muertos, magia reluciente e invitados extraños. Sin la llave, que hay que quitarle a una Pieza Roja Mayor, los Incursores solo encuentran una puerta de Sapient Wood con su símbolo y deben tirar otra Cámara. A menudo da Mascaradas que acaban en ejecuciones sangrientas: asistir es la forma más fácil de entrar, y de morir."
+   }
+  },
+  {
+   "id": "death-square",
+   "name": "Death Square: The Red Queen's Headquarters",
+   "author": null,
+   "rolls": [
+    69
+   ],
+   "page": 134,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "One of the largest Bonfires in the Maze and the Red Queen's military headquarters: hundreds of Mazeknights and undead working mysterious machines, ruled by the merciless Red Pawns, who raise every Raider they kill. Unlike Black Square it is loud and lively, full of torture and contests of strength. One of its three Entries leads straight to Blood Chrysanthemum.",
+    "es": "Una de las Hogueras más grandes del Laberinto y el cuartel militar de la Reina Roja: cientos de Mazeknights y no muertos manejando máquinas misteriosas, bajo los despiadados Peones Rojos, que alzan a cada Incursor que matan. Al contrario que Black Square, es ruidosa y animada, llena de torturas y pruebas de fuerza. Una de sus tres Entradas lleva directamente a Blood Chrysanthemum."
+   }
+  },
+  {
+   "id": "hall-of-the-vanquished",
+   "name": "The Hall of the Vanquished",
+   "author": "Jason Pitre",
+   "rolls": [
+    82
+   ],
+   "page": 135,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "A time loop born of a failed chronomancy spell. Dwarven Raiders on Black Stone thrones wearily attack the party. Losing resets the fight; winning puts the party on the thrones as the new Wardens while the dwarves walk free. To escape, the party must then lose to the next group of Raiders that arrives.",
+    "es": "Un bucle temporal nacido de un hechizo de cronomancia fallido. Incursores enanos en tronos de Piedra Negra atacan al grupo sin ganas. Perder reinicia la pelea; ganar sienta al grupo en los tronos como nuevos Guardianes mientras los enanos salen libres. Para escapar, el grupo debe luego perder contra el siguiente grupo de Incursores que llegue."
+   }
+  },
+  {
+   "id": "deep-rest-temple",
+   "name": "Deep Rest Temple",
+   "author": null,
+   "rolls": [
+    93
+   ],
+   "page": 137,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "A huge Training Hall that long-forgotten Raiders turned into a sanctuary to honor the fallen, their names written in blood, chalk and ash on every wall. Illusory incense fills the air and a black marble statue of the Goddess of Magic watches over it. Its Butler helps Raiders share news of the Maze; they can heal, train and trade here, and a Circle lets past visitors return. Violence means exile.",
+    "es": "Una enorme Sala de Entrenamiento que Incursores ya olvidados convirtieron en santuario para honrar a los caídos, con sus nombres escritos con sangre, tiza y ceniza en todas las paredes. Un incienso ilusorio llena el aire y una estatua de mármol negro de la Diosa de la Magia lo vigila. Su Butler ayuda a compartir noticias del Laberinto; aquí se puede curar, entrenar y comerciar, y un Círculo permite volver a quien ya estuvo. La violencia se castiga con el destierro."
+   }
+  },
+  {
+   "id": "fiernas-emporium",
+   "name": "Fierna's Emporium",
+   "author": null,
+   "rolls": [
+    94
+   ],
+   "page": 137,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The Red Queen's neutral trading post and safe deposit box, full of magic items for trade, if the price can be paid, often in prisoners to turn undead. It is guarded by the White Mazeknights, the ones she spared, who keep their personalities and perhaps their souls, and visited by Red Bishops. It is full of traps they can trigger at will, and it is not a Bonfire: it moves to avoid the Black King.",
+    "es": "El punto de comercio neutral y la caja fuerte de la Reina Roja, lleno de objetos mágicos para comerciar, si se puede pagar el precio, a menudo en prisioneros para volverlos no muertos. Lo guardan los Mazeknights Blancos, los que ella perdonó, que conservan su personalidad y quizá su alma, y lo visitan los Alfiles Rojos. Está lleno de trampas que pueden activar a voluntad, y no es una Hoguera: se mueve para esquivar al Rey Negro."
+   }
+  },
+  {
+   "id": "the-observatory",
+   "name": "The Observatory",
+   "author": null,
+   "rolls": [
+    95
+   ],
+   "page": 139,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "An empty Chamber holding a living three-dimensional model of the whole shifting Maze, down to tiny moving creatures. It lets visitors check what is in any Chamber, and patient study can turn a Chamber into a Check Point. It appears only once in each Raider's life and never again once they leave.",
+    "es": "Una Cámara vacía con una maqueta tridimensional viva de todo el Laberinto cambiante, hasta las pequeñas criaturas en movimiento. Permite ver qué hay en cualquier Cámara, y con estudio paciente se puede convertir una Cámara en Check Point. Aparece una sola vez en la vida de cada Incursor y nunca más cuando sale."
+   }
+  },
+  {
+   "id": "the-garden",
+   "name": "The Garden",
+   "author": null,
+   "rolls": [
+    96
+   ],
+   "page": 140,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "A peaceful jungle over layers of soil mixed with Primordial Soil, where every plant in the Maze comes from. Everglowing Mushrooms light the canopy and part of the River runs beneath. Myconids visit and peaceful Mikites guard it: Raiders may take anything, even wood, but any fire means death. One Entry leads to the Tree of Wonders and the Mikites guard it.",
+    "es": "Una selva tranquila sobre capas de tierra mezclada con Primordial Soil, de donde viene toda planta del Laberinto. Los Everglowing Mushrooms iluminan el dosel y parte del Río corre por debajo. Los Myconids la visitan y los Mikites, pacíficos, la custodian: los Incursores pueden llevarse lo que quieran, incluso madera, pero cualquier fuego significa la muerte. Una Entrada lleva al Árbol de las Maravillas, y los Mikites la vigilan."
+   }
+  },
+  {
+   "id": "tree-of-wonders",
+   "name": "The Tree of Wonders",
+   "author": null,
+   "rolls": [
+    97
+   ],
+   "page": 141,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "Roots of Sapient Wood grow through the Black Stone toward a huge tree at the center, its dark metallic bark rising from a black pit crossed by roots. Its white leaves burn with blue magical fire. Its wood can make objects immune to magic, and its Fruits of Wonder grant permanent powers, but the climb is hard and a fall is deadly.",
+    "es": "Raíces de Sapient Wood crecen a través de la Piedra Negra hacia un árbol enorme en el centro, de corteza metálica oscura, que se alza sobre un foso negro que se cruza por sus raíces. Sus hojas blancas arden con fuego mágico azul. Su madera sirve para objetos inmunes a la magia, y sus Fruits of Wonder dan poderes permanentes, pero trepar es difícil y caer es mortal."
+   }
+  },
+  {
+   "id": "dragons-maze",
+   "name": "Dragon's Maze",
+   "author": null,
+   "rolls": [
+    98
+   ],
+   "page": 142,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The Bonfire of the Inquisitors, dragons exiled from the Cord who went mad and now roam the Maze in elven form, asking riddles and killing those who fail. Built as a maze and dungeon full of their lairs, it surrounds a great Hearth of dragon fire that guides them home. For the trapped, an Inquisitor waits at every corner.",
+    "es": "La Hoguera de los Inquisidores, dragones desterrados de la Cord que enloquecieron y ahora recorren el Laberinto en forma élfica, haciendo preguntas y matando a quien no responde bien. Construida como laberinto y mazmorra llena de sus guaridas, rodea un gran Hogar de fuego de dragón que los guía de vuelta. Para quien queda atrapado, hay un Inquisidor en cada esquina."
+   }
+  },
+  {
+   "id": "sapient-metal-ore",
+   "name": "The Sapient Metal Ore",
+   "author": null,
+   "rolls": [
+    99
+   ],
+   "page": 143,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "Perhaps the center of the Maze, under the exit, watched by Inquisitors. Veins in the Black Stone whiten toward a white metal tree with crimson leaves in eternal autumn, wreathed in Hearth Magic that destroys whoever touches it. The tree is Sapient Metal, the hardest substance there is: only a few soft Splinters at the tips of its branches can be taken, after a deadly climb.",
+    "es": "Quizá el centro del Laberinto, bajo la salida, vigilado por Inquisidores. Las vetas de la Piedra Negra se blanquean hacia un árbol de metal blanco con hojas carmesí en otoño eterno, envuelto en Magia del Hogar que destruye a quien la toca. El árbol es Sapient Metal, la sustancia más dura que existe: solo se pueden llevar unas pocas Astillas blandas de la punta de sus ramas, tras una escalada mortal."
+   }
+  },
+  {
+   "id": "infinite-library",
+   "name": "The Infinite Library",
+   "author": null,
+   "rolls": [
+    100
+   ],
+   "page": 144,
+   "group": "special",
+   "inApp": false,
+   "summary": {
+    "en": "The first and last Chamber of the Maze: endless Black Stone shelves of books written by Raiders, governed by three rules (silence, no theft, leave a text for every one you read), enforced by Sapient Wood Gargoyles. Myconids bring in books from the dead. At the center, by a pond of Tears of the Gods, waits the Last Prisoner, chained nine times, who must not be touched, and who says the end of the Maze has been reached.",
+    "es": "La primera y la última Cámara del Laberinto: estanterías sin fin de Piedra Negra con libros escritos por Incursores, con tres reglas (silencio, no robar, dejar un texto por cada uno que se lea) que hacen cumplir Gárgolas de Sapient Wood. Los Myconids traen libros de los muertos. En el centro, junto a un estanque de Tears of the Gods, espera el Último Prisionero, encadenado nueve veces, al que no se debe tocar, y que dice que han llegado al final del Laberinto."
+   }
+  }
+ ]
+}
