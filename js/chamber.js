@@ -134,6 +134,37 @@ const withMetal = (gear, metal) => (isRedirect(metal) ? gear : gear.replace(META
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 const L_HP = () => T("statLabels").HP ?? "HP";
 /** Calavera de la escala de amenaza (una por escalón, como las dificultades de un shooter). */
+/** La calavera grande del sello: con cada escalón se oscurece, se agrieta, le salen cuernos y le arden los ojos
+    (Giovani, 2026-12-07: «una calavera que se pone más void o peligrosa»). */
+const SKULL_TONES = [
+  { bone: "#e9dfcc", edge: "#8e877c", eye: "#140d0b", glow: 0 },
+  { bone: "#d4c6ad", edge: "#7d6f5c", eye: "#140d0b", glow: 0 },
+  { bone: "#b39f88", edge: "#6d3a30", eye: "#3a0a0e", glow: .25 },
+  { bone: "#8f4a3f", edge: "#b3121e", eye: "#b3121e", glow: .45 },
+  { bone: "#5e1015", edge: "#e0434d", eye: "#ff4d58", glow: .65 },
+  { bone: "#26080a", edge: "#e0434d", eye: "#ff5a63", glow: .85 },
+  { bone: "#070304", edge: "#ff2e3b", eye: "#fff1f1", glow: 1 },
+];
+const skullBig = (step) => {
+  const c = SKULL_TONES[Math.max(0, Math.min(6, step))];
+  const horns = step >= 4 ? `<path class="sk-horn" d="${step >= 6 ? "M17 20C5 16 1 6 4-2c3 9 9 13 18 14Z M47 20c12-4 16-14 13-22-3 9-9 13-18 14Z" : "M16 19C8 15 5 8 8 2c2 7 7 10 13 11Z M48 19c8-4 11-11 8-17-2 7-7 10-13 11Z"}" fill="${c.bone}" stroke="${c.edge}" stroke-width="1.2"/>` : "";
+  const cracks = step >= 2 ? `<path d="M31 7l2 6-3 5 3 5M44 12l-3 5 2 3" fill="none" stroke="${c.edge}" stroke-width="1.3" stroke-linecap="round" opacity=".85"/>` : "";
+  const glow = c.glow ? `<filter id="skg${step}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${1 + c.glow * 2.5}"/></filter>` : "";
+  const eyes = (blur) => `<g fill="${c.eye}"${blur ? ` filter="url(#skg${step})" opacity="${c.glow}"` : ""}><ellipse cx="23" cy="30" rx="6" ry="${step >= 5 ? 5 : 6.5}"/><ellipse cx="41" cy="30" rx="6" ry="${step >= 5 ? 5 : 6.5}"/></g>`;
+  return `<svg class="bst-skull" viewBox="-2 -4 68 68" aria-hidden="true"><defs>${glow}${step >= 4 ? `<radialGradient id="ska"><stop offset="0" stop-color="#b3121e" stop-opacity=".6"/><stop offset="1" stop-color="#b3121e" stop-opacity="0"/></radialGradient>` : ""}</defs>
+    ${step >= 4 ? `<circle cx="32" cy="30" r="32" fill="url(#ska)" opacity="${c.glow}"/>` : ""}
+    ${horns}
+    <path d="M32 6C18 6 9 16 9 28c0 8 4 13 9 16v7c0 2 1 3 3 3h4v-5h4v5h6v-5h4v5h4c2 0 3-1 3-3v-7c5-3 9-8 9-16C55 16 46 6 32 6Z" fill="${c.bone}" stroke="${c.edge}" stroke-width="1.6"/>
+    ${cracks}${eyes(false)}${c.glow ? eyes(true) : ""}
+    <path d="M32 37l-3.2 6h6.4Z" fill="${step >= 5 ? c.edge : "#140d0b"}"/></svg>`;
+};
+/** Iconos de las piedras: escudo (CA), corazón (PV), mira (bono), colmillo (daño). */
+const STONE_IC = {
+  ac: "M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Z",
+  hp: "M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z",
+  bonus: "M11 2h2v4h-2ZM11 18h2v4h-2ZM2 11h4v2H2ZM18 11h4v2h-4ZM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z",
+  die: "M5 3c4 3 6 9 6 18-3-4-6-10-6-18Zm14 0c-4 3-6 9-6 18 3-4 6-10 6-18Z",
+};
 const SKULL = "M12 1.8C6.6 1.8 3 5.6 3 10.3c0 2.8 1.3 4.9 3 6.1V20c0 .6.4 1 1 1h1.8v-2.2h1.7V21h3v-2.2h1.7V21H17c.6 0 1-.4 1-1v-3.6c1.7-1.2 3-3.3 3-6.1 0-4.7-3.6-8.5-9-8.5ZM8.4 14.2a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm7.2 0a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm-3.6 2.6-1.3-2.4h2.6Z";
 /** Tiradas al aparecer, por criatura (la sala ya las tira sola; la ficha recuerda cuáles son). */
 const APPEAR = {
@@ -994,7 +1025,7 @@ export class ChamberView {
     const agn = store.get("bs.agnostic", false);
     const A = this.agn;
     const rarity = this.rarityOf(f);
-    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "", headSeal = "";
+    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "", popStyle = "", headSeal = "";
 
     // Una ficha de oficio: casillas cortas en fila (coste, material, PV, dureza) y el uso del material debajo.
     const inch = (v) => (v ? String(v).replace(/\/inch$/, ` / ${T("inch")}`) : "");
@@ -1056,7 +1087,9 @@ export class ChamberView {
         sub = [st["S&T"], st.Role].filter(Boolean).map((x) => this.beastEs(x)).join(" · ");
         body = this.beastBody(e, st, L, val);
         // El sello de amenaza va arriba a la izquierda, junto al nombre (Giovani, 2026-12-07).
-        headSeal = this.threatSeal(this.beastSummary(st).step);
+        const stp = this.beastSummary(st).step;
+        headSeal = this.threatSeal(stp);
+        if (stp >= 0) popStyle = ` style="--t:${stp}"`;
       } else if (e.type === "condition") {
         const cr = e.rule;
         body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
@@ -1077,7 +1110,7 @@ export class ChamberView {
     }
     return `<div class="pop-layer">
       <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
-      <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+      <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}"${popStyle} role="dialog" aria-modal="true" aria-labelledby="pop-title">
         <header class="pop-head${headSeal ? " has-seal" : ""}">${headSeal}
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
           <h2 id="pop-title" class="pop-name">${h(esName(name))}</h2>${esName(name) !== name ? `<p class="pop-orig">${h(name)}</p>` : ""}
@@ -1185,8 +1218,23 @@ export class ChamberView {
     }
     if (st.table?.length) {
       const rows = st.table.filter((x) => !/^\|\s*-/.test(x)).map((x) => x.split("|").slice(1, -1).map((c) => c.trim()));
+      // Tablas de tirada («Beast | d% | Beast | d%»): una lista con el rango en un sello y el resultado al lado.
+      const RANGE = /^\d{1,2}(?:\s*-\s*\d{1,2})?$/;
+      const isRange = (c) => RANGE.test(c);
       const [hd, ...bd] = rows;
-      out.push(`<table class="bst-table"><thead><tr>${hd.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${bd.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+      const headIsData = hd.length >= 2 && isRange(hd[1]);
+      const die = headIsData ? "d%" : hd.find((c) => /^d\d*%?$/i.test(c)) ?? "";
+      const pairs = [];
+      for (const r of headIsData ? rows : bd.filter((r) => r.join("|") !== hd.join("|"))) for (let i = 0; i + 1 < r.length; i += 2) if (r[i] && r[i + 1]) pairs.push([r[i], r[i + 1]]);
+      const start = (x) => { const n = parseInt(x, 10); return n === 0 ? 100 : n; };
+      if (pairs.length && pairs.every(([, rg]) => isRange(rg))) {
+        pairs.sort((a, b) => start(a[1]) - start(b[1]));
+        const label = headIsData ? "" : hd[0];
+        out.push(`<section class="bst-rolltable"><header><span class="bst-rt-die">${h(die)}</span>${label ? `<span class="bst-rt-what">${md(label)}</span>` : ""}</header>
+          <ol>${pairs.map(([name, rg]) => `<li><span class="bst-rt-range">${h(rg.replace(/\s*-\s*/, "–"))}</span><span class="bst-rt-name">${this.lookup(name)?.entry ? this.named(name) : md(name)}</span></li>`).join("")}</ol></section>`);
+      } else {
+        out.push(`<table class="bst-table"><thead><tr>${hd.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${bd.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+      }
     }
     return out.join("");
   }
@@ -1216,12 +1264,12 @@ export class ChamberView {
     // Solo el número de la tabla (Giovani, 2026-12-07); la palabra del libro queda en el texto de la ficha.
     const B = T("beast"), word = () => "";
     const L = T("statLabels");
-    const stone = (lab, big, small, cls = "") => (big ? `<div class="bst-stone${cls}"><span class="bst-stone-lab">${h(lab)}</span><strong class="bst-stone-n">${h(big)}</strong>${small ? `<span class="bst-stone-sub">${h(small)}</span>` : ""}</div>` : "");
+    const stone = (lab, big, small, cls = "", ic = "") => (big ? `<div class="bst-stone${cls}"><span class="bst-stone-lab">${ic ? `<svg class="bst-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${STONE_IC[ic]}"/></svg>` : ""}${h(lab)}</span><strong class="bst-stone-n">${h(big)}</strong>${small ? `<span class="bst-stone-sub">${h(small)}</span>` : ""}</div>` : "");
     return [
-      stone(B.ac, sm.acT ? acNum(sm.acT) : "", word(sm.acT)),
-      stone(L.HP ?? "HP", sm.hpT ? hpNum(sm.hpT) : sm.dice ? "—" : "", [word(sm.hpT), this.beastEs(sm.dice)].filter(Boolean).join(" · ")),
-      sm.atk ? stone(B.bonus, sm.atk.bonus ? atkNum(sm.atk.bonus) : "—", word(sm.atk.bonus)) : "",
-      sm.atk?.die ? stone(this.beastEs(sm.atk.name), sm.atk.die, "", " is-die") : "",
+      stone(B.ac, sm.acT ? acNum(sm.acT) : "", word(sm.acT), " is-ac", "ac"),
+      stone(L.HP ?? "HP", sm.hpT ? hpNum(sm.hpT) : sm.dice ? "—" : "", [word(sm.hpT), this.beastEs(sm.dice)].filter(Boolean).join(" · "), " is-hp", "hp"),
+      sm.atk ? stone(B.bonus, sm.atk.bonus ? atkNum(sm.atk.bonus) : "—", word(sm.atk.bonus), " is-bonus", "bonus") : "",
+      sm.atk?.die ? stone(this.beastEs(sm.atk.name), sm.atk.die, "", " is-die", "die") : "",
     ].join("");
   }
 
@@ -1229,8 +1277,8 @@ export class ChamberView {
   threatSeal(step, small = false) {
     if (step < 0) return "";
     const B = T("beast");
-    return `<div class="bst-seal${small ? " is-small" : ""}" style="--t:${step}" title="${h(B.threatOf(step + 1))}">
-      <span class="bst-seal-n">${ROMAN[step]}</span>
+    return `<div class="bst-seal${small ? " is-small" : ""}" data-step="${step}" style="--t:${step}" title="${h(B.threatOf(step + 1))}">
+      <span class="bst-seal-n">${skullBig(step)}</span>
       <span class="bst-skulls" aria-hidden="true">${ROMAN.map((_, i) => `<svg class="${i <= step ? "on" : ""}${i === step ? " at" : ""}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${SKULL}"/></svg>`).join("")}</span>
       <span class="bst-seal-name">${h(B.threat[step])}</span></div>`;
   }
