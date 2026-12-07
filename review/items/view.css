@@ -148,3 +148,9 @@
 .it-log-view h4 { margin: 0 0 10px; font: 600 15px var(--title); letter-spacing: .04em; color: var(--gold); }
 .it-log-view figure { margin: 0 0 14px; }
 .it-log img { width: auto; max-width: 100%; border: 1px solid var(--line); }
+
+/* «Como sale en la app»: la ficha de la sala, plegada dentro de cada tarjeta. */
+.it-app { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 8px; }
+.it-app > summary { cursor: pointer; color: var(--gold); font-style: italic; }
+.it-app-body .pop.is-inline { margin-top: 8px; padding: 16px 16px 12px; }
+.it-app-wait { color: var(--dim); font-style: italic; }

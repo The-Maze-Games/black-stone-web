@@ -11,13 +11,14 @@
   <script src="../../js/nums.js"></script>
   <script src="../shell.js"></script>
   <script src="view.js" defer></script>
+  <script type="module" src="../app-card.js"></script>
 </head>
 <body data-section="habitantes">
   <main class="rv-main hb">
     <header class="hb-head">
       <h1 class="rv-title">Habitantes</h1>
       <p class="rv-lede">Las 113 fichas del capítulo 5 del libro (pp. 253–417), una por criatura, con todo lo que trae el libro.
-        Con «Comparar con la web» cada dato que la app tiene distinto, recortado o le falta queda marcado en rojo, con lo que hoy muestra la app debajo.</p>
+        «Como en la app» muestra cada ficha exactamente como sale en la sala (calavera de amenaza, piedras, ataques, tablas, español, Solo números y Agnostic); «El libro» la muestra completa del libro. Ahí, con «Comparar con la web», cada dato que la app tiene distinto, recortado o le falta queda marcado en rojo, con lo que hoy muestra la app debajo.</p>
       <div class="hb-tally" data-tally></div>
     </header>
 
@@ -28,6 +29,10 @@
         <button type="button" aria-pressed="true" data-f="all">Todas</button>
         <button type="button" aria-pressed="false" data-f="issues">Con diferencias</button>
         <button type="button" aria-pressed="false" data-f="missing">Faltan datos en la web</button>
+      </div>
+      <div class="hb-filter hb-mode" role="group" aria-label="Ver la ficha">
+        <button type="button" aria-pressed="true" data-mode="app">Como en la app</button>
+        <button type="button" aria-pressed="false" data-mode="book">El libro</button>
       </div>
       <button type="button" class="agnostic-toggle hb-compare" role="switch" aria-checked="true" data-compare>
         <span class="switch"><span></span></span>Comparar con la web</button>

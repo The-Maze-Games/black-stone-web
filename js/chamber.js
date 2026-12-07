@@ -1007,7 +1007,14 @@ export class ChamberView {
   }
 
   /** La ventana con la ficha: arriba lo que sirve en la partida, el resto plegado en «Ficha completa». */
-  pop() {
+  /** La ficha de un nombre fuera de la ventana (Referencia y /review/): la misma que abre la sala. */
+  card(name, beast = null) {
+    const prev = this.popFor;
+    this.popFor = { name, beast };
+    try { return this.pop(true); } finally { this.popFor = prev; }
+  }
+
+  pop(inline = false) {
     if (!this.popFor) return "";
     const f = this.lookup(this.popFor.name, this.popFor.beast);
     if (!f) return "";
@@ -1108,17 +1115,19 @@ export class ChamberView {
       kind = `${T("table")} ${f.table?.code ?? ""}`; name = clean(f.row.label ?? f.row.name); page = f.row.page;
       body = dl([[T("inTable"), f.table?.name ?? ""]]);
     }
-    return `<div class="pop-layer">
-      <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
-      <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}"${popStyle} role="dialog" aria-modal="true" aria-labelledby="pop-title">
+    const section = `<section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}${inline ? " is-inline" : ""}"${popStyle}${inline ? "" : ` role="dialog" aria-modal="true" aria-labelledby="pop-title"`}>
         <header class="pop-head${headSeal ? " has-seal" : ""}">${headSeal}
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
-          <h2 id="pop-title" class="pop-name">${h(esName(name))}</h2>${esName(name) !== name ? `<p class="pop-orig">${h(name)}</p>` : ""}
+          <h2${inline ? "" : ` id="pop-title"`} class="pop-name">${h(esName(name))}</h2>${esName(name) !== name ? `<p class="pop-orig">${h(name)}</p>` : ""}
           ${subHtml || sub ? `<p class="pop-subtitle">${subHtml || h(sub)}</p>` : ""}
-          <button type="button" class="icon-btn pop-close" data-action="pop-close" aria-label="${h(T("closeWord"))}">${ICON.close}</button>
+          ${inline ? "" : `<button type="button" class="icon-btn pop-close" data-action="pop-close" aria-label="${h(T("closeWord"))}">${ICON.close}</button>`}
         </header>
         <div class="pop-body">${body || `<p class="empty">${h(T("noText"))}</p>`}</div>
-      </section>
+      </section>`;
+    if (inline) return section;
+    return `<div class="pop-layer">
+      <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
+      ${section}
     </div>`;
   }
 

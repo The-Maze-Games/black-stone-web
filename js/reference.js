@@ -28,8 +28,10 @@ const txt = (x) => (x == null ? "" : typeof x === "string" ? x : E.loc(x));
 const href = (id, face) => `#/ref/search/${encodeURIComponent(id)}${face != null ? `/${face}` : ""}`;
 
 export class ReferenceView {
-  constructor(rerender) {
+  constructor(rerender, chamber = null) {
     this.rerender = rerender;
+    // La sala sabe pintar la ficha completa (la misma de la ventana); la referencia la reutiliza.
+    this.chamber = chamber;
     this.db = null;
     this.failed = false;
     this.table = "table:a";
@@ -41,6 +43,7 @@ export class ReferenceView {
 
   /** La base se carga la primera vez que se abre la referencia; la cámara no la necesita. */
   ensure() {
+    this.chamber?.ensureDb(this.rerender);
     if (this.db || this.loading) return;
     this.loading = Db.load("db/").then((db) => { this.db = db; }, (err) => { console.error(err); this.failed = true; })
       .finally(() => this.rerender());
@@ -173,6 +176,8 @@ export class ReferenceView {
         [T("rolls"), (r.effect?.rolls ?? []).map((e) => this.extra(e))]]);
       const ex = db.chambers.filter((c) => c.variants.some((v) => v.excludes?.includes(r.name)));
       if (ex.length) out += `<h3>${h(T("excludedIn")(ex.length))}</h3><p class="links">${ex.map((c) => link(c.id)).join(" · ")}</p>`;
+    } else if (r.type === "creature" && this.chamber?.db) {
+      out += this.chamber.card(r.name, r.name);
     } else if (r.type === "creature") {
       out += head(r.name);
       const s = r.stats ?? {};
@@ -255,6 +260,14 @@ export class ReferenceView {
     return `<input id="ref-q" class="search" data-ref="query" type="search" value="${h(this.query)}" placeholder="${h(T("search"))}" aria-label="${h(T("search"))}" autocomplete="off">
       ${list.length ? `<ul class="creature-list">${list.map((c) => {
         const s = c.stats ?? {};
+        const ch = this.chamber?.db ? this.chamber : null;
+        const step = ch ? ch.beastSummary(s).step : -1;
+        // Con la sala lista, cada criatura abre su ficha nueva (calavera, piedras, ataques) dentro de la lista.
+        if (ch) return `<li class="creature"><details${this.open === c.id ? " open" : ""} data-creature="${h(c.id)}">
+        <summary>${step >= 0 ? ch.threatSeal(step, true) : ""}<span class="result-name">${h(c.name)}</span>${c.family ? ` <span class="creature-family">${h(c.family)}</span>` : ""} ${pageOf(c.page)}</summary>
+        ${this.open === c.id ? ch.card(c.name, c.name) : ""}
+        <p class="entry-more"><a href="${href(c.id)}">${h(T("openEntry"))}</a></p>
+      </details></li>`;
         return `<li class="creature"><details>
         <summary><span class="result-name">${h(c.name)}</span>${c.family ? ` <span class="creature-family">${h(c.family)}</span>` : ""} ${pageOf(c.page)}${s.AL ? `<span class="creature-al">AL ${h(s.AL)}</span>` : ""}</summary>
         <dl class="stats">${FIELDS.filter((f) => s[f]).map((f) => `<dt>${h(f)}</dt><dd>${h(s[f])}</dd>`).join("")}
@@ -306,6 +319,13 @@ export class ReferenceView {
       const el = ev.target;
       if (el.dataset.ref === "table") { this.table = el.value; this.number = ""; rerender(); }
     });
+    // La ficha de una criatura se pinta al abrirla (113 fichas completas a la vez pesan).
+    root.addEventListener("toggle", (ev) => {
+      const id = ev.target.dataset?.creature;
+      if (!id) return;
+      if (ev.target.open && this.open !== id) { this.open = id; rerender(); }
+      else if (!ev.target.open && this.open === id) { this.open = null; rerender(); }
+    }, true);
     root.addEventListener("click", (ev) => {
       const k = ev.target.closest("[data-kind]")?.dataset.kind;
       if (k) { this.kind = k; rerender(); }
