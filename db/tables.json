@@ -1991,7 +1991,8 @@
     "page": 373,
     "marks": "†",
     "refs": [
-     "creature:the-red-king"
+     "creature:the-red-king",
+     "creature:the-red-queen"
     ]
    },
    {
@@ -2003,7 +2004,8 @@
     "page": 372,
     "marks": "†",
     "refs": [
-     "creature:the-black-queen"
+     "creature:the-black-queen",
+     "creature:the-black-king"
     ]
    },
    {

@@ -109,7 +109,9 @@ def backref(eid, where):
 best = load("bestiary.json")
 creature_by_name = {}
 STAT_KEYS = ["ST", "Role", "S&T", "AL", "Perception", "Speed", "Armor", "Savings",
-             "Immunities", "Resistances", "Weaknesses", "L&Y", "Chamber", "Attacks", "Special"]
+             "Immunities", "Resistances", "Vulnerabilities", "Weaknesses", "L&Y", "Chamber", "Attacks", "Special",
+             # Ficha completa (auditoría 2026-12-06): textos del libro por ataque, habilidad, debilidad y botín.
+             "attacks", "specials", "weaknesses", "loot", "notes", "relics", "table", "gifts", "nostats"]
 for it in best["items"]:
     cid = "creature:" + slug(it["name"])
     rec = put("creatures", {
