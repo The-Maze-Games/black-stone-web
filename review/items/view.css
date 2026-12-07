@@ -141,3 +141,10 @@
 .it-pair figure:last-child figcaption { color: var(--danger); }
 .it-pair img { width: 100%; display: block; }
 @media (max-width: 900px) { .it-pair-cols, .it-room-shots { grid-template-columns: 1fr; } }
+
+/* Modo «Al registrar las tiradas»: cada tipo de botín con sus vistas (árbol, La sala, Extraer), hoy arriba y la propuesta debajo. */
+.it-log-views { display: flex; flex-wrap: wrap; gap: 28px; align-items: start; }
+.it-log-view { flex: 0 1 auto; max-width: 100%; }
+.it-log-view h4 { margin: 0 0 10px; font: 600 15px var(--title); letter-spacing: .04em; color: var(--gold); }
+.it-log-view figure { margin: 0 0 14px; }
+.it-log img { width: auto; max-width: 100%; border: 1px solid var(--line); }

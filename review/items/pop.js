@@ -123,5 +123,109 @@ window.BSItemsPop = (function () {
       </section></div>`;
   }
 
-  return { load: (d) => { data = d; }, render, find };
+
+  // ---- Línea de botín: cómo se ve un ítem ya tirado en las listas de la sala (árbol de tiradas, La sala, Ítems, Extraer).
+  // Fichas cortas: [contexto, es, en, tono]. Contexto w = arma, a = armadura, * = siempre. Tono bad / good / info.
+  const MCH = {
+    Bone: [["w", "−2 daño", "−2 dmg", "bad"], ["a", "−1 CA", "−1 AC", "bad"], ["*", "Frágil", "Fragile", "bad"]],
+    Wood: [["w", "−2 daño", "−2 dmg", "bad"], ["a", "−1 CA", "−1 AC", "bad"], ["*", "Frágil", "Fragile", "bad"]],
+    Brass: [["w", "−1 daño", "−1 dmg", "bad"], ["a", "−1 CA", "−1 AC", "bad"], ["*", "Frágil", "Fragile", "bad"]],
+    Bronze: [["w", "−2 daño", "−2 dmg", "bad"], ["a", "−1 CA", "−1 AC", "bad"], ["*", "Frágil", "Fragile", "bad"]],
+    Electrum: [["w", "−2 daño", "−2 dmg", "bad"], ["a", "−1 CA", "−1 AC", "bad"], ["*", "Frágil", "Fragile", "bad"]],
+    Gold: [["w", "−2 daño", "−2 dmg", "bad"], ["a", "−2 CA", "−2 AC", "bad"], ["*", "Frágil", "Fragile", "bad"]],
+    Silver: [["w", "−2 daño", "−2 dmg", "bad"], ["a", "−2 CA", "−2 AC", "bad"], ["*", "Frágil", "Fragile", "bad"], ["w", "Hiere muertos vivientes", "Hurts undead", "good"]],
+    Iron: [["w", "−1 daño", "−1 dmg", "bad"], ["a", "−1 CA", "−1 AC", "bad"], ["*", "Contra magia", "Anti-magic", "good"]],
+    Lead: [["*", "Frágil", "Fragile", "bad"], ["a", "−2 CA", "−2 AC", "bad"], ["w", "+daño si es lastrada", "+dmg if lead-lined", "good"]],
+    Pewter: [["*", "Frágil", "Fragile", "bad"], ["a", "−2 CA", "−2 AC", "bad"], ["*", "+25 % peso", "+25% weight", "info"]],
+    Chitin: [["a", "−1 CA", "−1 AC", "bad"], ["a", "Frágil", "Fragile", "bad"]],
+    Flint: [["*", "Frágil", "Fragile", "bad"], ["*", "+75 % peso", "+75% weight", "info"], ["*", "½ dureza", "½ hardness", "bad"]],
+    Steel: [["*", "Base", "Base", "info"]],
+    Adamantine: [["w", "Ignora dureza < 20", "Ignores hardness < 20", "good"], ["a", "Inmune a críticos", "Crit immune", "good"], ["*", "+25 % peso", "+25% weight", "info"]],
+    Blacksteel: [["w", "Ignora dureza < 30", "Ignores hardness < 30", "good"], ["a", "Inmune a críticos", "Crit immune", "good"], ["*", "+25 % peso", "+25% weight", "info"]],
+    Aurorum: [["*", "Se repara 15 PV/turno", "Heals 15 HP/turn", "good"]],
+    Darkwood: [["*", "½ peso", "½ weight", "good"], ["a", "Sin desventaja en sigilo", "No stealth disadvantage", "good"]],
+    "Impervious Quartz": [["*", "+1 nivel al encantarlo", "+1 enchantment level", "good"], ["*", "½ peso", "½ weight", "good"]],
+    "Inertial Granite": [["w", "+1 dado de daño", "+1 damage die", "good"], ["*", "×2 peso", "×2 weight", "bad"], ["w", "Pide mucha Fuerza", "High Strength", "info"]],
+    Mithral: [["a", "Una categoría más ligera", "One category lighter", "good"], ["*", "½ peso", "½ weight", "good"], ["w", "Cuenta como plata", "Counts as silver", "good"]],
+    Mournsteel: [["w", "+1d6 radiante a muertos vivientes", "+1d6 radiant vs undead", "good"], ["a", "1d6 radiante al muerto que ataque", "1d6 radiant to attacking undead", "good"]],
+    Occasium: [["a", "Desvía 1 rayo por ronda", "Deflects 1 ray/round", "good"], ["a", "Lanzadores: más ligera", "Casters: lighter", "good"]],
+    Orichalcum: [["w", "+daño por cada +1 mágico", "+dmg per magic +1", "good"], ["a", "Resistencia mágica muy alta", "Very high magic resistance", "good"]],
+    "Sapient Wood": [["w", "+1d6 magia pura", "+1d6 raw magic", "good"], ["*", "Se repara 15 PV/turno", "Heals 15 HP/turn", "good"]],
+    "Sapient Metal": [["w", "+3d6 magia pura", "+3d6 raw magic", "good"], ["a", "No es objetivo de conjuros", "Cannot be targeted by spells", "good"]],
+    Seide: [["*", "½ peso", "½ weight", "good"], ["a", "Resiste cortante", "Resists slashing", "good"], ["*", "Vulnerable al fuego", "Fire vulnerable", "bad"]],
+    Umbrium: [["*", "+ sigilo", "+ stealth", "good"]],
+  };
+  const ABSURD = ["Tin", "Zinc", "Copper"];
+  const SHORT = {
+    "Black Armor": ["Regenera al moribundo · −1d6 PV máx. por vez", "Regenerates the dying · −1d6 max HP each time"],
+    "Book of Roots": ["La historia del Laberinto", "The Maze's history"],
+    "Builder's Tool": ["Rompe Piedra Negra, Entradas y runas", "Breaks Black Stone, Entries and runes"],
+    "Butler Beans": ["Cura todo · 1d4 Incursiones sin comer", "Heals all · 1d4 Raids without food"],
+    Cuzgulda: ["6d6 Magia Pura · golpe certero", "6d6 Raw Magic · true strike"],
+    "Fresh Air Potion": ["Aire una Incursión", "Air for one Raid"],
+    "Fruits of Wonder": ["Efecto permanente (Tabla 4.10) · máx. 2", "Permanent effect (Table 4.10) · max 2"],
+    "Hearth Cord": ["Une a dos Incursores · ±5 % a la Cámara", "Bonds two Raiders · ±5% Chamber roll"],
+    "Inquisitor's Censer": ["Zona de verdad en toda la Cámara", "Zone of truth across the Chamber"],
+    "Mazeknight Armor": ["Resiste todo daño · zombi en 3 Incursiones", "Resists all damage · zombie in 3 Raids"],
+    "Oktar's Mask": ["Visión verdadera · borra la personalidad", "Truesight · strips personality"],
+    "Nymph Staff": ["Comida para 6 · crea un bosque", "Food for 6 · grows a forest"],
+    "Whisper Bottle": ["Atrapa el alma de un muerto", "Captures a dead Raider's soul"],
+    "Archfiend Armor": ["Gran poder · te vuelve Archidemonio", "Great power · turns you into an Archfiend"],
+    "Angel's Feathers": ["Resistencia a la magia", "Magic resistance"], Aether: ["+INT, SAB y CAR una Incursión", "+INT, WIS, CHA for a Raid"],
+    "Smoke of Blue Flower": ["Suerte en salvaciones · fumada: 1d10+3 con ventaja", "Luck on saves · smoked: 1d10+3 with edge"],
+    "Infernal Fire": ["Fuego y necrótico · 1 comida por Incursión", "Fire and necrotic · 1 food per Raid"],
+    "Dragon's Fire": ["Doble de dados de fuego · 5 de combustible", "Double fire dice · 5 fuel"],
+    "Raw Magic": ["6d6–12d6, ignora resistencias", "6d6–12d6, ignores resistances"],
+    "Astral Matter": ["Vuelve mágico y duro lo que cubre", "Makes what it covers magical and hard"],
+    "Primordial Soil": ["+2d10 comida al cultivar", "+2d10 food when growing"],
+    Dipolarite: ["Refleja fuego y rayo", "Reflects fire and lightning"],
+    Ichor: ["Casi inmortal una Incursión · >2 mata", "Near-immortal for a Raid · >2 kills"],
+    "Night's Water": ["Cura todo y revive · borra la memoria", "Heals all and revives · erases memory"],
+    "Tears of the Gods": ["Rejuvenece un escalón", "Rejuvenates one step"],
+    "Sapient Metal": ["Cuerpo del Arma Definitiva", "Body of the Ultimate Weapon"],
+  };
+  const chip = (txt, tone) => `<span class="pl-chip is-${tone}">${h(txt)}</span>`;
+  const matTok = (m, raw) => m ? `<span class="pl-mat${m.rarity ? ` rarity-${m.rarity}` : ""}">${h(m.name)}</span>` : raw ? `<span class="pl-mat">${h(raw)}</span>` : "";
+  function line(raw, opts = {}) {
+    lang = opts.lang || lang;
+    const f = find(raw);
+    if (!f || f.pick) return null;
+    const out = { base: null, mat: "", chips: [] };
+    const units = (/\(((?:\d+d\d+(?:[+-]\d+)?|\d+))(?:\s*units?)?\)\s*$/i.exec(raw) || [])[1];
+    if (f.row) { out.base = f.row.name.replace(/^\*+/, "").replace(/\s*\([^()]*\)\s*$/, ""); out.mat = matTok(f.material, f.paren); return out; }
+    const it = f.item;
+    if (it.group === "weapon" || it.group === "armor") {
+      const ctx = it.group === "weapon" ? "w" : "a";
+      out.base = it.name; out.mat = matTok(f.material, f.paren && !f.material ? f.paren : "");
+      const m = f.material;
+      if (!m && / or /i.test(f.paren || "")) out.chips.push(chip(lang === "en" ? "Master picks" : "Elige el Máster", "info"));
+      if (m && ctx === "w" && ABSURD.includes(m.name)) out.chips.push(chip(lang === "en" ? "Absurd? → iron" : "¿Absurdo? → hierro", "bad"));
+      if (/^common metal$/i.test(f.paren || "")) out.chips.push(chip(lang === "en" ? "Roll 4.3" : "Tira 4.3", "info"));
+      if (/^special metal$/i.test(f.paren || "")) out.chips.push(chip(lang === "en" ? "Roll 4.4" : "Tira 4.4", "info"));
+      for (const [c, es, en, tone] of (m && MCH[m.name]) || []) if (c === "*" || c === ctx) out.chips.push(chip(lang === "en" ? en : es, tone));
+      if (it.magic) out.chips.unshift(chip(lang === "en" ? "Magic: Master's pick" : "Mágica: elige el Máster", "info"));
+      out.chips = out.chips.slice(0, 4);
+      return out;
+    }
+    out.base = it.name;
+    if (it.group === "magic" || it.group === "component" || it.group === "combo") {
+      const sh = SHORT[it.name]; if (sh) out.chips.push(chip(two(sh), "info"));
+      return out;
+    }
+    if (it.group.startsWith("material")) {
+      const hard = (it.stats.find((x) => x.k === "hardness") || {}).v;
+      if (opts.vein && hard != null) out.chips.push(chip(lang === "en" ? `Pick hardness ≥ ${hard}` : `Pico de dureza ≥ ${hard}`, "info"));
+      if (units) out.chips.push(chip(`${units} ${lang === "en" ? "units" : "uds."}`, "info"));
+      if (!opts.vein && hard != null) out.chips.push(chip(`${lang === "en" ? "Hardness" : "Dureza"} ${hard}`, "info"));
+      const key = (MCH[it.name] || []).filter(([c]) => c === "*").slice(0, 2);
+      for (const [, es, en, tone] of key) out.chips.push(chip(lang === "en" ? en : es, tone));
+      if (!key.length && opts.vein) { const fx = it.fx && it.fx[0]; if (fx) out.chips.push(chip(L(fx).replace(/\.$/, ""), "info")); }
+      return out;
+    }
+    if (it.group === "forage") { const y0 = it.stats.find((x) => x.k === "yield"); const y = y0 && { v: opts.vein ? y0.v.replace(/^\s*\d+d\d+(?:\s*comida)?\s*\+?\s*/, "") : y0.v }; if (y && y.v) out.chips.push(chip(y.v.replace("comida", lang === "en" ? "food" : "comida").replace("semillas", lang === "en" ? "seeds" : "semillas").replace("semilla", lang === "en" ? "seed" : "semilla"), "good")); return out; }
+    return out;
+  }
+  const lineHtml = (raw, opts) => { const l = line(raw, opts); return l ? `<span class="pl">${l.mat}${l.chips.join("")}</span>` : ""; };
+
+  return { load: (d) => { data = d; }, render, find, line, lineHtml };
 })();
