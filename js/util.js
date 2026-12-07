@@ -1,7 +1,46 @@
 // Lo pequeño que usan todas las vistas.
 
-/** Escapa un texto para meterlo en HTML. */
-export const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+/**
+ * Dificultades del libro (Tabla 1.1, p. 22), columna PFR (Pathfinder 1e), que es también la del modo Agnostic
+ * (manual Agnostic V4: «la Dificultad estándar es 15», p. 22). El libro escribe la dificultad con palabras;
+ * la web le pone el número al lado. Low/Moderate/High/Epic no están en la tabla: salen sueltas en el cap. 5 y se
+ * leen como la categoría equivalente.
+ */
+export const DC_PF = { "very easy": 5, "easy": 10, "average": 15, "medium": 15, "hard": 20, "very hard": 25, "legendary": 30, "nearly impossible": "40+",
+  "low": 10, "moderate": 15, "high": 20, "epic": 30,
+  "muy fácil": 5, "fácil": 10, "media": 15, "difícil": 20, "muy difícil": 25, "legendaria": 30, "casi imposible": "40+" };
+export const dcNum = (grade) => DC_PF[String(grade ?? "").toLowerCase()] ?? null;
+const G_EN = "Very Easy|Easy|Average|Medium|Very Hard|Hard|Legendary|Nearly Impossible|Low|Moderate|High|Epic";
+const G_ES = "Muy f[aá]cil|F[aá]cil|Media|Muy dif[ií]cil|Dif[ií]cil|Legendaria|Casi imposible";
+const DC_RX = [
+  // «Hard DC» → «Hard DC 20»
+  [new RegExp(`\\b(${G_EN}) DC\\b(?! ?\\d)`, "gi"), (m, g) => `${m} ${dcNum(g)}`],
+  // «DC Very Hard» → «DC Very Hard 25»
+  [new RegExp(`\\bDC (${G_EN})\\b(?! ?\\d)`, "gi"), (m, g) => `${m} ${dcNum(g)}`],
+  // «Stamina save negates (Very Hard)» → «(Very Hard DC 25)»; solo tras una salvación, para no tocar «magic (legendary)»
+  [new RegExp(`(\\b(?:saves?|saving throws?|negates|halves) )\\((${G_EN})\\)`, "gi"), (m, pre, g) => `${pre}(${g} DC ${dcNum(g)})`],
+  // «(Very Easy plus the total amount of damage received)» → «(Very Easy DC 5 plus …)»
+  [/\((Very Easy|Easy|Average|Hard|Very Hard) plus\b/gi, (m, g) => `(${g} DC ${dcNum(g)} plus`],
+  // «the DC is Hard» → «the DC is Hard (20)»
+  [new RegExp(`\\bDC is (${G_EN})\\b(?! ?\\(?\\d)`, "gi"), (m, g) => `${m} (${dcNum(g)})`],
+  // «Hard SC» (errata del libro) → «Hard SC 20»
+  [new RegExp(`\\b(${G_EN}) SC\\b(?! ?\\d)`, "gi"), (m, g) => `${m} ${dcNum(g)}`],
+  // «a Hard Mental save», «Very Hard arcana/linguistics check» → «Hard (DC 20) Mental save»
+  [new RegExp(`\\b(${G_EN})\\b(?! \\(DC)(?= (?:[A-Za-z/]+ )?(?:saves?|saving throws?|checks?)\\b)`, "gi"), (m, g) => `${m} (DC ${dcNum(g)})`],
+  // «(Average DC 15, Easy if you know…)» → «…, Easy 10 if…»
+  [new RegExp(`(\\d, )(${G_EN})(?= if\\b)`, "gi"), (m, pre, g) => `${pre}${g} ${dcNum(g)}`],
+  // «salvación Mental Difícil», «prueba Muy Difícil de…» → «… Difícil 20»
+  [new RegExp(`\\b((?:salvaci[oó]n|prueba)(?: (?!Muy |Casi )[A-Za-zÁÉÍÓÚáéíóú]+)? )(${G_ES}|${G_EN})\\b(?! ?\\d)`, "gi"), (m, pre, g) => `${m} ${dcNum(g)}`],
+  // «CD Difícil» → «CD Difícil 20»
+  [new RegExp(`\\bCD (${G_ES})\\b(?! ?\\d)`, "gi"), (m, g) => `${m} ${dcNum(g)}`],
+  // «(CD Media 15, Fácil si sabes…)»
+  [new RegExp(`(\\d, )(${G_ES})(?= si\\b)`, "gi"), (m, pre, g) => `${pre}${g} ${dcNum(g)}`],
+];
+/** Pone el número de la CD (Pathfinder) junto a cada dificultad escrita con palabras. */
+export const withDC = (s) => DC_RX.reduce((t, [rx, f]) => t.replace(rx, f), String(s ?? ""));
+
+/** Escapa un texto para meterlo en HTML (y numera las dificultades del libro, ver withDC). */
+export const h = (s) => withDC(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /** Un id seguro a partir de una clave: «chamber.extra.audit-0» → «k-chamber-extra-audit-0». */
 export const idOf = (key) => "k-" + String(key).replace(/[^a-zA-Z0-9_-]/g, "-");

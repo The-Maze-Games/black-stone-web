@@ -2,6 +2,7 @@
 import * as E from "./engine.js";
 import { Db, tableId } from "./db.js";
 import { ChamberView } from "./chamber.js";
+import { withDC } from "./util.js";
 
 const results = [];
 const test = (name, fn) => {
@@ -209,6 +210,17 @@ test("Cámara: en las 100 salas cada derivada sale una vez, bajo su madre y en s
   }
   ok(checked > 2000, `sólo ${checked} derivadas`);
   console.log("Cámara: derivadas revisadas", checked, "· hijas en otra tirada que su madre:", [...new Set([...cross].map((x) => x.split(":")[0]))].join(", "));
+});
+
+test("Dificultades: número Pathfinder de la Tabla 1.1 (p. 22)", () => {
+  eq(withDC("Stamina save halves (Average DC)."), "Stamina save halves (Average DC 15).");
+  eq(withDC("negates (DC Very Hard)"), "negates (DC Very Hard 25)");
+  eq(withDC("save negates (Very Hard)"), "save negates (Very Hard DC 25)");
+  eq(withDC("(Nearly Impossible DC)"), "(Nearly Impossible DC 40+)");
+  eq(withDC("a Hard Mental save"), "a Hard (DC 20) Mental save");
+  eq(withDC("prueba Muy Difícil de arcanos (CD Media, Fácil si sabes)"), "prueba Muy Difícil 25 de arcanos (CD Media 15, Fácil 10 si sabes)");
+  eq(withDC("magic (legendary)"), "magic (legendary)");
+  const once = withDC("Hard DC, CD Difícil, DC Easy"); eq(withDC(once), once, "dos veces");
 });
 
 const ul = document.getElementById("results");
