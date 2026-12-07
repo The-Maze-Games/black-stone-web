@@ -69,6 +69,16 @@ test("Una condición excluida pide re-tirar (Hydras' Nest excluye Sealed Chamber
   ok(!E.blockers({ chamber: 1, condition: 1, entries: 2, timer: 20, loot: 50, inhabitant: 50 }, {}, t).ready, "dejó entrar");
 });
 
+test("Black Spot: se pregunta en cada cámara; con la marca, 15% de 1d4+1 Ghouls (p. 331)", () => {
+  const r = { chamber: 22 };
+  ok(E.blackSpotPending(r, {}, t), "no lo pregunta");
+  ok(!E.blackSpotPending(r, { [E.BLACK_SPOT]: 0 }, t), "lo pregunta tras responder");
+  ok(!keys(r, { [E.BLACK_SPOT]: 0 }).some((k) => k.startsWith("inhabitant.blackspot")), "tira sin la marca");
+  const k = keys(r, { [E.BLACK_SPOT]: 1, "inhabitant.blackspot.chance": 10 });
+  ok(k.includes("inhabitant.blackspot.chance") && k.includes("inhabitant.blackspot"), k.join(","));
+  ok(!keys(r, { [E.BLACK_SPOT]: 1, "inhabitant.blackspot.chance": 15 }).includes("inhabitant.blackspot"), "15 no es <15");
+});
+
 test("Deep Rest Temple no tira Condición, Habitantes ni Mímicos (p. 137)", () => {
   const r = { chamber: 93 };
   eq(["condition", "inhabitant", "mimic"].map((x) => E.skipped(x, r, t)), [true, true, true]);
@@ -163,6 +173,7 @@ test("Cámara: en las 100 salas cada derivada sale una vez, bajo su madre y en s
       }
       const typed = {};
       if (r.condition >= 37 && r.condition <= 41) typed[E.DOUBLE_MODE] = 1;
+      typed[E.BLACK_SPOT] = 0;
       for (let pass = 0; pass < 8; pass++) {
         let more = false;
         for (const c of E.children(r, E.derive(r, t), t, typed)) {
