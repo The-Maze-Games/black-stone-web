@@ -638,7 +638,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 
 /* Rarezas: un color por grado, apagado como tinta vieja; lo legendario arde en oro. */
 .rarity-common { --r: #b8ae9f; } .rarity-uncommon { --r: #84a96f; } .rarity-rare { --r: #6f95cc; }
-.rarity-very-rare { --r: #a47fd6; } .rarity-legendary { --r: #e9c37a; } .rarity-artifact { --r: #e0434d; }
+.rarity-very-rare { --r: #a47fd6; } .rarity-magic { --r: #a98bff; } .rarity-legendary { --r: #e9c37a; } .rarity-artifact { --r: #e0434d; }
 .rarity-label { grid-area: rar; justify-self: end; font: 700 11px var(--title); letter-spacing: .12em; text-transform: uppercase; color: var(--r); }
 .entity[class*="rarity-"] { border-color: color-mix(in srgb, var(--r) 45%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--r) 12%, transparent), transparent 60%), #070505; }
 .entity[class*="rarity-"] .entity-mark { background: var(--r); }
@@ -1377,3 +1377,9 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .black-spot.is-needed { border-left-color: var(--accent); }
 .black-spot-q { font: 400 16px/1.35 var(--text); color: var(--fg); }
 .black-spot-hint { margin-left: 6px; font: italic 400 13.5px var(--text); color: var(--dim); white-space: nowrap; cursor: help; }
+
+/* Botín antes de entrar, sólo con lo que salió, con el aspecto de la lista de metales (2026-12-07). */
+.loot-flat { margin: 10px 0 6px; }
+.loot-flat .ore-tier .dm-box { min-width: 2.6em; min-height: 24px; font-size: 12px; padding: 0 6px; }
+.loot-flat .ore.is-sure .ore-name { font-weight: 600; }
+.loot-src > .derived > :not(.ultimate-group):not(:has(.archfiend-card)):not(:has(.ultimate-group)) { display: none; }
