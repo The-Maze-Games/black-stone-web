@@ -132,12 +132,12 @@
 .f-rolltable ol { list-style: none; margin: 0; padding: 8px 12px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; }
 .f-rolltable li { display: flex; align-items: baseline; gap: 10px; }
 .f-rt-range { min-width: 56px; padding: 1px 6px; text-align: center; font: 700 13px var(--title); border: 1px solid rgba(179, 18, 30, .6); background: #1a0607; }
-.f-rolltable a { color: var(--fg); text-decoration: underline dotted var(--gold-dim); }
+.f-rolltable a, .f-rolltable .f-go { color: var(--fg); text-decoration: underline dotted var(--gold-dim); }
 .f-notes { margin-top: 18px; color: var(--dim); }
 .f-notes summary { cursor: pointer; font-style: italic; color: var(--gold); }
 .f-notes p { margin-top: 6px; line-height: 1.5; }
 .f-members { display: flex; flex-wrap: wrap; gap: 6px; }
-.f-members a { padding: 3px 10px; border: 1px solid var(--gold-dim); color: var(--fg); text-decoration: none; font-style: italic; }
+.f-members a, .f-members .f-go { padding: 3px 10px; border: 1px solid var(--gold-dim); color: var(--fg); text-decoration: none; font-style: italic; }
 .f-nostats { margin-top: 16px; padding: 10px 12px; border: 1px dashed var(--gold-dim); color: #d8cdb9; font-style: italic; }
 .f-card em { font-style: italic; }
 
@@ -173,3 +173,12 @@
 .f-lore-orig summary::before { content: "+ "; }
 .f-lore-orig[open] summary::before { content: "− "; }
 .f-lore-orig p { margin-top: 8px; font-size: 14px; opacity: .75; }
+
+/* En la app: la ficha dentro de la ventana de la sala y en la Referencia. */
+.pop.is-ficha { width: min(940px, 100%); max-height: min(90vh, 1000px); padding: 0; }
+.pop.is-ficha::before { display: none; }
+.pop.is-ficha .pop-close { top: 8px; right: 8px; z-index: 2; }
+.pop.is-ficha .f-card { max-width: none; }
+.pop.is-ficha.is-inline { width: 100%; max-height: none; overflow: visible; }
+:where(.f-go) { appearance: none; background: none; border: 0; padding: 0; margin: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+.f-go:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
