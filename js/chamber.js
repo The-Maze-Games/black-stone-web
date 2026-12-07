@@ -418,7 +418,13 @@ export class ChamberView {
     const join = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ${T("andWord")} ${xs[xs.length - 1]}` : xs[0] ?? "";
     const noDice = (x) => String(x).replace(/\s*\((?:\d*d\d+|\d+)[^)]*\)/g, "").trim();
     const cond = r.condition != null && !E.skipped("condition", r, t) && !der.conditionExcluded ? der.rule?.fixedCondition ?? r.condition : null;
-    if (cond != null && !/^no condition$/i.test(t.name("B", cond))) rows.push(["condition", noDice(t.name("B", cond).replace(/\s+by\s+.+$/, "")), t.page("B", cond)]);
+    if (cond != null && !/^no condition$/i.test(t.name("B", cond))) {
+      // «Myconid Market, 13 Myconids», «Ghoul Pack, 4 Ghouls»; y el autor, si la condición lo tiene.
+      const nm = noDice(t.name("B", cond).replace(/\s+by\s+.+$/, ""));
+      const got = this.tally("condition", der, kids).map((x) => x.replace(/^(\d+) Myconid Market$/, "$1 Myconids")).filter((x) => !x.endsWith(` ${nm}`));
+      const by = t.conditionRule?.(cond)?.author;
+      rows.push(["condition", [nm, ...got].join(", ") + (by ? ` (${T("byAuthor")(by)})` : ""), t.page("B", cond)]);
+    }
     if (der.entries != null && (r.entries != null || der.entryChange === "fixed")) rows.push(["entries", String(der.entries)]);
     if (der.sealed) rows.push(["timer", T("sealed")]);
     else if (der.open) rows.push(["timer", T("noCountdown")]);
@@ -595,15 +601,14 @@ export class ChamberView {
         const c = der.rule?.fixedCondition ?? n;
         const cr = t.conditionRule(c);
         if (cr) {
-          const nm = t.name("B", c).replace(/\s+by\s+.+$/, "");
-          const by = cr.author ? `<p class="chamber-author">${h(T("byAuthor")(cr.author))}</p>` : "";
+          // Sin título: el nombre, la página y el autor ya están en la ficha de la cámara (Giovani).
           // La niebla que salió (Tabla 3.2) se marca en la lista de las cuatro.
           const mist = this.children().find((x) => x.table === "3.2" && this.d.typed[x.key] != null);
-          return line(nm, t.page("B", c)) + by + conditionRuleHtml(cr, mist ? t.name("3.2", this.d.typed[mist.key]) : null);
+          return conditionRuleHtml(cr, mist ? t.name("3.2", this.d.typed[mist.key]) : null);
         }
         // El efecto se lee de una vez, sin desplegarlo.
         const fx = E.loc(der.fx?.note);
-        return line(t.name("B", c), t.page("B", c)) + (fx ? `<p class="effect-text">${h(fx)}</p>` : "");
+        return fx ? `<p class="effect-text">${h(fx)}</p>` : "";
       }
       case "entries":
         return der.entryChange === "raised" ? `<p class="result"><span class="result-name">${h(der.entries)}</span> <span class="result-hint">${h(T("raised"))}</span></p>` : "";
