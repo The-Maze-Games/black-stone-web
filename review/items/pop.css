@@ -88,3 +88,4 @@
 .loot-item.px-tl .px-q { min-width: 1.6em; font-size: 15px; margin-right: 8px; }
 .loot-item.px-tl .pl { flex-basis: 100%; padding-left: calc(1.6em + 8px); margin: 2px 0 3px; }
 .loot-item.px-tl .page { margin-left: 5px; }
+.px-note { font: italic 400 14px var(--text); color: #8b7d68; }
