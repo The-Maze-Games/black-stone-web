@@ -18,10 +18,10 @@ const LEGEND_AUTHORS = { "Bookburner": "Alastor Guzman", "Bonebreaker": "Nadia R
 /** School Forbiddance en el Sistema de Incursión (Agnostic): la escuela de la Tabla 3.4 se lee como su escuela de runas (manual, p. IV). */
 const SCHOOL_RUNE = { Abjuration: "Protección", Conjuration: "Tiempo-Espacio", Divination: "Clarividencia", Enchantment: "Comando",
   Evocation: "Elementos", Illusion: "Ilusión", Necromancy: "Muerte", Transmutation: "Alteración" };
-const DC_STEPS = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5 };
+const DC_STEPS = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5, "Legendary": 6, "Nearly Impossible": 7 };
 function conditionRuleHtml(cr, rolled = null) {
   const L = (o) => E.loc(o) ?? "";
-  const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= (DC_STEPS[d] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
+  const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<i${i <= (DC_STEPS[d] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
   const block = (b) => {
     switch (b.kind) {
       case "effect": return `<p class="cond-effect">${h(L(b.text))}</p>`;
@@ -660,7 +660,7 @@ export class ChamberView {
     // Formato 2026-12-07 (aprobado en /review/reglas): las reglas van agrupadas por el momento de la partida en que se usan,
     // con pasos en línea de tiempo, casillas de éxitos/fallos, casos excluyentes y tabla de visitas.
     const L = (o) => E.loc(o) ?? "";
-    const DC = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5, "Nearly Impossible": 5 };
+    const DC = DC_STEPS;
     const valueOf = (id) => {
       const vc = this.children().find((x) => x.key === `chamber.extra.${id}`);
       return vc ? { n: d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null, label: vc.formula.label } : null;
@@ -671,7 +671,7 @@ export class ChamberView {
       const body = !text ? "" : s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
       const vals = [s.value ?? []].flat().map(valueOf).filter(Boolean);
       const value = vals.length ? `<div class="rc-value">${vals.map((v) => `<span class="rc-value-n">${v.n ?? "—"}</span>`).join('<span class="rc-value-sep">·</span>')}<span class="rc-value-cap">${h(L(s.valueLabel))}<span class="rc-value-dice">${h(vals[0].label)}</span></span></div>` : "";
-      const save = s.save ? `<span class="rc-tag is-save" title="${h(T("dcName")(s.save.dc))}">${h(L(s.save.stat))}<span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= (DC[s.save.dc] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(s.save.dc))}</span>` : "";
+      const save = s.save ? `<span class="rc-tag is-save" title="${h(T("dcName")(s.save.dc))}">${h(L(s.save.stat))}<span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<i${i <= (DC[s.save.dc] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(s.save.dc))}</span>` : "";
       const dice = s.dice && !s.live && !vals.length ? `<span class="rc-tag">${h(s.dice)}</span>` : "";
       const when = s.when && !s.live ? `<p class="rc-when"><span>${h(T("ruleWhen"))}</span> ${h(L(s.when))}</p>` : "";
       const quote = s.quote ? `<blockquote class="rc-quote">${h(L(s.quote))}</blockquote>` : "";
