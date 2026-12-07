@@ -30,6 +30,11 @@
     modeCards: { es: "Todas las fichas", en: "All cards" }, modeRoom: { es: "En la sala: hoy y propuesta", en: "In the room: today and proposal" },
     roomLede: { es: "Salas generadas en la app con cada tipo de botín. A la izquierda, la ventana que se abre hoy al pulsar el ítem; a la derecha, la propuesta con el formato de las fichas. La propuesta se arma con los mismos datos de esta pestaña.",
                 en: "Rooms generated in the app with each kind of loot. Left, the window that opens today when you tap the item; right, the proposal in the card format, built from this tab's data." },
+    modeLog: { es: "Al registrar las tiradas", en: "When rolls are logged" },
+    logLede: { es: "Cómo se ve cada tipo de botín ya tirado: en el árbol de tiradas antes de entrar, en la tarjeta Botín de La sala y en la pestaña Extraer. Arriba, hoy; abajo, la propuesta: el nombre queda limpio y el material pasa a un sello con su rareza, seguido de hasta cuatro fichas cortas con lo que cambia en juego (rojo cobra, verde da). Las capturas son de la app real con la propuesta encima, así que los ítems salen al azar.",
+              en: "How each kind of rolled loot looks: in the roll tree before entering, in La sala's Loot card and in the Extract tab. Top, today; below, the proposal: a clean name, the material as a seal with its rarity, then up to four short chips with what changes in play (red costs, green gives). Shots are of the real app with the proposal overlaid, so items are random." },
+    logFindings: { es: "Lo que se nota al registrar", en: "What shows when logging" },
+    vTree: { es: "Árbol de tiradas", en: "Roll tree" }, vRoom: { es: "La sala · Botín", en: "La sala · Loot" }, vExtract: { es: "Extraer", en: "Extract" },
     today: { es: "Hoy", en: "Today" }, proposal: { es: "Propuesta", en: "Proposal" }, roomsToday: { es: "La pestaña Ítems de la sala, hoy", en: "The room's Items tab, today" },
     count: { es: (n, f) => `${n} fichas · ${f} con hallazgos`, en: (n, f) => `${n} cards · ${f} with findings` },
   };
@@ -78,7 +83,7 @@
     ["boots-leather", "Boots (Leather)", ["Ropa (Tabla 4.6)", "Clothing (Table 4.6)"]],
     ["jeweler-s-tools", "Jeweler's tools", ["Herramienta (Tabla 4.9)", "Tool (Table 4.9)"]],
   ];
-  let mode = location.hash === "#sala" ? "room" : "cards";
+  let mode = location.hash === "#sala" ? "room" : location.hash === "#registro" ? "log" : "cards";
   let lang = localStorage.getItem("bs-rv-lang") || "es";
   let q = "", onlyIssues = false, showBook = false, data = null, book = null, bookErr = false;
   const issues = (it) => (it.audit || []).filter((a) => a.level !== "ok").length;
@@ -184,6 +189,29 @@
     return q.split(/\s+/).every((w) => blob.includes(w));
   }
 
+  const LOG = [
+    ["armas", "Armas", "Weapons", "05"], ["armaduras", "Armaduras", "Armor", "15"], ["herramientas", "Herramientas", "Tools", "22"],
+    ["ropa", "Ropa", "Clothing", "30"], ["forrajeo", "Forrajeo", "Foraging", "35"], ["metal", "Metal común", "Common metal", "55"],
+    ["mineral", "Mineral", "Mineral", "60"], ["metal-especial", "Metal especial", "Special metal", "94"],
+  ];
+  const LOGVIEWS = { armas: ["arbol", "sala"], armaduras: ["arbol", "sala"], herramientas: ["arbol", "sala"], ropa: ["arbol", "sala"], forrajeo: ["arbol", "sala", "extraer"], metal: ["sala", "extraer"], mineral: ["sala", "extraer"], "metal-especial": ["sala", "extraer"] };
+  const LOGNOTES = [
+    ["El material va pegado al nombre entre paréntesis y en inglés, sin decir qué cambia: «Quarterstaff (bone)» no avisa del −2 al daño ni de que es frágil hasta abrir la ficha.", "The material is glued to the name in brackets with no effect: «Quarterstaff (bone)» does not warn of −2 damage or fragility until the card is opened."],
+    ["Un arma mágica vuelta a tirar lleva el sello «Mágico» en el árbol, pero lo pierde al entrar en la sala (La sala e Ítems).", "A re-rolled magic weapon carries the «Magic» seal in the tree but loses it once you enter the room."],
+    ["Salen armas de estaño, zinc o cobre (p. ej. «One-handed Hammer (Zinc)»); el libro dice que un metal absurdo para un arma se cambia por hierro. Hoy la app no lo marca.", "Tin, zinc or copper weapons appear (e.g. «One-handed Hammer (Zinc)»); the book says an absurd metal becomes iron. The app does not flag it."],
+    ["«Bone or chitin» se queda como texto: no dice que el Máster elige.", "«Bone or chitin» stays as text: it does not say the Master picks."],
+    ["Extraer solo pone «Extraer Flint» y el dado: no dice qué pico hace falta (dureza) ni cuántas unidades da cada tirada.", "Extract only says «Extract Flint» and the die: no pick hardness required, no units."],
+    ["Extraer también ofrece «Depende de los Habitantes que salgan» y «Magic Item» como si se extrajeran; no son vetas.", "Extract also offers «Depends on the Inhabitants» and «Magic Item» as if they were veins; they are not."],
+  ];
+  function logView() {
+    const fig = (cap, src) => `<figure><figcaption>${cap}</figcaption><a href="${src}" target="_blank"><img src="${src}" alt="" loading="lazy"></a></figure>`;
+    return `<p class="rv-lede">${t("logLede")}</p>
+      <section class="it-findings"><h2>${t("logFindings")}</h2><ol>${LOGNOTES.map((n) => `<li class="lv-gap"><span class="it-lv">${h(two(LEVEL.gap))}</span><span>${h(two(n))}</span></li>`).join("")}</ol></section>
+      ${LOG.map(([k, es, en, roll]) => `<section class="it-pair it-log"><h3 class="it-pair-title">${h(lang === "en" ? en : es)} <small>${lang === "en" ? "Loot" : "Botín"} ${roll}</small></h3>
+        <div class="it-log-views">${LOGVIEWS[k].map((v) => `<div class="it-log-view is-${v}"><h4>${t(v === "arbol" ? "vTree" : v === "sala" ? "vRoom" : "vExtract")}</h4>
+          ${fig(t("today"), `registro/hoy-${k}-${v}.png`)}${fig(t("proposal"), `registro/prop-${k}-${v}.png`)}</div>`).join("")}</div></section>`).join("")}`;
+  }
+
   function roomView() {
     return `<p class="rv-lede">${t("roomLede")}</p>
       <section class="it-rooms"><h2 class="it-gtitle">${t("roomsToday")}</h2><div class="it-room-shots">${["armas", "deep-tombs", "darkest-cave"].map((r) => `<a href="sala/hoy-sala-${r}.png" target="_blank"><img src="sala/hoy-sala-${r}.png" alt="" loading="lazy"></a>`).join("")}</div></section>
@@ -195,10 +223,10 @@
   function render() {
     document.documentElement.lang = lang;
     const main = document.querySelector(".rv-main");
-    const modes = `<div class="it-modes" role="tablist">${[["cards", t("modeCards")], ["room", t("modeRoom")]].map(([k, v]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${mode === k}">${h(v)}</button>`).join("")}</div>`;
-    if (mode === "room") {
+    const modes = `<div class="it-modes" role="tablist">${[["cards", t("modeCards")], ["room", t("modeRoom")], ["log", t("modeLog")]].map(([k, v]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${mode === k}">${h(v)}</button>`).join("")}</div>`;
+    if (mode === "room" || mode === "log") {
       main.innerHTML = `<div class="it-top"><div><h1 class="rv-title">${t("title")}</h1></div>
-        <div class="it-lang" role="group"><button type="button" data-lang="es" aria-pressed="${lang === "es"}">ES</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div></div>${modes}${roomView()}`;
+        <div class="it-lang" role="group"><button type="button" data-lang="es" aria-pressed="${lang === "es"}">ES</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div></div>${modes}${mode === "log" ? logView() : roomView()}`;
       return;
     }
     const items = data.items.filter(match);
@@ -230,7 +258,7 @@
     const b = e.target.closest("[data-lang]");
     if (b) { lang = b.dataset.lang; localStorage.setItem("bs-rv-lang", lang); render(); }
     const m = e.target.closest("[data-mode]");
-    if (m) { mode = m.dataset.mode; history.replaceState(null, "", mode === "room" ? "#sala" : location.pathname); render(); window.scrollTo(0, 0); }
+    if (m) { mode = m.dataset.mode; history.replaceState(null, "", mode === "room" ? "#sala" : mode === "log" ? "#registro" : location.pathname); render(); window.scrollTo(0, 0); }
   });
   document.addEventListener("change", async (e) => {
     const f = e.target.dataset.f;

@@ -44,3 +44,13 @@
 .pop.is-inline { width: 100%; max-height: none; animation: none; overflow: visible; }
 .pp-die.is-armor strong { font-size: 28px; }
 .pp-agn { display: block; font-style: normal; font: 600 11px var(--title); letter-spacing: .08em; color: var(--gold); margin-top: 2px; }
+
+/* Línea de botín ya tirado: material como sello con su rareza y hasta cuatro fichas cortas de efecto. */
+.pl { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 4px 0 2px; font-style: normal; }
+.pl-row { display: block !important; }
+.pl-mat { --r: var(--gold-dim); padding: 0 7px; border: 1px solid var(--r); color: color-mix(in srgb, var(--r) 55%, var(--fg)); font: 600 12px/1.6 var(--title); letter-spacing: .04em; }
+.pl-mat:not([class*="rarity-"]) { --r: #6b5a42; }
+.pl-chip { padding: 0 7px; font: 400 13px/1.55 var(--text); border-radius: 2px; background: #15110e; color: #c9bfae; white-space: nowrap; }
+.pl-chip.is-bad { color: #f08a90; background: rgba(179, 18, 30, .14); }
+.pl-chip.is-good { color: #b9d39f; background: rgba(132, 169, 111, .12); }
+.pl-base { text-decoration: inherit; }
