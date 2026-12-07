@@ -215,7 +215,7 @@ window.BSItemsPop = (function () {
     if (it.group.startsWith("material")) {
       const hard = (it.stats.find((x) => x.k === "hardness") || {}).v;
       if (opts.vein && hard != null) out.chips.push(chip(lang === "en" ? `Pick hardness ≥ ${hard}` : `Pico de dureza ≥ ${hard}`, "info"));
-      if (units) out.chips.push(chip(`${units} ${lang === "en" ? "units" : "uds."}`, "info"));
+      if (units && !opts.noUnits) out.chips.push(chip(`${units} ${lang === "en" ? "units" : "uds."}`, "info"));
       if (!opts.vein && hard != null) out.chips.push(chip(`${lang === "en" ? "Hardness" : "Dureza"} ${hard}`, "info"));
       const key = (MCH[it.name] || []).filter(([c]) => c === "*").slice(0, 2);
       for (const [, es, en, tone] of key) out.chips.push(chip(lang === "en" ? en : es, tone));

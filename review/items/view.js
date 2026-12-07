@@ -33,6 +33,10 @@
     modeLog: { es: "Al registrar las tiradas", en: "When rolls are logged" },
     logLede: { es: "Cómo se ve cada tipo de botín ya tirado: en el árbol de tiradas antes de entrar, en la tarjeta Botín de La sala y en la pestaña Extraer. Arriba, hoy; abajo, la propuesta: el nombre queda limpio y el material pasa a un sello con su rareza, seguido de hasta cuatro fichas cortas con lo que cambia en juego (rojo cobra, verde da). Las capturas son de la app real con la propuesta encima, así que los ítems salen al azar.",
               en: "How each kind of rolled loot looks: in the roll tree before entering, in La sala's Loot card and in the Extract tab. Top, today; below, the proposal: a clean name, the material as a seal with its rarity, then up to four short chips with what changes in play (red costs, green gives). Shots are of the real app with the proposal overlaid, so items are random." },
+    modeQty: { es: "Cantidades y cadáveres", en: "Amounts and corpses" },
+    qtyLede: { es: "Todo lo que sale en una sala, no solo el botín suelto: cadáveres, Incursores vivos con su equipo, lo que se recoge por enemigo derrotado, provisiones, agua, forrajeo, vetas y reliquias. Arriba, hoy; abajo, la propuesta, montada encima de la app real. La cantidad va siempre a la izquierda y en la misma columna, como la lista de tropa de Habitantes: el 1 en gris, «DM» si lo pone el Máster y el dado si nadie lo ha tirado. Lo suelto va agrupado por tipo con su total, y cada cadáver o Incursor conserva su tarjeta también en La sala, con sus Provisiones dentro.",
+              en: "Everything a room yields, not only loose loot: corpses, live Raiders with their gear, loot per enemy defeated, supplies, water, foraging, veins and relics. Top, today; below, the proposal on the real app. The amount always sits on the left in one column, like the Inhabitants troop list: 1 in grey, «DM» when the Master sets it, the die when nobody rolled it. Loose loot is grouped by kind with totals, and each corpse or Raider keeps its own card in La sala too, with its Supplies inside." },
+    qtyFindings: { es: "Lo que falla hoy con las cantidades", en: "What goes wrong with amounts today" },
     logFindings: { es: "Lo que se nota al registrar", en: "What shows when logging" },
     vTree: { es: "Árbol de tiradas", en: "Roll tree" }, vRoom: { es: "La sala · Botín", en: "La sala · Loot" }, vExtract: { es: "Extraer", en: "Extract" },
     today: { es: "Hoy", en: "Today" }, proposal: { es: "Propuesta", en: "Proposal" }, roomsToday: { es: "La pestaña Ítems de la sala, hoy", en: "The room's Items tab, today" },
@@ -83,7 +87,7 @@
     ["boots-leather", "Boots (Leather)", ["Ropa (Tabla 4.6)", "Clothing (Table 4.6)"]],
     ["jeweler-s-tools", "Jeweler's tools", ["Herramienta (Tabla 4.9)", "Tool (Table 4.9)"]],
   ];
-  let mode = location.hash === "#sala" ? "room" : location.hash === "#registro" ? "log" : "cards";
+  let mode = location.hash === "#sala" ? "room" : location.hash === "#registro" ? "log" : location.hash === "#cantidades" ? "qty" : "cards";
   let lang = localStorage.getItem("bs-rv-lang") || "es";
   let q = "", onlyIssues = false, showBook = false, data = null, book = null, bookErr = false;
   const issues = (it) => (it.audit || []).filter((a) => a.level !== "ok").length;
@@ -203,6 +207,32 @@
     ["Extraer solo pone «Extraer Flint» y el dado: no dice qué pico hace falta (dureza) ni cuántas unidades da cada tirada.", "Extract only says «Extract Flint» and the die: no pick hardness required, no units."],
     ["Extraer también ofrece «Depende de los Habitantes que salgan» y «Magic Item» como si se extrajeran; no son vetas.", "Extract also offers «Depends on the Inhabitants» and «Magic Item» as if they were veins; they are not."],
   ];
+  const QTY = [
+    ["cadaveres", "Cadáveres frescos", "Fresh corpses", "Botín 47"], ["vaugrelokht", "Incursores vivos y muertos", "Live and dead Raiders", "Sala 13 · Vaugrelokht's Garden"],
+    ["old-don", "Incursores que pelean", "Raiders who fight", "Sala 42 · Old Don's Bonfire"], ["deep-tombs", "Por cada enemigo derrotado", "Per enemy defeated", "Sala 08 · Deep Tombs"],
+    ["outpost", "Botín de puesto (varias tablas)", "Outpost loot (several tables)", "Sala 20 · Mazeknight Outpost"], ["hitmen", "Botín de puesto", "Outpost loot", "Sala 43 · Hitmen Outpost"],
+    ["garden", "Forrajeo y reliquias", "Foraging and relics", "Sala 96 · The Garden"], ["forrajeo", "Forrajeo suelto", "Loose foraging", "Botín 35"],
+    ["caves", "Vetas", "Veins", "Sala 22 · Caves"], ["metal-especial", "Metal especial", "Special metal", "Botín 94"],
+    ["suministros-agua", "Provisiones", "Supplies", "Botín 65"], ["trap-cube", "Mímicos y provisiones", "Mimics and supplies", "Sala 63 · Trap Cube"],
+  ];
+  const QTYTREE = ["cadaveres", "forrajeo", "garden", "hitmen", "old-don", "outpost", "trap-cube", "vaugrelokht"];
+  const QTYNOTES = [
+    ["Al entrar, los cadáveres se deshacen: quedan filas «Cadáver 1 · Provisiones 3» y el equipo de todos mezclado debajo, sin saber de quién es cada cosa.", "On entering, corpses come apart: rows «Corpse 1 · Supplies 3» and everyone's gear mixed below."],
+    ["Con Incursores vivos (Old Don) su equipo y sus Provisiones acaban en la tarjeta Habitantes, entre las criaturas.", "With live Raiders (Old Don) their gear and Supplies end up in the Inhabitants card."],
+    ["La cantidad sale de tres maneras: «×3» en el árbol, una casilla color hueso a la derecha en La sala (parece para escribir) y nada cuando es 1.", "The amount shows three ways: «×3» in the tree, a bone-coloured box on the right in La sala (looks editable), nothing when it is 1."],
+    ["«Fruits (1d6 units)», «Blacksteel (1d2 units)»: el dado de unidades se queda sin tirar dentro del nombre.", "«Fruits (1d6 units)»: the units die stays unrolled in the name."],
+    ["Por cada enemigo derrotado salen cuatro filas con el mismo número (Coffin 579, Light armor 579…), que parecen botín ya encontrado; es un tope.", "Per enemy defeated: four rows with the same number (Coffin 579…) that read as found loot; it is a cap."],
+    ["«Una unidad de alcohol» lleva el marco dorado de reliquia; «provisiones» sale en minúscula; en Ítems, «Cadáver 1 · Provisiones» aparece como ficha.", "«One unit of alcohol» gets the relic frame; «provisiones» is lowercase; in Items, «Corpse 1 · Supplies» shows up as a tile."],
+  ];
+  function qtyView() {
+    const fig = (cap, src) => `<figure><figcaption>${cap}</figcaption><a href="${src}" target="_blank"><img src="${src}" alt="" loading="lazy"></a></figure>`;
+    return `<p class="rv-lede">${t("qtyLede")}</p>
+      <section class="it-findings"><h2>${t("qtyFindings")}</h2><ol>${QTYNOTES.map((n) => `<li class="lv-gap"><span class="it-lv">${h(two(LEVEL.gap))}</span><span>${h(two(n))}</span></li>`).join("")}</ol></section>
+      ${QTY.map(([k, es, en, where]) => `<section class="it-pair it-log"><h3 class="it-pair-title">${h(lang === "en" ? en : es)} <small>${h(where)}</small></h3>
+        <div class="it-log-views">${["sala", "arbol"].filter((v) => v === "sala" || QTYTREE.includes(k)).map((v) => `<div class="it-log-view"><h4>${t(v === "arbol" ? "vTree" : "vRoom")}</h4>
+          ${fig(t("today"), `cantidad/hoy-${k}-${v}.png`)}${fig(t("proposal"), `cantidad/prop-${k}-${v}.png`)}</div>`).join("")}</div></section>`).join("")}`;
+  }
+
   function logView() {
     const fig = (cap, src) => `<figure><figcaption>${cap}</figcaption><a href="${src}" target="_blank"><img src="${src}" alt="" loading="lazy"></a></figure>`;
     return `<p class="rv-lede">${t("logLede")}</p>
@@ -223,10 +253,10 @@
   function render() {
     document.documentElement.lang = lang;
     const main = document.querySelector(".rv-main");
-    const modes = `<div class="it-modes" role="tablist">${[["cards", t("modeCards")], ["room", t("modeRoom")], ["log", t("modeLog")]].map(([k, v]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${mode === k}">${h(v)}</button>`).join("")}</div>`;
-    if (mode === "room" || mode === "log") {
+    const modes = `<div class="it-modes" role="tablist">${[["cards", t("modeCards")], ["room", t("modeRoom")], ["log", t("modeLog")], ["qty", t("modeQty")]].map(([k, v]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${mode === k}">${h(v)}</button>`).join("")}</div>`;
+    if (mode === "room" || mode === "log" || mode === "qty") {
       main.innerHTML = `<div class="it-top"><div><h1 class="rv-title">${t("title")}</h1></div>
-        <div class="it-lang" role="group"><button type="button" data-lang="es" aria-pressed="${lang === "es"}">ES</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div></div>${modes}${mode === "log" ? logView() : roomView()}`;
+        <div class="it-lang" role="group"><button type="button" data-lang="es" aria-pressed="${lang === "es"}">ES</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div></div>${modes}${mode === "log" ? logView() : mode === "qty" ? qtyView() : roomView()}`;
       return;
     }
     const items = data.items.filter(match);
@@ -258,7 +288,7 @@
     const b = e.target.closest("[data-lang]");
     if (b) { lang = b.dataset.lang; localStorage.setItem("bs-rv-lang", lang); render(); }
     const m = e.target.closest("[data-mode]");
-    if (m) { mode = m.dataset.mode; history.replaceState(null, "", mode === "room" ? "#sala" : mode === "log" ? "#registro" : location.pathname); render(); window.scrollTo(0, 0); }
+    if (m) { mode = m.dataset.mode; history.replaceState(null, "", mode === "room" ? "#sala" : mode === "log" ? "#registro" : mode === "qty" ? "#cantidades" : location.pathname); render(); window.scrollTo(0, 0); }
   });
   document.addEventListener("change", async (e) => {
     const f = e.target.dataset.f;
