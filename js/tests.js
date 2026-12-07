@@ -3,6 +3,8 @@ import * as E from "./engine.js";
 import { Db, tableId } from "./db.js";
 import { ChamberView } from "./chamber.js";
 import { setNumMode, setSystem, withDC, withRes, withSpeed } from "./util.js";
+// Las pruebas de dificultades miran también la palabra del libro; la app usa siempre «solo números».
+setNumMode("both");
 
 const results = [];
 const test = (name, fn) => {
@@ -242,7 +244,7 @@ test("Tres sistemas: 5e, Pathfinder y Agnostic (pp. 22-25)", () => {
 
 test("Solo números y patrones en español (Giovani, 2026-12-07)", () => {
   try {
-    setSystem("pf");
+    setSystem("pf"); setNumMode("both");
     eq(withDC("Natural (CA alta), PV muy altos, CD Alta, ranged (distant)"), "Natural (CA alta 20), PV muy altos ≤150, CD Alta 20, ranged (distant >100 ft)");
     eq(withSpeed("Rápida, (Vuelo, Veloz)"), "Rápida 40–60 ft, (Vuelo, Veloz 70–120 ft)");
     setNumMode("only");

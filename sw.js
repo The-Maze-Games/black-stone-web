@@ -1,6 +1,6 @@
 // Sin conexión: guarda la app entera la primera vez. Con red, siempre sirve lo nuevo;
 // lo guardado sale si no hay red o si la red tarda demasiado (ver más abajo).
-const VERSION = "bs-79";
+const VERSION = "bs-80";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/engine.js", "js/i18n.js", "js/chamber.js", "js/rule-icons.js", "js/items-es.js", "js/incursion.js", "js/reference.js", "js/db.js", "js/util.js", "js/nums.js",
@@ -37,6 +37,8 @@ const WAIT = 3500, SLOW_FOR = 60000;
 let slowUntil = 0;
 self.addEventListener("fetch", (ev) => {
   if (ev.request.method !== "GET" || new URL(ev.request.url).origin !== location.origin) return;
+  // La mesa de revisión (/review/) es interna y siempre en línea: sin copia guardada, para que nunca salga una versión vieja.
+  if (new URL(ev.request.url).pathname.includes("/review/")) return;
   ev.respondWith(caches.open(VERSION).then(async (cache) => {
     const net = fetch(ev.request, { cache: "no-cache" }).then((res) => {
       if (res.ok) cache.put(ev.request, res.clone());

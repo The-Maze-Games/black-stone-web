@@ -66,9 +66,10 @@ const DIST_ES_RX = "muy cercan[oa]|cercan[oa]|medi[oa]|muy larg[oa]|larg[oa]|lej
 const distOf = (g) => DIST[g.toLowerCase()] ?? DIST[DIST_ES[g.toLowerCase().replace(/a$/, "o")]];
 /** «Solo número» (Giovani, 2026-12-07: «a parte del valor quisiera también el número, o solo el número»):
     la palabra del libro se quita y queda el número; «both» deja los dos. */
-let MODE = (() => { try { return JSON.parse(localStorage.getItem("bs.nums") ?? "null") === "only" ? "only" : "both"; } catch { return "both"; } })();
+// 2026-12-07 Giovani: «Siempre son números»: sin botón, siempre solo el número («both» queda para las pruebas).
+let MODE = "only";
 const getNumMode = () => MODE;
-const setNumMode = (m) => { MODE = m === "only" ? "only" : "both"; };
+const setNumMode = (m) => { MODE = m === "both" ? "both" : "only"; };
 const only = () => MODE === "only";
 /** Lo que se escribe: con palabra (`both`) o sin ella (`bare`). */
 const say = (both, bare) => (only() ? bare : both);
