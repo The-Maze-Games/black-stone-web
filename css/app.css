@@ -1372,3 +1372,8 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .cond-top .text-what { font: 700 13px var(--title); letter-spacing: .06em; color: var(--c); }
 .cond-top .text-res .result-name { font-size: 19px; }
 .cond-top .choice { padding-left: 0; border-left: 0; }
+/* Black Spot: una sola línea, la pregunta y Sí/No al lado. */
+.black-spot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 6px 0 10px; padding: 6px 0 6px 12px; border-left: 2px solid var(--gold-dim); }
+.black-spot.is-needed { border-left-color: var(--accent); }
+.black-spot-q { font: 400 16px/1.35 var(--text); color: var(--fg); }
+.black-spot-hint { margin-left: 6px; font: italic 400 13.5px var(--text); color: var(--dim); white-space: nowrap; cursor: help; }

@@ -696,9 +696,10 @@ export class ChamberView {
     const d = this.d, r = d.rolls;
     if (r.chamber == null || E.skipped("inhabitant", r, this.t)) return "";
     const v = d.typed[E.BLACK_SPOT];
-    const radio = (value, label) => `<label class="choice-option"><input type="radio" name="black-spot" data-choice="${E.BLACK_SPOT}" value="${value}" ${v === value ? "checked" : ""} ${d.locked ? "disabled" : ""}> ${h(label)}</label>`;
-    return `<fieldset class="choice black-spot${v == null ? " is-needed" : ""}"><legend>${h(T("blackSpotQ"))}</legend>
-      <p class="result-hint">${h(T("blackSpotHint"))}</p>${radio(1, T("yesWord"))}${radio(0, T("noWord"))}</fieldset>`;
+    const opt = (value, label) => `<label class="pick-opt${v === value ? " is-on" : ""}"><input type="radio" name="black-spot" data-choice="${E.BLACK_SPOT}" value="${value}" ${v === value ? "checked" : ""} ${d.locked ? "disabled" : ""}><span>${h(label)}</span></label>`;
+    return `<div class="black-spot${v == null ? " is-needed" : ""}" role="radiogroup" aria-label="${h(T("blackSpotQ"))}">
+      <p class="black-spot-q">${h(T("blackSpotQ"))} <span class="black-spot-hint" title="${h(T("blackSpotHint"))}">${h(T("blackSpotShort"))}</span></p>
+      <span class="pick">${opt(1, T("yesWord"))}${opt(0, T("noWord"))}</span></div>`;
   }
 
   choices(der) {
