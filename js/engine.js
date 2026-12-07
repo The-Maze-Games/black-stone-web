@@ -36,6 +36,8 @@ export const MIMIC_KEY = "mimic.0";
 export const DOUBLE_MODE = "condition.state.double-mode";
 export const TORCHER_TRIGGER = "condition.state.torcher-trigger";
 export const LEGENDARY_MODE = "condition.state.legendary-mode";
+/** Black Spot de los Ghouls (p. 331): se pregunta en cada cámara, porque la mesa puede llevar partidas paralelas. 1 sí, 0 no. */
+export const BLACK_SPOT = "inhabitant.state.black-spot";
 export const DOORS = "chamber.state.manual-doors";
 export const ENTRY = "chamber.state.entry-unlocked";
 
@@ -577,6 +579,12 @@ export function children(r, d, t, typed = {}) {
       }
     }
   }
+  // Black Spot: con la marca, 15% de que lleguen 1d4+1 Ghouls además de los habitantes (p. 331).
+  if (typed[BLACK_SPOT] === 1 && r.chamber != null && !skipped("inhabitant", r, t)) {
+    const start = list.length;
+    addExtra(list, "inhabitant.blackspot", { chance: "15%<", die: "1d4+1", of: { en: "Ghouls (Black Spot)", es: "Ghouls (Black Spot)" } }, 331, "inhabitant", typed, t);
+    for (let k = start; k < list.length; k++) { list[k].section = "inhabitant"; if (list[k].kind !== "chance") list[k].beast = "Ghouls"; }
+  }
   // Lo que la cámara trae al 100%, entre corchetes en la Tabla A (p. 81): no se tira, está.
   const inside = t.inside(r.chamber);
   if (inside) list.push(child(INSIDE_KEY, "inside", D100, inside, 81, { required: false, from: "loot" }));
@@ -594,6 +602,7 @@ export function answerValid(c, value, t) {
   return !c.table || t.has(c.table, value);
 }
 
+export const blackSpotPending = (r, typed, t) => r.chamber != null && !skipped("inhabitant", r, t) && ![0, 1].includes(typed[BLACK_SPOT]);
 export const conditionChoicePending = (r, typed) => inRange(r.condition, 37, 41) && ![1, 2].includes(typed[DOUBLE_MODE]);
 /** En la Cámara de los Sueños no vale la Prohibición de Adivinación: hay que re-tirar la escuela (p. 130). */
 export const schoolExcluded = (r, typed) => r.chamber === 59 && inRange(r.condition, 80, 84) && typed["condition.fx.0"] === 3;
@@ -605,7 +614,7 @@ export function blockers(r, typed, t) {
   const kids = children(r, d, t, typed).filter((c) => c.required && !answerValid(c, typed[c.key], t));
   return { rolls, children: kids, excluded: d.conditionExcluded, choice: conditionChoicePending(r, typed),
     school: schoolExcluded(r, typed), ready: !rolls.length && !kids.length && !d.conditionExcluded &&
-      !conditionChoicePending(r, typed) && !schoolExcluded(r, typed) };
+      !conditionChoicePending(r, typed) && !schoolExcluded(r, typed) && !blackSpotPending(r, typed, t), blackSpot: blackSpotPending(r, typed, t) };
 }
 
 /** Lo que se tira una y otra vez mientras se juega: la magia salvaje y las ocurrencias de la cámara. */

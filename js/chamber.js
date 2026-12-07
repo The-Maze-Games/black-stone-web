@@ -204,6 +204,7 @@ export class ChamberView {
     if (key === E.DOUBLE_MODE && value === 2) this.drop("condition.double.encounter");
     if (key === E.TORCHER_TRIGGER && value === 0) this.drop("condition.torcher.encounter");
     if (key === E.LEGENDARY_MODE && value === 2) this.drop("condition.fx.0");
+    if (key === E.BLACK_SPOT && value === 0) this.drop("inhabitant.blackspot");
     this.autoRoll();
     this.save();
   }
@@ -479,7 +480,7 @@ export class ChamberView {
     const unfold = r[id] != null ? this.isNew(`sec:${id}:${r[id]}`).replace("is-new", "is-unfolding") : "";
     // Una tirada que la cámara anula pero a la que la cámara añade algo (el Castigo de la Decan House) se ve normal.
     // En la Condición lo que salió (la niebla, el Legendary Raider, la escuela) va al principio, bajo el resumen.
-    let bodyHtml = body, derivedHtml = derived, choiceHtml = id === "condition" ? this.choices(der) : "";
+    let bodyHtml = body, derivedHtml = derived, choiceHtml = id === "condition" ? this.choices(der) : id === "inhabitant" ? this.blackSpotChoice() : "";
     if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
       bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derived}</div>`); derivedHtml = ""; choiceHtml = "";
     }
@@ -688,6 +689,16 @@ export class ChamberView {
       <div class="timer-stat"><span class="timer-n">${h(der.timer)}</span><span class="timer-cap">${h(T("timerCap"))}${ops.length ? `<span class="timer-ops">${h(der.steps[0].value)} ${h(ops.join(" "))}</span>` : ""}</span></div>
       <div class="timer-stat is-window"><span class="timer-n">${this.input(c)}</span><span class="timer-cap"><label for="${idOf(c.key)}">${h(T("windowCap"))}</label></span></div>
     </div>${jam ? `<p class="result-hint">${h(T("jammed"))}</p>` : ""}`;
+  }
+
+  /** Black Spot (p. 331): en cada cámara se pregunta si el grupo lleva la marca de los Ghouls. No se guarda entre cámaras. */
+  blackSpotChoice() {
+    const d = this.d, r = d.rolls;
+    if (r.chamber == null || E.skipped("inhabitant", r, this.t)) return "";
+    const v = d.typed[E.BLACK_SPOT];
+    const radio = (value, label) => `<label class="choice-option"><input type="radio" name="black-spot" data-choice="${E.BLACK_SPOT}" value="${value}" ${v === value ? "checked" : ""} ${d.locked ? "disabled" : ""}> ${h(label)}</label>`;
+    return `<fieldset class="choice black-spot${v == null ? " is-needed" : ""}"><legend>${h(T("blackSpotQ"))}</legend>
+      <p class="result-hint">${h(T("blackSpotHint"))}</p>${radio(1, T("yesWord"))}${radio(0, T("noWord"))}</fieldset>`;
   }
 
   choices(der) {
