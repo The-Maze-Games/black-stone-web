@@ -8,8 +8,15 @@ import { I as RULE_PATHS } from "./rule-icons.js";
 
 /** La ficha de una condición: resumen, pruebas con su CD (cinco rombos), pasos (numerados si son secuencia), cura y Máster.
  *  Las tiradas que la app ya tira van en el árbol de abajo; aquí solo las que se tiran en la mesa (`info`). */
+const COND_TABLES = new Set(["3.2", "3.3", "3.4"]);
+const LEGEND_AUTHORS = { "Bookburner": "Alastor Guzman", "Bonebreaker": "Nadia Ramírez", "Braids the Smith": "Luis N. Jaime", "Epick Henpc": "Daniel Maximiliano Ruiz Cruz",
+  "Gliblis": "Güs Siska", "Jim Foulweather": "Rafael Falcón", "Nutcrusher": "Diego Dozal", "Pawndissolver": "Olive You", "Pike Jumper": "Hugo Larrañaga",
+  "Ser Failures": "Jaime Hernández", "Spell-Eater": "Duamn" };
+/** School Forbiddance en el Sistema de Incursión (Agnostic): la escuela de la Tabla 3.4 se lee como su escuela de runas (manual, p. IV). */
+const SCHOOL_RUNE = { Abjuration: "Protección", Conjuration: "Tiempo-Espacio", Divination: "Clarividencia", Enchantment: "Comando",
+  Evocation: "Elementos", Illusion: "Ilusión", Necromancy: "Muerte", Transmutation: "Alteración" };
 const DC_STEPS = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5 };
-function conditionRuleHtml(cr) {
+function conditionRuleHtml(cr, rolled = null) {
   const L = (o) => E.loc(o) ?? "";
   const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= (DC_STEPS[d] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
   const block = (b) => {
@@ -23,12 +30,12 @@ function conditionRuleHtml(cr) {
       case "roll": return b.info ? `<div class="cond-roll"><span class="cond-dice">${h(b.die)}</span><p>${h(L(b.of))}${b.table ? `<span class="cond-tref">${h(T("table"))} ${h(b.table)}</span>` : ""}</p></div>` : "";
       case "steps": {
         const tag = b.ordered ? "ol" : "ul";
-        return `<div class="cond-steps"><p class="cond-steps-h">${h(L(b.title))}</p><${tag}>${b.items.map((i) => `<li>${i.label ? `<b>${h(L(i.label))}</b>` : ""}<span>${h(L(i.text))}</span></li>`).join("")}</${tag}></div>`;
+        return `<div class="cond-steps"><p class="cond-steps-h">${h(L(b.title))}</p><${tag}>${b.items.map((i) => `<li${rolled && i.label?.en === rolled ? ' class="is-rolled"' : ""}>${i.label ? `<b>${h(L(i.label))}${rolled && i.label?.en === rolled ? ` <span class="cond-rolled">${h(T("condRolled"))}</span>` : ""}</b>` : ""}<span>${h(L(i.text))}</span></li>`).join("")}</${tag}></div>`;
       }
     }
     return "";
   };
-  return `<div class="cond-rule tone-${h(cr.tone ?? "gold")}"><p class="cond-summary">${h(L(cr.summary))}</p>${(cr.blocks ?? []).map(block).join("")}</div>`;
+  return `<div class="cond-rule tone-${h(cr.tone ?? "gold")}"><p class="cond-summary">${h(L(cr.summary))}</p><!--cond-top-->${(cr.blocks ?? []).map(block).join("")}</div>`;
 }
 
 const EMPTY = () => ({ rolls: {}, typed: {}, buffers: {}, round: 0, locked: false, mimicHidden: true,
@@ -468,11 +475,16 @@ export class ChamberView {
     const quiet = (id === "mimic" && d.mimicHidden) || id === "condition" && r.condition != null && !der.conditionExcluded && /^no condition$/i.test(t.name("B", der.rule?.fixedCondition ?? r.condition)) && !own.length;
     const unfold = r[id] != null ? this.isNew(`sec:${id}:${r[id]}`).replace("is-new", "is-unfolding") : "";
     // Una tirada que la cámara anula pero a la que la cámara añade algo (el Castigo de la Decan House) se ve normal.
+    // En la Condición lo que salió (la niebla, el Legendary Raider, la escuela) va al principio, bajo el resumen.
+    let bodyHtml = body, derivedHtml = derived, choiceHtml = id === "condition" ? this.choices(der) : "";
+    if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
+      bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derived}</div>`); derivedHtml = ""; choiceHtml = "";
+    }
     return `<section class="roll-section${skip && !fixed && !derived ? " is-skipped" : ""}${current ? " is-current" : ""}${waiting ? " is-waiting" : ""}${quiet ? " is-quiet" : ""}${unfold}" data-section="${id}">
       ${this.head(id, n, der, skip, fixed)}
-      ${body ? `<div class="roll-result${lootDm ? " has-dm" : ""}">${body}${lootDm ? DM_BOX() : ""}</div>` : ""}
-      ${id === "condition" ? this.choices(der) : ""}
-      ${derived}
+      ${bodyHtml ? `<div class="roll-result${lootDm ? " has-dm" : ""}">${bodyHtml}${lootDm ? DM_BOX() : ""}</div>` : ""}
+      ${choiceHtml}
+      ${derivedHtml}
     </section>`;
   }
 
@@ -578,7 +590,9 @@ export class ChamberView {
         if (cr) {
           const nm = t.name("B", c).replace(/\s+by\s+.+$/, "");
           const by = cr.author ? `<p class="chamber-author">${h(T("byAuthor")(cr.author))}</p>` : "";
-          return line(nm, t.page("B", c)) + by + conditionRuleHtml(cr);
+          // La niebla que salió (Tabla 3.2) se marca en la lista de las cuatro.
+          const mist = this.children().find((x) => x.table === "3.2" && this.d.typed[x.key] != null);
+          return line(nm, t.page("B", c)) + by + conditionRuleHtml(cr, mist ? t.name("3.2", this.d.typed[mist.key]) : null);
         }
         // El efecto se lee de una vez, sin desplegarlo.
         const fx = E.loc(der.fx?.note);
@@ -854,6 +868,10 @@ export class ChamberView {
       const c = db.creatures.find((y) => fold(y.name).endsWith(`archfiend of ${want}`) || fold(y.name).endsWith(`demon of ${want}`));
       if (c) return { entry: c };
     }
+    // Los Legendary Raiders (Tabla 3.3): su ficha es la descripción del Capítulo 1.
+    const legend = this.t.source("3.3");
+    const lr = Object.values(legend?.results ?? {}).find((r) => r.result === name);
+    if (lr) return { legend: { name, page: lr.page, text: legend.special?.[name], author: LEGEND_AUTHORS[name] ?? null } };
     const tries = [name];
     let x = name;
     while (/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/.test(x)) { x = x.replace(/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/, ""); tries.push(x); }
@@ -929,7 +947,11 @@ export class ChamberView {
     };
     const uses = (e) => (usesOf(e) ? `<p class="pop-uses"><span>${h(T("usesWord"))}</span> ${h(usesOf(e))}</p>` : "");
 
-    if (f.weapon || f.armor) {
+    if (f.legend) {
+      kind = "Legendary Raider"; page = f.legend.page;
+      sub = f.legend.author ? T("byAuthor")(f.legend.author) : "";
+      body = `<p class="pop-legend">${h(txt(f.legend.text))}</p>`;
+    } else if (f.weapon || f.armor) {
       // Título: la pieza sola («Knife»). Subtítulo: el material con su página, el tamaño y las manos.
       const m = f.material;
       page = f.page;
@@ -1526,6 +1548,12 @@ export class ChamberView {
     const t = this.t, v = this.d.typed[c.key];
     if (v == null) return "";
     if (c.chance) return c.chance.passes(v) ? `<span class="derived-yes"><span class="yes-star" aria-hidden="true"></span>${h(T("found"))}</span>` : `<span class="derived-no">${h(T("missed"))}</span>`;
+    if (c.table === "3.4") {
+      const school = t.name("3.4", v);
+      if (store.get("bs.agnostic", false)) return `<span class="result-name">${h(T("runeOf")(SCHOOL_RUNE[school] ?? school))}</span> <span class="result-hint">${h(T("runeFrom")(T("schoolName")(school)))}</span>`;
+      return `<span class="result-name">${h(T("schoolName")(school))}</span>`;
+    }
+    if (c.table === "3.3") return `<span class="result-name">${this.named(t.name("3.3", v))}</span>`;
     if (c.table) return `<span class="result-name">${h(c.metal ? noUnits(t.name(c.table, v)) : t.name(c.table, v))}</span>`;
     return "";
   }
@@ -1560,7 +1588,9 @@ export class ChamberView {
     const raw = d.buffers[c.key] ?? "";
     const bad = String(raw).trim() !== "" && v == null;
     const die = c.chance ? `<span class="chance-seal">${h(c.chance.label.replace(/<$/, ""))}</span>` : "";
-    const note = c.table && v != null ? t.noteOf(c.table, v) : null;
+    // Las tablas de las condiciones (3.2 nieblas, 3.3 Legendary Raiders, 3.4 escuelas) no llevan «Nota»:
+    // la ficha de la condición ya explica cada resultado, y el Legendary Raider abre su ficha.
+    const note = c.table && v != null && !COND_TABLES.has(c.table) ? t.noteOf(c.table, v) : null;
     const resultPage = c.table && v != null ? t.page(c.table, v) : null;
     const needed = c.required && v == null;
     const luck = c.chance && v != null ? (c.chance.passes(v) ? " is-found" : " is-missed") : "";
