@@ -480,7 +480,10 @@ export class ChamberView {
     const unfold = r[id] != null ? this.isNew(`sec:${id}:${r[id]}`).replace("is-new", "is-unfolding") : "";
     // Una tirada que la cámara anula pero a la que la cámara añade algo (el Castigo de la Decan House) se ve normal.
     // En la Condición lo que salió (la niebla, el Legendary Raider, la escuela) va al principio, bajo el resumen.
-    let bodyHtml = body, derivedHtml = derived, choiceHtml = id === "condition" ? this.choices(der) : id === "inhabitant" ? this.blackSpotChoice() : "";
+    // Botín: sólo lo que salió; el árbol de tiradas queda debajo, escondido salvo el Arma Definitiva y el Castigo.
+    const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
+    // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
+    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : derived, choiceHtml = id === "condition" ? this.choices(der) : id === "inhabitant" ? this.blackSpotChoice() : "";
     if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
       bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derived}</div>`); derivedHtml = ""; choiceHtml = "";
     }
@@ -1440,12 +1443,67 @@ export class ChamberView {
   /** Un metal o mineral para la lista de la sección, con su rareza según lo raro que es en su tabla. */
   addOre(c, vein = false) {
     const v = this.d.typed[c.key], name = this.t.name(c.table, v);
-    const rows = Object.values(this.t.source(c.table)?.results ?? {}).map((r) => r.result);
+    const tier = this.tierOf(c.table, name);
+    (this.ores ??= []).push({ name, tier, page: this.t.page(c.table, v), special: c.table === "4.4", mineral: c.table === "4.5", vein });
+  }
+
+  /** ¿Sale de una tirada «Magical …» (Magical shield, Magical clothing…)? Mira la propia tirada y las de arriba. */
+  magicPath(c) {
+    const all = this.children(), d = this.d;
+    for (let k = c.key; k; k = k.includes(".") ? k.slice(0, k.lastIndexOf(".")) : "") {
+      const p = all.find((x) => x.key === k);
+      if (p?.table && p.table !== "4.2" && d.typed[k] != null && MAGIC.test(this.t.name(p.table, d.typed[k]))) return true;
+    }
+    return false;
+  }
+
+  /** La rareza de un metal o mineral según lo raro que es en su tabla (el metal especial empieza en «rara»). */
+  tierOf(table, name) {
+    const rows = Object.values(this.t.source(table)?.results ?? {}).map((r) => r.result);
     const freq = rows.filter((r) => r === name).length, max = Math.max(...rows.map((r) => rows.filter((x) => x === r).length));
     const ratio = max ? freq / max : 1;
     const step = ratio >= 0.75 ? 0 : ratio >= 0.45 ? 1 : ratio >= 0.25 ? 2 : 4;
-    const tier = TIERS[Math.min(TIERS.length - 1, (c.table === "4.4" ? 2 : 0) + step)];
-    (this.ores ??= []).push({ name, tier, page: this.t.page(c.table, v), special: c.table === "4.4", mineral: c.table === "4.5", vein });
+    return TIERS[Math.min(TIERS.length - 1, (table === "4.4" ? 2 : 0) + step)];
+  }
+
+  /** El Botín antes de entrar, sólo con lo que salió (Giovani, 2026-12-07): una lista sin las tiradas de en medio
+   *  («2 Tabla C de Botín», «2 Foraging»), con la cantidad a la izquierda y cada cosa del color de su rareza. */
+  lootFlat(der) {
+    // Lo del Arma Definitiva ya tiene su tarjeta debajo: no se repite en la lista.
+    const relics = new Set([...E.fixedExtras(der.rule).filter((e) => e.kind === "ultimate").map((e) => splitContext(E.loc(e.of))[0]),
+      ...this.children().filter((c) => c.group === "ultimate").map((c) => splitContext(c.of)[0]),
+      ...this.fixedLinesOf("loot", der, false).filter((e) => e.kind === "ultimate").map((e) => (typeof e.of === "string" ? e.of : E.loc(e.of)))].map((x) => fold(x)));
+    const items = (this.manifest(der, ["loot"])[0]?.items ?? []).filter((it) => it.kind !== "relic" && it.kind !== "head" && !relics.has(fold(it.name)));
+    if (!items.length) return "";
+    const order = ["artifact", "legendary", "very-rare", "magic", "rare", "uncommon", "common"];
+    const rows = items.map((it) => {
+      const f = this.lookup(it.name);
+      // Lo mágico sin rareza en el libro (Magical shield…) va en morado, sin inventarle una rareza.
+      const slug = it.table && ORE.has(it.table) ? this.tierOf(it.table, it.name) : this.rarityOf(f)?.slug ?? (it.magic ? "magic" : "common");
+      return { ...it, slug };
+    }).reduce((acc, it) => {
+      // «Supplies» de la Tabla C y «provisiones» de la cámara son lo mismo en la lista: una fila con la suma.
+      const same = acc.find((x) => fold(esName(x.name)) === fold(esName(it.name)) && typeof x.qty !== "string" && typeof it.qty !== "string");
+      if (same) same.qty = (same.qty ?? 1) + (it.qty ?? 1); else acc.push({ ...it });
+      return acc;
+    }, []).sort((a, b) => (a.kind === "sure") - (b.kind === "sure") || order.indexOf(a.slug) - order.indexOf(b.slug));
+    const R = T("rarities"), K = T("lootKind");
+    const kindOf = (it) => {
+      if (it.kind === "sure") return K.dm;
+      if (it.kind === "perkill") return K.perkill;
+      if (it.table === "4.3") return K.common; if (it.table === "4.4") return K.special; if (it.table === "4.5") return K.mineral;
+      if (it.magic) return K.magic;
+      const f = this.lookup(it.name), e = f?.entry;
+      if (f?.weapon) return K.weapon; if (f?.armor) return K.armor;
+      if (e?.kind === "component") return K.component; if (e?.stats?.Rarity) return K.magic;
+      if (e?.type === "material") return K.material;
+      return ({ "4.6": K.clothing, "4.9": K.tool, "4.2": K.forage, "4.1": K.trinket, "4.7": K.armor, "4.8": K.weapon, C: K.resource })[it.table] ?? K.resource;
+    };
+    // Como la lista de metales y minerales: rombo del color de la rareza, nombre (×N), qué es y la rareza.
+    return `<ul class="ore-list loot-flat">${rows.map((it) => {
+      const n = typeof it.qty === "number" ? it.qty : null;
+      return `<li class="ore rarity-${it.slug}${it.kind === "sure" ? " is-sure" : ""}${it.magic ? " is-magic" : ""}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, null, esName(it.name).replace(/^./, (c) => c.toUpperCase()))}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}${it.magic && it.slug !== "magic" ? ` <span class="magic-tag">${h(T("magicTag"))}</span>` : ""}</span><span class="ore-kind">${h(kindOf(it))}</span><span class="ore-tier">${it.qty === "DM" ? DM_BOX() : h(it.slug === "magic" ? T("magicTag") : R[it.slug] ?? it.slug)}</span></li>`;
+    }).join("")}</ul>`;
   }
 
   /** La lista de metales y minerales: de la más épica a la más común, cada una con su color de rareza. */
@@ -1962,11 +2020,11 @@ export class ChamberView {
             let k = c.key;
             while (k.endsWith(".detail") && kids.find((x) => x.key === k)?.metal) k = k.slice(0, -7);
             const g = kids.find((x) => x.key === k);
-            if (g && typed[k] != null) { add({ name: withMetal(t.name(g.table, typed[k]), t.name(c.table, v)), page: t.page(g.table, typed[k]), stack: true }); continue; }
+            if (g && typed[k] != null) { add({ name: withMetal(t.name(g.table, typed[k]), t.name(c.table, v)), page: t.page(g.table, typed[k]), stack: true, magic: this.magicPath(g) }); continue; }
           }
           const name = c.table === "3.7" && this.isPunishment(c) ? this.archOf(c).full : t.name(c.table, v);
           // Un Castigo (Tabla 3.7) es una criatura: cuenta como 1, no «DM».
-          if (!NOT_AMOUNTS.test(name)) add({ name, page: t.page(c.table, v), stack: true, ...(c.table === "3.7" ? { qty: 1 } : {}) });
+          if (!NOT_AMOUNTS.test(name)) add({ name, page: t.page(c.table, v), stack: true, table: c.table, magic: this.magicPath(c), ...(c.table === "3.7" ? { qty: 1 } : {}) });
           continue;
         }
         const relic = c.group === "ultimate";
