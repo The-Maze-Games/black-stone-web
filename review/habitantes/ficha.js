@@ -18,7 +18,7 @@ const W = {
     wanderer: "Errante: puede salir en cualquier cámara", bonus: "Bono", reach: "Alcance", area: "Área", cone: "Cono", line: "Línea",
     radius: "Radio", ranged: "A distancia", perTurn: "Por turno", runes: "Runas", runeLv: (n) => `nivel ${n}`, notes: "Notas del libro",
     members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.",
-    relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes", more: "Seguir leyendo",
+    relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes", more: "Seguir leyendo", orig: "Texto original del libro (inglés)", asIn: (n) => `Así lo dice la ficha de ${n}`,
   },
   en: {
     family: "Species", fromFamily: (f) => `As a ${f}`, inherited: (f) => `from ${f}`, numbers: "In combat", ac: "AC", hp: "HP",
@@ -28,7 +28,7 @@ const W = {
     wanderer: "Wanderer: can appear in any chamber", bonus: "Bonus", reach: "Reach", area: "Area", cone: "Cone", line: "Line",
     radius: "Radius", ranged: "Ranged", perTurn: "Per turn", runes: "Runes", runeLv: (n) => `rank ${n}`, notes: "Book notes",
     members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.",
-    relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components", more: "Keep reading",
+    relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components", more: "Keep reading", orig: "Original book text", asIn: (n) => `As the ${n} card says`,
   },
 };
 const w = () => W[lang()] ?? W.es;
@@ -100,6 +100,36 @@ export async function ficha(name, opts = {}) {
   const chain = chainOf(view, st);
   const fname = (fe) => (es ? { Beasts: "Bestia", Raiders: "Incursor", "Veteran Raider": "Incursor veterano", Undead: "No muerto", Mimics: "Mímico", Elemental: "Elemental", Gargoyle: "Gárgola", Golem: "Gólem", Ooze: "Cieno", Myconid: "Micónido", Azata: "Azata", Mazeknights: "Caballero del Laberinto", "The Twelve Punishments": "Los Doce Castigos", "Oktar's Hitmen": "Sicarios de Oktar", "Contract Devil": "Diablo de contrato" }[fe.name] ?? fe.name : fe.name);
   const famTag = (fe) => `<span class="f-from" title="${h(L.inherited(fname(fe)))}">${icon("sigil", "f-from-ic")}${h(fname(fe))}</span>`;
+  // «As per the ability of the Crocodile», «as the Adhesive ability of a common mimic», «same innate spells as a Ghaele»:
+  // la ficha copia aquí lo que dice la otra criatura, para no depender de que esa salga en la sala (Giovani, 2026-12-07).
+  const refOf = (x) => {
+    const t = String(x?.text ?? "");
+    const m = /as the ([\w' ]+?) ability of an? ([\w' ]+?)[.,]/i.exec(t)
+      ?? /(?:as per the (?:ability of the )?|same innate spells as an? )([A-Z][\w' ]+?)(?:'s)?(?: ability| abilities|\.|\s*\(|$)/i.exec(t);
+    if (!m) return null;
+    const [who, what] = m.length === 3 && /ability of/i.test(m[0]) ? [m[2], m[1]] : [m[1], /innate spells/i.test(m[0]) ? "Innate Magic" : x.name];
+    if (!what) return null;
+    // «Hitman» encuentra «Common Hitmen»; «Mikite», «Mikites».
+    const stem = (n) => n.toLowerCase().replace(/\s*\(.*\)$/, "").replace(/^the /, "").replace(/men\b/g, "man").replace(/s\b/g, "");
+    const key = stem(who);
+    const all = (view.db?.creatures ?? []).filter((c) => c.name !== e.name);
+    const cands = [...all.filter((c) => stem(c.name) === key), ...all.filter((c) => stem(c.name).includes(key)), ...all.filter((c) => c.name.toLowerCase().includes(key))];
+    for (const want of [what, who]) for (const c of cands) {
+      const s2 = c.stats ?? {};
+      for (const list of [s2.specials, s2.attacks, s2.weaknesses]) {
+        const it = (list ?? []).find((y) => y.name && y.name.toLowerCase() === String(want).toLowerCase() && !/as per|same innate/i.test(y.text ?? ""));
+        if (it) return { c, it };
+      }
+    }
+    return null;
+  };
+  const refBox = (x) => {
+    const r = refOf(x);
+    if (!r) return "";
+    return `<div class="f-ref"><p class="f-ref-h">${h(L.asIn(r.c.name))} (<span class="page">${h(T("page")(r.c.page))}</span>):</p>
+      ${r.it.text ? `<p>${md(r.it.text)}</p>` : ""}${r.it.stats ? `<p class="f-ref-stats">${md(r.it.stats)}</p>` : ""}
+      ${r.it.sub?.length ? `<ul class="f-ab-sub">${r.it.sub.map((y) => `<li><span>${md(y)}</span>${runeLine(y)}</li>`).join("")}</ul>` : runeLine(r.it.text ?? "")}</div>`;
+  };
   const isGroup = e.stats && !e.family && (view.db?.creatures ?? []).some((c) => c.family === e.name);
   // Un campo: el propio, o el de su especie (marcado).
   const pick = (k) => { if (st[k]) return { v: st[k], from: null }; const fe = chain.find((x) => x.stats?.[k]); return fe ? { v: fe.stats[k], from: fe } : null; };
@@ -151,7 +181,7 @@ export async function ficha(name, opts = {}) {
   // Las de la especie que valen para todas (Golem «Magic weapon», Myconid «Spore Cloud»); las de Bestias son «algunas tienen», van solo si la tiene.
   const extra = famAtks.filter((x) => !own.some((a) => a.name === x.name) && !(x.from.stats?.attacks ?? []).some((y) => !y.name && /several/i.test(y.text ?? "")));
   const attack = (a) => {
-    if (!a.stats) return `<li class="f-atk is-rule"><p class="f-atk-name">${md(a.name)}${a.type ? ` <em>${md(a.type)}</em>` : ""}${a.from ? famTag(a.from) : ""}</p>${a.text ? `<p class="f-atk-note">${md(a.text)}</p>` : ""}</li>`;
+    if (!a.stats) return `<li class="f-atk is-rule"><p class="f-atk-name">${md(a.name)}${a.type ? ` <em>${md(a.type)}</em>` : ""}${a.from ? famTag(a.from) : ""}</p>${a.text ? `<p class="f-atk-note">${md(a.text)}</p>` : ""}${refBox(a)}</li>`;
     let s2 = a.stats, ma = "";
     const mm = /[.,]?\s*Ma\s*:\s*(\w+)\s*$/i.exec(s2);
     if (mm) { ma = { two: "2", three: "3", four: "4" }[mm[1].toLowerCase()] ?? mm[1]; s2 = s2.slice(0, mm.index); }
@@ -174,7 +204,7 @@ export async function ficha(name, opts = {}) {
     return `<li class="f-atk${isArea ? " is-area" : ""}">
       <div class="f-atk-top"><p class="f-atk-name">${md(a.name)}${a.type ? ` <em>${md(a.type)}</em>` : ""}${a.from ? famTag(a.from) : ""}</p>${die ? `<strong class="f-die">${h(die)}</strong>` : ""}</div>
       ${cells.length ? `<dl class="f-atk-cells">${cells.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl>` : ""}
-      ${note ? `<p class="f-atk-note">${md(note)}</p>` : ""}</li>`;
+      ${note ? `<p class="f-atk-note">${md(note)}</p>` : ""}${refBox(a)}</li>`;
   };
   const attacks = own.length || extra.length ? `<section class="f-sec f-attacks"><h3 class="f-h">${h(L.attacks)}</h3><ul class="f-atks">${[...own, ...extra].map(attack).join("")}</ul></section>` : "";
 
@@ -200,16 +230,17 @@ export async function ficha(name, opts = {}) {
     for (const x of list) (DEFEAT_RX.test(`${x.text}`) && !/overcome|resistance/i.test(x.text) ? defeatItems : weakItems).push({ ...x, from: fe });
   }
   const defs = [defRow("Immunities", L.immune, "is-immune"), defRow("Resistances", L.resist, "is-resist"), defRow("Vulnerabilities", L.vulner, "is-vuln")].join("");
-  const weak = weakItems.length ? `<div class="f-weak"><p class="f-weak-h">${icon("crack")}${h(L.weak)}</p><ul>${weakItems.map((x) => `<li>${x.name ? `<b>${md(x.name)}.</b> ` : ""}${md(x.text)}${x.from ? famTag(x.from) : ""}</li>`).join("")}</ul></div>` : "";
+  const weak = weakItems.length ? `<div class="f-weak"><p class="f-weak-h">${icon("crack")}${h(L.weak)}</p><ul>${weakItems.map((x) => `<li>${x.name ? `<b>${md(x.name)}.</b> ` : ""}${md(x.text)}${x.from ? famTag(x.from) : ""}${refBox(x)}</li>`).join("")}</ul></div>` : "";
   const defenses = defs || weak ? `<section class="f-sec f-defenses"><h3 class="f-h">${h(L.defenses)}</h3>${defs ? `<dl class="f-defs">${defs}</dl>` : ""}${weak}</section>` : "";
 
   // ---------------------------------------------------------------- habilidades (propias, luego las de su especie)
-  const runeLine = (txt) => {
+  function runeLine(txt) {
     const rs = runesOf(txt);
     if (!rs.length) return "";
     // Nivel 1 por defecto (Giovani): el nivel solo se dice si es mayor.
     return `<span class="f-runes">${rs.map((r) => `<span class="f-rune">${icon("rune", "f-rune-ic")}${h(runeName(r.key, lang()))}${r.rank > 1 ? `<i>${h(L.runeLv(r.rank))}</i>` : ""}</span>`).join("")}</span>`;
-  };
+  }
+
   const skillTexts = [];
   const ability = (x, fe) => {
     if (!x.name && /proficient/i.test(x.text ?? "")) { skillTexts.push([x.text, fe]); return ""; }
@@ -219,6 +250,7 @@ export async function ficha(name, opts = {}) {
       ${x.name ? `<p class="f-ab-name">${md(x.name)}${fe ? famTag(fe) : ""}</p>` : ""}
       ${x.text ? `<p class="f-ab-text">${md(x.text)}</p>` : ""}
       ${x.sub?.length ? `<ul class="f-ab-sub">${x.sub.map((y) => `<li><span>${md(y)}</span>${runeLine(y)}</li>`).join("")}</ul>` : runeLine(x.text)}
+      ${refBox(x)}
     </li>`;
   };
   const ownAb = sps.map((x) => ability(x, null)).join("");
@@ -256,7 +288,10 @@ export async function ficha(name, opts = {}) {
 
   // La descripción del libro (Giovani, 2026-12-07): bajo el nombre, como la voz del libro. El primer párrafo a la vista;
   // si es larga, el resto se despliega. Solo en /review/ (va cifrada: el texto íntegro no entra en claro al repo).
-  const desc = (opts.desc ?? []).filter(Boolean);
+  // En español se lee la traducción (desc_es, también cifrada); el original queda plegado debajo.
+  const descEn = (opts.desc ?? []).filter(Boolean);
+  const descEs = (opts.desc_es ?? []).filter(Boolean);
+  const desc = es && descEs.length ? descEs : descEn;
   const plain = (x) => h(String(x)).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
   const first = desc[0] ?? "";
   const cut = first.length > 420 ? first.lastIndexOf(". ", 380) + 1 : 0;
@@ -265,6 +300,7 @@ export async function ficha(name, opts = {}) {
   const lore = desc.length ? `<section class="f-lore">
       <p class="f-lore-lead">${plain(lead)}</p>
       ${rest.length ? `<details class="f-lore-more"><summary>${h(L.more)}</summary>${rest.map((x) => `<p>${plain(x)}</p>`).join("")}</details>` : ""}
+      ${desc !== descEn && descEn.length ? `<details class="f-lore-orig"><summary>${h(L.orig)}</summary>${descEn.map((x) => `<p>${plain(x)}</p>`).join("")}</details>` : ""}
     </section>` : "";
 
   return `<article class="f-card${step >= 0 ? "" : " is-plain"}${isGroup ? " is-group" : ""}" style="--t:${Math.max(step, 0)}">

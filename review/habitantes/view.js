@@ -234,7 +234,8 @@
     const has = () => (mode === "new" ? window.BSFicha : window.BSAppCard);
     if (!has()) await new Promise((r) => window.addEventListener(ev, r, { once: true }));
     const descOf = (n) => data.entries.find((x) => x.name === n)?.desc ?? [];
-    const paint = mode === "new" ? (n) => window.BSFicha.ficha(n, { desc: descOf(n) }) : (n) => window.BSAppCard.html(n, true);
+    const descEsOf = (n) => data.entries.find((x) => x.name === n)?.desc_es ?? [];
+    const paint = mode === "new" ? (n) => window.BSFicha.ficha(n, { desc: descOf(n), desc_es: descEsOf(n) }) : (n) => window.BSAppCard.html(n, true);
     for (const slot of document.querySelectorAll("[data-app]")) {
       if (run !== fillRun) return;
       const name = slot.dataset.app;
