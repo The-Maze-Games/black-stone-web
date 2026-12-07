@@ -27,6 +27,10 @@
     t410note: { es: "★ característica al azar (1d6) · ✦ maldición: no se regenera; solo la quita un deseo, milagro o disyunción.", en: "★ random ability (1d6) · ✦ curse: cannot be regenerated; only wish, miracle or disjunction removes it." },
     empty: { es: "Nada coincide. Borra la búsqueda o quita el filtro.", en: "Nothing matches. Clear the search or the filter." },
     fragile: { es: "Frágil", en: "Fragile" }, magic: { es: "Mágico", en: "Magic" },
+    modeCards: { es: "Todas las fichas", en: "All cards" }, modeRoom: { es: "En la sala: hoy y propuesta", en: "In the room: today and proposal" },
+    roomLede: { es: "Salas generadas en la app con cada tipo de botín. A la izquierda, la ventana que se abre hoy al pulsar el ítem; a la derecha, la propuesta con el formato de las fichas. La propuesta se arma con los mismos datos de esta pestaña.",
+                en: "Rooms generated in the app with each kind of loot. Left, the window that opens today when you tap the item; right, the proposal in the card format, built from this tab's data." },
+    today: { es: "Hoy", en: "Today" }, proposal: { es: "Propuesta", en: "Proposal" }, roomsToday: { es: "La pestaña Ítems de la sala, hoy", en: "The room's Items tab, today" },
     count: { es: (n, f) => `${n} fichas · ${f} con hallazgos`, en: (n, f) => `${n} cards · ${f} with findings` },
   };
   const GROUPS = [
@@ -55,6 +59,26 @@
   const BLOCK = { Description: ["Descripción", "Description"], Uses: ["Usos", "Uses"], Special: ["Especial", "Special"], "Main Components": ["Componentes", "Main components"],
     "Possible locations": ["Dónde", "Possible locations"], "Possible Locations": ["Dónde", "Possible locations"], Note: ["Nota", "Note"], Notes: ["Nota", "Notes"] };
 
+  const SAMPLES = [
+    ["two-handed-blade-gold", "Two-handed Blade (Gold)", ["Arma de metal común (Tabla 4.8 → 4.3)", "Common-metal weapon (Table 4.8 → 4.3)"]],
+    ["pick-blacksteel", "Pick (Blacksteel)", ["Arma de metal especial (4.8 → 4.4)", "Special-metal weapon (4.8 → 4.4)"]],
+    ["longbow-sapient-wood", "Longbow (sapient wood)", ["Arma de material especial", "Special-material weapon"]],
+    ["two-handed-hammer-inertial-granite", "Two-handed Hammer (inertial granite)", ["Arma de mineral", "Mineral weapon"]],
+    ["chain-mail-brass", "Chain mail (Brass)", ["Armadura de metal común (4.7 → 4.3)", "Common-metal armor (4.7 → 4.3)"]],
+    ["shield-steel", "Shield (steel)", ["Escudo", "Shield"]],
+    ["helmet-bone-or-chitin", "Helmet (bone or chitin)", ["Casco", "Helmet"]],
+    ["cuzgulda", "Cuzgulda", ["Arma mágica (4.8 · 98)", "Magic weapon (4.8 · 98)"]],
+    ["builder-s-tool-axe", "Builder's Tool (Axe)", ["Botín exclusivo de Deep Tombs", "Deep Tombs exclusive loot"]],
+    ["magic-item", "Magic Item", ["Objeto mágico de la Tabla C (99–00)", "Magic item from Table C (99–00)"]],
+    ["dipolarite", "Dipolarite", ["Componente del Arma Definitiva (Darkest Cave)", "Ultimate Weapon component (Darkest Cave)"]],
+    ["adamantium-1d2-units", "Adamantium (1d2 units)", ["Veta de metal especial (Tabla 4.4)", "Special metal vein (Table 4.4)"]],
+    ["silver", "Silver", ["Veta de metal común (Tabla 4.3)", "Common metal vein (Table 4.3)"]],
+    ["marble-1d6", "Marble (1d6)", ["Veta de mineral (Tabla 4.5)", "Mineral vein (Table 4.5)"]],
+    ["tea-herbs", "Tea herbs", ["Forrajeo (Tabla 4.2)", "Foraging (Table 4.2)"]],
+    ["boots-leather", "Boots (Leather)", ["Ropa (Tabla 4.6)", "Clothing (Table 4.6)"]],
+    ["jeweler-s-tools", "Jeweler's tools", ["Herramienta (Tabla 4.9)", "Tool (Table 4.9)"]],
+  ];
+  let mode = location.hash === "#sala" ? "room" : "cards";
   let lang = localStorage.getItem("bs-rv-lang") || "es";
   let q = "", onlyIssues = false, showBook = false, data = null, book = null, bookErr = false;
   const issues = (it) => (it.audit || []).filter((a) => a.level !== "ok").length;
@@ -160,9 +184,23 @@
     return q.split(/\s+/).every((w) => blob.includes(w));
   }
 
+  function roomView() {
+    return `<p class="rv-lede">${t("roomLede")}</p>
+      <section class="it-rooms"><h2 class="it-gtitle">${t("roomsToday")}</h2><div class="it-room-shots">${["armas", "deep-tombs", "darkest-cave"].map((r) => `<a href="sala/hoy-sala-${r}.png" target="_blank"><img src="sala/hoy-sala-${r}.png" alt="" loading="lazy"></a>`).join("")}</div></section>
+      ${SAMPLES.map(([f, name, label]) => `<section class="it-pair"><h3 class="it-pair-title">${h(name)} <small>${h(two(label))}</small></h3>
+        <div class="it-pair-cols"><figure><figcaption>${t("today")}</figcaption><img src="sala/hoy-${f}.png" alt="${h(name)}" loading="lazy"></figure>
+        <figure><figcaption>${t("proposal")}</figcaption>${window.BSItemsPop ? BSItemsPop.render(name, { lang, inline: true }) : ""}</figure></div></section>`).join("")}`;
+  }
+
   function render() {
     document.documentElement.lang = lang;
     const main = document.querySelector(".rv-main");
+    const modes = `<div class="it-modes" role="tablist">${[["cards", t("modeCards")], ["room", t("modeRoom")]].map(([k, v]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${mode === k}">${h(v)}</button>`).join("")}</div>`;
+    if (mode === "room") {
+      main.innerHTML = `<div class="it-top"><div><h1 class="rv-title">${t("title")}</h1></div>
+        <div class="it-lang" role="group"><button type="button" data-lang="es" aria-pressed="${lang === "es"}">ES</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div></div>${modes}${roomView()}`;
+      return;
+    }
     const items = data.items.filter(match);
     const total = data.items.length, withF = data.items.filter((i) => auditOf(i).some((a) => a.level !== "ok")).length;
     const ga = data.global_audit;
@@ -171,6 +209,7 @@
         <div><h1 class="rv-title">${t("title")}</h1><p class="rv-lede">${t("lede")}</p></div>
         <div class="it-lang" role="group"><button type="button" data-lang="es" aria-pressed="${lang === "es"}">ES</button><button type="button" data-lang="en" aria-pressed="${lang === "en"}">EN</button></div>
       </div>
+      ${modes}
       <section class="it-findings"><h2>${t("findings")}</h2><ol>${ga.map((a) => `<li class="lv-${a.level}"><span class="it-lv">${h(two(LEVEL[a.level]))}</span><span>${h(L(a.text))}${a.where ? ` <em>${h(a.where)}</em>` : ""}</span></li>`).join("")}</ol></section>
       <div class="it-bar">
         <input type="search" class="it-q" placeholder="${t("search")}" value="${h(q)}" aria-label="${t("search")}">
@@ -190,6 +229,8 @@
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-lang]");
     if (b) { lang = b.dataset.lang; localStorage.setItem("bs-rv-lang", lang); render(); }
+    const m = e.target.closest("[data-mode]");
+    if (m) { mode = m.dataset.mode; history.replaceState(null, "", mode === "room" ? "#sala" : location.pathname); render(); window.scrollTo(0, 0); }
   });
   document.addEventListener("change", async (e) => {
     const f = e.target.dataset.f;
@@ -209,5 +250,5 @@
     timer = setTimeout(() => { q = e.target.value.trim().toLowerCase(); const pos = e.target.selectionStart; render(); const i = document.querySelector(".it-q"); i.focus(); i.setSelectionRange(pos, pos); }, 180);
   });
 
-  fetch("items.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { data = d; render(); });
+  fetch("items.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { data = d; if (window.BSItemsPop) BSItemsPop.load(d); render(); });
 })();

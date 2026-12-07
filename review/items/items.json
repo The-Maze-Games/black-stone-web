@@ -3044,12 +3044,12 @@
    "fragile": false,
    "audit": [
     {
-     "level": "data",
+     "level": "book",
      "text": {
-      "es": "La Tabla 4.4 dice «Adamantium»; el material se llama «Adamantine». Al salir en la tirada, el nombre no abre la ficha.",
-      "en": "Table 4.4 says 'Adamantium'; the material is 'Adamantine'. When rolled, the name does not open the card."
+      "es": "La Tabla 4.4 dice «Adamantium»; el material se llama «Adamantine». La app ya lo resuelve: el nombre abre la ficha de Adamantine.",
+      "en": "Table 4.4 says 'Adamantium'; the material is 'Adamantine'. The app already handles it: the name opens the Adamantine card."
      },
-     "where": "data/table-4-4.json · p. 177"
+     "where": "p. 177"
     }
    ],
    "rooms": [],
