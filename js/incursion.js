@@ -108,7 +108,7 @@ const MYSTIC = { mage: ["Místico · mago", "Mystic · mage"], shaman: ["Místic
   brute: ["Bruto", "Brute"], scoundrel: ["Sabandija", "Scoundrel"] };
 export function classOf(texts, lang) {
   for (const t of texts) {
-    const m = /considered (?:a |an )?([^.()]*?)\s*\(Lv\.\s*(\d+)\)/i.exec(String(t ?? ""));
+    const m = /(?:considered(?: as)?|consider [^.]*? as|\bis) (?:a |an )?([^.()]*?)\s*\(Lv\.\s*(\d+)\)/i.exec(String(t ?? ""));
     if (!m) continue;
     const words = m[1].toLowerCase();
     const hit = CLASS.find(([rx]) => rx.test(words));
