@@ -1282,10 +1282,10 @@
    ],
    "audit": [
     {
-     "level": "diff",
+     "level": "ok",
      "text": {
-      "en": "The app says 'no countdown'. The book only says they can leave at will; it does not say the Timer disappears. Worth confirming.",
-      "es": "La app dice «no hay cuenta atrás». El libro solo dice que pueden salir cuando quieran; no dice que el Temporizador desaparezca. Conviene confirmarlo."
+      "en": "Giovani's ruling (2026-12-07): there is no countdown, as the app already does. The book only says they can leave at will.",
+      "es": "Decisión de Giovani (2026-12-07): no hay cuenta atrás, como ya hace la app. El libro solo dice que pueden salir cuando quieran."
      }
     }
    ],
