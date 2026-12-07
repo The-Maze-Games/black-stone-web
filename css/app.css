@@ -1383,3 +1383,6 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .loot-flat .ore-tier .dm-box { min-width: 2.6em; min-height: 24px; font-size: 12px; padding: 0 6px; }
 .loot-flat .ore.is-sure .ore-name { font-weight: 600; }
 .loot-src > .derived > :not(.ultimate-group):not(:has(.archfiend-card)):not(:has(.ultimate-group)) { display: none; }
+
+/* Sin título en la condición: la cuenta del mercado («13 Myconid Market») ya está en la ficha; quedan las tarjetas. */
+.derived:has(> .vendor-cards) > .derived-row[data-key^="condition."] { display: none; }
