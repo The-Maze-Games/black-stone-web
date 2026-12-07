@@ -121,6 +121,9 @@
       <h3 class="it-name">${h(it.name)}</h3>${extra}</header>`;
   };
 
+  /* La ficha que abre la app hoy (código de la app, con Agnostic, Solo números e idioma), plegada. */
+  const appBox = (it) => `<details class="it-app" data-app-item="${h(it.name)}"><summary>${lang === "en" ? "How the app shows it" : "Como sale en la app"}</summary><div class="it-app-body"></div></details>`;
+
   function card(it) {
     if (it.group === "weapon") return weapon(it);
     if (it.group === "armor") return armor(it);
@@ -152,6 +155,7 @@
       ${found.length ? `<div class="it-found"><span>${t("tables")}</span>${found.join("")}</div>` : ""}
       ${web}
       ${audits(auditOf(it))}
+      ${appBox(it)}
       ${bookText(it.id)}
     </article>`;
   }
@@ -166,6 +170,7 @@
         ${it.materials.map((m) => `<tr><td class="it-roll">${h(m.rolls)}</td><td>${h(m.m)}</td><td>${pen(m)}${m.fragile ? `<span class="it-seal is-fragile">${t("fragile")}</span>` : ""} ${h(L(m.note))}</td></tr>`).join("")}
       </tbody></table>
       ${audits(auditOf(it))}
+      ${appBox(it)}
     </article>`;
   }
   function armor(it) {
@@ -175,6 +180,7 @@
       <div class="it-die"><strong>${h(s.bonus)}</strong><span>${h(L(s.class))}</span></div>
       ${it.materials.length ? `<p class="it-armat">${it.materials.map((m) => `<span class="it-tag"><b>${h(m.rolls)}</b> ${h(m.m)}</span>`).join("")}</p>` : ""}
       ${audits(auditOf(it))}
+      ${appBox(it)}
     </article>`;
   }
   function listing(it) {
@@ -301,6 +307,17 @@
       }
     }
   });
+  document.addEventListener("toggle", async (e) => {
+    const d = e.target;
+    if (!d.dataset || !d.dataset.appItem || !d.open) return;
+    const body = d.querySelector(".it-app-body");
+    if (body.dataset.done) return;
+    body.innerHTML = `<p class="it-app-wait">…</p>`;
+    if (!window.BSAppCard) await new Promise((r) => window.addEventListener("bs-app-card", r, { once: true }));
+    const html = await BSAppCard.html(d.dataset.appItem).catch(() => "");
+    body.dataset.done = "1";
+    body.innerHTML = html || `<p class="it-app-wait">${lang === "en" ? "The app has no card for this name." : "La app no tiene ficha con este nombre."}</p>`;
+  }, true);
   let timer;
   document.addEventListener("input", (e) => {
     if (!e.target.classList.contains("it-q")) return;

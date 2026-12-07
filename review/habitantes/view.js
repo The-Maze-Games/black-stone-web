@@ -24,6 +24,7 @@
   const norm = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
   let data, compare = true, filter = "all", query = "";
+  let mode = localStorage.getItem("bs.review.hbMode") === "book" ? "book" : "app";
 
   // El texto del libro va cifrado (review/README.md): se descifra en el navegador tras pasar la puerta.
   const load = () => window.BSReview.loadSecret("habitantes.enc.json");
@@ -201,7 +202,7 @@
     let html = "", part = null;
     for (const e of shown) {
       if (e.part !== part) { part = e.part; html += `<h2 class="hb-part" id="parte-${part}">${PARTS[part]}</h2>`; }
-      html += card(e);
+      html += mode === "app" && e.kind !== "group" ? appSlot(e) : card(e);
     }
     list.innerHTML = html || `<p class="hb-empty">Nada coincide con «${esc(query)}». Prueba con el nombre en inglés, como en el libro.</p>`;
 
@@ -214,6 +215,31 @@
       nav += `<li class="${child.trim()}"><a href="#${slug(e.name)}">${md(shortName(e.name))}${n ? `<span class="hb-dot" title="${n} diferencias"></span>` : ""}</a></li>`;
     }
     idx.innerHTML = nav + (p2 ? "</ul>" : "");
+    if (mode === "app") fillApp();
+  }
+
+  /* «Como en la app»: la ficha la pinta el código de la app (app-card.js); la descripción del libro va debajo. */
+  function appSlot(e) {
+    const desc = e.desc ?? [];
+    return `<article class="hb-card hb-appcard" id="${slug(e.name)}" data-id="${slug(e.name)}">
+      <div class="hb-app" data-app="${esc(e.name)}"><p class="hb-loading">Cargando la ficha de la app…</p></div>
+      ${desc.length ? `<details class="hb-desc"><summary>Descripción del libro</summary>${desc.map((x) => `<p>${md(x)}</p>`).join("")}</details>` : ""}
+    </article>`;
+  }
+
+  let fillRun = 0;
+  async function fillApp() {
+    const run = ++fillRun;
+    if (!window.BSAppCard) await new Promise((r) => window.addEventListener("bs-app-card", r, { once: true }));
+    for (const slot of document.querySelectorAll("[data-app]")) {
+      if (run !== fillRun) return;
+      const name = slot.dataset.app;
+      const html = await window.BSAppCard.html(name, true).catch(() => "");
+      if (run !== fillRun) return;
+      const e = data.entries.find((x) => x.name === name);
+      // Sin ficha en la app (Black King, Red Queen, Serpent Sun…): la del libro, para no dejar el hueco.
+      slot.outerHTML = html ? `<div class="hb-app">${html}</div>` : `<div class="hb-app is-missing"><p class="hb-web"><b>Sin ficha en la app.</b> Así viene en el libro:</p>${card(e)}</div>`;
+    }
   }
 
   const shortName = (n) => n.replace(/^The (\w+): (\w+(?: and \w+)?), (Arch)?(fiend|Demon) of .*/, "$2 · The $1").replace(/, Lord of Dreams$/, "");
@@ -237,6 +263,24 @@
       document.querySelectorAll("[data-f]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       render();
     }));
+    document.querySelectorAll("[data-mode]").forEach((b) => {
+      b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
+      b.addEventListener("click", () => {
+        mode = b.dataset.mode;
+        localStorage.setItem("bs.review.hbMode", mode);
+        document.querySelectorAll("[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        document.body.classList.toggle("hb-mode-app", mode === "app");
+        render();
+      });
+    });
+    document.body.classList.toggle("hb-mode-app", mode === "app");
+    // Un nombre enlazado dentro de la ficha de la app lleva a su ficha en esta página.
+    $("[data-list]").addEventListener("click", (ev) => {
+      const b = ev.target.closest('[data-action="info"]');
+      if (!b) return;
+      const el = document.getElementById(slug(b.dataset.beast || b.dataset.name));
+      if (el) { ev.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
     $("[data-compare]").addEventListener("click", (ev) => {
       compare = !compare;
       ev.currentTarget.setAttribute("aria-checked", String(compare));

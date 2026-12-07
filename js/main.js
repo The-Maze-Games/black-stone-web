@@ -49,7 +49,7 @@ function render() {
     `<button type="button" role="radio" data-system="${s}" aria-checked="${s === getSystem()}">${h(T("systemName")[s])}</button>`).join("")}</span>`
     + ["es", "en"].map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("");
   keepFocus(() => {
-    main.innerHTML = view === "ref" ? reference.render(sub, rest) : view === "log" ? renderLog() : chamber.render();
+    main.innerHTML = view === "ref" ? reference.render(sub, rest) + chamber.pop() : view === "log" ? renderLog() : chamber.render();
   });
   document.documentElement.dataset.ready = "1";
 }
@@ -69,7 +69,7 @@ async function start() {
     const tables = await Tables.load("data/");
     chamber = new ChamberView(tables, render);
     // La referencia lee la base de datos (db/) cuando se abre por primera vez.
-    reference = new ReferenceView(render);
+    reference = new ReferenceView(render, chamber);
   } catch (err) {
     console.error(err);
     main.innerHTML = `<p class="is-invalid">${h(T("loadError"))}</p>`;

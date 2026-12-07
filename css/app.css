@@ -1533,3 +1533,12 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .pop.is-beast .pop-sub::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-dim), transparent); }
 .pop.is-beast .bst-sps > li { padding: 8px 12px 10px; border: 1px solid var(--line); border-left: 2px solid var(--gold-dim); background: linear-gradient(90deg, rgba(168, 134, 79, .06), transparent 60%); }
 .pop.is-beast .bst-sp-name { color: var(--fg); margin-bottom: 2px; }
+
+/* La misma ficha fuera de la ventana (Referencia y /review/). */
+.pop.is-inline { width: 100%; max-height: none; overflow: visible; box-shadow: none; animation: none; }
+.pop.is-beast.is-inline .pop-head.has-seal { padding-right: 12px; }
+.creature summary:has(.bst-seal) { display: flex; align-items: center; gap: 14px; }
+.creature summary .bst-seal.is-small { width: 74px; flex: none; padding: 0; }
+.creature summary .bst-seal.is-small .bst-seal-n { width: 34px; height: 34px; }
+.creature details > .pop.is-inline { max-width: 760px; margin: 6px 0 4px; }
+.ref-body > article > .pop.is-inline, .ref-body .pop.is-inline:only-child { max-width: 760px; }

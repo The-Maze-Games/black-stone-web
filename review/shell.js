@@ -52,10 +52,16 @@ window.BSReview = {
       </nav>
       ${window.BSNums ? `<span class="rv-sys" role="radiogroup" aria-label="Sistema de los números" title="Sistema de los números (pp. 22-25)">${BSNums.SYSTEMS.map((s) =>
         `<button type="button" role="radio" data-system="${s}" aria-checked="${s === BSNums.getSystem()}">${{ "5e": "D&D 5e", pf: "Pathfinder", agnostic: "Agnostic" }[s]}</button>`).join("")}</span>` : ""}
+      ${window.BSNums ? `<button type="button" class="rv-opt" data-rv-nums aria-pressed="${BSNums.getNumMode() === "only"}" title="Quita la palabra del libro y deja el número">Solo números</button>
+      <span class="rv-sys rv-lang" role="radiogroup" aria-label="Idioma de las fichas de la app">${["es", "en"].map((l) => `<button type="button" role="radio" data-rv-lang="${l}" aria-checked="${(localStorage.getItem("bs.lang") || "es") === l}">${l.toUpperCase()}</button>`).join("")}</span>` : ""}
       <a class="rv-app" href="${base}../">Abrir la app</a>`;
     document.body.prepend(bar);
     // Mismo sistema que la app (se guarda en el navegador); al cambiarlo se vuelve a pintar la página.
     bar.addEventListener("click", (ev) => {
+      // «Solo números» e idioma: los mismos ajustes de la app, guardados en el navegador.
+      if (ev.target.closest("[data-rv-nums]")) { localStorage.setItem("bs.nums", JSON.stringify(BSNums.getNumMode() === "only" ? "both" : "only")); location.reload(); return; }
+      const lg = ev.target.closest("[data-rv-lang]");
+      if (lg) { localStorage.setItem("bs.lang", lg.dataset.rvLang); location.reload(); return; }
       const b = ev.target.closest("[data-system]");
       if (!b) return;
       localStorage.setItem(BSNums.KEY, JSON.stringify(b.dataset.system));

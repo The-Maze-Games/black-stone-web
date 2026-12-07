@@ -151,3 +151,10 @@
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 html { scroll-behavior: smooth; }
+
+/* «Como en la app»: la ficha de la sala tal cual, sin ventana. */
+.hb-appcard { padding: 0; border: 0; background: none; }
+.hb-app .pop.is-inline { max-width: 760px; }
+.hb-appcard > .hb-desc { max-width: 760px; margin-top: 10px; }
+.hb-app.is-missing > .hb-web { margin-bottom: 8px; }
+body.hb-mode-app .hb-compare { display: none; }
