@@ -1390,3 +1390,6 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .loot-src > .derived { margin: 0; padding-left: 0; }
 .loot-src > .derived > *::before { display: none; }
 .loot-src .ultimate-group { max-width: 640px; box-sizing: border-box; margin-top: 4px; }
+
+/* Botín único: lo que hace, debajo del nombre (auditoría de ítems, 2026-12-07). */
+.loot-flat .ore-note { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: color-mix(in srgb, var(--fg) 68%, transparent); font-weight: 400; text-shadow: none; }

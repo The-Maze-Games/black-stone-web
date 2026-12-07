@@ -333,6 +333,16 @@
    "Hardness": "10",
    "Uses": "Umbrium is employed to craft light weapons and armor",
    "Uses_es": "El umbrium se usa para fabricar armas ligeras y armaduras"
+  },
+  {
+   "name": "Onirite",
+   "kind": "special",
+   "page": 131,
+   "HP": "30/inch",
+   "Hardness": "10",
+   "Uses": "Onirite has broad uses, from weapons and armor, to components of complex devices and wondrous items. Onirite gear has the base weight and damage of steel, ignores damage resistance of dream creatures, and Onirite armor gives an edge on saves against sleep effects",
+   "Uses_es": "La onirita sirve para armas, armaduras, componentes de mecanismos complejos y objetos maravillosos. El equipo de onirita pesa y daña como el de acero, ignora la resistencia al daño de las criaturas de los sueños, y la armadura de onirita da ventaja en salvaciones contra el sueño",
+   "chamber": 59
   }
  ]
 }

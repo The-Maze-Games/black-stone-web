@@ -200,6 +200,38 @@
    "kind": "component",
    "element": "Thirteenth Component",
    "page": 229
+  },
+  {
+   "name": "The Amulet of Fire",
+   "kind": "magic",
+   "page": 121,
+   "Category": "Wondrous Item",
+   "Rarity": "Artifact",
+   "chamber": 27
+  },
+  {
+   "name": "The Pearls of Truth",
+   "kind": "magic",
+   "page": 122,
+   "Category": "Wondrous Item",
+   "Rarity": "Artifact",
+   "chamber": 27
+  },
+  {
+   "name": "The Count's Blade",
+   "kind": "magic",
+   "page": 122,
+   "Category": "Weapon",
+   "Rarity": "Artifact",
+   "chamber": 27
+  },
+  {
+   "name": "The Endless Scroll",
+   "kind": "magic",
+   "page": 122,
+   "Category": "Wondrous Item",
+   "Rarity": "Artifact",
+   "chamber": 27
   }
  ]
 }

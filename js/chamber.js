@@ -93,8 +93,23 @@ const short = (x) => String(x ?? "")
   .replace(/;\s*(?:requires exploring the nest|requiere explorar el nido)$/i, "")
   .replace(/^(?:rolls on|tiradas en la)\s+(?:Table|Tabla)\s+/i, (m) => (/^rolls/i.test(m) ? "Table " : "Tabla "))
   .trim();
-const fold = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim()
+const fold = (x) => String(x ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019]/g, "'").toLowerCase().trim()
   .replace(/\badamantium\b/g, "adamantine"); // las tablas dicen Adamantium; el capítulo de materiales, Adamantine
+/** Nombres que el libro usa para una ficha que se llama de otra forma (p. 222: la Blue Flower es el componente
+ *  Smoke of Blue Flower; «Infernal's Fire» en la Tabla A es Infernal Fire; la astilla es Sapient Metal). */
+/** «Amulet of Fire (pp. 121–122): …»: el nombre del botín único aparte de lo que hace. */
+const HEAD = /^([^:()]{3,40}?)(\s*(?:\(pp?\.[^)]*\))?\s*:[\s\S]*)$/;
+const ITEM_ALIAS = {
+  "blue flower": "Smoke of Blue Flower", "blue flowers": "Smoke of Blue Flower", "1d4 blue flowers": "Smoke of Blue Flower",
+  "incense of blue flower": "Smoke of Blue Flower", "infernal's fire": "Infernal Fire", "sapient metal splinter": "Sapient Metal",
+  "a sapient metal splinter": "Sapient Metal", "everglowing mushroom": "Everglowing Mushroom (1d4 units)", "angel feathers": "Angel's Feathers",
+  "1d4 angel feathers": "Angel's Feathers", "1d4 butler's beans": "Butler Beans", "butler's beans": "Butler Beans", "1d4 fruit of wonder": "Fruits of Wonder",
+  "fruit of wonder": "Fruits of Wonder", "1d4 units of primordial soil": "Primordial Soil", "a cuzgulda": "Cuzgulda", "the book of roots": "Book of Roots",
+  "1d4 units of fiend blood": null,
+  // Botín único de cámaras (Hellmouth pp. 121–123, Chamber of Dreams p. 131, Builder's Hall).
+  "amulet of fire": "The Amulet of Fire", "pearls of truth": "The Pearls of Truth", "count's blade": "The Count's Blade",
+  "endless scroll": "The Endless Scroll", "one builder's tools": "Builder's Tool", "builder's tools": "Builder's Tool", "onirita": "Onirite", "herramienta de constructor": "Builder's Tool",
+};
 /** El metal de un arma o armadura: «Helmet (special metal)» + «Mithral (1d6 units)» → «Helmet (Mithral)».
  *  Un «Common Metal», «Special Metal» o «Mineral» sólo manda a otra tabla, así que el arma sigue sin metal. */
 const METAL_SLOT = /\((?:common|special) metal\)/i;
@@ -771,8 +786,11 @@ export class ChamberView {
     const [title, ctx] = e.name ? [e.name, raw] : e.kind === "ultimate" && typeof e.of !== "string" ? splitContext(raw) : [raw, ""];
     const label = title.charAt(0).toUpperCase() + title.slice(1);
     const sure = ["loot", "exclusiveLoot", "ultimate"].includes(e.kind);
+    // «Amulet of Fire (pp. 121–122): …»: sólo el nombre abre la ficha; el resto queda como texto.
+    const hm = HEAD.exec(label);
+    const labelHtml = hm && this.lookup(hm[1]) ? this.named(hm[1]) + h(hm[2]) : this.named(label);
     return `<div class="derived-row dm-row${sure ? " is-sure" : ""}${ctx ? " has-context" : ""}${this.isNew("dm:" + label)}"${sure ? ` title="${h(T("sure"))}"` : ""}>
-      <p class="derived-label">${this.named(label)}${e.page ? this.page(e.page, page) : ""}</p>${DM_BOX()}
+      <p class="derived-label">${labelHtml}${e.page ? this.page(e.page, page) : ""}</p>${DM_BOX()}
       ${ctx ? `<p class="row-context">${h(ctx.charAt(0).toUpperCase() + ctx.slice(1))}</p>` : ""}</div>`;
   }
 
@@ -898,6 +916,8 @@ export class ChamberView {
     const tries = [name];
     let x = name;
     while (/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/.test(x)) { x = x.replace(/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/, ""); tries.push(x); }
+    // Otros nombres del libro para la misma ficha (auditoría de ítems, 2026-12-07).
+    tries.push(...tries.map((y) => ITEM_ALIAS[fold(y)]).filter(Boolean));
     const mat = /\(([^()]+)\)\s*$/.exec(name)?.[1];
     const matOf = (m) => (m ? db.materials.find((y) => fold(y.name) === fold(m)) : null);
     // Armaduras, escudos y cascos: «Chain mail (iron)» → su clase Agnostic y su material.
@@ -1482,6 +1502,9 @@ export class ChamberView {
     if (!items.length) return "";
     const order = ["artifact", "legendary", "very-rare", "magic", "rare", "uncommon", "common"];
     const rows = items.map((it) => {
+      // Botín único con lo que hace detrás («Count’s Blade (p. 122): …»): el nombre abre la ficha, el resto va debajo.
+      const hm = HEAD.exec(it.name);
+      if (hm && this.lookup(hm[1])) it = { ...it, name: hm[1], note: hm[2].replace(/^\s*(?:\(pp?\.[^)]*\))?\s*:\s*/, "") };
       const f = this.lookup(it.name);
       // Lo mágico sin rareza en el libro (Magical shield…) va en morado, sin inventarle una rareza.
       const slug = it.table && ORE.has(it.table) ? this.tierOf(it.table, it.name) : this.rarityOf(f)?.slug ?? (it.magic ? "magic" : "common");
@@ -1507,7 +1530,7 @@ export class ChamberView {
     // Como la lista de metales y minerales: rombo del color de la rareza, nombre (×N), qué es y la rareza.
     return `<ul class="ore-list loot-flat">${rows.map((it) => {
       const n = typeof it.qty === "number" ? it.qty : null;
-      return `<li class="ore rarity-${it.slug}${it.kind === "sure" ? " is-sure" : ""}${it.magic ? " is-magic" : ""}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, null, esName(it.name).replace(/^./, (c) => c.toUpperCase()))}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}${it.magic && it.slug !== "magic" ? ` <span class="magic-tag">${h(T("magicTag"))}</span>` : ""}</span><span class="ore-kind">${h(kindOf(it))}</span><span class="ore-tier">${it.qty === "DM" ? DM_BOX() : h(it.slug === "magic" ? T("magicTag") : R[it.slug] ?? it.slug)}</span></li>`;
+      return `<li class="ore rarity-${it.slug}${it.kind === "sure" ? " is-sure" : ""}${it.magic ? " is-magic" : ""}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, null, esName(it.name).replace(/^./, (c) => c.toUpperCase()))}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}${it.magic && it.slug !== "magic" ? ` <span class="magic-tag">${h(T("magicTag"))}</span>` : ""}${it.note ? `<span class="ore-note">${h(it.note.charAt(0).toUpperCase() + it.note.slice(1))}</span>` : ""}</span><span class="ore-kind">${h(kindOf(it))}</span><span class="ore-tier">${it.qty === "DM" ? DM_BOX() : h(it.slug === "magic" ? T("magicTag") : R[it.slug] ?? it.slug)}</span></li>`;
     }).join("")}</ul>`;
   }
 
