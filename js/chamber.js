@@ -1,5 +1,6 @@
 // La cámara: las Siete Tiradas con lo que cuelga de cada una, el juego dentro y el cierre.
 // El marcado lleva clases con nombre (roll-section, derived-row, dice-row…) para el diseño final.
+import { fichaHtml } from "./ficha.js";
 import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
 import { acNum, askButton, atkNum, dcStep, distNum, getNumMode, getSystem, h, hpNum, idOf, store, withRes, withSpeed } from "./util.js";
@@ -938,8 +939,9 @@ export class ChamberView {
   /** La base del libro (db/) se carga al entrar a la cámara; al llegar se repinta para mostrar los botones de ficha. */
   ensureDb(rerender) {
     if (this.db || this.dbLoading) return;
-    this.dbLoading = Promise.all([Db.load("db/"), fetch("data/agnostic.json").then((r) => r.json()).catch(() => null)])
-      .then(([db, agn]) => { this.db = db; this.agn = agn; rerender?.(); }, (err) => console.error(err));
+    this.dbLoading = Promise.all([Db.load("db/"), fetch("data/agnostic.json").then((r) => r.json()).catch(() => null),
+      fetch("data/bestiary-summary.json").then((r) => r.json()).catch(() => ({}))])
+      .then(([db, agn, sum]) => { this.db = db; this.agn = agn; this.beastSum = sum; rerender?.(); }, (err) => console.error(err));
   }
 
   /** La ficha del manual de un nombre de la cámara: criatura, ítem, material, arma o fila de tabla. */
@@ -1090,6 +1092,13 @@ export class ChamberView {
       name = e.name; page = e.page;
       kind = T("kind")[e.type] ?? "";
       if (e.type === "creature") {
+        // La ficha nueva (Giovani, 2026-12-07, aprobada en /review/habitantes): js/ficha.js, con su propia cabecera.
+        const card = fichaHtml(this, e.name);
+        if (card) {
+          const sec = `<section class="pop is-ficha${inline ? " is-inline" : ""}"${inline ? "" : ` role="dialog" aria-modal="true" aria-label="${h(e.name)}"`}>
+            ${inline ? "" : `<button type="button" class="icon-btn pop-close" data-action="pop-close" aria-label="${h(T("closeWord"))}">${ICON.close}</button>`}${card}</section>`;
+          return inline ? sec : `<div class="pop-layer"><button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>${sec}</div>`;
+        }
         popCls = " is-beast";
         sub = [st["S&T"], st.Role].filter(Boolean).map((x) => this.beastEs(x)).join(" · ");
         body = this.beastBody(e, st, L, val);

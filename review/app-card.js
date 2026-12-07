@@ -6,12 +6,13 @@ import { ChamberView } from "../js/chamber.js";
 
 const root = new URL("../", import.meta.url).href;
 const ready = (async () => {
-  const [tables, db, agn] = await Promise.all([
+  const [tables, db, agn, sum] = await Promise.all([
     Tables.load(`${root}data/`), Db.load(`${root}db/`),
     fetch(`${root}data/agnostic.json`).then((r) => r.json()).catch(() => null),
+    fetch(`${root}data/bestiary-summary.json`).then((r) => r.json()).catch(() => ({})),
   ]);
   const view = new ChamberView(tables, () => {});
-  view.db = db; view.agn = agn;
+  view.db = db; view.agn = agn; view.beastSum = sum;
   return view;
 })();
 
