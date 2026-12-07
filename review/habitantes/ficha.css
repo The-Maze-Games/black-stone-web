@@ -162,3 +162,14 @@
 .f-lore-more p { margin-top: 10px; }
 .f-appear { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--accent); background: linear-gradient(90deg, rgba(179, 18, 30, .16), transparent 70%); }
 .f-appear p + p { margin-top: 2px; line-height: 1.45; }
+/* Lo que la ficha copia de otra criatura («As per the ability of the Crocodile») */
+.f-ref { margin-top: 8px; padding: 8px 12px 10px; border: 1px solid var(--gold-dim); border-left: 3px double var(--gold); background: rgba(168, 134, 79, .06); }
+.f-ref-h { font: italic 400 14px var(--text); color: var(--gold); margin-bottom: 3px; }
+.f-ref p + p { margin-top: 4px; }
+.f-ref-stats { font-weight: 600; }
+.f-weak .f-ref { margin-top: 6px; }
+.f-lore-orig summary { margin-top: 8px; cursor: pointer; font: 400 13px var(--text); color: var(--bone-dim, #9a9080); opacity: .8; list-style: none; }
+.f-lore-orig summary::-webkit-details-marker { display: none; }
+.f-lore-orig summary::before { content: "+ "; }
+.f-lore-orig[open] summary::before { content: "− "; }
+.f-lore-orig p { margin-top: 8px; font-size: 14px; opacity: .75; }
