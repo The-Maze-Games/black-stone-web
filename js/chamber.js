@@ -5,6 +5,31 @@ import { T, lang } from "./i18n.js";
 import { askButton, h, idOf, store } from "./util.js";
 import { Db, clean } from "./db.js";
 
+/** La ficha de una condición: resumen, pruebas con su CD (cinco rombos), pasos (numerados si son secuencia), cura y Máster.
+ *  Las tiradas que la app ya tira van en el árbol de abajo; aquí solo las que se tiran en la mesa (`info`). */
+const DC_STEPS = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5 };
+function conditionRuleHtml(cr) {
+  const L = (o) => E.loc(o) ?? "";
+  const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= (DC_STEPS[d] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
+  const block = (b) => {
+    switch (b.kind) {
+      case "effect": return `<p class="cond-effect">${h(L(b.text))}</p>`;
+      case "lore": return `<p class="cond-lore">${h(L(b.text))}</p>`;
+      case "mm": return `<p class="cond-note cond-mm"><span class="cond-k">${h(T("condMM"))}</span>${h(L(b.text))}</p>`;
+      case "cure": return `<p class="cond-note cond-cure"><span class="cond-k">${h(T("condCure"))}</span>${h(L(b.text))}</p>`;
+      case "check": return `<div class="cond-check"><span class="cond-k">${h(/save/i.test(b.test.en) ? T("condSave") : T("condCheck"))}</span>
+        <div><p class="cond-check-test">${h(L(b.test))}</p><p class="cond-check-who">${h(L(b.who))}</p>${b.text ? `<p class="cond-check-more">${h(L(b.text))}</p>` : ""}</div>${dc(b.dc)}</div>`;
+      case "roll": return b.info ? `<div class="cond-roll"><span class="cond-dice">${h(b.die)}</span><p>${h(L(b.of))}${b.table ? `<span class="cond-tref">${h(T("table"))} ${h(b.table)}</span>` : ""}</p></div>` : "";
+      case "steps": {
+        const tag = b.ordered ? "ol" : "ul";
+        return `<div class="cond-steps"><p class="cond-steps-h">${h(L(b.title))}</p><${tag}>${b.items.map((i) => `<li>${i.label ? `<b>${h(L(i.label))}</b>` : ""}<span>${h(L(i.text))}</span></li>`).join("")}</${tag}></div>`;
+      }
+    }
+    return "";
+  };
+  return `<div class="cond-rule tone-${h(cr.tone ?? "gold")}"><p class="cond-summary">${h(L(cr.summary))}</p>${(cr.blocks ?? []).map(block).join("")}</div>`;
+}
+
 const EMPTY = () => ({ rolls: {}, typed: {}, buffers: {}, round: 0, locked: false, mimicHidden: true,
   live: [], liveBuffers: {}, deaths: 0, kills: {}, tab: "room", notes: "", outcome: null });
 
@@ -356,7 +381,8 @@ export class ChamberView {
     const own = all.filter((c) => c !== win);
     const fixedLines = this.fixedLinesOf(id, der, skip);
     const lootDm = id === "loot" && r.loot != null && !skip && !own.some((c) => c.from === "loot") && !NOT_AMOUNTS.test(t.name("C", r.loot));
-    if (id === "inhabitant") this.infected = !!der.rule?.infected;
+    // Magically Infected Monster (17-21, p. 89): los habitantes también llevan la etiqueta «Infectado».
+    if (id === "inhabitant") this.infected = !!der.rule?.infected || (!der.conditionExcluded && E.inRange(der.rule?.fixedCondition ?? r.condition, 17, 21));
     // En Habitantes, si las filas de abajo ya nombran a cada criatura, el renglón de arriba repetía lo mismo.
     const covered = id === "inhabitant" && (own.some((c) => c.from === "inhabitant") || fixedLines.some((e) => e.kind === "one"));
     const body = skip && !fixed ? "" : win ? this.timerLine(der, win) : covered ? "" : this.result(id, der);
@@ -473,6 +499,12 @@ export class ChamberView {
           return line(t.name("B", n), null, " is-invalid") + `<p class="result-hint">${h(der.rule?.reroll ? E.loc(der.rule.reroll) : T("excluded"))}</p>`;
         }
         const c = der.rule?.fixedCondition ?? n;
+        const cr = t.conditionRule(c);
+        if (cr) {
+          const nm = t.name("B", c).replace(/\s+by\s+.+$/, "");
+          const by = cr.author ? `<p class="chamber-author">${h(T("byAuthor")(cr.author))}</p>` : "";
+          return line(nm, t.page("B", c)) + by + conditionRuleHtml(cr);
+        }
         return line(t.name("B", c), t.page("B", c)) + note(T("effect"), E.loc(der.fx?.note));
       }
       case "entries":
@@ -491,7 +523,7 @@ export class ChamberView {
         const mark = /^\*+|[†ª]+$/.exec(raw)?.[0] ?? (raw.includes("(") ? "plain" : null);
         const foot = mark && !(READING_NOTES[tb] ?? []).includes(mark) && !(tb === "C" && mark === "*") ? t.footnote(tb, n) : null;
         // En Habitantes no van descripciones: cada criatura lleva su página del bestiario (petición de Giovani).
-        if (tb === "D") return line(t.name(tb, n), t.page(tb, n), "", der.rule?.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : "");
+        if (tb === "D") return line(t.name(tb, n), t.page(tb, n), "", this.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : "");
         return line(t.name(tb, n), t.page(tb, n)) + note(T("note"), E.loc(t.noteOf(tb, n)), E.loc(foot));
       }
       case "mimic":
@@ -862,7 +894,9 @@ export class ChamberView {
           + (st["L&Y"] ? `<div class="pop-drops"><span>${h(L["L&Y"])}</span><p>${val(st["L&Y"])}</p></div>` : "")
           + dl([["ST", st.ST], ["Chamber", st.Chamber]], "pop-stats pop-foot-stats");
       } else if (e.type === "condition") {
-        body = dl([[T("effect"), txt(e.effect?.note)]]);
+        const cr = e.rule;
+        body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
+        if (cr?.author) sub = T("byAuthor")(cr.author);
       } else if (e.type === "material") {
         sub = T("materialKind")[e.kind] ?? e.kind ?? "";
         body = specs([[L.HP, inch(st.HP)], [L.Hardness, st.Hardness]]) + uses(e);

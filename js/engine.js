@@ -151,6 +151,12 @@ export class Tables {
   inside(n) { return n == null ? null : (/\s*\[([^\]]+)\]/.exec(this.name("A", n))?.[1] ?? null); }
   ruleOf(n) { return n == null ? null : this.files.A.rules?.[String(n)] ?? null; }
   fxOf(n) { return n == null ? null : this.files.B.fx?.[String(n)] ?? null; }
+  /** La ficha ordenada de una condición (resumen, pruebas con su CD, pasos, cura, Máster): «rules» de la Tabla B. */
+  conditionRule(n) {
+    if (n == null) return null;
+    const base = this.name("B", n).replace(/\s*\(.*\)$/, "").replace(/\s+by\s+.+$/, "").trim();
+    return this.files.B.rules?.[base] ?? null;
+  }
 
   /** Lo que dice una tabla que se lee entera: el efecto de la magia salvaje, la nota de un botín. */
   noteOf(t, n) {
@@ -439,7 +445,7 @@ function addExtra(list, key, e, page, from, typed, t) {
   }
 }
 
-const inRange = (n, a, b) => n != null && n >= a && n <= b;
+export const inRange = (n, a, b) => n != null && n >= a && n <= b;
 
 /** En qué tirada se muestra lo que añade una cámara: el botín en Botín, los enemigos en Habitantes, lo demás en Cámara. */
 export function sectionOf(kind) {

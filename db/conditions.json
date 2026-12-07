@@ -12,14 +12,39 @@
   ],
   "effect": {
    "note": {
-    "en": "The Chamber never opens again: the party starves inside",
-    "es": "La cámara no se vuelve a abrir: el grupo muere de hambre dentro"
+    "en": "The Chamber never opens again: the whole party dies of starvation inside.",
+    "es": "La cámara no vuelve a abrirse: todo el grupo muere de hambre dentro."
    },
    "affects": [
     "exit"
    ],
    "page": 87,
    "timer": "sealed"
+  },
+  "rule": {
+   "summary": {
+    "en": "The Chamber never opens again: the whole party dies of starvation inside.",
+    "es": "La cámara no vuelve a abrirse: todo el grupo muere de hambre dentro."
+   },
+   "icon": "lock",
+   "tone": "blood",
+   "page": 87,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "The Chamber is sealed and will not open again any time soon. The Raiders die of starvation.",
+      "es": "La cámara está sellada y no se abrirá en mucho tiempo. Los Incursores mueren de hambre."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "It is a deliberate, unfair Total Party Kill: everyone makes new characters. Players should know it can happen.",
+      "es": "Es una muerte total del grupo, injusta a propósito: todos hacen personajes nuevos. Los jugadores deben saber que puede pasar."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -44,14 +69,37 @@
   ],
   "effect": {
    "note": {
-    "en": "Every exit is jammed and needs a check to open it (Hard DC)",
-    "es": "Cada salida está atascada y pide una prueba para abrirla (Dificultad Difícil)"
+    "en": "Every exit is jammed; each one needs a check to open.",
+    "es": "Todas las salidas están atascadas; cada una pide una prueba para abrirse."
    },
    "affects": [
     "exit"
    ],
    "page": 87,
    "timer": "jammed"
+  },
+  "rule": {
+   "summary": {
+    "en": "Every exit is jammed; each one needs a check to open.",
+    "es": "Todas las salidas están atascadas; cada una pide una prueba para abrirse."
+   },
+   "icon": "door",
+   "tone": "gold",
+   "page": 87,
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "Any Raider, per exit",
+      "es": "Cualquier Incursor, por salida"
+     },
+     "test": {
+      "en": "Disable device, Dexterity or Strength skill check",
+      "es": "Prueba de desactivar mecanismos, Destreza o Fuerza"
+     },
+     "dc": "Hard"
+    }
+   ]
   },
   "appears_in": [
    {
@@ -76,14 +124,32 @@
   ],
   "effect": {
    "note": {
-    "en": "Doubles the Timer's rounds",
-    "es": "Dobla las rondas del Temporizador"
+    "en": "The Timer lasts twice as many rounds.",
+    "es": "El Temporizador dura el doble de rondas."
    },
    "affects": [
     "timer"
    ],
    "page": 87,
    "timer": "x2"
+  },
+  "rule": {
+   "summary": {
+    "en": "The Timer lasts twice as many rounds.",
+    "es": "El Temporizador dura el doble de rondas."
+   },
+   "icon": "hourglass-plus",
+   "tone": "gold",
+   "page": 87,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Double the number of rounds of the Timer.",
+      "es": "Dobla el número de rondas del Temporizador."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -108,8 +174,8 @@
   ],
   "effect": {
    "note": {
-    "en": "Magic runs wild: every spell, magical ability or activated item rolls an effect",
-    "es": "La magia se desboca: cada conjuro, habilidad mágica u objeto activado tira un efecto"
+    "en": "Every use of magic triggers an unexpected effect from Table 3.1.",
+    "es": "Cada uso de magia provoca un efecto inesperado de la Tabla 3.1."
    },
    "affects": [
     "magic"
@@ -130,6 +196,64 @@
     "en": "Check with the Sistema de Incursión: there, magic is rune shaping (Moldeo), so what triggers a Table 3.1 effect has to be matched",
     "es": "Verificar con el Sistema de Incursión: allí la magia es moldear runas, así que hay que cuadrar qué dispara un efecto de la Tabla 3.1"
    }
+  },
+  "rule": {
+   "summary": {
+    "en": "Every use of magic triggers an unexpected effect from Table 3.1.",
+    "es": "Cada uso de magia provoca un efecto inesperado de la Tabla 3.1."
+   },
+   "icon": "spark",
+   "tone": "violet",
+   "page": 87,
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": {
+      "en": "Every time magic is used",
+      "es": "Cada vez que se usa magia"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "Trigger",
+        "es": "Dispara"
+       },
+       "text": {
+        "en": "A magic-user casts a spell, a creature uses a magical ability, or a magic item is activated.",
+        "es": "Alguien lanza un conjuro, una criatura usa una habilidad mágica o se activa un objeto mágico."
+       }
+      },
+      {
+       "label": {
+        "en": "Effect",
+        "es": "Efecto"
+       },
+       "text": {
+        "en": "Roll d% on Table 3.1 and apply the result instead of (or on top of) the normal effect.",
+        "es": "Tira d% en la Tabla 3.1 y aplica el resultado en lugar del efecto normal (o además de él)."
+       }
+      },
+      {
+       "label": {
+        "en": "Recognize",
+        "es": "Reconocer"
+       },
+       "text": {
+        "en": "Arcana or Intelligence skill check (Average DC) to know what happened.",
+        "es": "Prueba de Arcanos o Inteligencia (CD Media) para saber qué pasó."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "lore",
+     "text": {
+      "en": "Some want to believe this comes from the disappearance of the Goddess of Magic.",
+      "es": "Hay quien quiere creer que es efecto de la desaparición de la Diosa de la Magia."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -154,8 +278,8 @@
   ],
   "effect": {
    "note": {
-    "en": "The Inhabitants are infected and pass it on to whoever they hit, unless they make a save",
-    "es": "Los habitantes están infectados y contagian a quien golpeen, salvo con una prueba de salvación"
+    "en": "The Inhabitants carry the Magical Infection and can pass it to the Raiders they hit.",
+    "es": "Los habitantes tienen la Infección Mágica y pueden contagiar a los Incursores que golpean."
    },
    "affects": [
     "inhabitants",
@@ -166,6 +290,104 @@
     "en": "Check with the Sistema de Incursión: which of its four saves applies, and which rune school breaks the infection",
     "es": "Verificar con el Sistema de Incursión: cuál de sus cuatro salvaciones aplica, y qué escuela de runas rompe la infección"
    }
+  },
+  "rule": {
+   "summary": {
+    "en": "The Inhabitants carry the Magical Infection and can pass it to the Raiders they hit.",
+    "es": "Los habitantes tienen la Infección Mágica y pueden contagiar a los Incursores que golpean."
+   },
+   "icon": "infection",
+   "tone": "violet",
+   "page": 89,
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "A Raider hit by an infected creature",
+      "es": "Incursor golpeado por una criatura infectada"
+     },
+     "test": {
+      "en": "Stamina save",
+      "es": "Salvación de Stamina"
+     },
+     "dc": "Very Easy",
+     "text": {
+      "en": "+5 to the DC for every further hit by an infected creature in the same Raid. Failure: infected.",
+      "es": "+5 a la CD por cada golpe más de una criatura infectada en la misma incursión. Si falla, queda infectado."
+     }
+    },
+    {
+     "kind": "steps",
+     "title": {
+      "en": "How the infection advances",
+      "es": "Cómo avanza la infección"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "After 1 Raid Time unit",
+        "es": "Tras 1 unidad de tiempo"
+       },
+       "text": {
+        "en": "Stage one: the eyes turn completely black.",
+        "es": "Primera etapa: los ojos se vuelven completamente negros."
+       }
+      },
+      {
+       "label": {
+        "en": "After 2 Raid Time units",
+        "es": "Tras 2 unidades de tiempo"
+       },
+       "text": {
+        "en": "Stage two: a yellowish-green fire hovers over the head (violet for Myconids) and the creature starts to go mad.",
+        "es": "Segunda etapa: un fuego verde amarillento flota sobre la cabeza (violeta en los Myconids) y la criatura empieza a enloquecer."
+       }
+      },
+      {
+       "label": {
+        "en": "In stage two",
+        "es": "En la segunda etapa"
+       },
+       "text": {
+        "en": "Critical threat range doubles (stacks with keen and similar) and attacks deal +1d6 fire damage.",
+        "es": "El rango de crítico se dobla (se acumula con keen y similares) y los ataques hacen +1d6 de daño de fuego."
+       }
+      },
+      {
+       "label": {
+        "en": "Every Raid",
+        "es": "Cada incursión"
+       },
+       "text": {
+        "en": "Stamina save (Easy DC, +5 per Raid Time unit). Failure: lose 1d4 Intelligence, Wisdom and Charisma for good. At 0 in any of them, the creature dies.",
+        "es": "Salvación de Stamina (CD Fácil, +5 por unidad de tiempo). Si falla, pierde para siempre 1d4 de Inteligencia, Sabiduría y Carisma. Si alguna llega a 0, muere."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "cure",
+     "text": {
+      "en": "A high-level enchantment breaking spell, or a dose of Maze Tea (Chapter 4).",
+      "es": "Un conjuro de romper encantamientos de nivel alto, o una dosis de Maze Tea (Capítulo 4)."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Infected creatures hate Raw Magic and attack any user of it on sight.",
+      "es": "Las criaturas infectadas odian la Raw Magic y atacan a la vista a quien la use."
+     }
+    },
+    {
+     "kind": "lore",
+     "text": {
+      "en": "The original source of the Magical Infection is unknown.",
+      "es": "Se desconoce el origen de la Infección Mágica."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -190,8 +412,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A mist raises whoever dies inside as a Zombie, and some are already attacking",
-    "es": "Una niebla levanta como Zombie a quien muere dentro, y ya hay algunos atacando"
+    "en": "A mist raises everyone who dies inside as a Zombie, and some Zombies are already there.",
+    "es": "Una niebla levanta como Zombie a todo el que muere dentro, y ya hay algunos Zombies."
    },
    "affects": [
     "inhabitants",
@@ -211,6 +433,31 @@
      "of": {
       "en": "rounds until a dead body rises",
       "es": "rondas hasta que un muerto se levanta"
+     }
+    }
+   ]
+  },
+  "rule": {
+   "summary": {
+    "en": "A mist raises everyone who dies inside as a Zombie, and some Zombies are already there.",
+    "es": "Una niebla levanta como Zombie a todo el que muere dentro, y ya hay algunos Zombies."
+   },
+   "icon": "skull",
+   "tone": "green",
+   "page": 89,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Any dead character or creature in the mist rises as a Zombie 1d4 rounds after dying. The mist grows each time it raises one.",
+      "es": "Todo personaje o criatura que muere en la niebla se levanta como Zombie 1d4 rondas después. La niebla crece cada vez que levanta a uno."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "The Raiders notice it at once: some mist leaks into the Bridge when they enter.",
+      "es": "Los Incursores lo notan al instante: algo de niebla se escapa al Puente al entrar."
      }
     }
    ]
@@ -238,8 +485,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A field turns whoever steps in into a beast of the Maze, body and mind; each part is avoided with its own save",
-    "es": "Un campo convierte en bestia del Laberinto a quien lo pisa, en cuerpo y mente; cada parte se evita con su prueba de salvación"
+    "en": "A hidden field turns whoever enters it into a Beast of the Maze, body and mind.",
+    "es": "Un campo oculto convierte en Bestia del Laberinto a quien entra, en cuerpo y mente."
    },
    "affects": [
     "raiders",
@@ -250,6 +497,62 @@
     "en": "Check with the Sistema de Incursión: the book's Stamina and Spiritual saves against its own saves (Aguante, Voluntad…)",
     "es": "Verificar con el Sistema de Incursión: las salvaciones Stamina y Spiritual del libro frente a las suyas (Aguante, Voluntad…)"
    }
+  },
+  "rule": {
+   "summary": {
+    "en": "A hidden field turns whoever enters it into a Beast of the Maze, body and mind.",
+    "es": "Un campo oculto convierte en Bestia del Laberinto a quien entra, en cuerpo y mente."
+   },
+   "icon": "mask",
+   "tone": "violet",
+   "page": 89,
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "A Raider entering the field",
+      "es": "Incursor que entra al campo"
+     },
+     "test": {
+      "en": "Stamina save: the body",
+      "es": "Salvación de Stamina: el cuerpo"
+     },
+     "dc": "Hard"
+    },
+    {
+     "kind": "check",
+     "who": {
+      "en": "Same Raider",
+      "es": "El mismo Incursor"
+     },
+     "test": {
+      "en": "Spiritual save: the mind",
+      "es": "Salvación Spiritual: la mente"
+     },
+     "dc": "Average",
+     "text": {
+      "en": "If the body is not transformed, the mind is not either. A transformed Raider forgets who they were.",
+      "es": "Si el cuerpo no se transforma, la mente tampoco. Quien se transforma olvida quién era."
+     }
+    },
+    {
+     "kind": "roll",
+     "die": "d%",
+     "of": {
+      "en": "Which beast",
+      "es": "Qué bestia"
+     },
+     "table": "5.1",
+     "info": true
+    },
+    {
+     "kind": "cure",
+     "text": {
+      "en": "Usually permanent. A high-level enchantment breaking spell, or magic of similar or higher level, undoes it.",
+      "es": "Suele ser permanente. Lo deshace un conjuro de romper encantamientos de nivel alto o magia de nivel igual o mayor."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -274,8 +577,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A mist blocks sight; its kind comes from its own table, and there is always a safe route",
-    "es": "Una niebla impide la vista; su tipo sale de su propia tabla, y siempre hay una ruta segura"
+    "en": "The Chamber is full of a sight-blocking mist; Table 3.2 says which kind.",
+    "es": "La cámara está llena de una niebla que impide ver; la Tabla 3.2 dice de qué tipo."
    },
    "affects": [
     "vision"
@@ -291,6 +594,75 @@
      "table": "3.2"
     }
    ]
+  },
+  "rule": {
+   "summary": {
+    "en": "The Chamber is full of a sight-blocking mist; Table 3.2 says which kind.",
+    "es": "La cámara está llena de una niebla que impide ver; la Tabla 3.2 dice de qué tipo."
+   },
+   "icon": "mist",
+   "tone": "bone",
+   "page": 90,
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": {
+      "en": "The four mists",
+      "es": "Las cuatro nieblas"
+     },
+     "ordered": false,
+     "items": [
+      {
+       "label": {
+        "en": "Greymist",
+        "es": "Greymist"
+       },
+       "text": {
+        "en": "Visibility only at very close range; light, darkvision, truesight, blindsight and echolocation do not pierce it. Muffles sound; detecting anything is at disadvantage; cardinal directions become guesswork. Every other mist also has these traits. Only an Oktar's Mask ignores it.",
+        "es": "Solo se ve a muy corta distancia; ni la luz, la visión en la oscuridad, la visión verdadera, la vista ciega ni la ecolocalización la atraviesan. Ahoga el sonido; detectar cualquier cosa es con desventaja; orientarse es adivinar. Las demás nieblas también tienen esto. Solo una Oktar's Mask la ignora."
+       }
+      },
+      {
+       "label": {
+        "en": "Sparkmist",
+        "es": "Sparkmist"
+       },
+       "text": {
+        "en": "Faint flashes give it away: perception check (Average DC, Easy if you know what to look for). Nothing happens for 3 rounds; from round 4, 1 electric damage per round to every living target (Stamina save halves, Easy DC), +1 damage every 3 rounds. 1d6 variant: 1, 3, 5 sparkmist (electricity), 2 flaremist (fire), 4 hoarmist (cold), 6 blackmist (necrotic).",
+        "es": "Unos destellos la delatan: prueba de percepción (CD Media, Fácil si sabes qué buscar). 3 rondas sin efecto; desde la 4.ª, 1 de daño eléctrico por ronda a todo ser vivo (salvación de Stamina para la mitad, CD Fácil), +1 de daño cada 3 rondas. Variante 1d6: 1, 3, 5 sparkmist (electricidad), 2 flaremist (fuego), 4 hoarmist (frío), 6 blackmist (necrótico)."
+       }
+      },
+      {
+       "label": {
+        "en": "Mistwalls",
+        "es": "Mistwalls"
+       },
+       "text": {
+        "en": "Looks like greymist but is hard as stone. Each wall has an elemental key (1d6: fire, cold, electricity, force, thunder, Maze Master's choice): 1 damage of that type disperses the whole wall for one hour, leaving a tunnel.",
+        "es": "Parece greymist pero es dura como la piedra. Cada muro tiene una llave elemental (1d6: fuego, frío, electricidad, fuerza, trueno, elección del Máster): 1 de daño de ese tipo disuelve todo el muro una hora y deja un túnel."
+       }
+      },
+      {
+       "label": {
+        "en": "Misttides",
+        "es": "Misttides"
+       },
+       "text": {
+        "en": "Thick moments: speed very slow; Stamina save (Easy DC) to move twice in a round. Currents: carry anything in a straight line (medium distance if random); Stamina save (Average DC) to resist, small creatures at disadvantage.",
+        "es": "Momentos espesos: velocidad muy lenta; salvación de Stamina (CD Fácil) para moverse dos veces en una ronda. Corrientes: arrastran todo en línea recta (distancia media si es al azar); salvación de Stamina (CD Media) para resistir, las criaturas pequeñas con desventaja."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Every Mistchamber has a safe route, but crossing it means knowing exactly which steps to take.",
+      "es": "Toda Mistchamber tiene una ruta segura, pero cruzarla exige saber exactamente qué pasos dar."
+     }
+    }
+   ],
+   "author": "Rob Donoghue"
   },
   "appears_in": [
    {
@@ -315,8 +687,8 @@
   ],
   "effect": {
    "note": {
-    "en": "Double Monster: roll Inhabitants twice, or double the result",
-    "es": "Doble monstruo: se tiran dos veces los Habitantes, o se dobla el resultado"
+    "en": "Twice the Inhabitants: roll again or double the result.",
+    "es": "El doble de habitantes: se tira otra vez o se dobla el resultado."
    },
    "affects": [
     "inhabitants"
@@ -328,6 +700,31 @@
      "of": {
       "en": "second Inhabitants roll",
       "es": "segunda tirada de Habitantes"
+     }
+    }
+   ]
+  },
+  "rule": {
+   "summary": {
+    "en": "Twice the Inhabitants: roll again or double the result.",
+    "es": "El doble de habitantes: se tira otra vez o se dobla el resultado."
+   },
+   "icon": "twin",
+   "tone": "blood",
+   "page": 92,
+   "blocks": [
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Choose: roll the Inhabitants roll a second time, or multiply the result by two.",
+      "es": "Elige: tirar Habitantes una segunda vez o multiplicar el resultado por dos."
+     }
+    },
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Depending on the Chamber, the two groups fight each other or join forces against the Raid Pack.",
+      "es": "Según la cámara, los dos grupos pelean entre sí o se unen contra el grupo."
      }
     }
    ]
@@ -355,8 +752,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A pack of Ghouls is raiding the Chamber; their Black Spot brings them back in later Raids",
-    "es": "Una manada de Ghouls saquea la cámara; su Black Spot los trae de vuelta en otras incursiones"
+    "en": "A pack of Ghoul scavengers is raiding the Chamber.",
+    "es": "Una manada de Ghouls carroñeros saquea la cámara."
    },
    "affects": [
     "inhabitants"
@@ -368,6 +765,24 @@
      "of": {
       "en": "Ghouls",
       "es": "Ghouls"
+     }
+    }
+   ]
+  },
+  "rule": {
+   "summary": {
+    "en": "A pack of Ghoul scavengers is raiding the Chamber.",
+    "es": "Una manada de Ghouls carroñeros saquea la cámara."
+   },
+   "icon": "claw",
+   "tone": "green",
+   "page": 92,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Their Black Spot ability lets them show up again in later Raids (Chapter 5).",
+      "es": "Su habilidad Black Spot les permite aparecer en incursiones posteriores (Capítulo 5)."
      }
     }
    ]
@@ -386,7 +801,7 @@
   "id": "condition:no-condition",
   "type": "condition",
   "name": "No condition",
-  "page": null,
+  "page": 86,
   "faces": [
    [
     46,
@@ -395,11 +810,21 @@
   ],
   "effect": {
    "note": {
-    "en": "No condition: the Chamber is as its entry describes it",
-    "es": "Sin condición: la cámara es la que describe su entrada"
+    "en": "No condition: the Chamber is as its entry describes it.",
+    "es": "Sin condición: la cámara es como la describe su entrada."
    },
    "affects": [],
-   "page": null
+   "page": 86
+  },
+  "rule": {
+   "summary": {
+    "en": "No condition: the Chamber is as its entry describes it.",
+    "es": "Sin condición: la cámara es como la describe su entrada."
+   },
+   "icon": "none",
+   "tone": "dim",
+   "page": 86,
+   "blocks": []
   },
   "appears_in": [
    {
@@ -424,8 +849,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A group of Raiders in distress is fighting the Inhabitants: helping them brings recruits or contact with another Bonfire",
-    "es": "Un grupo de Incursores en apuros pelea con los habitantes: ayudarlos da reclutas o contacto con otra Hoguera"
+    "en": "A group of Raiders is in trouble somewhere in the Chamber.",
+    "es": "Un grupo de Incursores está en apuros en algún lugar de la cámara."
    },
    "affects": [
     "inhabitants"
@@ -437,6 +862,31 @@
      "of": {
       "en": "Raiders in distress",
       "es": "Incursores en apuros"
+     }
+    }
+   ]
+  },
+  "rule": {
+   "summary": {
+    "en": "A group of Raiders is in trouble somewhere in the Chamber.",
+    "es": "Un grupo de Incursores está en apuros en algún lugar de la cámara."
+   },
+   "icon": "banner",
+   "tone": "gold",
+   "page": 92,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "They are fighting the Inhabitants or struggling against another threat of the Chamber.",
+      "es": "Pelean contra los habitantes o contra otra amenaza de la cámara."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Helping them brings new recruits or contact with another Bonfire.",
+      "es": "Ayudarlos da nuevos reclutas o contacto con otra Hoguera."
      }
     }
    ]
@@ -464,8 +914,8 @@
   ],
   "effect": {
    "note": {
-    "en": "An infected Myconid alerts the whole Chamber; if it doesn't die in time, it draws another Inhabitant",
-    "es": "Un Myconid infectado alerta a toda la cámara; si no muere a tiempo, atrae otro habitante"
+    "en": "A mad, infected Myconid with a violet flame alerts the whole Chamber.",
+    "es": "Un Myconid infectado y loco, con llama violeta, alerta a toda la cámara."
    },
    "affects": [
     "inhabitants"
@@ -478,6 +928,57 @@
       "en": "rounds before it draws another Inhabitant",
       "es": "rondas antes de que atraiga otro habitante"
      }
+    }
+   ]
+  },
+  "rule": {
+   "summary": {
+    "en": "A mad, infected Myconid with a violet flame alerts the whole Chamber.",
+    "es": "Un Myconid infectado y loco, con llama violeta, alerta a toda la cámara."
+   },
+   "icon": "flame",
+   "tone": "violet",
+   "page": 92,
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": {
+      "en": "What happens",
+      "es": "Qué pasa"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "When it sees them",
+        "es": "Al verlos"
+       },
+       "text": {
+        "en": "It runs screeching around the Chamber and alerts every creature inside.",
+        "es": "Corre chillando por la cámara y alerta a todas las criaturas."
+       }
+      },
+      {
+       "label": {
+        "en": "Deadline",
+        "es": "Plazo"
+       },
+       "text": {
+        "en": "Roll 1d10: the Raiders have that many rounds to kill it.",
+        "es": "Tira 1d10: son las rondas que tienen los Incursores para matarlo."
+       }
+      },
+      {
+       "label": {
+        "en": "If it escapes or lives",
+        "es": "Si escapa o sigue vivo"
+       },
+       "text": {
+        "en": "Another opponent enters the Chamber: roll the Inhabitants roll again.",
+        "es": "Entra otro enemigo a la cámara: se vuelve a tirar Habitantes."
+       }
+      }
+     ]
     }
    ]
   },
@@ -504,8 +1005,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A Legendary Raider appears, who may help, threaten or join the party",
-    "es": "Aparece un Legendary Raider, que puede ayudar, amenazar o unirse al grupo"
+    "en": "The Raiders meet one of the famous (or infamous) Legendary Raiders.",
+    "es": "Los Incursores se topan con uno de los famosos (o infames) Legendary Raiders."
    },
    "affects": [
     "inhabitants"
@@ -518,6 +1019,31 @@
      "of": {
       "en": "Legendary Raider · Table 3.3",
       "es": "Legendary Raider · tabla 3.3"
+     }
+    }
+   ]
+  },
+  "rule": {
+   "summary": {
+    "en": "The Raiders meet one of the famous (or infamous) Legendary Raiders.",
+    "es": "Los Incursores se topan con uno de los famosos (o infames) Legendary Raiders."
+   },
+   "icon": "crown",
+   "tone": "gold",
+   "page": 92,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "They can help or threaten the party. Once found, they may join the Raid Pack and the Bonfire.",
+      "es": "Pueden ayudar o amenazar al grupo. Una vez encontrados, pueden unirse al grupo y a la Hoguera."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Whether they join is up to the Maze Master. Instead, the result can bring Horse, Bishop or Rook Raiders, or a Bonfire Leader from another Bonfire.",
+      "es": "Si se unen lo decide el Máster. En su lugar, el resultado puede traer Incursores Caballo, Alfil o Torre, o el Líder de otra Hoguera."
      }
     }
    ]
@@ -545,8 +1071,8 @@
   ],
   "effect": {
    "note": {
-    "en": "A Myconid market: you can trade, and if there are many, Raiders from another Bonfire are visiting",
-    "es": "Un mercado de Myconids: se puede comerciar, y si son muchos hay visitas de otra Hoguera"
+    "en": "A Myconid market: goods to trade, if the Myconids agree.",
+    "es": "Un mercado de Myconids: hay mercancía, si los Myconids aceptan comerciar."
    },
    "affects": [
     "loot",
@@ -577,6 +1103,54 @@
     }
    ]
   },
+  "rule": {
+   "summary": {
+    "en": "A Myconid market: goods to trade, if the Myconids agree.",
+    "es": "Un mercado de Myconids: hay mercancía, si los Myconids aceptan comerciar."
+   },
+   "icon": "coins",
+   "tone": "gold",
+   "page": 93,
+   "blocks": [
+    {
+     "kind": "steps",
+     "title": {
+      "en": "Building the market",
+      "es": "Armar el mercado"
+     },
+     "ordered": true,
+     "items": [
+      {
+       "label": {
+        "en": "Per Myconid",
+        "es": "Por Myconid"
+       },
+       "text": {
+        "en": "One roll on Table C (Chamber Loot) and one on Table 4.1 (Trinkets): that is what the market has.",
+        "es": "Una tirada en la Tabla C (botín) y otra en la 4.1 (baratijas): eso tiene el mercado."
+       }
+      },
+      {
+       "label": {
+        "en": "More than 10 Myconids",
+        "es": "Más de 10 Myconids"
+       },
+       "text": {
+        "en": "1d4 Raiders from another Bonfire are visiting the market.",
+        "es": "1d4 Incursores de otra Hoguera están de visita en el mercado."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "The Myconids would hardly trade.",
+      "es": "Los Myconids casi nunca quieren comerciar."
+     }
+    }
+   ]
+  },
   "appears_in": [
    {
     "table": "table:b",
@@ -600,14 +1174,83 @@
   ],
   "effect": {
    "note": {
-    "en": "There is a Circle: it lets them escape to a random or a marked Chamber",
-    "es": "Hay un Círculo: sirve para huir a una cámara al azar o a una marcada"
+    "en": "A violet Circle of runes lets the Raiders teleport out of the Chamber.",
+    "es": "Un Círculo violeta de runas permite teletransportarse fuera de la cámara."
    },
    "affects": [
     "exit",
     "map"
    ],
    "page": 93
+  },
+  "rule": {
+   "summary": {
+    "en": "A violet Circle of runes lets the Raiders teleport out of the Chamber.",
+    "es": "Un Círculo violeta de runas permite teletransportarse fuera de la cámara."
+   },
+   "icon": "runes",
+   "tone": "violet",
+   "page": 93,
+   "blocks": [
+    {
+     "kind": "check",
+     "who": {
+      "en": "Whoever activates it",
+      "es": "Quien lo activa"
+     },
+     "test": {
+      "en": "Arcana or magic device skill check, takes 2d4 rounds",
+      "es": "Prueba de Arcanos o de uso de objetos mágicos, tarda 2d4 rondas"
+     },
+     "dc": "Hard"
+    },
+    {
+     "kind": "roll",
+     "die": "2d4",
+     "of": {
+      "en": "Rounds to activate",
+      "es": "Rondas para activarlo"
+     },
+     "info": true
+    },
+    {
+     "kind": "steps",
+     "title": {
+      "en": "Outcome",
+      "es": "Resultado"
+     },
+     "ordered": false,
+     "items": [
+      {
+       "label": {
+        "en": "Success",
+        "es": "Éxito"
+       },
+       "text": {
+        "en": "The Raid Captain or the Maze Master makes a new Chamber roll: that is the destination (random, or a previously marked Chamber).",
+        "es": "El Capitán o el Máster hace una nueva tirada de Cámara: ese es el destino (al azar, o una cámara marcada antes)."
+       }
+      },
+      {
+       "label": {
+        "en": "Failure",
+        "es": "Fallo"
+       },
+       "text": {
+        "en": "That Circle cannot be used for the rest of the Raid Time unit.",
+        "es": "Ese Círculo no se puede usar el resto de la unidad de tiempo."
+       }
+      }
+     ]
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "It only links Chambers that also have a Circle. It glows violet; Arrival Circles glow cerulean.",
+      "es": "Solo conecta cámaras que también tienen Círculo. Brilla violeta; los Círculos de Llegada brillan cerúleo."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -632,8 +1275,8 @@
   ],
   "effect": {
    "note": {
-    "en": "Runes cancel one school of magic: no spells, abilities or items of that school",
-    "es": "Unas runas anulan una escuela de magia: no hay conjuros, habilidades ni objetos de esa escuela"
+    "en": "Runes cancel one school of magic inside the Chamber.",
+    "es": "Unas runas anulan una escuela de magia dentro de la cámara."
    },
    "affects": [
     "magic"
@@ -653,6 +1296,31 @@
     "en": "Check with the Sistema de Incursión: Table 3.4 names the book's schools, and the Sistema has its own rune schools (p. IV)",
     "es": "Verificar con el Sistema de Incursión: la Tabla 3.4 nombra las escuelas del libro, y el Sistema tiene sus propias escuelas de runas (p. IV)"
    }
+  },
+  "rule": {
+   "summary": {
+    "en": "Runes cancel one school of magic inside the Chamber.",
+    "es": "Unas runas anulan una escuela de magia dentro de la cámara."
+   },
+   "icon": "ban",
+   "tone": "violet",
+   "page": 94,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "No spells, abilities or magic items of that school work, and active effects of that school are suppressed.",
+      "es": "No funcionan conjuros, habilidades ni objetos mágicos de esa escuela, y sus efectos activos quedan suprimidos."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Any magic-user recognizes it at once.",
+      "es": "Cualquier usuario de magia lo reconoce al instante."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -677,13 +1345,38 @@
   ],
   "effect": {
    "note": {
-    "en": "It rains inside: they can fill every container they carry with water",
-    "es": "Llueve dentro: se puede llenar de agua todo lo que se cargue"
+    "en": "It rains inside: the Raiders can take all the water they can carry.",
+    "es": "Llueve dentro: los Incursores pueden llevarse toda el agua que puedan cargar."
    },
    "affects": [
     "loot"
    ],
    "page": 94
+  },
+  "rule": {
+   "summary": {
+    "en": "It rains inside: the Raiders can take all the water they can carry.",
+    "es": "Llueve dentro: los Incursores pueden llevarse toda el agua que puedan cargar."
+   },
+   "icon": "rain",
+   "tone": "bone",
+   "page": 94,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Thunderclouds over the Chamber. They can get as many units of water as they can carry.",
+      "es": "Nubes de tormenta sobre la cámara. Pueden juntar tantas unidades de agua como puedan cargar."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "Light rain or a tempest, as the Maze Master decides.",
+      "es": "Llovizna o tempestad, lo decide el Máster."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -708,14 +1401,32 @@
   ],
   "effect": {
    "note": {
-    "en": "Half the Timer's rounds, rounded down",
-    "es": "Mitad de rondas del Temporizador, redondeando hacia abajo"
+    "en": "The Timer lasts half as many rounds, rounded down.",
+    "es": "El Temporizador dura la mitad de rondas, redondeando hacia abajo."
    },
    "affects": [
     "timer"
    ],
    "page": 95,
    "timer": "half"
+  },
+  "rule": {
+   "summary": {
+    "en": "The Timer lasts half as many rounds, rounded down.",
+    "es": "El Temporizador dura la mitad de rondas, redondeando hacia abajo."
+   },
+   "icon": "hourglass-minus",
+   "tone": "blood",
+   "page": 95,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Halve the number of rounds of the Timer, rounding down.",
+      "es": "Divide entre dos las rondas del Temporizador, redondeando hacia abajo."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -740,14 +1451,39 @@
   ],
   "effect": {
    "note": {
-    "en": "They can leave whenever they want through an entry; no countdown, but they still have to find it",
-    "es": "Se puede salir cuando se quiera por una entrada; no hay cuenta atrás, pero hay que encontrarla"
+    "en": "They can leave whenever they want through an entry that opens at will.",
+    "es": "Pueden salir cuando quieran por una entrada que se abre a voluntad."
    },
    "affects": [
     "exit"
    ],
    "page": 95,
    "timer": "free"
+  },
+  "rule": {
+   "summary": {
+    "en": "They can leave whenever they want through an entry that opens at will.",
+    "es": "Pueden salir cuando quieran por una entrada que se abre a voluntad."
+   },
+   "icon": "door-open",
+   "tone": "bone",
+   "page": 95,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "The Timer allows the Raiders to exit whenever they want, through an entry that opens at will.",
+      "es": "El Temporizador deja salir a los Incursores cuando quieran, por una entrada que se abre a voluntad."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "If there is more than one entry, they still have to find the one that opens.",
+      "es": "Si hay más de una entrada, igual tienen que encontrar la que abre."
+     }
+    }
+   ]
   },
   "appears_in": [
    {
@@ -772,13 +1508,38 @@
   ],
   "effect": {
    "note": {
-    "en": "Check Point Chamber: it's marked on the map for good and they can come back",
-    "es": "Cámara de control: se marca en el mapa para siempre y se puede volver"
+    "en": "A Chamber they can mark on the map for good and come back to.",
+    "es": "Una cámara que pueden marcar en el mapa para siempre y volver a ella."
    },
    "affects": [
     "map"
    ],
    "page": 95
+  },
+  "rule": {
+   "summary": {
+    "en": "A Chamber they can mark on the map for good and come back to.",
+    "es": "Una cámara que pueden marcar en el mapa para siempre y volver a ella."
+   },
+   "icon": "pin",
+   "tone": "gold",
+   "page": 95,
+   "blocks": [
+    {
+     "kind": "effect",
+     "text": {
+      "en": "Marked permanently on the maps; the Raiders can return whenever they want.",
+      "es": "Queda marcada para siempre en los mapas; los Incursores pueden volver cuando quieran."
+     }
+    },
+    {
+     "kind": "mm",
+     "text": {
+      "en": "If it suits, it can become an advanced post, storage or headquarters, besides Old Don's Bonfire.",
+      "es": "Si conviene, puede ser puesto avanzado, almacén o cuartel, además de la Hoguera de Old Don."
+     }
+    }
+   ]
   },
   "appears_in": [
    {

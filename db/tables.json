@@ -1125,8 +1125,8 @@
     "page": 87,
     "fx": {
      "note": {
-      "en": "The Chamber never opens again: the party starves inside",
-      "es": "La cámara no se vuelve a abrir: el grupo muere de hambre dentro"
+      "en": "The Chamber never opens again: the whole party dies of starvation inside.",
+      "es": "La cámara no vuelve a abrirse: todo el grupo muere de hambre dentro."
      },
      "affects": [
       "exit"
@@ -1147,8 +1147,8 @@
     "page": 87,
     "fx": {
      "note": {
-      "en": "Every exit is jammed and needs a check to open it (Hard DC)",
-      "es": "Cada salida está atascada y pide una prueba para abrirla (Dificultad Difícil)"
+      "en": "Every exit is jammed; each one needs a check to open.",
+      "es": "Todas las salidas están atascadas; cada una pide una prueba para abrirse."
      },
      "affects": [
       "exit"
@@ -1169,8 +1169,8 @@
     "page": 87,
     "fx": {
      "note": {
-      "en": "Doubles the Timer's rounds",
-      "es": "Dobla las rondas del Temporizador"
+      "en": "The Timer lasts twice as many rounds.",
+      "es": "El Temporizador dura el doble de rondas."
      },
      "affects": [
       "timer"
@@ -1191,8 +1191,8 @@
     "page": 87,
     "fx": {
      "note": {
-      "en": "Magic runs wild: every spell, magical ability or activated item rolls an effect",
-      "es": "La magia se desboca: cada conjuro, habilidad mágica u objeto activado tira un efecto"
+      "en": "Every use of magic triggers an unexpected effect from Table 3.1.",
+      "es": "Cada uso de magia provoca un efecto inesperado de la Tabla 3.1."
      },
      "affects": [
       "magic"
@@ -1230,8 +1230,8 @@
     "page": 89,
     "fx": {
      "note": {
-      "en": "The Inhabitants are infected and pass it on to whoever they hit, unless they make a save",
-      "es": "Los habitantes están infectados y contagian a quien golpeen, salvo con una prueba de salvación"
+      "en": "The Inhabitants carry the Magical Infection and can pass it to the Raiders they hit.",
+      "es": "Los habitantes tienen la Infección Mágica y pueden contagiar a los Incursores que golpean."
      },
      "affects": [
       "inhabitants",
@@ -1256,8 +1256,8 @@
     "page": 89,
     "fx": {
      "note": {
-      "en": "A mist raises whoever dies inside as a Zombie, and some are already attacking",
-      "es": "Una niebla levanta como Zombie a quien muere dentro, y ya hay algunos atacando"
+      "en": "A mist raises everyone who dies inside as a Zombie, and some Zombies are already there.",
+      "es": "Una niebla levanta como Zombie a todo el que muere dentro, y ya hay algunos Zombies."
      },
      "affects": [
       "inhabitants",
@@ -1294,8 +1294,8 @@
     "page": 89,
     "fx": {
      "note": {
-      "en": "A field turns whoever steps in into a beast of the Maze, body and mind; each part is avoided with its own save",
-      "es": "Un campo convierte en bestia del Laberinto a quien lo pisa, en cuerpo y mente; cada parte se evita con su prueba de salvación"
+      "en": "A hidden field turns whoever enters it into a Beast of the Maze, body and mind.",
+      "es": "Un campo oculto convierte en Bestia del Laberinto a quien entra, en cuerpo y mente."
      },
      "affects": [
       "raiders",
@@ -1320,8 +1320,8 @@
     "page": 90,
     "fx": {
      "note": {
-      "en": "A mist blocks sight; its kind comes from its own table, and there is always a safe route",
-      "es": "Una niebla impide la vista; su tipo sale de su propia tabla, y siempre hay una ruta segura"
+      "en": "The Chamber is full of a sight-blocking mist; Table 3.2 says which kind.",
+      "es": "La cámara está llena de una niebla que impide ver; la Tabla 3.2 dice de qué tipo."
      },
      "affects": [
       "vision"
@@ -1354,8 +1354,8 @@
     "page": 92,
     "fx": {
      "note": {
-      "en": "Double Monster: roll Inhabitants twice, or double the result",
-      "es": "Doble monstruo: se tiran dos veces los Habitantes, o se dobla el resultado"
+      "en": "Twice the Inhabitants: roll again or double the result.",
+      "es": "El doble de habitantes: se tira otra vez o se dobla el resultado."
      },
      "affects": [
       "inhabitants"
@@ -1386,8 +1386,8 @@
     "marks": "*",
     "fx": {
      "note": {
-      "en": "A pack of Ghouls is raiding the Chamber; their Black Spot brings them back in later Raids",
-      "es": "Una manada de Ghouls saquea la cámara; su Black Spot los trae de vuelta en otras incursiones"
+      "en": "A pack of Ghoul scavengers is raiding the Chamber.",
+      "es": "Una manada de Ghouls carroñeros saquea la cámara."
      },
      "affects": [
       "inhabitants"
@@ -1413,14 +1413,14 @@
      55
     ],
     "label": "No condition",
-    "page": null,
+    "page": 86,
     "fx": {
      "note": {
-      "en": "No condition: the Chamber is as its entry describes it",
-      "es": "Sin condición: la cámara es la que describe su entrada"
+      "en": "No condition: the Chamber is as its entry describes it.",
+      "es": "Sin condición: la cámara es como la describe su entrada."
      },
      "affects": [],
-     "page": null
+     "page": 86
     },
     "refs": [
      "condition:no-condition"
@@ -1437,8 +1437,8 @@
     "marks": "*",
     "fx": {
      "note": {
-      "en": "A group of Raiders in distress is fighting the Inhabitants: helping them brings recruits or contact with another Bonfire",
-      "es": "Un grupo de Incursores en apuros pelea con los habitantes: ayudarlos da reclutas o contacto con otra Hoguera"
+      "en": "A group of Raiders is in trouble somewhere in the Chamber.",
+      "es": "Un grupo de Incursores está en apuros en algún lugar de la cámara."
      },
      "affects": [
       "inhabitants"
@@ -1467,8 +1467,8 @@
     "page": 92,
     "fx": {
      "note": {
-      "en": "An infected Myconid alerts the whole Chamber; if it doesn't die in time, it draws another Inhabitant",
-      "es": "Un Myconid infectado alerta a toda la cámara; si no muere a tiempo, atrae otro habitante"
+      "en": "A mad, infected Myconid with a violet flame alerts the whole Chamber.",
+      "es": "Un Myconid infectado y loco, con llama violeta, alerta a toda la cámara."
      },
      "affects": [
       "inhabitants"
@@ -1497,8 +1497,8 @@
     "page": 92,
     "fx": {
      "note": {
-      "en": "A Legendary Raider appears, who may help, threaten or join the party",
-      "es": "Aparece un Legendary Raider, que puede ayudar, amenazar o unirse al grupo"
+      "en": "The Raiders meet one of the famous (or infamous) Legendary Raiders.",
+      "es": "Los Incursores se topan con uno de los famosos (o infames) Legendary Raiders."
      },
      "affects": [
       "inhabitants"
@@ -1533,8 +1533,8 @@
     "marks": "*",
     "fx": {
      "note": {
-      "en": "A Myconid market: you can trade, and if there are many, Raiders from another Bonfire are visiting",
-      "es": "Un mercado de Myconids: se puede comerciar, y si son muchos hay visitas de otra Hoguera"
+      "en": "A Myconid market: goods to trade, if the Myconids agree.",
+      "es": "Un mercado de Myconids: hay mercancía, si los Myconids aceptan comerciar."
      },
      "affects": [
       "loot",
@@ -1582,8 +1582,8 @@
     "page": 93,
     "fx": {
      "note": {
-      "en": "There is a Circle: it lets them escape to a random or a marked Chamber",
-      "es": "Hay un Círculo: sirve para huir a una cámara al azar o a una marcada"
+      "en": "A violet Circle of runes lets the Raiders teleport out of the Chamber.",
+      "es": "Un Círculo violeta de runas permite teletransportarse fuera de la cámara."
      },
      "affects": [
       "exit",
@@ -1604,8 +1604,8 @@
     "page": 94,
     "fx": {
      "note": {
-      "en": "Runes cancel one school of magic: no spells, abilities or items of that school",
-      "es": "Unas runas anulan una escuela de magia: no hay conjuros, habilidades ni objetos de esa escuela"
+      "en": "Runes cancel one school of magic inside the Chamber.",
+      "es": "Unas runas anulan una escuela de magia dentro de la cámara."
      },
      "affects": [
       "magic"
@@ -1642,8 +1642,8 @@
     "page": 94,
     "fx": {
      "note": {
-      "en": "It rains inside: they can fill every container they carry with water",
-      "es": "Llueve dentro: se puede llenar de agua todo lo que se cargue"
+      "en": "It rains inside: the Raiders can take all the water they can carry.",
+      "es": "Llueve dentro: los Incursores pueden llevarse toda el agua que puedan cargar."
      },
      "affects": [
       "loot"
@@ -1663,8 +1663,8 @@
     "page": 95,
     "fx": {
      "note": {
-      "en": "Half the Timer's rounds, rounded down",
-      "es": "Mitad de rondas del Temporizador, redondeando hacia abajo"
+      "en": "The Timer lasts half as many rounds, rounded down.",
+      "es": "El Temporizador dura la mitad de rondas, redondeando hacia abajo."
      },
      "affects": [
       "timer"
@@ -1685,8 +1685,8 @@
     "page": 95,
     "fx": {
      "note": {
-      "en": "They can leave whenever they want through an entry; no countdown, but they still have to find it",
-      "es": "Se puede salir cuando se quiera por una entrada; no hay cuenta atrás, pero hay que encontrarla"
+      "en": "They can leave whenever they want through an entry that opens at will.",
+      "es": "Pueden salir cuando quieran por una entrada que se abre a voluntad."
      },
      "affects": [
       "exit"
@@ -1707,8 +1707,8 @@
     "page": 95,
     "fx": {
      "note": {
-      "en": "Check Point Chamber: it's marked on the map for good and they can come back",
-      "es": "Cámara de control: se marca en el mapa para siempre y se puede volver"
+      "en": "A Chamber they can mark on the map for good and come back to.",
+      "es": "Una cámara que pueden marcar en el mapa para siempre y volver a ella."
      },
      "affects": [
       "map"
