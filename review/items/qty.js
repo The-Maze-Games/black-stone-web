@@ -81,20 +81,19 @@ window.BSQty = (function () {
     return `<li class="px-row${magic ? " is-magic" : ""}">${qCell(r)}<span class="px-body"><span class="px-name">${h(base.replace(/^./, (c) => c.toUpperCase()))}${magic ? ` <span class="px-magic">Mágico</span>` : ""}${r.page ? ` <span class="page">${h(r.page)}</span>` : ""}</span>${chips}</span></li>`;
   }
 
+  // Giovani (2026-12-07): en La sala, los cadáveres son solo su número; lo que llevan se pregunta y se ve en Extraer.
+  // Los Incursores vivos cuentan como enemigos, con su número, en Habitantes.
   function ownerBlock(owners) {
-    const alive = owners[0].alive, word = alive ? "Incursor" : "Cadáver";
-    const total = owners.reduce((a, o) => a + o.supplies, 0);
-    const cards = owners.map((o) => `<li class="px-owner${o.alive ? " is-alive" : ""}">
-      <p class="px-owner-t"><span class="px-owner-n">${o.n}</span>${word}${o.fighter ? ` <span class="px-fights">pelea como Common Raider</span>` : ""}</p>
-      <ul class="px-owner-items">${o.supplies ? `<li><span class="px-q">${o.supplies}</span>Provisiones</li>` : ""}${o.items.map((it) => {
-        const l = BSItemsPop.line(it.name, { lang: "es" });
-        return `<li class="${it.magic ? "is-magic" : ""}"><span class="px-q${it.n === 1 ? " is-one" : ""}">${it.n}</span><span>${h(l?.base || it.name)}${it.magic ? ` <span class="px-magic">Mágico</span>` : ""} ${l?.mat || ""}</span></li>`;
-      }).join("")}</ul></li>`).join("");
-    return `<div class="px-group is-owners"><p class="px-gt">${owners.length} ${alive ? (owners.length === 1 ? "Incursor vivo" : "Incursores vivos") : owners.length === 1 ? "cadáver" : "cadáveres"} <small>${total} Provisiones entre todos</small></p><ol class="px-owners">${cards}</ol></div>`;
+    const alive = owners[0].alive, n = owners.length;
+    const name = alive ? (n === 1 ? "Incursor" : "Incursores") : n === 1 ? "Cadáver" : "Cadáveres";
+    const note = alive ? (owners[0].fighter ? "enemigos · pelean como Common Raider" : "enemigos") : "lo que llevan se ve en Extraer";
+    return `<ul class="px-list"><li class="px-row"><span class="px-q">${n}</span><span class="px-body"><span class="px-name">${name}</span> <span class="px-note">${note}</span></span></li></ul>`;
   }
-  function ownerCards(owners) {
+  function ownerCards(owners, only) {
     const blocks = new Map();
-    for (const o of owners) { const k = `${o.block}|${o.alive}`; if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(o); }
+    for (const o of owners) {
+      if (only === "dead" && o.alive) continue;
+      if (only === "alive" && !o.alive) continue; const k = `${o.block}|${o.alive}`; if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(o); }
     return [...blocks.values()].map(ownerBlock).join("");
   }
 
@@ -120,7 +119,14 @@ window.BSQty = (function () {
     const pk = by.get("perkill");
     const pkHtml = pk.length ? `<div class="px-group is-perkill"><p class="px-gt">Por cada enemigo derrotado <small>hasta ${pk[0].qty ?? "?"}</small></p><p class="px-pk"><span class="px-q">×1</span>${pk.map((r) => h(r.name)).join(" · ")}</p></div>` : "";
     const html = GROUPS.map(([g, title]) => {
-      if (g === "owners") return withOwners ? ownerCards(tree.owners) : "";
+      if (g === "owners") {
+        if (!withOwners) return "";
+        // Los Incursores vivos son enemigos: van a Habitantes aunque hoy salgan en Botín.
+        const hab = document.querySelector(".manifest .m-card.m-inhabitant .m-list, .manifest .m-card.m-inhabitant .px");
+        const alive = ownerCards(tree.owners, "alive");
+        if (alive && hab) hab.insertAdjacentHTML("beforebegin", `<div class="px">${alive}</div>`);
+        return ownerCards(tree.owners, hab ? "dead" : undefined);
+      }
       if (g === "perkill") return pkHtml;
       const xs = by.get(g); if (!xs.length) return "";
       if (g === "dm") return `<div class="px-group is-dm">${xs.map((r) => `<p class="px-dmline"><span class="px-q is-dm">DM</span>${h(r.name)}</p>`).join("")}</div>`;
