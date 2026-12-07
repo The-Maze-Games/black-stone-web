@@ -399,8 +399,10 @@ export function lootChildren(raw, typed, t, { prefix = "loot", directTable = nul
 function bodyGear(list, key, formula, typed, t, kind, from = null) {
   if (!formula || typed[key] == null) return;
   const alive = kind !== "dead";
+  // Los Incursores que pelean son enemigos: cuentan en Habitantes y en el Bestiario, estén donde estén.
+  if (kind === "fighter") { const row = list.find((c) => c.key === key); if (row) row.section = "inhabitant"; }
   list.push(...lootChildren("", typed, t, { prefix: key, bodies: { count: formula.total(typed[key]), alive } })
-    .map((c) => ({ ...c, alive, fighter: kind === "fighter", ...(from ? { from } : {}) })));
+    .map((c) => ({ ...c, alive, fighter: kind === "fighter", ...(from ? { from } : {}), ...(kind === "fighter" ? { section: "inhabitant" } : {}) })));
 }
 /** Un nombre de la tabla que son Incursores de verdad (con equipo): «Raiders», no «Myconid Raiders» ni «Zombie Raiders». */
 const PLAIN_RAIDERS = /^raiders?(?: in distress)?$/i;

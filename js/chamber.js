@@ -58,6 +58,7 @@ const RULE_ICON = Object.fromEntries(Object.entries(RULE_PATHS).map(([k, p]) => 
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
 const CORPSE = /\.corpse\d+\./;
+const VENDOR = /^condition\.market\.vendor(\d+)\./;
 const ICON_SWORD = RULE_ICON.sword.replace("<svg", '<svg class="corpse-combat-icon"');
 // La Decan House pregunta antes de tirar el Castigo si ya mataron al primero: entonces The Serpent Sun entra al sorteo.
 const FIRST_KILL = "chamber.decan.first-kill";
@@ -493,7 +494,9 @@ export class ChamberView {
           const by = cr.author ? `<p class="chamber-author">${h(T("byAuthor")(cr.author))}</p>` : "";
           return line(nm, t.page("B", c)) + by + conditionRuleHtml(cr);
         }
-        return line(t.name("B", c), t.page("B", c)) + note(T("effect"), E.loc(der.fx?.note));
+        // El efecto se lee de una vez, sin desplegarlo.
+        const fx = E.loc(der.fx?.note);
+        return line(t.name("B", c), t.page("B", c)) + (fx ? `<p class="effect-text">${h(fx)}</p>` : "");
       }
       case "entries":
         return der.entryChange === "raised" ? `<p class="result"><span class="result-name">${h(der.entries)}</span> <span class="result-hint">${h(T("raised"))}</span></p>` : "";
@@ -603,7 +606,8 @@ export class ChamberView {
   /** Lo que cuelga de una tirada, como árbol: cada derivada va debajo de la tirada que la pidió
    *  (la clave de la hija empieza por la de la madre). Las repetidas van en una fila de casillas,
    *  y lo que cuelga de cada casilla, debajo con su número. El Arma Definitiva, junta al final. */
-  derivedList(own, fixedLines, page) {
+  /** Quién cuelga de quién: cada tirada de su madre más cercana; «X» de su puerta «X.chance». */
+  treeOf(own) {
     const keys = new Set(own.map((c) => c.key));
     const parentOf = new Map();
     for (const c of own) {
@@ -614,7 +618,11 @@ export class ChamberView {
       for (const k of keys) if (k !== self && self.startsWith(k + ".") && (!p || k.length > p.length)) p = k;
       parentOf.set(c.key, p);
     }
-    const kidsOf = (key) => own.filter((c) => parentOf.get(c.key) === key);
+    return (key) => own.filter((c) => parentOf.get(c.key) === key);
+  }
+
+  derivedList(own, fixedLines, page) {
+    const kidsOf = this.treeOf(own);
     const ultimate = own.filter((c) => c.group === "ultimate");
     const isDm = (e) => !e.perKill && (e.kind === "dm" || (["loot", "exclusiveLoot"].includes(e.kind) && !NOT_AMOUNTS.test(E.loc(e.of))));
     const rows = fixedLines.filter((e) => e.kind === "one").reverse().map((e) => this.oneRow(e));
@@ -1051,8 +1059,18 @@ export class ChamberView {
     const base = (c) => { const m = REPEATED.exec(c.key); return m && c.table && !c.chance ? `${m[1]}.${m[2]}` : null; };
     const done = new Set();
     const rows = [];
+    // Myconid Market: lo que vende cada Myconid va junto en su tarjeta, como los cadáveres.
+    const vendors = new Map();
+    for (const c of list) {
+      const m = VENDOR.exec(c.key);
+      if (!m) continue;
+      if (!vendors.has(m[1])) vendors.set(m[1], []);
+      vendors.get(m[1]).push(c);
+    }
+    let vendorCards = vendors.size && !this.flat ? this.vendorCards(vendors, kidsOf, page) : "";
     for (const c of list) {
       if (done.has(c.key)) continue;
+      if (VENDOR.test(c.key) && !this.flat) { if (vendorCards) { rows.push(vendorCards); vendorCards = ""; } continue; }
       if (c.levels) {
         const cs = list.filter((x) => x.levels === c.levels);
         cs.forEach((x) => done.add(x.key));
@@ -1074,7 +1092,7 @@ export class ChamberView {
         });
         const branches = [...stacks].map(([name, xs]) => (xs.length > 1 ? this.stack(name, xs, kidsOf, page)
           : `<div class="node branch" data-node="${h(xs[0][0].key)}">
-            <p class="branch-title"><span class="result-name">${h(name)}</span></p>
+            ${["times", "count"].includes(kidsOf(xs[0][0].key)[0]?.kind) ? "" : `<p class="branch-title"><span class="result-name">${h(name)}</span></p>`}
             <div class="derived">${this.nodes(kidsOf(xs[0][0].key), kidsOf, page).join("")}</div></div>`)).join("");
         rows.push(this.diceRow(group, page, new Set([...stacks.values()].flat().map(([x]) => x.key)), kidsOf) + branches);
         continue;
@@ -1091,6 +1109,27 @@ export class ChamberView {
       done.add(c.key);
       const sub = kidsOf(c.key);
       if (sub.length === 1 && sub[0].metal) { rows.push(`<div class="node" data-node="${h(c.key)}">${this.derivedRow(c, page)}${this.metalRow(sub[0], kidsOf)}</div>`); continue; }
+      // «Sale (>75%)» + «Incursores que llegan… 2»: una sola frase. La puerta queda escondida (con su casilla).
+      const gated = c.key.replace(/\.chance$/, "");
+      if (c.chance && gated !== c.key && sub.length === 1 && sub[0].key === gated && !sub[0].table) {
+        (this.gateFor ??= new Map()).set(gated, c);
+        rows.push(`<div class="node is-merged" data-node="${h(c.key)}"><div class="merge-src" hidden>${this.derivedRow(c, {})}</div>${this.nodes(sub, kidsOf, page).join("")}</div>`);
+        continue;
+      }
+      // «Tabla 3.5, además de la tirada normal de Habitantes → 1d4+1 Mazeknights» + «3 Mazeknights»: sólo la tropa.
+      if (c.table && this.sectionOf(c) === "inhabitant" && sub.length && sub.every((x) => x.key.startsWith(`${c.key}.count.`))
+        && !(this.d.typed[c.key] != null && this.t.noteOf(c.table, this.d.typed[c.key]))) {
+        rows.push(`<div class="node is-merged" data-node="${h(c.key)}"><div class="merge-src" hidden>${this.derivedRow(c, {})}</div>${this.nodes(sub, kidsOf, page).join("")}</div>`);
+        continue;
+      }
+      // «Myconid 2 · baratija en venta → 4d6 units of bone» + «17 units of bone»: una frase, «Myconid 2 · baratija en venta: 17 units of bone».
+      const own = new RegExp(`^${c.key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.(?:count\\.)?\\d+$`);
+      if (c.table && this.sectionOf(c) !== "inhabitant" && this.d.typed[c.key] != null && sub.length && sub.every((x) => own.test(x.key))
+        && !this.t.noteOf(c.table, this.d.typed[c.key])) {
+        sub.forEach((x) => (this.leadFor ??= new Map()).set(x.key, this.textLabel(this.chosenName(c))));
+        rows.push(`<div class="node is-merged" data-node="${h(c.key)}"><div class="merge-src" hidden>${this.derivedRow(c, {})}</div>${this.nodes(sub, kidsOf, page).join("")}</div>`);
+        continue;
+      }
       if (sub.some((x) => CORPSE.test(x.key))) { rows.push(`<div class="node" data-node="${h(c.key)}">${this.derivedRow(c, page)}<div class="derived">${this.corpses(sub, kidsOf, page)}</div></div>`); continue; }
       rows.push(sub.length
         ? `<div class="node" data-node="${h(c.key)}">${this.derivedRow(c, page)}<div class="derived">${this.nodes(sub, kidsOf, page).join("")}</div></div>`
@@ -1297,32 +1336,68 @@ export class ChamberView {
     return `<div class="ore-block"><p class="group-title ore-title">${h(T("oresTitle"))}</p><ul class="ore-list">${items}</ul></div>`;
   }
 
-  /** Los cadáveres: una tarjeta por cadáver con todo lo que lleva junto («Supplies ×4», la ropa, la armadura y el arma,
-   *  con el metal ya en el nombre); cada tirada, plegada debajo. */
-  corpses(sub, kidsOf, page) {
-    const d = this.d, own = sub.filter((x) => CORPSE.test(x.key)), rest = sub.filter((x) => !CORPSE.test(x.key));
-    const byCorpse = new Map();
+  /** Lo que sale de una tirada, en nombres: «17 units of bone», «Seide», «Two-handed Axe (steel)», «Adamantium (1d2 units)». */
+  goods(c, kidsOf) {
+    const d = this.d, t = this.t, v = d.typed[c.key];
+    if (v == null) return [];
+    const sub = kidsOf(c.key);
+    if (!c.table) {
+      if (c.chance) return c.chance.passes(v) && !sub.length ? [{ name: short(c.of) }] : sub.flatMap((x) => this.goods(x, kidsOf));
+      if (!sub.length) {
+        if (c.kind !== "count" && c.kind !== "extra") return [];
+        const n = c.formula.total(v), what = noUnits(short(c.of));
+        return [{ name: `${n} ${n === 1 ? what.replace(/^units\b/, "unit") : what}`, page: c.page }];
+      }
+      return sub.flatMap((x) => this.goods(x, kidsOf));
+    }
+    if (!sub.length) return isRedirect(t.name(c.table, v)) ? [] : [{ name: t.name(c.table, v), page: t.page(c.table, v) }];
+    const leaves = [];
+    this.quiet(() => this.chain([c], kidsOf, "", leaves, { empty: 0 }));
+    if (leaves.length) return leaves.map((l) => ({ ...l, name: String(l.name).split(" · ").pop() }));
+    return sub.flatMap((x) => this.goods(x, kidsOf));
+  }
+
+  /** Las tarjetas del Myconid Market: una por Myconid, con todo lo que vende (lo de la Tabla C y su baratija). */
+  vendorCards(vendors, kidsOf, page) {
+    const cards = [...vendors].map(([n, cs]) => {
+      const got = new Map();
+      cs.flatMap((c) => this.goods(c, kidsOf)).forEach((g) => {
+        const { name, magic } = magicOf(g.name);
+        got.set(name, { ...g, name, magic, n: (got.get(name)?.n ?? 0) + 1 });
+      });
+      const items = [...got.values()].map((g) => this.lootItem(g.name, g.n, g.page ? this.page(g.page, {}) : "", "li", g.magic)).join("");
+      return `<li class="corpse-card is-vendor"><p class="corpse-title"><span class="corpse-n">${n}</span>Myconid</p><ul class="corpse-items">${items}</ul></li>`;
+    }).join("");
+    const all = [...vendors.values()].flat();
+    // Las tiradas de cada Myconid siguen ahí, escondidas (cada casilla dentro de su madre).
+    this.flat = true;
+    try { return `<ol class="corpse-cards vendor-cards">${cards}</ol><div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(all, kidsOf, {}).join(""))}</div>`; }
+    finally { this.flat = false; }
+  }
+
+  /** El equipo de cada cuerpo: una entrada por cadáver o Incursor con sus Supplies y lo que lleva (el metal ya en el nombre). */
+  bodies(sub, kidsOf) {
+    const d = this.d, own = sub.filter((x) => CORPSE.test(x.key));
+    const byBody = new Map();
     for (const x of own) {
       const n = +/\.corpse(\d+)\./.exec(x.key)[1];
-      if (!byCorpse.has(n)) byCorpse.set(n, { supplies: 0, items: new Map() });
-      const g = byCorpse.get(n);
+      if (!byBody.has(n)) byBody.set(n, { n, supplies: 0, items: new Map(), alive: !!x.alive, fighter: !!x.fighter });
+      const g = byBody.get(n);
       if (x.key.endsWith(".supplies")) { const v = d.typed[x.key]; if (v != null) g.supplies += x.formula.total(v); continue; }
       const leaves = [];
-      this.chain([x], kidsOf, "", leaves, { empty: 0 });
+      this.quiet(() => this.chain([x], kidsOf, "", leaves, { empty: 0 }));
       leaves.forEach((l) => {
         const { name, magic } = magicOf(l.name);
         g.items.set(name, { ...l, name, magic, n: (g.items.get(name)?.n ?? 0) + 1 });
       });
     }
-    const cards = [...byCorpse].map(([n, g]) => {
-      const items = [g.supplies ? `<li class="loot-item is-supplies"><span class="result-name">${this.named(T("supplies"))}</span> <span class="stack-count">×${g.supplies}</span></li>` : "",
-        ...[...g.items.values()].map((l) => this.lootItem(l.name, l.n, "", "li", l.magic))].join("");
-      // Un Incursor que pelea: su ficha de combate es la del Common Raider (p. 314).
-      const fight = own[0]?.fighter ? `<p class="corpse-combat">${ICON_SWORD}<span>${h(T("fightsAs"))}</span> ${this.named("Common Raider")}</p>` : "";
-      return `<li class="corpse-card${own[0]?.alive ? " is-alive" : ""}"><p class="corpse-title"><span class="corpse-n">${n}</span>${h(T(own[0]?.alive ? "raiderWord" : "corpseWord"))}</p><ul class="corpse-items">${items}</ul>${fight}</li>`;
-    }).join("");
-    return `${cards ? `<ol class="corpse-cards">${cards}</ol>` : ""}
-      <div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(own, kidsOf, page).join(""))}</div>
+    return [...byBody.values()];
+  }
+
+  /** En La sala, los cadáveres e Incursores sólo dicen cuántos son: su equipo se ve en Extraer, ya jugando. */
+  corpses(sub, kidsOf, page) {
+    const own = sub.filter((x) => CORPSE.test(x.key)), rest = sub.filter((x) => !CORPSE.test(x.key));
+    return `<div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(own, kidsOf, page).join(""))}</div>
       ${this.nodes(rest, kidsOf, page).join("")}`;
   }
 
@@ -1352,6 +1427,12 @@ export class ChamberView {
   label(c) {
     if (c.kind === "window") return T("window");
     return short(c.of);
+  }
+
+  /** La fila como frase: sin el título de la tabla («Tabla 4.7, armaduras» → «armaduras»; «Tabla C» → «objetos de botín»). */
+  textLabel(name) {
+    const x = String(name).replace(/^(?:Table|Tabla)\s+[\w.]+,\s*/i, "");
+    return /^(?:Table|Tabla)\s+C$/i.test(x) ? T("lootRolls") : x;
   }
 
   /** Lo que salió en una derivada, en corto. */
@@ -1420,6 +1501,32 @@ export class ChamberView {
     const extra = pickFor || tools || split ? `<div class="row-extra">${pickFor}${tools}${split}</div>` : "";
     // En Habitantes, una fila que dice cuántos son (sin tabla ni probabilidad) va como lista de tropa.
     const count = beast && !c.table && !c.chance && v != null ? " is-count" : "";
+    // Fuera de Habitantes, un número ya tirado se lee como frase: «15 provisiones», «2 Incursores que llegan…».
+    // La probabilidad que lo dejó salir (si la hubo) va al final, en pequeño.
+    const gate = this.gateFor?.get(c.key);
+    const lead = this.leadFor?.get(c.key);
+    // Una tabla con su resultado: «Oferta Myconid 3 · no adquirida: Seide».
+    if (!beast && c.table && !c.chance && !c.metal && !c.pick && !c.split && !c.options && c.group !== "ultimate" && !c.extraction && v != null) {
+      return `<div class="derived-row is-text is-table${this.isNew(c.key)}" data-key="${h(c.key)}">${this.input(c)}
+        <p class="derived-text">${lead ? `<span class="text-lead">${h(lead)}:</span> ` : ""}<span class="text-what">${h(this.textLabel(c.name ?? name))}:</span> <span class="text-res">${this.answer(c)}</span>${this.page(resultPage, page)}</p>
+        ${note ? `<details class="roll-note"><summary>${h(T("note"))}</summary><p>${h(E.loc(note))}</p></details>` : ""}
+      </div>`;
+    }
+    // Una probabilidad sola («Una unidad de alcohol»): la frase y, al final, si sale o no.
+    if (!beast && !c.table && c.chance && c.group !== "ultimate" && !c.extraction && v != null) {
+      const ok = c.chance.passes(v);
+      return `<div class="derived-row is-text ${ok ? "is-found" : "is-missed"}${this.isNew(c.key)}" data-key="${h(c.key)}">${this.input(c)}
+        <p class="derived-text"><span class="text-what">${h(this.textLabel(c.name ?? name))}</span>${this.page(c.page, page)}
+        <span class="text-luck">${ok ? `✦ ${h(T("found"))}` : h(T("missed"))}</span> <span class="chance-seal is-small">${h(c.chance.label.replace(/<$/, ""))}</span></p>
+      </div>`;
+    }
+    if (!beast && !c.table && !c.chance && !c.pick && !c.split && !c.options && !c.extraction && v != null) {
+      const seal = gate ? ` <span class="chance-seal is-small" title="${h(T("found"))}">${h(gate.chance.label.replace(/<$/, ""))}</span>` : "";
+      return `<div class="derived-row is-text${c.required ? " is-required" : " is-optional"}${this.isNew(c.key)}" data-key="${h(c.key)}">
+        <p class="derived-text">${lead ? `<span class="text-lead">${h(lead)}:</span> ` : ""}${this.input(c, "derived-input text-n")} <span class="text-what">${h(this.textLabel(c.name ?? name))}</span>${this.page(c.page, page)}${seal}</p>
+        ${note ? `<details class="roll-note"><summary>${h(T("note"))}</summary><p>${h(E.loc(note))}</p></details>` : ""}
+      </div>`;
+    }
     return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
       <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
       <span class="derived-die">${die}</span>
@@ -1672,7 +1779,8 @@ export class ChamberView {
    *  Sólo las hojas del árbol (lo que de verdad hay), y lo igual junto: «Iron ×5». */
   manifest(der, ids) {
     const d = this.d, t = this.t, r = d.rolls, typed = d.typed;
-    const kids = this.children().filter((c) => !c.extraction && !(c.secret && d.mimicHidden));
+    // El equipo de cadáveres e Incursores no es botín de la sala: se ve y se saca en Extraer.
+    const kids = this.children().filter((c) => !c.extraction && !(c.secret && d.mimicHidden) && !CORPSE.test(c.key));
     const keys = Object.keys(typed);
     const out = [];
     for (const id of ids) {
@@ -1808,6 +1916,7 @@ export class ChamberView {
       </div>`;
     }).join("");
     const live = E.live(d.rolls, der).map((x) => this.liveRow(x)).join("");
+    const bodies = this.bodyCards();
     // Lo que llevan: el total de cada cosa sacada, y «Quitar» por si la pierden (equipo perdido, robo…).
     const have = this.inventory();
     const bag = [...have].filter(([, n]) => n > 0).map(([name, n]) => {
@@ -1820,7 +1929,37 @@ export class ChamberView {
     }).join("");
     const carried = bag ? `<h3 class="tab-sub">${h(T("carried"))}</h3><div class="live-list">${bag}</div>` : "";
     const events = d.live.length ? `<h3 class="tab-sub">${h(T("recorded"))}</h3><ol class="events">${d.live.map((e, i) => `<li class="${this.isNew(`ev:${i}:${e.text}`).trim()}"><button type="button" class="icon-btn event-undo" data-action="undo-live" data-i="${i}" aria-label="${h(T("undo"))}" title="${h(T("undo"))}">${ICON.close}</button><span class="event-round">${h(T("roundShort"))}${e.round}</span> <span class="event-text">${h(e.text)}</span>${e.page ? ` <span class="page">${h(T("page")(e.page))}</span>` : ""}${e.note ? `<details class="roll-note"><summary>${h(T("note"))}</summary><p>${h(E.loc(e.note))}</p></details>` : ""}</li>`).reverse().join("")}</ol>` : "";
-    return `${perKill || dmRows || rows || live ? `<div class="live-list">${perKill}${dmRows}${rows}${live}</div>` : `<p class="empty">${h(T("nothingToExtract"))}</p>`}${carried}${events}`;
+    return `${perKill || dmRows || rows || live ? `<div class="live-list">${perKill}${dmRows}${rows}${live}</div>` : bodies ? "" : `<p class="empty">${h(T("nothingToExtract"))}</p>`}${bodies}${carried}${events}`;
+  }
+
+  /** Extraer: cada cadáver o Incursor con su equipo. Se toca lo que se llevan y queda anotado (se deshace abajo).
+   *  Los Incursores que pelean sólo dejan su equipo cuando caen: salen tantas tarjetas como muertos en el Bestiario. */
+  bodyCards() {
+    const d = this.d;
+    const all = this.children().filter((c) => !c.extraction);
+    const kidsOf = this.treeOf(all);
+    const taken = new Set(d.live.filter((e) => e.body).map((e) => e.key));
+    return all.filter((c) => d.typed[c.key] != null && !CORPSE.test(c.key) && kidsOf(c.key).some((x) => CORPSE.test(x.key))).map((c) => {
+      const list = this.bodies(kidsOf(c.key), kidsOf);
+      if (!list.length) return "";
+      const fighter = list[0].fighter;
+      const who = this.chosenName(c);
+      const name = who.charAt(0).toUpperCase() + who.slice(1);
+      const killed = fighter ? Math.min(list.length, (d.kills ?? {})[name] ?? (d.kills ?? {})[who] ?? 0) : list.length;
+      const shown = list.slice(0, killed);
+      const cards = shown.map((b) => {
+        const goods = [...(b.supplies ? [{ name: T("supplies"), n: b.supplies, units: b.supplies }] : []), ...b.items.values()];
+        const items = goods.map((g) => {
+          const key = `body.${c.key}.${b.n}.${g.name}`;
+          const got = taken.has(key);
+          return `<li><button type="button" class="take${got ? " is-taken" : ""}" data-action="take" data-key="${h(key)}" data-name="${h(g.name)}" data-n="${g.units ?? g.n ?? 1}" data-who="${h(`${T(b.alive ? "raiderWord" : "corpseWord")} ${b.n}`)}" aria-pressed="${got}" ${got ? "disabled" : ""}>
+            <span class="take-box" aria-hidden="true"></span><span class="take-name${g.magic ? " is-magic" : ""}">${h(g.name)}</span>${(g.units ?? g.n) > 1 ? ` <span class="stack-count">×${g.units ?? g.n}</span>` : ""}</button></li>`;
+        }).join("");
+        return `<li class="corpse-card${b.alive ? " is-alive" : ""}"><p class="corpse-title"><span class="corpse-n">${b.n}</span>${h(T(b.alive ? "raiderWord" : "corpseWord"))}</p><ul class="take-list">${items}</ul></li>`;
+      }).join("");
+      const waiting = fighter && killed < list.length ? `<p class="bodies-wait">${h(T("bodiesWait")(list.length - killed))}</p>` : "";
+      return `<div class="bodies"><h3 class="tab-sub">${h(name)} <span class="m-qty">${list.length}</span></h3><p class="bodies-q">${h(T("whatTaken"))}</p>${cards ? `<ol class="corpse-cards">${cards}</ol>` : ""}${waiting}</div>`;
+    }).join("");
   }
 
   liveRow(item) {
@@ -1991,6 +2130,12 @@ export class ChamberView {
         const n = +el.dataset.n, items = el.dataset.items.split("|");
         if (!n) return;
         this.d.live.push({ key: el.dataset.key, round: this.d.round, n, bag: Object.fromEntries(items.map((x) => [x, n])), text: `${el.dataset.who} ×${n} → ${items.join(", ")}` });
+      }
+      else if (a === "take") {
+        // Se llevan una cosa de un cuerpo: va a lo que cargan y al registro.
+        if (this.d.live.some((e) => e.key === el.dataset.key)) return;
+        const n = +el.dataset.n || 1;
+        this.d.live.push({ key: el.dataset.key, body: true, round: this.d.round, bag: { [el.dataset.name]: n }, text: `${el.dataset.who} → ${el.dataset.name}${n > 1 ? ` ×${n}` : ""}` });
       }
       else if (a === "extract-dm") {
         const k = el.dataset.key, raw = String(this.d.liveBuffers[k]?.total ?? "").trim();
