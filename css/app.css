@@ -1356,3 +1356,18 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .strip-name { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .chamber-entry.is-new, .chamber-entry.is-new .entry-n { animation: none; } }
+/* Lo que salió en la condición va arriba, bajo el resumen; la niebla que salió se marca en la lista. */
+.cond-top { display: grid; gap: 6px; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--c) 40%, var(--line)); background: color-mix(in srgb, var(--c) 7%, #050404); }
+.cond-top:empty { display: none; }
+.cond-top .choice { margin: 0; }
+.cond-steps li.is-rolled { color: var(--fg); }
+.cond-steps li.is-rolled::before { box-shadow: 0 0 10px var(--c); }
+.cond-rolled { margin-left: 8px; padding: 0 7px; font: 600 10px/1.8 var(--title); letter-spacing: .12em; text-transform: uppercase; color: #fff; background: color-mix(in srgb, var(--c) 70%, #000); vertical-align: 2px; }
+.pop-legend { font-size: 16.5px; line-height: 1.55; color: #e2d8c6; }
+.pop-legend-mm { margin-top: 10px; font: italic 400 15px var(--text); color: var(--dim); }
+.cond-top > .derived { margin: 0; padding-left: 0; }
+.cond-top > .derived::before, .cond-top > .derived > *::before { display: none; }
+.cond-top .derived-text { font-size: 17px; }
+.cond-top .text-what { font: 700 13px var(--title); letter-spacing: .06em; color: var(--c); }
+.cond-top .text-res .result-name { font-size: 19px; }
+.cond-top .choice { padding-left: 0; border-left: 0; }

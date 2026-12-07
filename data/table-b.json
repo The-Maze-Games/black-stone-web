@@ -950,8 +950,8 @@
         {
           "die": "1d%",
           "of": {
-            "en": "Table 3.2, which mist it is",
-            "es": "Tabla 3.2, qué niebla es"
+            "en": "Mist",
+            "es": "Niebla"
           },
           "table": "3.2"
         }
@@ -970,8 +970,8 @@
         {
           "die": "1d%",
           "of": {
-            "en": "Table 3.2, which mist it is",
-            "es": "Tabla 3.2, qué niebla es"
+            "en": "Mist",
+            "es": "Niebla"
           },
           "table": "3.2"
         }
@@ -990,8 +990,8 @@
         {
           "die": "1d%",
           "of": {
-            "en": "Table 3.2, which mist it is",
-            "es": "Tabla 3.2, qué niebla es"
+            "en": "Mist",
+            "es": "Niebla"
           },
           "table": "3.2"
         }
@@ -1010,8 +1010,8 @@
         {
           "die": "1d%",
           "of": {
-            "en": "Table 3.2, which mist it is",
-            "es": "Tabla 3.2, qué niebla es"
+            "en": "Mist",
+            "es": "Niebla"
           },
           "table": "3.2"
         }
@@ -1030,8 +1030,8 @@
         {
           "die": "1d%",
           "of": {
-            "en": "Table 3.2, which mist it is",
-            "es": "Tabla 3.2, qué niebla es"
+            "en": "Mist",
+            "es": "Niebla"
           },
           "table": "3.2"
         }
@@ -1473,8 +1473,8 @@
           "die": "1d12",
           "table": "3.3",
           "of": {
-            "en": "Legendary Raider · Table 3.3",
-            "es": "Legendary Raider · tabla 3.3"
+            "en": "Who it is",
+            "es": "Quién es"
           }
         }
       ]
@@ -1493,8 +1493,8 @@
           "die": "1d12",
           "table": "3.3",
           "of": {
-            "en": "Legendary Raider · Table 3.3",
-            "es": "Legendary Raider · tabla 3.3"
+            "en": "Who it is",
+            "es": "Quién es"
           }
         }
       ]
@@ -1513,8 +1513,8 @@
           "die": "1d12",
           "table": "3.3",
           "of": {
-            "en": "Legendary Raider · Table 3.3",
-            "es": "Legendary Raider · tabla 3.3"
+            "en": "Who it is",
+            "es": "Quién es"
           }
         }
       ]
@@ -1533,8 +1533,8 @@
           "die": "1d12",
           "table": "3.3",
           "of": {
-            "en": "Legendary Raider · Table 3.3",
-            "es": "Legendary Raider · tabla 3.3"
+            "en": "Who it is",
+            "es": "Quién es"
           }
         }
       ]
@@ -1553,8 +1553,8 @@
           "die": "1d12",
           "table": "3.3",
           "of": {
-            "en": "Legendary Raider · Table 3.3",
-            "es": "Legendary Raider · tabla 3.3"
+            "en": "Who it is",
+            "es": "Quién es"
           }
         }
       ]
@@ -1797,8 +1797,8 @@
         {
           "die": "1d8",
           "of": {
-            "en": "Table 3.4, which school is cancelled",
-            "es": "Tabla 3.4, qué escuela se anula"
+            "en": "Cancelled school",
+            "es": "Escuela anulada"
           },
           "table": "3.4"
         }
@@ -1821,8 +1821,8 @@
         {
           "die": "1d8",
           "of": {
-            "en": "Table 3.4, which school is cancelled",
-            "es": "Tabla 3.4, qué escuela se anula"
+            "en": "Cancelled school",
+            "es": "Escuela anulada"
           },
           "table": "3.4"
         }
@@ -1845,8 +1845,8 @@
         {
           "die": "1d8",
           "of": {
-            "en": "Table 3.4, which school is cancelled",
-            "es": "Tabla 3.4, qué escuela se anula"
+            "en": "Cancelled school",
+            "es": "Escuela anulada"
           },
           "table": "3.4"
         }
@@ -1869,8 +1869,8 @@
         {
           "die": "1d8",
           "of": {
-            "en": "Table 3.4, which school is cancelled",
-            "es": "Tabla 3.4, qué escuela se anula"
+            "en": "Cancelled school",
+            "es": "Escuela anulada"
           },
           "table": "3.4"
         }
@@ -1893,8 +1893,8 @@
         {
           "die": "1d8",
           "of": {
-            "en": "Table 3.4, which school is cancelled",
-            "es": "Tabla 3.4, qué escuela se anula"
+            "en": "Cancelled school",
+            "es": "Escuela anulada"
           },
           "table": "3.4"
         }
@@ -2086,13 +2086,6 @@
       "page": 87,
       "blocks": [
         {
-          "kind": "effect",
-          "text": {
-            "en": "The Chamber is sealed and will not open again any time soon. The Raiders die of starvation.",
-            "es": "La cámara está sellada y no se abrirá en mucho tiempo. Los Incursores mueren de hambre."
-          }
-        },
-        {
           "kind": "mm",
           "text": {
             "en": "It is a deliberate, unfair Total Party Kill: everyone makes new characters. Players should know it can happen.",
@@ -2132,15 +2125,7 @@
       "icon": "hourglass-plus",
       "tone": "gold",
       "page": 87,
-      "blocks": [
-        {
-          "kind": "effect",
-          "text": {
-            "en": "Double the number of rounds of the Timer.",
-            "es": "Dobla el número de rondas del Temporizador."
-          }
-        }
-      ]
+      "blocks": []
     },
     "Wild Magic": {
       "summary": {
@@ -2391,8 +2376,8 @@
         {
           "kind": "steps",
           "title": {
-            "en": "The four mists",
-            "es": "Las cuatro nieblas"
+            "en": "The four mists (all of them have Greymist's traits)",
+            "es": "Las cuatro nieblas (todas tienen lo de Greymist)"
           },
           "ordered": false,
           "items": [
@@ -2402,8 +2387,8 @@
                 "es": "Greymist"
               },
               "text": {
-                "en": "Visibility only at very close range; light, darkvision, truesight, blindsight and echolocation do not pierce it. Muffles sound; detecting anything is at disadvantage; cardinal directions become guesswork. Every other mist also has these traits. Only an Oktar's Mask ignores it.",
-                "es": "Solo se ve a muy corta distancia; ni la luz, la visión en la oscuridad, la visión verdadera, la vista ciega ni la ecolocalización la atraviesan. Ahoga el sonido; detectar cualquier cosa es con desventaja; orientarse es adivinar. Las demás nieblas también tienen esto. Solo una Oktar's Mask la ignora."
+                "en": "The base mist. Visibility only at very close range; light, darkvision, truesight, blindsight and echolocation do not pierce it. Muffles sound; detecting anything is at disadvantage; cardinal directions become guesswork. Only an Oktar's Mask ignores it.",
+                "es": "La niebla base. Solo se ve a muy corta distancia; ni la luz, la visión en la oscuridad, la visión verdadera, la vista ciega ni la ecolocalización la atraviesan. Ahoga el sonido; detectar cualquier cosa es con desventaja; orientarse es adivinar. Solo una Oktar's Mask la ignora."
               }
             },
             {
@@ -2412,8 +2397,8 @@
                 "es": "Sparkmist"
               },
               "text": {
-                "en": "Faint flashes give it away: perception check (Average DC, Easy if you know what to look for). Nothing happens for 3 rounds; from round 4, 1 electric damage per round to every living target (Stamina save halves, Easy DC), +1 damage every 3 rounds. 1d6 variant: 1, 3, 5 sparkmist (electricity), 2 flaremist (fire), 4 hoarmist (cold), 6 blackmist (necrotic).",
-                "es": "Unos destellos la delatan: prueba de percepción (CD Media, Fácil si sabes qué buscar). 3 rondas sin efecto; desde la 4.ª, 1 de daño eléctrico por ronda a todo ser vivo (salvación de Stamina para la mitad, CD Fácil), +1 de daño cada 3 rondas. Variante 1d6: 1, 3, 5 sparkmist (electricidad), 2 flaremist (fuego), 4 hoarmist (frío), 6 blackmist (necrótico)."
+                "en": "Like Greymist, and also: faint flashes give it away: perception check (Average DC, Easy if you know what to look for). Nothing happens for 3 rounds; from round 4, 1 electric damage per round to every living target (Stamina save halves, Easy DC), +1 damage every 3 rounds. 1d6 variant: 1, 3, 5 sparkmist (electricity), 2 flaremist (fire), 4 hoarmist (cold), 6 blackmist (necrotic).",
+                "es": "Como Greymist, y además: unos destellos la delatan: prueba de percepción (CD Media, Fácil si sabes qué buscar). 3 rondas sin efecto; desde la 4.ª, 1 de daño eléctrico por ronda a todo ser vivo (salvación de Stamina para la mitad, CD Fácil), +1 de daño cada 3 rondas. Variante 1d6: 1, 3, 5 sparkmist (electricidad), 2 flaremist (fuego), 4 hoarmist (frío), 6 blackmist (necrótico)."
               }
             },
             {
@@ -2422,8 +2407,8 @@
                 "es": "Mistwalls"
               },
               "text": {
-                "en": "Looks like greymist but is hard as stone. Each wall has an elemental key (1d6: fire, cold, electricity, force, thunder, Maze Master's choice): 1 damage of that type disperses the whole wall for one hour, leaving a tunnel.",
-                "es": "Parece greymist pero es dura como la piedra. Cada muro tiene una llave elemental (1d6: fuego, frío, electricidad, fuerza, trueno, elección del Máster): 1 de daño de ese tipo disuelve todo el muro una hora y deja un túnel."
+                "en": "Like Greymist, and also: looks like greymist but is hard as stone. Each wall has an elemental key (1d6: fire, cold, electricity, force, thunder, Maze Master's choice): 1 damage of that type disperses the whole wall for one hour, leaving a tunnel.",
+                "es": "Como Greymist, y además: parece greymist pero es dura como la piedra. Cada muro tiene una llave elemental (1d6: fuego, frío, electricidad, fuerza, trueno, elección del Máster): 1 de daño de ese tipo disuelve todo el muro una hora y deja un túnel."
               }
             },
             {
@@ -2432,8 +2417,8 @@
                 "es": "Misttides"
               },
               "text": {
-                "en": "Thick moments: speed very slow; Stamina save (Easy DC) to move twice in a round. Currents: carry anything in a straight line (medium distance if random); Stamina save (Average DC) to resist, small creatures at disadvantage.",
-                "es": "Momentos espesos: velocidad muy lenta; salvación de Stamina (CD Fácil) para moverse dos veces en una ronda. Corrientes: arrastran todo en línea recta (distancia media si es al azar); salvación de Stamina (CD Media) para resistir, las criaturas pequeñas con desventaja."
+                "en": "Like Greymist, and also: thick moments: speed very slow; Stamina save (Easy DC) to move twice in a round. Currents: carry anything in a straight line (medium distance if random); Stamina save (Average DC) to resist, small creatures at disadvantage.",
+                "es": "Como Greymist, y además: momentos espesos: velocidad muy lenta; salvación de Stamina (CD Fácil) para moverse dos veces en una ronda. Corrientes: arrastran todo en línea recta (distancia media si es al azar); salvación de Stamina (CD Media) para resistir, las criaturas pequeñas con desventaja."
               }
             }
           ]
@@ -2458,17 +2443,10 @@
       "page": 92,
       "blocks": [
         {
-          "kind": "mm",
-          "text": {
-            "en": "Choose: roll the Inhabitants roll a second time, or multiply the result by two.",
-            "es": "Elige: tirar Habitantes una segunda vez o multiplicar el resultado por dos."
-          }
-        },
-        {
           "kind": "effect",
           "text": {
-            "en": "Depending on the Chamber, the two groups fight each other or join forces against the Raid Pack.",
-            "es": "Según la cámara, los dos grupos pelean entre sí o se unen contra el grupo."
+            "en": "The Maze Master chooses which. Depending on the Chamber, the two groups fight each other or join forces against the Raid Pack.",
+            "es": "El Máster elige cuál. Según la cámara, los dos grupos pelean entre sí o se unen contra el grupo."
           }
         }
       ]
@@ -2485,8 +2463,8 @@
         {
           "kind": "effect",
           "text": {
-            "en": "Their Black Spot ability lets them show up again in later Raids (Chapter 5).",
-            "es": "Su habilidad Black Spot les permite aparecer en incursiones posteriores (Capítulo 5)."
+            "en": "Black Spot (p. 331): if they do not kill all of them, the survivors bring reinforcements. From then on, in every Raid there is a 15% chance that 1d4+1 Ghouls appear on top of the Inhabitants.",
+            "es": "Black Spot (p. 331): si no los matan a todos, los que sobreviven traen refuerzos. Desde entonces, en cada incursión hay 15% de que aparezcan 1d4+1 Ghouls además de los habitantes."
           }
         }
       ]
@@ -2754,13 +2732,6 @@
       "page": 94,
       "blocks": [
         {
-          "kind": "effect",
-          "text": {
-            "en": "Thunderclouds over the Chamber. They can get as many units of water as they can carry.",
-            "es": "Nubes de tormenta sobre la cámara. Pueden juntar tantas unidades de agua como puedan cargar."
-          }
-        },
-        {
           "kind": "mm",
           "text": {
             "en": "Light rain or a tempest, as the Maze Master decides.",
@@ -2777,15 +2748,7 @@
       "icon": "hourglass-minus",
       "tone": "blood",
       "page": 95,
-      "blocks": [
-        {
-          "kind": "effect",
-          "text": {
-            "en": "Halve the number of rounds of the Timer, rounding down.",
-            "es": "Divide entre dos las rondas del Temporizador, redondeando hacia abajo."
-          }
-        }
-      ]
+      "blocks": []
     },
     "Open Entrance": {
       "summary": {
@@ -2796,13 +2759,6 @@
       "tone": "bone",
       "page": 95,
       "blocks": [
-        {
-          "kind": "effect",
-          "text": {
-            "en": "The Timer allows the Raiders to exit whenever they want, through an entry that opens at will.",
-            "es": "El Temporizador deja salir a los Incursores cuando quieran, por una entrada que se abre a voluntad."
-          }
-        },
         {
           "kind": "mm",
           "text": {
@@ -2821,13 +2777,6 @@
       "tone": "gold",
       "page": 95,
       "blocks": [
-        {
-          "kind": "effect",
-          "text": {
-            "en": "Marked permanently on the maps; the Raiders can return whenever they want.",
-            "es": "Queda marcada para siempre en los mapas; los Incursores pueden volver cuando quieran."
-          }
-        },
         {
           "kind": "mm",
           "text": {

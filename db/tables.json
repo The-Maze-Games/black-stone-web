@@ -1331,8 +1331,8 @@
       {
        "die": "1d%",
        "of": {
-        "en": "Table 3.2, which mist it is",
-        "es": "Tabla 3.2, qué niebla es"
+        "en": "Mist",
+        "es": "Niebla"
        },
        "table": "3.2"
       }
@@ -1509,17 +1509,14 @@
        "die": "1d12",
        "table": "3.3",
        "of": {
-        "en": "Legendary Raider · Table 3.3",
-        "es": "Legendary Raider · tabla 3.3"
+        "en": "Who it is",
+        "es": "Quién es"
        }
       }
      ]
     },
     "refs": [
      "condition:legendary-raider"
-    ],
-    "see": [
-     "table:3-3"
     ]
    },
    {
@@ -1615,8 +1612,8 @@
       {
        "die": "1d8",
        "of": {
-        "en": "Table 3.4, which school is cancelled",
-        "es": "Tabla 3.4, qué escuela se anula"
+        "en": "Cancelled school",
+        "es": "Escuela anulada"
        },
        "table": "3.4"
       }
