@@ -2,12 +2,17 @@
 // El marcado lleva clases con nombre (roll-section, derived-row, dice-row…) para el diseño final.
 import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
-import { askButton, atkNum, dcStep, h, idOf, store, withRes, withSpeed } from "./util.js";
+import { askButton, atkNum, dcStep, getNumMode, h, idOf, store, withRes, withSpeed } from "./util.js";
 import { Db, clean } from "./db.js";
 import { I as RULE_PATHS } from "./rule-icons.js";
 import { itemEs } from "./items-es.js";
 /** El nombre de un ítem para mostrar: en español si la app está en español; los datos siguen en inglés. */
 const esName = (n) => (lang() === "es" ? itemEs(n) : n);
+// Categorías y elementos de los ítems del libro (la ficha de un objeto mágico o un componente).
+const ITEM_WORDS = { "Wondrous Item": "Objeto maravilloso", "Wondrous Item (consumable)": "Objeto maravilloso (consumible)", Armor: "Armadura",
+  Weapon: "Arma", "Weapon/Tool": "Arma/Herramienta", "Potion (consumable)": "Poción (consumible)", Staff: "Bastón",
+  Power: "Poder", Permanence: "Permanencia", Renewal: "Renovación", "Thirteenth Component": "Decimotercer componente" };
+const itemWordEs = (x) => (lang() === "es" && typeof x === "string" ? ITEM_WORDS[x.trim()] ?? x : x);
 
 /** La ficha de una condición: resumen, pruebas con su CD (cinco rombos), pasos (numerados si son secuencia), cura y Máster.
  *  Las tiradas que la app ya tira van en el árbol de abajo; aquí solo las que se tiran en la mesa (`info`). */
@@ -1037,7 +1042,7 @@ export class ChamberView {
       kind = T("kind")[e.type] ?? "";
       if (e.type === "creature") {
         popCls = " is-beast";
-        sub = [st["S&T"], st.Role].filter(Boolean).join(" · ");
+        sub = [st["S&T"], st.Role].filter(Boolean).map((x) => this.beastEs(x)).join(" · ");
         body = this.beastBody(e, st, L, val);
       } else if (e.type === "condition") {
         const cr = e.rule;
@@ -1047,8 +1052,8 @@ export class ChamberView {
         sub = T("materialKind")[e.kind] ?? e.kind ?? "";
         body = specs([[L.HP, inch(st.HP)], [L.Hardness, st.Hardness]]) + uses(e);
       } else {
-        sub = [st.Category, e.kind === "component" ? T("component") : null].filter(Boolean).map((x) => String(x).replace(/^:\s*/, "")).join(" · ");
-        body = dl(Object.entries(st).filter(([k]) => k !== "Category" && k !== "Rarity"));
+        sub = [st.Category, e.kind === "component" ? T("component") : null].filter(Boolean).map((x) => itemWordEs(String(x).replace(/^:\s*/, ""))).join(" · ");
+        body = dl(Object.entries(st).filter(([k]) => k !== "Category" && k !== "Rarity").map(([k, v]) => [k, itemWordEs(v)]));
       }
     } else {
       kind = `${T("table")} ${f.table?.code ?? ""}`; name = clean(f.row.label ?? f.row.name); page = f.row.page;
@@ -1072,7 +1077,8 @@ export class ChamberView {
       ataques con el daño grande, habilidades con su texto, debilidades, lo que deja al morir y sus reliquias. */
   beastBody(e, st, L, val) {
     const B = T("beast");
-    const md = (x) => val(x).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
+    const tr = (x) => this.beastEs(x);
+    const md = (x) => val(tr(x)).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
     const row = (k, v, lab = L[k] ?? B[k] ?? k) => (v ? `<div><dt>${h(lab)}</dt><dd>${md(v)}</dd></div>` : "");
     const out = [];
     if (e.family && e.family !== e.name) out.push(`<p class="bst-family">${h(B.family)}: ${this.named(e.family)}</p>`);
@@ -1082,17 +1088,20 @@ export class ChamberView {
     const EN = ["low", "moderate", "high", "serious", "severe", "critical", "archfiend"];
     const step = al ? EN.indexOf(al[1].toLowerCase()) : -1;
     if (step >= 0) {
-      const [dice, ...hp] = al[2].split(/,\s*/);
+      const [dice, ...hp0] = al[2].split(/,\s*/);
+      // «8d10+8d8, Very High» (sin «HP») → «Very High HP»
+      const hp = hp0.map((x) => (/^\s*(Very Low|Low|Moderate|Very High|High|Legendary|Epic)\s*$/i.test(x) ? `${x.trim()} HP` : x));
       out.push(`<div class="bst-threat">
         <ol class="bst-ladder" aria-label="${h(B.threatOf(step + 1))}">${EN.map((_, i) => `<li class="${i <= step ? "on" : ""}${i === step ? " at" : ""}"></li>`).join("")}</ol>
         <p class="bst-threat-name">${h(B.threat[step])}</p>
         <p class="bst-threat-dice"><strong>${md(dice)}</strong>${hp.length ? ` · ${md(hp.join(", "))}` : ""}</p></div>`);
     } else if (st.AL) out.push(`<dl class="bst-grid">${row("AL", st.AL, B.level)}</dl>`);
     // Tabla 1.3 y velocidades (p. 25): la CA del libro a veces sale como «(Epic DC)».
-    const fix = { Armor: (v) => String(v).replace(/\(([A-Za-z ]+?) DC\)/g, "($1 AC)"), Speed: withSpeed };
-    const core = ["Armor", "Speed", "Perception", "Savings"].map((k) => row(k, st[k] && (fix[k] ?? String)(st[k]))).join("");
+    const fix = { Armor: (v) => String(v).replace(/\((Very Low|Low|Moderate|Very High|High|Legendary|Epic)(?: DC)?\)/g, "($1 AC)"), Speed: (v) => withSpeed(tr(v)) };
+    // Traducida, la CA ya viene como «(CA alta)»; sin traducción se arregla el inglés.
+    const core = ["Armor", "Speed", "Perception", "Savings"].map((k) => row(k, st[k] && (k === "Armor" && tr(st[k]) !== st[k] ? tr(st[k]) : (fix[k] ?? String)(st[k])))).join("");
     if (core) out.push(`<dl class="bst-grid">${core}</dl>`);
-    const def = ["Immunities", "Resistances", "Vulnerabilities"].map((k) => row(k, k === "Resistances" && st[k] ? withRes(st[k]) : st[k])).join("");
+    const def = ["Immunities", "Resistances", "Vulnerabilities"].map((k) => row(k, k === "Resistances" && st[k] ? withRes(tr(st[k])) : st[k])).join("");
     if (def) out.push(`<dl class="bst-grid bst-wide">${def}</dl>`);
     // Ataques: con dados, en columnas y el daño grande; sin dados (Multiattack, Charge), como regla.
     const atks = st.attacks ?? (st.Attacks ?? []).map((x) => {
@@ -1114,8 +1123,9 @@ export class ChamberView {
         die = dm[0]; tail = parts[at].trim().replace(dm[0], "").replace(/^[\s.,;]+/, "");
         parts.splice(at, 1);
       }
-      const cells = [[B.bonus, atkNum(bonus) ? `${bonus} ${atkNum(bonus)}` : bonus], [area ? B.area : B.reach, parts.join(", ")], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
-      const note = [tail, a.text].filter(Boolean).join(". ");
+      const word = B.tiers?.[String(bonus ?? "").toLowerCase()] ?? bonus;
+      const cells = [[B.bonus, atkNum(bonus) ? (getNumMode() === "only" ? atkNum(bonus) : `${word} ${atkNum(bonus)}`) : word], [area ? B.area : B.reach, tr(parts.join(", "))], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
+      const note = [tr(tail), tr(a.text)].filter(Boolean).join(". ");
       return `<li class="bst-atk">
         <p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? ` <em>${md(a.type)}</em>` : ""}</p>
         ${cells.length ? `<dl class="bst-atk-cells">${cells.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl>` : ""}
@@ -1148,6 +1158,12 @@ export class ChamberView {
       out.push(`<table class="bst-table"><thead><tr>${hd.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${bd.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
     }
     return out.join("");
+  }
+
+  /** Un texto de la ficha de criatura en español (data/bestiary-es.json); en inglés, o si falta, el original. */
+  beastEs(x) {
+    if (lang() !== "es" || x == null) return x;
+    return this.t.bestiaryEs?.[String(x).trim()] ?? x;
   }
 
   /** La rareza que pinta la ficha: la del objeto mágico; los componentes son legendarios; lo de metal especial, raro. */

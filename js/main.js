@@ -3,7 +3,7 @@ import { Tables } from "./engine.js";
 import { T, lang, setLang } from "./i18n.js";
 import { ChamberView } from "./chamber.js";
 import { ReferenceView } from "./reference.js";
-import { SYSTEMS, askButton, getSystem, h, keepFocus, setSystem, store } from "./util.js";
+import { SYSTEMS, askButton, getNumMode, getSystem, h, keepFocus, setNumMode, setSystem, store } from "./util.js";
 
 const main = document.getElementById("main");
 const nav = document.getElementById("nav");
@@ -43,7 +43,9 @@ function render() {
   nav.innerHTML = view === "chamber" ? "" : `<a href="#/chamber">${h(T("backChamber"))}</a>`;
   // Sistema de los números (pp. 22-25): D&D 5e, Pathfinder o Agnostic (el sistema del autor, con números de
   // Pathfinder; además muestra el daño de las armas y la clase de las armaduras).
-  langs.innerHTML = `<span class="system-switch" role="radiogroup" aria-label="${h(T("systemLabel"))}" title="${h(T("systemLabel"))}" style="--i:${SYSTEMS.indexOf(getSystem())}">${SYSTEMS.map((s) =>
+  // «Solo números» (Giovani, 2026-12-07): quita la palabra del libro y deja el número del sistema.
+  langs.innerHTML = `<button type="button" class="nums-only" data-nums aria-pressed="${getNumMode() === "only"}" title="${h(T("numsOnlyHint"))}">${h(T("numsOnly"))}</button>`
+    + `<span class="system-switch" role="radiogroup" aria-label="${h(T("systemLabel"))}" title="${h(T("systemLabel"))}" style="--i:${SYSTEMS.indexOf(getSystem())}">${SYSTEMS.map((s) =>
     `<button type="button" role="radio" data-system="${s}" aria-checked="${s === getSystem()}">${h(T("systemName")[s])}</button>`).join("")}</span>`
     + ["es", "en"].map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("");
   keepFocus(() => {
@@ -59,6 +61,7 @@ function pickSystem(s) {
   store.set("bs.agnostic", getSystem() === "agnostic");
 }
 setSystem(store.get("bs.system", store.get("bs.agnostic", false) ? "agnostic" : "pf"));
+setNumMode(store.get("bs.nums", "both"));
 
 async function start() {
   main.innerHTML = `<p class="empty">${h(T("loading"))}</p>`;
@@ -90,6 +93,7 @@ async function start() {
   langs.addEventListener("click", (ev) => {
     const sys = ev.target.closest("[data-system]");
     if (sys) { pickSystem(sys.dataset.system); render(); return; }
+    if (ev.target.closest("[data-nums]")) { setNumMode(getNumMode() === "only" ? "both" : "only"); store.set("bs.nums", getNumMode()); render(); return; }
     const l = ev.target.closest("[data-lang]")?.dataset.lang;
     if (l && l !== lang()) { setLang(l); render(); }
   });

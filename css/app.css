@@ -37,6 +37,8 @@ a { color: var(--fg); text-decoration-color: var(--accent); }
 .lang-switch button[aria-pressed="true"] { color: var(--fg); }
 .lang-switch button[data-lang="en"]::before { content: "|"; color: var(--line); margin-right: 12px; }
 .lang-switch { align-items: center; }
+.lang-switch .nums-only { margin-right: 10px; padding: 7px 10px; border: 1px solid var(--line); background: #0a0807; white-space: nowrap; letter-spacing: .08em; }
+.lang-switch .nums-only[aria-pressed="true"] { color: var(--fg); border-color: var(--gold-dim); background: rgba(168, 134, 79, .14); box-shadow: inset 0 -2px 0 var(--gold); }
 /* Interruptor Agnostic: una pista con su perilla, encendido en oro. */
 .agnostic-toggle { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
 .lang-switch .agnostic-toggle { margin-right: 14px; padding: 6px 12px 6px 8px; border: 1px solid var(--line); letter-spacing: .1em; color: var(--dim); }
@@ -1399,3 +1401,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 
 /* Botín único: lo que hace, debajo del nombre (auditoría de ítems, 2026-12-07). */
 .loot-flat .ore-note { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.45; color: color-mix(in srgb, var(--fg) 68%, transparent); font-weight: 400; text-shadow: none; }
+@media (max-width: 600px) {
+  .lang-switch { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
+  .lang-switch .nums-only { order: 3; margin-right: 0; padding: 5px 8px; font-size: 11px; }
+}
