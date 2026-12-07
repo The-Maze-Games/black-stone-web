@@ -2,7 +2,7 @@
 
 import "./nums.js";
 /** Números de los sistemas D&D 5e / Pathfinder / Agnostic: ver js/nums.js. */
-export const { SYSTEMS, getSystem, setSystem, getNumMode, setNumMode, dcNum, dcStep, atkNum, withRes, withSpeed, withNums } = globalThis.BSNums;
+export const { SYSTEMS, getSystem, setSystem, getNumMode, setNumMode, acNum, hpNum, dcNum, dcStep, atkNum, withRes, withSpeed, withNums } = globalThis.BSNums;
 export const withDC = withNums;
 
 /** Escapa un texto para meterlo en HTML (y numera las categorías del libro, ver withNums). */

@@ -1,0 +1,407 @@
+{
+ "table": "5.1 · Beasts",
+ "die": "d%",
+ "page": 276,
+ "results": {
+  "1": {
+   "result": "Tyrannosaurus",
+   "page": 276
+  },
+  "2": {
+   "result": "Tyrannosaurus",
+   "page": 276
+  },
+  "3": {
+   "result": "Tyrannosaurus",
+   "page": 276
+  },
+  "4": {
+   "result": "Tyrannosaurus",
+   "page": 276
+  },
+  "5": {
+   "result": "Tyrannosaurus",
+   "page": 276
+  },
+  "51": {
+   "result": "Dire Wolf",
+   "page": 276
+  },
+  "52": {
+   "result": "Dire Wolf",
+   "page": 276
+  },
+  "53": {
+   "result": "Dire Wolf",
+   "page": 276
+  },
+  "54": {
+   "result": "Dire Wolf",
+   "page": 276
+  },
+  "55": {
+   "result": "Dire Wolf",
+   "page": 276
+  },
+  "6": {
+   "result": "Giant Ape",
+   "page": 276
+  },
+  "7": {
+   "result": "Giant Ape",
+   "page": 276
+  },
+  "8": {
+   "result": "Giant Ape",
+   "page": 276
+  },
+  "9": {
+   "result": "Giant Ape",
+   "page": 276
+  },
+  "10": {
+   "result": "Giant Ape",
+   "page": 276
+  },
+  "56": {
+   "result": "Giant Boar",
+   "page": 276
+  },
+  "57": {
+   "result": "Giant Boar",
+   "page": 276
+  },
+  "58": {
+   "result": "Giant Boar",
+   "page": 276
+  },
+  "59": {
+   "result": "Giant Boar",
+   "page": 276
+  },
+  "60": {
+   "result": "Giant Boar",
+   "page": 276
+  },
+  "11": {
+   "result": "Giant Crocodile",
+   "page": 276
+  },
+  "12": {
+   "result": "Giant Crocodile",
+   "page": 276
+  },
+  "13": {
+   "result": "Giant Crocodile",
+   "page": 276
+  },
+  "14": {
+   "result": "Giant Crocodile",
+   "page": 276
+  },
+  "15": {
+   "result": "Giant Crocodile",
+   "page": 276
+  },
+  "61": {
+   "result": "Bear",
+   "page": 276
+  },
+  "62": {
+   "result": "Bear",
+   "page": 276
+  },
+  "63": {
+   "result": "Bear",
+   "page": 276
+  },
+  "64": {
+   "result": "Bear",
+   "page": 276
+  },
+  "65": {
+   "result": "Bear",
+   "page": 276
+  },
+  "16": {
+   "result": "Giant, Venomous, Constrictor Snake",
+   "page": 276
+  },
+  "17": {
+   "result": "Giant, Venomous, Constrictor Snake",
+   "page": 276
+  },
+  "18": {
+   "result": "Giant, Venomous, Constrictor Snake",
+   "page": 276
+  },
+  "19": {
+   "result": "Giant, Venomous, Constrictor Snake",
+   "page": 276
+  },
+  "20": {
+   "result": "Giant, Venomous, Constrictor Snake",
+   "page": 276
+  },
+  "66": {
+   "result": "Raptor",
+   "page": 276
+  },
+  "67": {
+   "result": "Raptor",
+   "page": 276
+  },
+  "68": {
+   "result": "Raptor",
+   "page": 276
+  },
+  "69": {
+   "result": "Raptor",
+   "page": 276
+  },
+  "70": {
+   "result": "Raptor",
+   "page": 276
+  },
+  "21": {
+   "result": "Giant Scorpion",
+   "page": 276
+  },
+  "22": {
+   "result": "Giant Scorpion",
+   "page": 276
+  },
+  "23": {
+   "result": "Giant Scorpion",
+   "page": 276
+  },
+  "24": {
+   "result": "Giant Scorpion",
+   "page": 276
+  },
+  "25": {
+   "result": "Giant Scorpion",
+   "page": 276
+  },
+  "71": {
+   "result": "Diatryma",
+   "page": 276
+  },
+  "72": {
+   "result": "Diatryma",
+   "page": 276
+  },
+  "73": {
+   "result": "Diatryma",
+   "page": 276
+  },
+  "74": {
+   "result": "Diatryma",
+   "page": 276
+  },
+  "75": {
+   "result": "Diatryma",
+   "page": 276
+  },
+  "26": {
+   "result": "Saber-Toothed Tiger",
+   "page": 276
+  },
+  "27": {
+   "result": "Saber-Toothed Tiger",
+   "page": 276
+  },
+  "28": {
+   "result": "Saber-Toothed Tiger",
+   "page": 276
+  },
+  "29": {
+   "result": "Saber-Toothed Tiger",
+   "page": 276
+  },
+  "30": {
+   "result": "Saber-Toothed Tiger",
+   "page": 276
+  },
+  "76": {
+   "result": "Giant Goat",
+   "page": 276
+  },
+  "77": {
+   "result": "Giant Goat",
+   "page": 276
+  },
+  "78": {
+   "result": "Giant Goat",
+   "page": 276
+  },
+  "79": {
+   "result": "Giant Goat",
+   "page": 276
+  },
+  "80": {
+   "result": "Giant Goat",
+   "page": 276
+  },
+  "31": {
+   "result": "Giant Spider",
+   "page": 276
+  },
+  "32": {
+   "result": "Giant Spider",
+   "page": 276
+  },
+  "33": {
+   "result": "Giant Spider",
+   "page": 276
+  },
+  "34": {
+   "result": "Giant Spider",
+   "page": 276
+  },
+  "35": {
+   "result": "Giant Spider",
+   "page": 276
+  },
+  "81": {
+   "result": "Crocodile",
+   "page": 276
+  },
+  "82": {
+   "result": "Crocodile",
+   "page": 276
+  },
+  "83": {
+   "result": "Crocodile",
+   "page": 276
+  },
+  "84": {
+   "result": "Crocodile",
+   "page": 276
+  },
+  "85": {
+   "result": "Crocodile",
+   "page": 276
+  },
+  "36": {
+   "result": "Lion",
+   "page": 276
+  },
+  "37": {
+   "result": "Lion",
+   "page": 276
+  },
+  "38": {
+   "result": "Lion",
+   "page": 276
+  },
+  "39": {
+   "result": "Lion",
+   "page": 276
+  },
+  "40": {
+   "result": "Lion",
+   "page": 276
+  },
+  "86": {
+   "result": "Boar",
+   "page": 276
+  },
+  "87": {
+   "result": "Boar",
+   "page": 276
+  },
+  "88": {
+   "result": "Boar",
+   "page": 276
+  },
+  "89": {
+   "result": "Boar",
+   "page": 276
+  },
+  "90": {
+   "result": "Boar",
+   "page": 276
+  },
+  "41": {
+   "result": "Rhinoceros",
+   "page": 276
+  },
+  "42": {
+   "result": "Rhinoceros",
+   "page": 276
+  },
+  "43": {
+   "result": "Rhinoceros",
+   "page": 276
+  },
+  "44": {
+   "result": "Rhinoceros",
+   "page": 276
+  },
+  "45": {
+   "result": "Rhinoceros",
+   "page": 276
+  },
+  "91": {
+   "result": "Giant Centipede",
+   "page": 276
+  },
+  "92": {
+   "result": "Giant Centipede",
+   "page": 276
+  },
+  "93": {
+   "result": "Giant Centipede",
+   "page": 276
+  },
+  "94": {
+   "result": "Giant Centipede",
+   "page": 276
+  },
+  "95": {
+   "result": "Giant Centipede",
+   "page": 276
+  },
+  "46": {
+   "result": "Giant Elk",
+   "page": 276
+  },
+  "47": {
+   "result": "Giant Elk",
+   "page": 276
+  },
+  "48": {
+   "result": "Giant Elk",
+   "page": 276
+  },
+  "49": {
+   "result": "Giant Elk",
+   "page": 276
+  },
+  "50": {
+   "result": "Giant Elk",
+   "page": 276
+  },
+  "96": {
+   "result": "Elk or Deer",
+   "page": 276
+  },
+  "97": {
+   "result": "Elk or Deer",
+   "page": 276
+  },
+  "98": {
+   "result": "Elk or Deer",
+   "page": 276
+  },
+  "99": {
+   "result": "Elk or Deer",
+   "page": 276
+  },
+  "100": {
+   "result": "Elk or Deer",
+   "page": 276
+  }
+ }
+}

@@ -1405,3 +1405,53 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .lang-switch { flex-wrap: wrap; justify-content: flex-end; row-gap: 6px; }
   .lang-switch .nums-only { order: 3; margin-right: 0; padding: 5px 8px; font-size: 11px; }
 }
+
+/* Tarjetas de enemigos (2026-12-07, Giovani: «darle más frontend», en general): sello de amenaza con su número romano,
+   piedras con el número grande (CA, PV, bono, daño) y lo que se tiró al aparecer. */
+.bst-seal { --heat: calc(var(--t, 0) / 6); position: relative; display: grid; justify-items: center; align-content: center; gap: 6px; width: 96px; padding: 4px 0; }
+.bst-seal-n { display: grid; place-items: center; width: 56px; height: 56px; margin: 6px 0 2px; font: 700 20px/1 var(--title); color: var(--fg); letter-spacing: .04em;
+  background: radial-gradient(circle at 50% 40%, rgba(179, 18, 30, calc(.25 + var(--heat) * .55)), #0a0505 72%);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); box-shadow: inset 0 0 0 1px var(--gold-dim); }
+.bst-seal::before { content: ""; position: absolute; top: 4px; left: 50%; width: 60px; height: 60px; transform: translateX(-50%) rotate(45deg) scale(.72);
+  border: 1px solid color-mix(in srgb, var(--accent) calc(var(--heat) * 100%), var(--gold)); box-shadow: 0 0 calc(var(--heat) * 22px) rgba(224, 67, 77, calc(var(--heat) * .7)); pointer-events: none; }
+.bst-seal .bst-ladder { display: flex; align-items: end; gap: 2px; height: 14px; margin: 0; padding: 0; list-style: none; }
+.bst-seal .bst-ladder li { width: 5px; }
+.bst-seal-name { font: 600 12px/1 var(--title); letter-spacing: .1em; color: color-mix(in srgb, var(--danger) calc(var(--heat) * 100%), var(--gold)); text-transform: uppercase; }
+.bst-seal.is-small { width: 64px; gap: 4px; }
+.bst-seal.is-small .bst-seal-n { width: 40px; height: 40px; font-size: 15px; margin-top: 4px; }
+.bst-seal.is-small::before { width: 44px; height: 44px; }
+.bst-seal.is-small .bst-seal-name { font-size: 9.5px; letter-spacing: .06em; }
+.bst-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 18px; padding: 6px 0 14px; border-bottom: 1px solid var(--line); }
+.bst-stones, .beast-stones { display: flex; flex-wrap: wrap; gap: 8px; }
+.bst-stone { display: grid; align-content: start; min-width: 84px; padding: 7px 12px 8px; border: 1px solid var(--line); border-top: 2px solid var(--gold-dim);
+  background: linear-gradient(180deg, rgba(168, 134, 79, .07), transparent 70%), #080606; }
+.bst-stone-lab { font: italic 400 13px/1.2 var(--text); color: var(--gold); }
+.bst-stone-n { font: 700 28px/1.05 var(--title); color: var(--fg); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.bst-stone-sub { font-size: 13px; line-height: 1.25; color: var(--dim); }
+.bst-stone.is-die { border-color: rgba(179, 18, 30, .55); border-top-color: var(--accent); background: radial-gradient(120% 120% at 50% 0, rgba(179, 18, 30, .2), transparent 70%), #0a0505; }
+.bst-stone.is-die .bst-stone-lab { color: #e6a3a7; max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bst-box.is-appear { border-left-color: var(--danger); background: linear-gradient(90deg, rgba(179, 18, 30, .14), transparent 80%); }
+.bst-made { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.bst-made li { display: flex; align-items: baseline; gap: 6px; padding: 4px 10px; border: 1px solid rgba(179, 18, 30, .45); background: rgba(179, 18, 30, .08); font-size: 14px; }
+.bst-made-who { font: italic 400 13px var(--text); color: var(--gold); }
+.bst-made strong { font: 700 18px/1 var(--title); color: var(--fg); }
+.bst-made-hp { color: var(--dim); font-size: 13px; }
+/* Bestiario: la tarjeta crece con sello, piedras y tiradas; las de sin ficha quedan como antes. */
+.beast-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 12px; }
+.beast:not(.is-plain) { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "seal id count" "stones stones stones" "made made made" "pips pips kill";
+  gap: 8px 14px; padding: 12px 14px 12px 10px; }
+.beast > .bst-seal { grid-area: seal; }
+.beast-kind { margin-top: 2px; font: italic 400 14px/1.3 var(--text); color: var(--dim); }
+.beast-stones { grid-area: stones; padding-top: 8px; border-top: 1px dotted var(--line); }
+.beast-stones .bst-stone { flex: 1 1 70px; min-width: 70px; padding: 5px 9px 6px; }
+.beast-stones .bst-stone-n { font-size: 22px; }
+.beast-made { grid-area: made; }
+.beast:not(.is-plain) .beast-count { justify-self: end; }
+.bst-stone.is-die .bst-stone-n { font-family: var(--text); font-weight: 800; letter-spacing: .01em; }
+.bst-die { border-color: rgba(179, 18, 30, .55); border-top: 2px solid var(--accent); background: radial-gradient(120% 120% at 50% 0, rgba(179, 18, 30, .18), transparent 70%), #0a0505; }
+.bst-seal.is-small { width: 74px; }
+.bst-seal.is-small .bst-seal-name { font-size: 8.5px; letter-spacing: .02em; white-space: nowrap; }
+@media (max-width: 560px) {
+  .bst-hero { grid-template-columns: 1fr; justify-items: start; gap: 8px; }
+  .bst-stone { flex: 1 1 40%; }
+}
