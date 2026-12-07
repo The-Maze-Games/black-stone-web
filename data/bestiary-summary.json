@@ -52,335 +52,795 @@
   ]
  },
  "Builders": {
-  "es": "Enanos antiquísimos, de tatuajes rojos que brillan y ojos negros, a los que se atribuye haber construido partes del Laberinto.",
-  "en": "Ancient dwarves with glowing red tattoos and pitch-black eyes, said to have built parts of the Maze."
+  "es": [
+   "Antigua raza enana a la que se atribuye la construcción de partes del Laberinto. Parecen Duergar, salvo por los tatuajes rojizos y brillantes que les cubren cuerpo y cara y por sus ojos negros como la brea. Son más antiguos que el Black King y la Red Queen, pero fueron esclavos: están tan atrapados como los Incursores.",
+   "No recorren el Laberinto: duermen congelados en la Builder's Chamber, como esperando algo que los despierte. Si se los despierta de golpe, matan a los Incursores, se deshacen de los cuerpos y vuelven a dormir. No llevan armadura, pero aferran sus Herramientas incluso dormidos.",
+   "Es muy difícil, pero se puede convencer a uno de ayudar. No hablará de la naturaleza del Laberinto, aunque conoce algunos lugares y puede salir de su Cámara."
+  ],
+  "en": [
+   "An ancient dwarven race credited with building parts of the Maze. They could pass for Duergar, except for the glowing reddish tattoos covering body and face and their pitch-black eyes. Older than the Black King and the Red Queen, they were slaves, and are as trapped as the Raiders.",
+   "They do not roam the Maze: they sleep frozen in the Builder's Chamber, as if waiting for something to wake them. Woken suddenly, they kill the Raiders, dispose of the bodies and go back to sleep. They wear no armor, but grip their Tools even in sleep.",
+   "It is very hard, but one can be convinced to help. It will say nothing about the nature of the Maze, though it knows some places and can leave its Chamber."
+  ]
  },
  "Butlers": {
-  "es": "Ilusiones animadas, fantasmas azulados y translúcidos, que cuidan algunas Cámaras como los Training Halls. Piensan por sí mismos y suelen ayudar a los Incursores.",
-  "en": "Animated illusions, translucent bluish phantoms that tend some Chambers such as the Training Halls. They think for themselves and usually help Raiders."
+  "es": [
+   "Ilusiones animadas que custodian algunas Cámaras, sobre todo los Training Halls: fantasmas humanoides de un material cerúleo y translúcido. Son autómatas con conciencia y deciden por sí mismos.",
+   "Parecen existir para ayudar a los Incursores, así que suelen ser atentos y amables. Atados a su Cámara, recuerdan lo que pasó en ella y, muy de vez en cuando, lo cuentan: conviene hacerse su amigo. Si los Incursores se ponen agresivos, se vuelven hostiles e intentan echarlos como puedan."
+  ],
+  "en": [
+   "Animated illusions guarding some Chambers, mostly the Training Halls: humanoid ghosts of a translucent cerulean substance. They are self-aware automatons who make their own decisions.",
+   "They seem to exist to help Raiders, so they are usually attentive and kind. Bound to their Chamber, they remember what happened there and, very rarely, share it: befriending them pays off. If Raiders turn aggressive, they turn hostile and try to drive them out however they can."
+  ]
  },
  "Beasts": {
-  "es": "Animales propios del Laberinto, de jabalíes a leones, con pelaje gris, quitina o escamas negras con toques carmesí. Nadie sabe de dónde salieron.",
-  "en": "Animals native to the Maze, from boars to lions, with gray fur, chitin or black scales tinged crimson. Nobody knows where they came from."
+  "es": [
+   "Del jabalí al simio o al león, muchas bestias recorren el Laberinto. Son especies propias de él, con pelaje gris, quitina, plumas o escamas negras con un toque carmesí. Nadie sabe de dónde salen: quizá las crea el Laberinto, quizá crían en Cámaras perdidas donde crecen a salvo, y hay quien quiere creer que migran por una salida, algo muy improbable.",
+   "Todas atacan a los Incursores sin provocación y, a la vez, son su principal fuente de comida. Las Alimañas son distintas: no vagan al azar, sino que tienen guaridas de las que salen a cazar, y se dice que se llevan Incursores para matarlos despacio en lo más hondo de las Caves."
+  ],
+  "en": [
+   "From boars and apes to lions, many beasts roam the Maze. They are species unique to it, with gray fur, chitin, feathers or black scales tinged crimson. Their origin is unknown: perhaps the Maze makes them, perhaps they breed in lost Chambers where they grow up safe, and some want to believe they migrate through an exit, which is very unlikely.",
+   "All attack Raiders unprovoked and are, at the same time, their main source of food. Vermin are different: rather than wandering at random, they keep lairs they leave to hunt, and are said to drag Raiders off to kill them slowly deep in the Caves."
+  ]
  },
  "Elemental": {
-  "es": "Seres hechos de aire, tierra, fuego o agua, enloquecidos por la magia de las Cámaras. Buscan su elemento para crecer; los Incursores los cazan por sus núcleos.",
-  "en": "Beings of air, earth, fire or water, driven mad by the Chambers' magic. They seek their element to grow; Raiders hunt them for their cores."
+  "es": [
+   "Seres hechos por completo de uno de los cuatro elementos: aire, tierra, fuego o agua. No se sabe cómo llegaron, pero la magia que une las Cámaras los ha enloquecido: buscan su elemento para consumirlo y crecer.",
+   "Los Incursores los cazan por sus núcleos, objetos sobrenaturales que pueden salvar a toda una Hoguera cuando faltan recursos."
+  ],
+  "en": [
+   "Beings made entirely of one of the four elements: air, earth, fire or water. How they arrived is unknown, but the magic binding the Chambers has driven them mad: they seek their element to consume it and grow.",
+   "Raiders hunt them for their cores, supernatural objects that can save a whole Bonfire when resources run short."
+  ]
  },
  "Air Elemental": {
-  "es": "Nube, remolino o ráfaga con algo parecido a una cara. Lanza lejos a sus víctimas y les roba el aire.",
-  "en": "A cloud, whirlwind or gust with something like a face. It hurls its victims away and steals their breath."
+  "es": [
+   "Toma forma de nube, remolino o ráfaga, siempre con algo parecido a una cara. Lanza lejos a las criaturas y luego les saca el aire de los pulmones."
+  ],
+  "en": [
+   "It takes the shape of a cloud, whirlwind or gust, always with something like a face. It hurls creatures away, then draws the air from their lungs."
+  ]
  },
  "Earth Elemental": {
-  "es": "Una colina de roca que camina despacio, siempre adormilada. Se alimenta de minerales y metal, así que su cuerpo se puede minar al vencerlo.",
-  "en": "A slow, sleepy walking hill of rock. It eats ore and metal, so its body can be mined once defeated."
+  "es": [
+   "Una colina de roca que camina. Come los minerales, la tierra y el metal que encuentra, así que su cuerpo derrotado se puede explotar como mina. Al revés que el de aire, siempre está adormilado y se mueve despacio."
+  ],
+  "en": [
+   "A walking hill of rock. It eats the ore, earth and metal in its path, so its defeated body can be mined. Unlike the air elemental, it is always drowsy and moves slowly."
+  ]
  },
  "Fire Elemental": {
-  "es": "Una llama viva de forma casi humana, azul en el Laberinto por la magia de las Cámaras.",
-  "en": "A living, roughly humanoid flame, burning blue in the Maze because of the Chambers' magic."
+  "es": [
+   "Una llama salvaje en movimiento, de forma vagamente humana. En el Laberinto arde azul, como si estuviera muy caliente, pero solo reacciona a la magia de las Cámaras."
+  ],
+  "en": [
+   "A wild moving flame, vaguely humanoid. In the Maze it burns blue, as if extremely hot, but it is only reacting to the Chambers' magic."
+  ]
  },
  "Water Elemental": {
-  "es": "Una ola que avanza por el suelo, casi invisible dentro del agua y algo helada por el frío del Laberinto. Antes vagaba por el River.",
-  "en": "A wave that rolls across the floor, nearly invisible in water and half frozen by the Maze's cold. It used to roam the River."
+  "es": [
+   "Una ola que avanza por el suelo, casi invisible en masas grandes de agua. Antes vagaba por el River. El frío del Laberinto lo tiene medio congelado, y cuentan que hay Incursores que lo atacan a mordiscos para calmar la sed."
+  ],
+  "en": [
+   "A wave rolling across the floor, almost invisible in large bodies of water. It used to roam the River. The Maze's cold keeps it half frozen, and legend says some Raiders bite it to quench their thirst."
+  ]
  },
  "Gargoyle": {
-  "es": "Criaturas de piedra con aspecto de estatua demoníaca que se quedan inmóviles hasta el momento de atacar. Disfrutan cazando y torturando Incursores.",
-  "en": "Stone creatures shaped like demonic statues that stay perfectly still until they strike. They enjoy hunting and tormenting Raiders."
+  "es": [
+   "Asesinas despiadadas con aspecto de estatua demoníaca: criaturas crueles del elemento tierra que disfrutan cazando y torturando Incursores. Se quedan tan quietas que parecen de piedra muerta hasta el momento justo de atacar.",
+   "No traen nada bueno: son una amenaza constante que vuelve a los Incursores paranoicos con cualquier estatua."
+  ],
+  "en": [
+   "Ruthless killers shaped like demonic statues: cruel earth creatures that love hunting and torturing Raiders. They stay so still they seem lifeless until the perfect moment to strike.",
+   "Nothing good comes from them: they are a constant threat that makes Raiders paranoid about every statue."
+  ]
  },
  "Gray Gargoyle": {
-  "es": "La gárgola más común, de piedra gris oscura. Lista, pero no mucho.",
-  "en": "The most common gargoyle, made of dark gray stone. Clever, but not very."
+  "es": [
+   "La gárgola más común del Laberinto, de piedra gris oscura parecida a la Black Stone. Inteligente, pero no muy brillante."
+  ],
+  "en": [
+   "The most common gargoyle in the Maze, of dark gray stone resembling Black Stone. Intelligent, but not very bright."
+  ]
  },
  "Black Stone Gargoyle": {
-  "es": "Gárgola hecha con la misma piedra del Laberinto: más lista, astuta y cruel que la gris. Algunas ganan niveles de Incursor.",
-  "en": "A gargoyle made from the Maze's own stone: smarter, craftier and crueler than the gray kind. Some gain Raider levels."
+  "es": [
+   "También llamada Gárgola de Madera, está hecha de piedra mezclada con la del propio Laberinto. Mucho más lista y astuta que la gris, e igual de salvaje y vil. A veces sube niveles de Incursor, lo que la hace aún más letal. Algunas custodian la Biblioteca Infinita."
+  ],
+  "en": [
+   "Also called Wood Gargoyle, it is made of stone mixed with the Maze's own. Far smarter and craftier than the gray kind, and just as savage and vile. Sometimes it gains Raider levels, making it even deadlier. Some guard the Infinite Library."
+  ]
  },
  "Golem": {
-  "es": "Constructos de materia inerte animados por rituales. Nadie sabe quién los hizo; algunos aún cumplen órdenes de creadores muertos hace mucho.",
-  "en": "Constructs of inert matter brought to life by rituals. Nobody knows who made them; some still obey long-dead masters."
+  "es": [
+   "Constructos de materia inerte animados por rituales. Nadie sabe quién los hizo: unos dicen que siguen órdenes de creadores muertos hace mucho por los peligros del Laberinto; otros, que el propio Laberinto los crea para acosar a los Incursores. Atacan en cuanto ven a alguien y no paran hasta que escapa o cae.",
+   "Están hechos de materiales de las Caves; los más comunes son de arcilla, piedra y hierro, y se habla de gólems exóticos de oro, granito inercial, sal, oricalco o adamantina. Entienden el idioma de su creador, pero no hablan."
+  ],
+  "en": [
+   "Constructs of inert matter animated by rituals. Nobody knows who made them: some say they still obey masters long killed by the Maze; others, that the Maze itself creates them to harass Raiders. They attack on sight and don't stop until their target escapes or falls.",
+   "They are made of materials from the Caves; the most common are clay, stone and iron, and there are tales of exotic golems of gold, inertial granite, salt, orichalcum or adamantine. They understand their creator's language but cannot speak."
+  ]
  },
  "Hydra": {
-  "es": "La criatura más común del Laberinto. Se adapta a su Cámara: si hay un metal, lo incorpora a su piel y cambia de tipo.",
-  "en": "The most common creature in the Maze. It adapts to its Chamber: if there is a metal nearby, it takes it into its hide and changes type."
+  "es": [
+   "La criatura más común del Laberinto: sale en casi cualquier Cámara. Lo que la hace temible es que se adapta a su Cámara: incorpora a la piel el material que haya alrededor y toma su nombre. Si hay cobre, es una Hydra de Cobre; las hay de Granito, de Hierro, de Madera, de Dipolarita y hasta de Blacksteel.",
+   "No necesita comer, porque vive del agua del River, pero le encanta la carne y caza Incursores hasta devorarlos con brutalidad."
+  ],
+  "en": [
+   "The most common creature in the Maze: it shows up in almost any Chamber. What makes it fearsome is how it adapts to its Chamber: it absorbs the surrounding material into its hide and takes its name. Near copper it becomes a Copper Hydra; there are Granite, Iron, Wood, Dipolarite and even Blacksteel Hydras.",
+   "It doesn't need to eat, living on water from the River, but it loves the taste of flesh and hunts Raiders until it can devour them brutally."
+  ]
  },
  "Imp": {
-  "es": "Diablillos morados con cuernos, cola y alas de cuero. Se hacen amigos de los Incursores para llevarlos poco a poco a la perdición.",
-  "en": "Small purple devils with horns, a tail and leathery wings. They befriend Raiders to lead them, little by little, to ruin."
+  "es": [
+   "Nadie sabe cómo llegaron, pero en el Laberinto están en su elemento: diablillos de piel morada, cuernos, cola con púas y alas de cuero. Les gusta llevar a los Incursores a su perdición, pero no atacando: primero se hacen sus amigos y luego les susurran ideas con una lógica retorcida hasta que siguen sus planes. Aun así, son compañeros buenos y útiles.",
+   "Visten chalecos militares azul cielo y no sirven ni al Black King ni a la Red Queen, aunque son amigos de los Red Bishops, a quienes ven como diablos mayores. Se dice que son los ojos y oídos de los Archidemonios."
+  ],
+  "en": [
+   "Nobody knows how they arrived, but they are in their element in the Maze: tiny purple-skinned devils with horns, a barbed tail and leathery wings. They love leading Raiders to ruin, not by attacking: they befriend them first, then whisper suggestions with twisted logic until the Raiders follow their plans. Still, they make good, useful companions.",
+   "They wear sky-blue military vests and serve neither the Black King nor the Red Queen, though they are friends with the Red Bishops, whom they see as greater devils. Some say they are the eyes and ears of the Archfiends."
+  ]
  },
  "Inquisitor": {
-  "es": "Los dragones del Laberinto: criaturas antiguas que fueron espías y guías del Cord antes de desaparecer en el Laberinto.",
-  "en": "The dragons of the Maze: ancient creatures who were spies and leaders of the Cord before vanishing into the Maze."
+  "es": [
+   "Los dragones del Laberinto: criaturas antiguas que fueron espías de alto rango, investigadores y guías espirituales del Cord, hasta que desaparecieron aquí. Nadie sabe por qué fueron desterrados, pero han perdido la razón.",
+   "Recorren las Cámaras buscando Incursores para hacerles preguntas sin respuesta: metafísicas, abstractas, tramposas. Les interesan de verdad, sin darse cuenta de que no se pueden responder; quien no responde es devorado, sin escapatoria. Tienen un humor retorcido: escuchan historias, chistes y acertijos, contestan con los suyos y esperan que el Incursor se ría. Aprecian a bardos, cuentacuentos e historiadores como buen aderezo, y también se los comen.",
+   "Tienen escamas rosa rubí, pero suelen ir con forma de elfo con un destello de ese color en los ojos y algún rasgo dracónico, túnica clerical y un Incensario mágico que crea una zona de verdad. Deliran creyéndose divinos y que su presencia bendice las Cámaras. Se reúnen en el Dragon's Maze, una Hoguera extraña que llaman hogar, para discutir lo que averiguan; algunos creen que en el fondo buscan una pregunta que sí tiene sentido: cómo salir del Laberinto."
+  ],
+  "en": [
+   "The dragons of the Maze: ancient creatures who were high-ranking spies, investigators and spiritual leaders of the Cord until they vanished here. Nobody knows why they were banished, but they have lost their minds.",
+   "They roam the Chambers seeking Raiders to ask them unanswerable questions: metaphysical, abstract, tricky. They truly want the answers, never realizing none can satisfy them; whoever fails to answer is eaten, with no escape. Their humor is twisted: they listen to stories, jokes and riddles, reply in kind and expect the Raider to laugh. They prize bards, storytellers and historians as a fine seasoning, and swallow them too.",
+   "They have ruby-pink scales but usually travel as elves with a ruby glint in the eye and a draconic trait or two, wearing clerical robes and carrying a magic Censer that creates a zone of truth. They deludedly believe themselves divine, blessing every Chamber they pass. They gather at the Dragon's Maze, a strange Bonfire they call home, to debate what they learn; some think they are really after one question that does make sense: how to leave the Maze."
+  ]
  },
  "Mimics": {
-  "es": "Depredadores que imitan objetos que un Incursor querría tocar y lo atrapan con un adhesivo muy potente.",
-  "en": "Predators that imitate objects a Raider would want to touch, then trap them with a powerful adhesive."
+  "es": [
+   "Depredadores astutos que toman la forma de objetos para atraer a sus presas. Segregan una sustancia muy adhesiva, así que imitan cosas que un Incursor querría tocar o revisar y esperan a que caiga."
+  ],
+  "en": [
+   "Cunning predators that take the shape of objects to lure prey. They secrete a powerfully adhesive substance, so they imitate things a Raider would want to touch or search, and wait."
+  ]
  },
  "Common Mimic": {
-  "es": "El mímico de siempre, que prosperó en el Laberinto. Le gusta disfrazarse de caja de provisiones.",
-  "en": "The classic mimic, which thrived in the Maze. It likes to pose as a supply crate."
+  "es": [
+   "Llegó al Laberinto en algún momento olvidado y, como el entorno se parecía al que conocía, prosperó enseguida. Suele disfrazarse de caja de provisiones."
+  ],
+  "en": [
+   "It reached the Maze at some forgotten time and, finding it much like home, thrived at once. It likes to pose as a supply crate."
+  ]
  },
  "Maze Mimic": {
-  "es": "Un mímico que evolucionó en las Cámaras: más fuerte, más listo y con un adhesivo del que no se escapa.",
-  "en": "A mimic evolved in the Chambers: stronger, smarter, and with an adhesive nobody escapes."
+  "es": [
+   "Un mímico más letal, que evolucionó de los Common Mimics tras generaciones acechando en las Cámaras; nadie sabe si por evolución natural o por la magia extraña del Laberinto. Es más fuerte, más listo y más versátil que sus antepasados, y hay quien dice haberlo oído hablar.",
+   "Lo terrible es que sabe que los Incursores están desesperados, así que se disfraza de lo que más necesitan: un charco de agua, un árbol para talar, un cadáver que saquear."
+  ],
+  "en": [
+   "A deadlier mimic, evolved from Common Mimics after generations lurking in the Chambers; nobody knows whether by natural evolution or the Maze's strange magic. It is stronger, smarter and more versatile than its ancestors, and some claim to have heard it speak.",
+   "The terrible part is that it knows Raiders are desperate, so it disguises itself as what they need most: a puddle of water, a tree to chop, a corpse to loot."
+  ]
  },
  "Mirrorfolk": {
-  "es": "Cambiaformas que suplantan a los Incursores para infiltrarse en las Hogueras y acabar con ellas desde dentro.",
-  "en": "Shapeshifters that impersonate Raiders to slip into Bonfires and destroy them from within."
+  "es": [
+   "También llamados Doppelgangers: cazadores taimados y crueles, amenaza constante de las Hogueras. No solo matan y devoran Incursores: los suplantan, incluso los dejan preñados, y acaban con comunidades enteras desde dentro.",
+   "Una vez infiltrados, matan uno a uno, ocupando el lugar del más débil hasta llegar al más fuerte. No toman prisioneros, porque una pregunta difícil podría delatarlos, y nunca cazan solos, siempre en manada. La plata sirve para desenmascararlos."
+  ],
+  "en": [
+   "Also called Doppelgangers: cruel, cunning hunters and a constant threat to Bonfires. They don't just kill and devour Raiders: they impersonate them, even impregnate them, and destroy whole communities from within.",
+   "Once inside, they kill one by one, replacing the weakest until they reach the strongest. They take no prisoners, since a tricky question could expose them, and never hunt alone, always in packs. Silver has proven useful to unmask them."
+  ]
  },
  "Mikites": {
-  "es": "Ninfas del Laberinto de piel pálida y branquias de hongo que sueltan esporas. Convierten sus Cámaras en invernaderos de hongos.",
-  "en": "Nymphs of the Maze with pale skin and fungal gills that release spores. They turn their Chambers into fungus gardens."
+  "es": [
+   "Las Ninfas del Laberinto; hay quien dice que son la naturaleza que aún sobrevive dentro de él. Parecen mujeres jóvenes y hermosas, de piel pálida y branquias de hongo que sueltan esporas, y convierten sus Cámaras en invernaderos de hongos, abonados con los cuerpos de Incursores muertos.",
+   "Los Micónidos las veneran como dadoras de vida, aunque en algunos casos se los podría convencer de luchar contra una. Según cómo traten los Incursores sus bosques fúngicos, serán amables y serviciales o atacarán con violencia."
+  ],
+  "en": [
+   "The Nymphs of the Maze; some say they embody the nature that still survives inside it. They look like beautiful young women with pale skin and fungal gills that release spores, and they turn their Chambers into fungus gardens, fed with the bodies of dead Raiders.",
+   "Myconids revere them as life-givers, though in some cases one could be persuaded to fight them. Depending on how Raiders treat their fungal forests, they will be kind and helpful or attack violently."
+  ]
  },
  "Fungal Spawn": {
-  "es": "Lo que queda de una criatura tomada por los hongos: pierde sus recuerdos y niveles y se vuelve parte de la colonia.",
-  "en": "What remains of a creature taken over by fungus: it loses its memories and levels and becomes part of the colony."
+  "es": [
+   "Lo que brota de una criatura muerta tomada por los hongos de una Mikite. Al completarse, el cadáver se destruye y despierta un ser nuevo, con voluntad propia, sin los recuerdos ni la experiencia de lo que fue, pero sabiendo lo necesario para sobrevivir, idioma incluido.",
+   "No le debe lealtad a la Mikite que lo creó, pero reconoce a las demás criaturas fúngicas como su especie, y por eso siempre la acompaña. Hay quien cree que los Micónidos empezaron así; ellos lo niegan rotundamente."
+  ],
+  "en": [
+   "What sprouts from a dead creature taken over by a Mikite's fungus. Once complete, the corpse is destroyed and a new, self-willed being wakes, with none of the memories or experience of what it was, but knowing what it needs to survive, language included.",
+   "It owes no loyalty to the Mikite that made it, but recognizes other fungal creatures as its kind, so it always stays near her. Some believe Myconids began this way; they flatly deny it."
+  ]
  },
  "Myconid": {
-  "es": "Hongos humanoides con conciencia, nativos del Laberinto y expertos en moverse por él.",
-  "en": "Sentient humanoid fungi, native to the Maze and expert at finding their way through it."
+  "es": [
+   "Hongos humanoides con conciencia, nativos del Laberinto y expertos en recorrerlo. Su carne es esponjosa como la de una seta; apenas se distingue la cabeza del cuerpo, salvo por un par de ojos y una boca que, cerrada, es una línea sin labios. Visten poco y solo por utilidad, son pequeños, y entre ellos se comunican de formas extrañas, aunque aprenden casi cualquier idioma y lo hablan con voz aguda y vacilante.",
+   "Son neutrales con casi todos, pero saben pelear: casi todos tienen niveles de Incursor u oficio. Solo son hostiles con los Ghouls, que les disputan la carroña, y con quien haya comido setas, cosa que notan; no está claro si por parentesco o por algo más.",
+   "Mantienen limpio el Laberinto y cuidan su equilibrio, si existe tal cosa: recogen todo lo que encuentran y lo venden a los Incursores en los Mercados Micónidos."
+  ],
+  "en": [
+   "Self-aware humanoid fungi, native to the Maze and expert at moving through it. Their flesh is spongy like a mushroom's; head and body barely differ, apart from a pair of eyes and a mouth that, closed, is a lipless line. They wear little, only for utility, are small, and talk among themselves in strange ways, though they can learn almost any language and speak it in a high, hesitant voice.",
+   "They are neutral toward almost everyone, but can fight: nearly all have Raider levels or a trade. They are hostile only to Ghouls, who compete for carrion, and to anyone who has eaten mushrooms, which they can sense; it's unclear whether from kinship or something deeper.",
+   "They keep the Maze clean and tend its balance, if there is such a thing: they gather everything they find and sell it to Raiders at the Myconid Markets."
+  ]
  },
  "Myconid Sprout": {
-  "es": "El micónido común, que se queda en su Cámara u Hoguera.",
-  "en": "The common myconid, who stays in its Chamber or Bonfire."
+  "es": [
+   "El micónido común: el que se queda en su Cámara u Hoguera en vez de hacerse mercader o incursor."
+  ],
+  "en": [
+   "The common myconid: the one who stays in its Chamber or Bonfire instead of becoming a merchant or raider."
+  ]
  },
  "Myconid Merchant": {
-  "es": "Micónido comerciante: conoce bien el Laberinto y vende de todo en un mercado itinerante.",
-  "en": "A myconid trader: it knows the Maze well and sells all sorts of goods at a travelling market."
+  "es": [
+   "Como conocen bien el Laberinto, a los Micónidos les resulta fácil (aunque peligroso) conseguir mercancía, y el comercio es un oficio común entre ellos: tienen un mercado itinerante donde comercian con Incursores y otros habitantes. Los Mercaderes también saquean Cámaras escoltados por Incursores Micónidos, y en esas salidas hacen de exploradores."
+  ],
+  "en": [
+   "Knowing the Maze so well, Myconids find goods easy (if dangerous) to obtain, and trade is a common craft among them: they run a travelling market where they deal with Raiders and other dwellers. Merchants also loot Chambers escorted by Myconid Raiders, acting as scouts on those trips."
+  ]
  },
  "Myconid Raider": {
-  "es": "Micónido armado que recolecta recursos y protege a los suyos y su mercado.",
-  "en": "An armed myconid who gathers resources and guards its people and their market."
+  "es": [
+   "Recolecta bienes por el Laberinto y se entrena en las armas para proteger a los suyos y sobrevivir. Hace de guardia en los Mercados Micónidos y es la primera línea cuando hace falta, por ejemplo contra los Ghouls."
+  ],
+  "en": [
+   "It gathers goods across the Maze and trains with weapons to protect its people and survive. It guards the Myconid Markets and is the front line when needed, for instance against Ghouls."
+  ]
  },
  "Nothic": {
-  "es": "Antiguos místicos deformados por una maldición tras hallar el saber equivocado. Ahora rondan las Cámaras con un solo ojo y mucha hambre de secretos.",
-  "en": "Former mystics twisted by a curse after finding the wrong knowledge. They now haunt the Chambers with a single eye and a hunger for secrets."
+  "es": [
+   "Buscar saber arcano en un Laberinto que cambia sin parar es peligroso. Se cree que los Nothics fueron místicos a los que una maldición deformó por hallar la información correcta en el lugar equivocado; para unos, la maldición es un candado sobre lo prohibido del Laberinto; para otros, los Nothics son sus ojos.",
+   "Son humanoides retorcidos y encorvados, de piel dura y cerúlea, con un único ojo que ocupa casi toda la cara. Buscan saber mágico de forma compulsiva, aunque no lo entiendan del todo, y pueden dar información del Laberinto a cambio de objetos arcanos."
+  ],
+  "en": [
+   "Seeking arcane knowledge in an ever-shifting Maze is dangerous. Nothics are believed to be mystics twisted by a curse for finding the right information in the wrong place; for some, the curse locks away the Maze's forbidden secrets; for others, Nothics are the Maze's own eyes.",
+   "They are twisted, hunched humanoids with hard cerulean skin and a single eye filling most of the face. They compulsively seek magical lore, even if they can't fully grasp it, and may share information about the Maze in exchange for arcane objects."
+  ]
  },
  "Ooze": {
-  "es": "Masas sin mente que son casi todo estómago. Acechan en silencio y engullen lo orgánico, y a veces el metal.",
-  "en": "Mindless masses that are almost all stomach. They lurk silently and engulf anything organic, sometimes metal too."
+  "es": [
+   "Masas amorfas y sin mente que son casi solo un enorme aparato digestivo por fuera. Aun así acechan muy bien: se deslizan tras los Incursores para atraparlos y engullirlos.",
+   "Digieren materia orgánica e incluso metal, pero no piedra, y a veces les quedan cosas sin digerir dentro. Pueden cambiar de forma, pero para engullir a su presa se vuelven un cubo."
+  ],
+  "en": [
+   "Mindless, shapeless masses that are little more than a huge external digestive system. Even so, they are excellent stalkers: they slip up behind Raiders to trap and engulf them.",
+   "They digest organic matter and even metal, but not stone, and undigested items can remain inside. They can change shape, but take the form of a cube to engulf their prey."
+  ]
  },
  "Common Ooze": {
-  "es": "Un cieno corriente que busca presas más sabrosas que los restos que encuentra.",
-  "en": "An ordinary ooze looking for tastier prey than the scraps it finds."
+  "es": [
+   "Puede vivir de cualquier materia orgánica, pero recorre el Laberinto buscando presas más sabrosas."
+  ],
+  "en": [
+   "It can live on any organic matter, but roams the Maze looking for tastier prey."
+  ]
  },
  "Spirit Ooze": {
-  "es": "Las almas de un grupo de Incursores muertos, ya sin fuerza para ser fantasmas, unidas en un solo cieno junto a sus cuerpos.",
-  "en": "The souls of a fallen party of Raiders, too weak to be ghosts, fused into a single ooze beside their bodies."
+  "es": [
+   "Cuando un grupo entero de Incursores muere y queda abandonado, sus almas no tienen adónde ir y vagan junto a los cuerpos. Con el tiempo, la mayoría no tiene fuerza para seguir siendo fantasma y se disuelve en una masa de ectoplasma; de ella nace este cieno.",
+   "No es un muerto viviente: es una criatura viva, nacida del ectoplasma y la magia de las Cámaras. Vuela de Cámara en Cámara buscando almas de seres vivos que consumir, y es muy peligroso porque paraliza y duerme a sus víctimas."
+  ],
+  "en": [
+   "When a whole party of Raiders dies and is left behind, their souls have nowhere to go and linger by the bodies. In time most lack the strength to stay ghosts and dissolve into a mass of ectoplasm; this ooze is born from it.",
+   "It is not undead: it is a living creature born of ectoplasm and the Chambers' magic. It flies from Chamber to Chamber seeking the souls of the living to consume, and is very dangerous because it paralyzes and puts its victims to sleep."
+  ]
  },
  "Raiders": {
-  "es": "Prisioneros del Laberinto sin recuerdos de su vida anterior, que exploran las Cámaras en busca de recursos y de una salida.",
-  "en": "Prisoners of the Maze with no memory of their past lives, exploring the Chambers for resources and a way out."
+  "es": [
+   "De muchas razas y orígenes, los Incursores comparten algo: están atrapados en el Laberinto sin recuerdos de su vida anterior y exploran sus Cámaras buscando recursos para sobrevivir, y casi todos, una salida.",
+   "No todos los grupos son amistosos, pero encontrar a alguien que no quiera matarte, o que busque camaradería e incluso amistad, es un faro de esperanza. La mayoría lleva una cuerda o cadena en la cintura, recuerdo de que pertenecieron al Cord, y respeta a quien lleva el mismo lazo."
+  ],
+  "en": [
+   "Of many races and origins, Raiders share one thing: they are trapped in the Maze with no memory of their past lives, exploring its Chambers for resources to survive and, almost all of them, for a way out.",
+   "Not every group is friendly, but finding someone who doesn't want to kill you, or who seeks comradeship or even friendship, is a beacon of hope. Most wear a rope or chain at the waist, a reminder of their time in the Cord, and respect those who wear the same leash."
+  ]
  },
  "Rookie": {
-  "es": "Un recién llegado que aún aprende a sobrevivir. Pocos viven lo bastante para ganarse un Nombre.",
-  "en": "A newcomer still learning to survive. Few live long enough to earn a Name."
+  "es": [
+   "Aún aprende cómo funciona el Laberinto, y pocos viven lo bastante para ganarse un Nombre. Hace de primera línea, de escudo de carne o de ración de emergencia si todo sale mal. Aun así, casi todos los Incursores lo ayudan a encajar, porque también fueron novatos."
+  ],
+  "en": [
+   "Still learning how the Maze works, few live long enough to earn a Name. They serve as front line, meat shield or emergency ration if all goes wrong. Still, most Raiders help them fit in, since they were rookies once too."
+  ]
  },
  "Common Raider": {
-  "es": "Un Incursor que ya sobrevivió a unas cuantas incursiones.",
-  "en": "A Raider who has already survived a few raids."
+  "es": [
+   "Un Incursor que ya sobrevivió a unas cuantas incursiones."
+  ],
+  "en": [
+   "A Raider who has already survived a few raids."
+  ]
  },
  "Merchant": {
-  "es": "Incursor que convierte su Hoguera en un pequeño mercado y sabe conseguir uno o dos recursos raros.",
-  "en": "A Raider who turns their Bonfire into a small market and knows how to get one or two rare resources."
+  "es": [
+   "No todo el comercio pasa por el Mercado Micónido: algunos Incursores convierten su Hoguera en un pequeño mercado, con menos variedad. Suelen saber conseguir uno o dos recursos raros y los comparten a cambio de un trato justo. Como explorar es peligroso, saben escabullirse y detectar y desactivar trampas."
+  ],
+  "en": [
+   "Not all trade goes through the Myconid Market: some Raiders turn their Bonfire into a small market with less variety. They usually know how to get one or two rare resources and share them for a fair deal. Since exploring is dangerous, they are good at sneaking and at finding and disarming traps."
+  ]
  },
  "Mazeborn": {
-  "es": "Hijos de Incursores nacidos en el Laberinto, muchas veces huérfanos. No conocen otro mundo.",
-  "en": "Children of Raiders born inside the Maze, often orphans. They know no other world."
+  "es": [
+   "Hijos de Incursores nacidos en el Laberinto, muchas veces huérfanos: sus muros de Black Stone son lo único que conocen. Del mundo de fuera solo saben lo que cuentan los Incursores, un lugar donde no hay que temer morir a cada paso, y esas historias empujan a algunos a buscar la salida.",
+   "Acostumbrados al peligro, suelen ser despiadados. No han tenido tiempo de aprender a pelear con técnica: confían en su fuerza, sus emociones y sus ganas de vivir un día más."
+  ],
+  "en": [
+   "Children of Raiders born in the Maze, often orphans: its Black Stone walls are all they know. Of the outside world they only know the Raiders' tales of a place where death doesn't lurk at every step, and those stories push some to seek the exit.",
+   "Used to danger, they tend to be ruthless. They never had time to learn refined fighting: they rely on strength, emotion and the will to live one more day."
+  ]
  },
  "Veteran Raider": {
-  "es": "Incursor curtido, con nombres ganados, cicatrices y buen equipo.",
-  "en": "A seasoned Raider with earned names, scars and good gear."
+  "es": [
+   "Así se llama, con respeto, a quien ha vivido lo bastante en el Laberinto. Suele tener uno o más nombres ganados por sus hazañas, muchas cicatrices, experiencia explorando y buen equipo sacado de los monstruos que ha matado. Según su clase, hace de Torre, Alfil o Caballo en su Hoguera, si la tiene."
+  ],
+  "en": [
+   "The respectful name for one who has lived long enough in the Maze. They usually bear one or more names earned by their deeds, plenty of scars, experience exploring and good gear taken from the monsters they've slain. Depending on their class, they act as Rook, Bishop or Knight in their Bonfire, if they have one."
+  ]
  },
  "Brute Veteran (Bonfire Rook)": {
-  "es": "Veterano especialista en combate, mortal con una o dos armas y con muchas maniobras.",
-  "en": "A combat-specialist veteran, deadly with one or two weapons and full of maneuvers."
+  "es": [
+   "Especialista en combate: guerrero versátil, a menudo a medio camino de todo su potencial, mortal con una o dos armas y capaz de muchas maniobras."
+  ],
+  "en": [
+   "A combat specialist: a versatile warrior, often halfway to full potential, deadly with one or two weapons and capable of many maneuvers."
+  ]
  },
  "Mystic Veteran (Bonfire Bishop)": {
-  "es": "Veterano sabio en magia arcana, con conjuros destructivos o muy variados.",
-  "en": "A veteran versed in arcane magic, with destructive or very varied spells."
+  "es": [
+   "Sabio que estudiaba magia arcana desde antes de llegar al Laberinto. Conoce conjuros muy destructivos o muchos útiles, y suele estar a medio camino de todo su potencial."
+  ],
+  "en": [
+   "A sage who studied arcane magic before reaching the Maze. They know very destructive spells or many useful ones, and are often halfway to full potential."
+  ]
  },
  "Bonfire Horse": {
-  "es": "Veterano sigiloso: explora sin ser visto, golpea puntos vitales y esquiva trampas.",
-  "en": "A stealthy veteran: scouts unseen, strikes vital points and dodges traps."
+  "es": [
+   "Veterano sigiloso: explora el Laberinto sin ser visto, golpea los puntos vitales de lo que tenga delante y esquiva las trampas."
+  ],
+  "en": [
+   "A stealthy veteran: scouts the Maze unseen, strikes the vital points of whatever it faces and dodges traps."
+  ]
  },
  "Whisperer": {
-  "es": "Lanzador divino veterano: sanador y guía espiritual de su Hoguera.",
-  "en": "A veteran divine caster: healer and spiritual guide of their Bonfire."
+  "es": [
+   "Incursor lanzador divino y experimentado, a medio camino de todo su potencial: sanador y guía espiritual de su Hoguera, cuida de heridos y enfermos y sostiene la moral.",
+   "Tiene mala fama porque recorre el Laberinto recogiendo los cuerpos de Incursores muertos y atrapando sus almas en botellas Whisper. Los de buen corazón lo hacen gratis, por ayudar; los malvados, a cambio de dinero, favores o esclavos. Si se le paga bien, acompaña un tiempo a los Incursores y los protege con sus plegarias. Los Ghouls suelen perseguirlo."
+  ],
+  "en": [
+   "An experienced divine-caster Raider, halfway to full potential: healer and spiritual guide of their Bonfire, tending the wounded and sick and keeping morale up.",
+   "They have a bad reputation because they roam the Maze collecting dead Raiders' bodies and trapping their souls in Whisper bottles. Good-hearted ones do it for free, to help; evil ones for money, favors or slaves. Paid well, one will travel with Raiders for a while and protect them with prayers. Ghouls often hunt them."
+  ]
  },
  "Bonfire King or Queen": {
-  "es": "El Incursor más curtido de la Hoguera, que la gobierna, media en sus conflictos y reparte sus recursos.",
-  "en": "The Bonfire's most seasoned Raider, who rules it, settles disputes and shares out its resources."
+  "es": [
+   "Liderar una Hoguera es vital para sobrevivir. Suele hacerlo el Incursor más experimentado, alguien que ha superado todo lo que el Laberinto le ha echado encima. Gobierna, media y administra: lleva la cuenta de los recursos, los reparte y manda Incursores a buscar más, o una salida.",
+   "Necesita carisma para que lo sigan, pero eso no lo hace débil: suele ser el más letal de su Hoguera. Old Don es el Líder de Hoguera por defecto."
+  ],
+  "en": [
+   "Leading a Bonfire is vital for survival. Usually it falls to the most experienced Raider, someone who has outlasted everything the Maze threw at them. They rule, mediate and manage: tracking resources, sharing them out and sending Raiders to find more, or a way out.",
+   "They need charisma to be followed, but that doesn't make them soft: they are often the deadliest in their Bonfire. Old Don is the default Bonfire Leader."
+  ]
  },
  "Rezzt Drims, Lord of Dreams": {
-  "es": "Amo de la Cámara de los Deseos y los Sueños. Se muestra como el ser más querido de su víctima; su forma real es mucho peor.",
-  "en": "Master of the Chamber of Wishes and Dreams. It appears as its victim's most beloved person; its true form is far worse."
+  "es": [
+   "Amo de la Cámara de los Deseos y los Sueños. Se presenta con la cara de la persona que su víctima más quiere, pero su forma real es un pequeño feto ensangrentado que huele a podredumbre, con las cuencas vacías, una lengua larga y negra, escupiendo sin parar un líquido astral negruzco."
+  ],
+  "en": [
+   "Master of the Chamber of Wishes and Dreams. It appears as the person its victim loves most, but its true form is a small, bloodied fetus reeking of rot, with empty eye sockets and a long black tongue, endlessly spitting a blackish astral fluid."
+  ]
  },
  "Undead": {
-  "es": "Restos animados por magia o fuerzas oscuras, que aprovechan el frío y la oscuridad del Laberinto.",
-  "en": "Remains animated by magic or dark forces, thriving in the Maze's cold and darkness."
+  "es": [
+   "Restos de criaturas animados por fuerzas mágicas o sobrenaturales. Algunos son simples autómatas; otros manipulan con astucia a vivos y muertos. El Laberinto, frío y oscuro, es su terreno ideal."
+  ],
+  "en": [
+   "Creature remains animated by magical or supernatural forces. Some are mere automatons; others cunningly manipulate the living and the dead. The cold, dark Maze is ideal ground for them."
+  ]
  },
  "Zombies": {
-  "es": "Cadáveres lentos y fuertes que levanta la Niebla Nigromántica. Hay zonas y Hogueras arrasadas por ellos.",
-  "en": "Slow, strong corpses raised by the Necromantic Mist. Some areas and Bonfires have been overrun by them."
+  "es": [
+   "Cadáveres levantados por fuerzas oscuras, sobre todo por la Niebla Nigromántica de las Cámaras, y a veces por conjuros de Nigromancia. Lentos y fuertes, suelen quedarse en su Cámara, pero hay zonas del Laberinto infestadas y Hogueras diezmadas por ellos."
+  ],
+  "en": [
+   "Corpses raised by dark forces, mostly the Chambers' Necromantic Mist, and sometimes by Necromancy spells. Slow and strong, they usually stay in their Chamber, but some areas of the Maze are infested and some Bonfires have been decimated by them."
+  ]
  },
  "Skeletons": {
-  "es": "Huesos animados que descansan en ataúdes de las Tombs y atacan sin descanso al despertar.",
-  "en": "Animated bones that rest in coffins in the Tombs and attack relentlessly once awake."
+  "es": [
+   "Huesos animados, casi siempre humanoides, que infestan las Cámaras más profundas. Nadie sabe de dónde salen, pero yacen en ataúdes en las Tombs y, al despertar, atacan sin descanso para convertir a los Incursores en más esqueletos: al morir uno, le arrancan piel y músculos y nace otro.",
+   "Solos son débiles, pero en horda son una amenaza seria. No tienen mente, aunque a veces atacan con una astucia inesperada."
+  ],
+  "en": [
+   "Animated bones, usually humanoid, infesting the deepest Chambers. No one knows their origin, but they lie in coffins in the Tombs and, once awake, attack relentlessly to turn Raiders into more skeletons: when one dies, they strip its skin and muscle and a new skeleton rises.",
+   "Alone they are weak, but in hordes they are a serious threat. Mindless, they sometimes attack with unexpected cunning."
+  ]
  },
  "Ghost": {
-  "es": "Almas de Incursores que no pueden salir del Laberinto y se quedan junto a sus cuerpos con algún asunto pendiente.",
-  "en": "Souls of Raiders who cannot leave the Maze and linger by their bodies with unfinished business."
+  "es": [
+   "Enemigos habituales del Laberinto: ni las almas escapan de esta prisión, así que se quedan llorando junto a sus cuerpos. Por morir con violencia, los Incursores quedan con asuntos pendientes. Si el asunto es de su vida en el Laberinto, se puede resolver para librarse del fantasma; si es de su vida anterior y olvidada, no hay esperanza."
+  ],
+  "en": [
+   "Common foes in the Maze: not even souls escape this prison, so they linger weeping by their bodies. Dying violently, Raiders easily leave unfinished business. If it concerns their life in the Maze, it can be resolved to be rid of the ghost; if it concerns their forgotten former life, there is no hope."
+  ]
  },
  "Ghouls": {
-  "es": "Carroñeros muertos vivientes de lengua bífida y garras que buscan cadáveres. Atacan a los solitarios y evitan los grupos.",
-  "en": "Undead scavengers with forked tongues and claws who hunt for corpses. They attack loners and avoid groups."
+  "es": [
+   "También llamados Antropófagos: carroñeros muertos vivientes que buscan cadáveres de Incursores por las Cámaras. Tienen lengua larga y bífida, nariz de perro y garras y dientes afilados. Feroces, atacan a los Incursores solos y evitan a los grupos grandes, salvo en manada, cuando no temen a nada.",
+   "Son listos: usan armas y forman sus propias Manadas de Incursión. Chocan a menudo con los Micónidos, que limpian las Cámaras. Según la leyenda, nacieron de Incursores que cayeron en el canibalismo y la nigromancia."
+  ],
+  "en": [
+   "Also called Man-eaters: undead scavengers searching the Chambers for Raider corpses. They have long forked tongues, dog-like noses and sharp claws and teeth. Ferocious, they attack lone Raiders and avoid large groups, except in packs, when they fear nothing.",
+   "They are clever: they use weapons and form their own Raiding Packs. They often clash with the Myconids, who clean the Chambers. Legend says they were born from Raiders who fell to cannibalism and necromancy."
+  ]
  },
  "Ghast": {
-  "es": "Un ghoul que sobrevivió lo bastante para hacerse más fuerte, más escurridizo y mucho más hediondo.",
-  "en": "A ghoul that survived long enough to grow stronger, slipperier and far fouler-smelling."
+  "es": [
+   "Un ghoul que sobrevivió a suficientes incursiones se vuelve Ghast: más fuerte, más escurridizo y con un hedor repugnante a podredumbre y corrupción. Se dice que busca una Hoguera, se adueña de ella, organiza a los ghouls y los lidera, propagando enfermedades hasta que su Manada choca con las fuerzas del Black King o la Red Queen."
+  ],
+  "en": [
+   "A ghoul that survives enough raids becomes a Ghast: stronger, slipperier, and reeking of rot and corruption. It is said to seek a Bonfire, seize it, organize the ghouls and lead them, spreading disease until its Pack clashes with the Black King's or Red Queen's forces."
+  ]
  },
  "Vampires": {
-  "es": "Muertos vivientes listos que se infiltran en las Hogueras para alimentarse de sus Incursores como ganado.",
-  "en": "Clever undead who infiltrate Bonfires to feed on their Raiders like cattle."
+  "es": [
+   "También llamados Chupasangres: muertos vivientes listos y poderosos que se alimentan de la sangre de los Incursores. Son pocos, porque prefieren pasar desapercibidos e infiltrarse en Hogueras para dominarlas; luego tratan a los Incursores como ganado y usan la Hoguera como bastión frente a la Red Queen y el Black King. La oscuridad y el frío del Laberinto les sientan perfecto.",
+   "Siempre van en pareja, maestro y discípulo, y a veces usan ghouls como esbirros, porque se creen superiores a los Ghasts. Se dice que llegaron de fuera como Prisioneros y aquí se multiplicaron. A diferencia de los del mundo de fuera, les hace daño el oro, que brilla como el sol, y no la plata. Por suerte son buenos diplomáticos: con la ofrenda adecuada, siempre se puede escapar."
+  ],
+  "en": [
+   "Also called Bloodsuckers: clever, powerful undead who feed on Raiders' blood. They are few, preferring to stay hidden and infiltrate Bonfires to rule them; then they treat Raiders as cattle and use the Bonfire as a stronghold against the Red Queen and the Black King. The Maze's dark and cold suit them perfectly.",
+   "They always travel in pairs, master and pupil, and sometimes use ghouls as minions, considering themselves above Ghasts. They are said to have come from outside as Prisoners and multiplied here. Unlike those of the outside world, they are harmed by gold, which shines like the sun, not silver. Luckily they are good diplomats: with the right offering, escape is always possible."
+  ]
  },
  "Oktar's Hitmen": {
-  "es": "Las tropas de choque del Black King: asesinos que atacan desde las sombras y que, al unirse, renunciaron a sí mismos.",
-  "en": "The Black King's shock troops: assassins who strike from the shadows and gave up themselves when they joined."
+  "es": [
+   "Las tropas de choque del Black King: asesinos y pícaros que atacan a traición desde las sombras. Eran recién llegados a quienes se les dio a elegir entre unirse al Rey o morir, y servirle cuesta su personalidad.",
+   "El contrato se sella con las Máscaras de Oktar: máscaras blancas, lisas y nacaradas, creadas por el Rey, que los esconden a plena vista y de la adivinación, y los atan a su voluntad. Con el tiempo la máscara les borra la cara y el carácter: al principio siguen siendo rencorosos y vengativos; luego pierden motivos y recuerdos hasta quedar como cascarones silenciosos. Lo único que no pierden es la creatividad, y su único placer es matar Incursores de formas refinadas y terribles.",
+   "Visten de negro y práctico, con jubón flexible, capucha, guantes y botas, para moverse rápido y en silencio. Lo último que queda de ellos son las orejas de la capucha: de gato, conejo, zorro, perro… y, sobre todo, de hobgoblin. Prefieren las hojas, aunque también usan armas a distancia y conjuros. Su misión: asegurar el comercio del Laberinto y exterminar a los Incursores que se crucen."
+  ],
+  "en": [
+   "The Black King's shock troops: assassins and rogues who strike treacherously from the shadows. They were newcomers given the choice of joining the King or dying, and serving him costs their personality.",
+   "The contract is sealed with the Masks of Oktar: smooth, pearly white masks devised by the King, which hide them in plain sight and from divination and bind them to his will. Over time the mask erases their face and character: at first they stay spiteful and vengeful; later they lose motives and memories until they are silent husks. Only their creativity remains, and their only pleasure is killing Raiders in refined, terrible ways.",
+   "They wear practical black clothing, with a flexible doublet, hood, gloves and boots, to move fast and silently. The last trace of who they were is the ears on their hood: cat, rabbit, fox, dog… and, most often, hobgoblin. They prefer blades but also use ranged weapons and spells. Their mission: secure the Maze's trade and exterminate any Raiders in their way."
+  ]
  },
  "Rookie Hitman": {
-  "es": "Miembro nuevo del cártel del Black King, que embosca a los Incursores mientras aprende el oficio.",
-  "en": "A new member of the Black King's cartel, ambushing Raiders while learning the trade."
+  "es": [
+   "Miembro nuevo del cártel del Black King, encadenado a sus órdenes y al acecho en cualquier rincón. Suele ser sigiloso y vivir de emboscar Incursores mientras aprende los principios de su oscura organización."
+  ],
+  "en": [
+   "A new member of the Black King's cartel, chained to his orders and lurking in every corner. Usually stealthy, it relies on ambushing Raiders while learning the ways of its dark organization."
+  ]
  },
  "Common Hitmen": {
-  "es": "Asesino probado del cártel del Black King, que empieza a perder el rostro.",
-  "en": "A proven assassin of the Black King's cartel, whose face is starting to fade."
+  "es": [
+   "Ha demostrado habilidad y lealtad al cártel, y forma su tropa básica. Ya se le nota la pérdida de personalidad: la cara sin rasgos, aunque conserva ojos, fosas nasales y una boca sin labios."
+  ],
+  "en": [
+   "It has proven its skill and loyalty to the cartel and forms its rank and file. The loss of personality already shows: a featureless face that still keeps eyes, nostrils and a lipless mouth."
+  ]
  },
  "Master Hitmen (Black Pawn)": {
-  "es": "La élite del cártel del Black King, ya sin personalidad: enfrentarse a uno es enfrentarse al Rey.",
-  "en": "The elite of the Black King's cartel, with no personality left: facing one is facing the King himself."
+  "es": [
+   "La élite del cártel del Black King, sus gánsteres y agentes de campo. Encarna el dominio del Rey sobre el Laberinto: enfrentarse a un Black Pawn es enfrentarse al propio Rey. Sin cara ni personalidad, es solo una máquina de matar que se sostiene asesinando Incursores. Solo hay ocho a la vez, y si cae uno, el Rey tarda en nombrar otro."
+  ],
+  "en": [
+   "The elite of the Black King's cartel, his gangsters and field agents. It embodies the King's rule over the Maze: facing a Black Pawn is facing the King himself. Faceless and without personality, it is just a killing machine sustained by murdering Raiders. Only eight exist at a time, and when one falls the King takes a while to name another."
+  ]
  },
  "Mazeknights": {
-  "es": "Los caballeros de la Red Queen, que dieron su alma a cambio de una armadura casi invulnerable.",
-  "en": "The Red Queen's knights, who gave their souls in exchange for nearly invulnerable armor."
+  "es": [
+   "Los campeones de élite de la Red Queen, guerreros de combate cuerpo a cuerpo. Al llegar al Laberinto le dieron su alma a cambio de una armadura casi invulnerable: un contrato mágico en forma de armadura completa de hierro que les tapa la cara. Nunca la limpian, así que el óxido y la sangre la vuelven carmesí. Todas llevan yelmo con cuernos y motivos de la Reina, pero no hay dos iguales: cada una refleja el lado más oscuro de quien la viste y da pena y miedo.",
+   "Tienen cierta independencia y casi todos intentan romper el contrato, pero todos acaban cediendo al peso de la armadura: empiezan furiosos y sedientos de sangre y terminan como máquinas frías que obedecen sin quejarse y solo disfrutan cumpliendo misiones y matando a la escoria del Laberinto.",
+   "Recuperan secretos y objetos mágicos para la Reina y masacran Hogueras enteras. Prefieren armas a dos manos, como martillos, hachas y mandobles; casi nunca usan escudo ni armas a distancia: su defensa es la armadura."
+  ],
+  "en": [
+   "The Red Queen's elite champions, close-combat warriors. On arriving in the Maze they gave her their souls for nearly invulnerable armor: a magical contract shaped as full iron plate that hides their face. They never clean it, so rust and blood turn it crimson. All wear horned helms with the Queen's motifs, but no two are alike: each reflects its wearer's darkest side and inspires pity and fear.",
+   "They have some independence and most try to break the contract, but all end up yielding to the armor's weight: they start furious and bloodthirsty and end as cold machines that obey without complaint and only enjoy completing missions and killing the Maze's scum.",
+   "They retrieve secrets and magic items for the Queen and massacre whole Bonfires. They prefer two-handed weapons such as hammers, axes and greatswords; they rarely use shields or ranged weapons: their armor is their defense."
+  ]
  },
  "Mazeknight (Rookie)": {
-  "es": "Recluta de la Red Queen que aprende el oficio de caballero cuerpo a cuerpo.",
-  "en": "A Red Queen recruit learning the knight's trade in close combat."
+  "es": [
+   "Recluta del ejército de la Red Queen, que juró llevar su ley a cada rincón del Laberinto a cambio de la armadura. Suele ser un combatiente cuerpo a cuerpo sencillo que aprende lo básico de la orden de la Reina."
+  ],
+  "en": [
+   "A recruit of the Red Queen's army who swore to carry her law to every corner of the Maze in exchange for the armor. Usually a basic melee fighter learning the fundamentals of the Queen's order."
+  ]
  },
  "Common Mazeknight": {
-  "es": "Primera línea del ejército de la Red Queen; sin alma, su piel se pudre y sus heridas tardan en sanar.",
-  "en": "The front line of the Red Queen's army; soulless, their skin rots and their wounds heal slowly."
+  "es": [
+   "Ha demostrado poder y fidelidad a la Red Queen y es la primera línea de su ejército. Ya sufre haber perdido el alma: la piel se le pudre y sus heridas tardan en sanar."
+  ],
+  "en": [
+   "It has proven its power and loyalty to the Red Queen and is the front line of her army. It already suffers from its lost soul: its skin rots and its wounds are slow to heal."
+  ]
  },
  "Mazeknight Captain (Red Pawn)": {
-  "es": "Comandante de campo de la Red Queen: oponerse a uno es oponerse a la Reina.",
-  "en": "A field commander of the Red Queen: opposing one is opposing the Queen."
+  "es": [
+   "Los mejores soldados y comandantes de campo de la Red Queen; ascender a Peón es un gran honor entre las Piezas Rojas. Lleva la voluntad de la Reina allí donde va: oponerse a él es oponerse a ella. Por dentro de la armadura es ya un zombi salvaje que se pudre. Solo hay ocho a la vez, y si cae uno, la Reina tarda en nombrar otro."
+  ],
+  "en": [
+   "The Red Queen's best soldiers and field commanders; promotion to Pawn is a great honor among the Red Pieces. It carries the Queen's will wherever it goes: opposing it is opposing her. Inside the armor it has become a savage, rotting zombie. Only eight exist at a time, and when one falls the Queen takes a while to name another."
+  ]
  },
  "White Mazeknight": {
-  "es": "Un Red Pawn al que la Reina devolvió el alma y la humanidad como premio a una gran gesta.",
-  "en": "A Red Pawn whom the Queen rewarded for a great deed by restoring their soul and humanity."
+  "es": [
+   "La Red Queen es un monstruo, pero a diferencia del Black King a veces es razonable. Al Red Pawn que logra una gesta épica muy provechosa para ella le ofrece una vida nueva: le devuelve el alma y la humanidad, deja de ser muerto viviente, y purifica su armadura, que sigue unida a su alma.",
+   "La condición es custodiar su caja fuerte, el Fierna's Emporium. A cambio es libre de recorrer el Laberinto con sus propios planes, siempre bienvenido en las Red Masquerades como favorito de la Reina, aunque rara vez entra en la guerra del Tablero de Ajedrez. Es el sueño de todo Mazeknight, y los Red Pawns luchan entre sí para impedir que otro lo consiga."
+  ],
+  "en": [
+   "The Red Queen is a monster, but unlike the Black King she is sometimes reasonable. To a Red Pawn who achieves an epic deed of great benefit to her, she offers a new life: she restores its soul and humanity, it stops being undead, and she purifies its armor, still bound to its soul.",
+   "The condition is to guard her vault, Fierna's Emporium. In return it is free to roam the Maze with its own agenda, always welcome at the Red Masquerades as one of the Queen's favorites, though it rarely joins the war of the Chessboard. It is every Mazeknight's dream, and Red Pawns fight each other to stop another from achieving it."
+  ]
  },
  "Dark Hunter (Black Horse)": {
-  "es": "Cazador nativo del Laberinto que puede recorrerlo entero y solo vive para cazar presas cada vez más difíciles.",
-  "en": "A hunter native to the Maze who can roam all of it and lives only to hunt ever harder prey."
+  "es": [
+   "Criaturas malignas nativas del Laberinto, las únicas que se sabe que pueden recorrerlo entero. Viven solo para cazar y miden su existencia por cuántas presas han cazado y cuánto les costó. Disfrutan la persecución y la desesperación: avisan a su presa de que la persiguen para jugar con ella y, si la atrapan, la torturan hasta una muerte atroz.",
+   "En el fondo buscan a alguien capaz de vencerlos. Nunca vuelven a perseguir a quien se les escapó, y la leyenda dice que sirven a quien demuestra ser digno; quizá sea cierto, porque se cuenta que el Black King los venció a todos y desde entonces son sus Black Horses, sus asesinos perfectos.",
+   "Son de complexión poderosa, piel negra y garras largas, con cara de calavera negra y ojos astutos, y llevan una Máscara de Oktar. Nunca cazan a otro Dark Hunter ni al Black King."
+  ],
+  "en": [
+   "Evil creatures native to the Maze, the only ones known to roam all of it freely. They live only to hunt and measure their existence by how many prey they've caught and how hard each was. They savor the chase and the despair: they let their quarry know it's hunted, to toy with it, and torture whatever they catch to a gruesome death.",
+   "Deep down they seek someone able to defeat them. They never again hunt one who escaped them, and legend says they serve whoever proves worthy; perhaps it's true, since the Black King is said to have beaten them all, and they now serve as his Black Horses, his perfect assassins.",
+   "They are powerfully built, black-skinned and long-clawed, with faces like black skulls and cunning eyes, and wear a Mask of Oktar. They never hunt another Dark Hunter, nor the Black King."
+  ]
  },
  "Incubus/succubus (Red Horse)": {
-  "es": "Demonio que comercia con deseos y almas, aprovechando una de las fuerzas que mueven el Laberinto.",
-  "en": "A demon who trades in desires and souls, exploiting one of the forces that drive the Maze."
+  "es": [
+   "Los diablos del Laberinto se volvieron Diablos de Contrato, que conceden deseos a cambio del alma. Otros demonios, ladrones de almas por naturaleza, prefirieron explotar una de las grandes fuerzas del Laberinto, el deseo, y se volvieron maestros de la tentación y el placer: los Íncubos, de aspecto masculino, y los Súcubos, de aspecto femenino. Lo natural fue unirse a la Red Queen y su corte hedonista.",
+   "Son sus exploradores y corruptores y le informan de las Hogueras. Cambian de forma para pasar por Incursores novatos, entran en una Hoguera y la corrompen con gusto, ofreciendo uno a uno su don profano. Les encanta acompañar a los Incursores al Laberinto y darles malos consejos solo para verlos morir y quedarse con sus almas."
+  ],
+  "en": [
+   "The Maze's devils became Contract Devils, granting wishes in exchange for souls. Other demons, soul thieves by nature, chose to exploit one of the Maze's great forces, desire, and became masters of temptation and pleasure: Incubi, male in appearance, and Succubi, female. Joining the Red Queen and her hedonistic court came naturally.",
+   "They are her scouts and corrupters and report on the Bonfires. They shapeshift to pass as rookie Raiders, slip into a Bonfire and gleefully corrupt it, offering their unholy gift one by one. They love joining Raiders in the Maze and giving them bad advice just to watch them die and claim their souls."
+  ]
  },
  "Black Bishop: Greater Mirrorfolk": {
-  "es": "El cambiaformas más temido: al devorar el cerebro de su víctima se queda con todas sus habilidades.",
-  "en": "The most feared shapeshifter: by eating its victim's brain it takes all of their abilities."
+  "es": [
+   "Los Mirrorfolk más temidos, capaces de proezas legendarias porque no solo suplantan a su presa: se convierten en ella. Si matan a alguien, se comen su cerebro y se quedan con todas sus habilidades, de técnicas marciales a conjuros poderosos.",
+   "El Black King vio su potencial en cuanto conoció a los Mirrorfolk; no se sabe si los crea con un ritual o si elige a los dos más fuertes como Alfiles. A diferencia de los demás, cazan solos para infiltrarse en Hogueras y grupos, sobre todo suplantando a lanzadores de conjuros para cumplir sus encargos. Son asesinos en serie que no matan al azar: eligen a su víctima con precisión y deseo perverso."
+  ],
+  "en": [
+   "The most feared Mirrorfolk, capable of legendary feats because they don't just impersonate their prey: they become it. If they kill someone, they eat its brain and gain all its abilities, from martial techniques to powerful spells.",
+   "The Black King saw their potential as soon as he met the Mirrorfolk; it's unknown whether he makes them by ritual or chooses the two strongest as his Bishops. Unlike the others, they hunt alone to infiltrate Bonfires and parties, mostly impersonating spellcasters to carry out his tasks. They are serial killers who never kill at random: they choose their victim with precision and perverse desire."
+  ]
  },
  "Red Bishop": {
-  "es": "Diablo de contrato que cosecha almas ofreciendo tratos a los Incursores desesperados.",
-  "en": "A contract devil who harvests souls by offering deals to desperate Raiders."
+  "es": [
+   "Hay pocos demonios en el Laberinto; se cree que llegaron por error, siguiendo a mortales a los que tentaban hasta esta prisión eterna. Los mayores aprendieron pronto que cosechar almas ayuda a sobrevivir y casi todos se volvieron Diablos de Contrato: aprovechan la desesperación de los Incursores para que firmen a cambio de su alma. Es buen negocio.",
+   "Los Red Bishops además saben gastarlas: destruyen un alma conseguida por contrato para lanzar la magia más poderosa y conceder deseos a su siguiente víctima. Eso los hace temibles, pero nadie los quiere muertos de verdad: son útiles para todos, y algunos Incursores hasta son sus amigos. Siguen a la Red Queen porque comparten con ella la cosecha de almas y la vida hedonista; son sus diplomáticos, enviados y una defensa versátil.",
+   "Visten una túnica carmesí donde guardan los pergaminos de los contratos, ocultan la cara con un yelmo y casi todos tienen más de un par de cuernos."
+  ],
+  "en": [
+   "There are few demons in the Maze; they are thought to have arrived by mistake, following mortals they were tempting into this eternal prison. The greater ones soon learned that harvesting souls helps survival, and most became Contract Devils: they exploit Raiders' despair to make them sign away their souls. It's good business.",
+   "Red Bishops also know how to spend them: they destroy a contracted soul to cast the mightiest magic and grant wishes to their next victim. That makes them fearsome, yet nobody truly wants them dead: they are useful to everyone, and some Raiders even befriend them. They follow the Red Queen because they share her soul harvesting and hedonistic life; they are her diplomats, envoys and a versatile line of defense.",
+   "They wear a crimson robe holding the contract scrolls, hide their faces under helms, and most have more than one pair of horns."
+  ]
  },
  "Moon Giant (Black Rook)": {
-  "es": "Gigante antiquísimo y cruel, desterrado al Laberinto por ofender a los Dioses. Arrasa todo lo que encuentra.",
-  "en": "An ancient, cruel giant banished to the Maze for offending the Gods. It flattens everything in its path."
+  "es": [
+   "Criaturas antiquísimas sin relación con el Cord: al parecer, gigantes malditos desterrados aquí por ofender gravemente a los Dioses. Crueles, imponentes, arrasan el Laberinto sin importarles las vidas menores. El Black King los convenció de unirse a él, quizá prometiéndoles Incursores y Mazeknights como juguetes, y sus líderes, los Black Rooks, son los bastiones de sus fuerzas: guerreros poderosos y magos competentes que acuden en ayuda de las piezas menores cuando el Rey lo ordena.",
+   "Son pálidos, sombríos y hermosos, como salidos de un sueño, y sus rasgos cambian con las fases de la luna; muchos creen que son un reflejo de la Luna y un vínculo con algún lugar de fuera, y hay sabios tan locos que los siguen para hacer calendarios. Llevan armadura ligera y armas grandes para aplastar y cortar.",
+   "Odian a los Sun Giants y los atacan en cuanto los ven; se rumorea que fueron una sola especie hasta que tomaron fuentes de poder distintas."
+  ],
+  "en": [
+   "Ancient creatures with no tie to the Cord: apparently cursed giants banished here for grave offenses against the Gods. Cruel and imposing, they ravage the Maze with no regard for lesser lives. The Black King persuaded them to join him, perhaps promising Raiders and Mazeknights as toys, and their leaders, the Black Rooks, are the bulwarks of his forces: mighty warriors and capable mages who come to the aid of lesser pieces at the King's command.",
+   "They are pale, somber and beautiful, as if from a dream, and their features change with the phases of the moon; many believe they reflect the Moon and are a link to somewhere outside, and some sages are mad enough to follow them to make calendars. They wear light armor and wield huge weapons to crush and cleave.",
+   "They hate the Sun Giants and attack them on sight; rumor says they were one species until they took different sources of power."
+  ]
  },
  "Sun Giant (Red Rook)": {
-  "es": "Gigante antiguo y vanidoso, desterrado por pecados imperdonables, que solo sirve a la Red Queen.",
-  "en": "An ancient, vain giant banished for unforgivable sins, loyal only to the Red Queen."
+  "es": [
+   "Criaturas antiguas que llevan eones en el Laberinto, probablemente desterradas por pecados imperdonables. Arrogantes y vanidosas, se creen las más poderosas e importantes; solo son leales a la Red Queen y sienten temor reverencial por los Archidemonios. La Reina los ganó para su causa a cambio de que su corte los adorara, y los dos más altivos son los Red Rooks: dos fortalezas andantes de gran poder físico y mágico, la última defensa de la Reina.",
+   "Son bronceados, engreídos y seductores, y sus rasgos cambian con tres fases solares, del día a la noche, sin un orden fijo como el de la luna. Por suerte pocas veces pasan por la Fase de Noche, cuando se vuelven depredadores peligrosos. Les gusta la ropa elegante, la armadura de metal y los arcos, por el prestigio de la madera en el Laberinto.",
+   "Odian a los Moon Giants y los atacan en cuanto los ven; se rumorea que fueron una sola especie hasta que algo los separó."
+  ],
+  "en": [
+   "Ancient creatures who have lived eons in the Maze, probably banished for unforgivable sins. Arrogant and vain, they think themselves the mightiest and most important; they are loyal only to the Red Queen and hold the Archfiends in awe. The Queen won them over in exchange for her court's adoration, and the two haughtiest are the Red Rooks: two walking fortresses of great physical and magical power, the Queen's last line of defense.",
+   "They are bronzed, conceited and seductive, and their features change through three solar phases, from day to night, with no fixed order like the moon's. Luckily they seldom reach the Night Phase, when they become dangerous predators. They like fine clothes, metal armor and bows, for the prestige wood holds in the Maze.",
+   "They hate the Moon Giants and attack them on sight; rumor says they were one species until something set them apart."
+  ]
  },
  "The Black Queen": {
-  "es": "Stonegaze, una medusa de máscara blanca, consorte del Black King y figura clave de las Piezas Negras.",
-  "en": "Stonegaze, a white-masked medusa, consort of the Black King and a key figure of the Black Pieces."
+  "es": [
+   "Stonegaze ocupa un lugar privilegiado entre las Piezas Negras como consorte del Black King. Es una medusa hermosa, de piel pálida y gris, con serpientes rojas venenosas por cabello que asoman de su máscara blanca nacarada; quizá la única medusa del Laberinto. Conoce al Rey desde hace mucho, seguramente desde antes de entrar, cree ciegamente en él y lo protegerá a toda costa.",
+   "Pero tiene sus propios planes: no le gusta la vida contemplativa del Rey y recorre el Laberinto visitando Hogueras y aprendiendo de los Incursores. Suele ser razonable y curiosa, aunque también es una asesina en serie que, durante un tiempo, elige un tipo de criatura y la caza por diversión. Puede perdonar a los Incursores, salvo que la provoquen o sean su presa del momento. Se dice que está enamorada del Rey y que él la tolera solo porque toca muy bien el laúd."
+  ],
+  "en": [
+   "Stonegaze holds a privileged place among the Black Pieces as the Black King's consort. She is a beautiful medusa with pale gray skin and venomous red snakes for hair peeking from her pearly white mask; perhaps the only medusa in the Maze. She has known the King for a long time, probably since before the Maze, believes in him blindly and will protect him at any cost.",
+   "But she has her own agenda: she dislikes the King's contemplative life and roams the Maze, visiting Bonfires and learning from Raiders. She is usually reasonable and curious, yet also a serial killer who, for a time, picks a kind of creature and hunts it for fun. She may spare Raiders unless provoked or they are her current prey. She is said to love the King, who tolerates her only because she plays the lute so well."
+  ]
  },
  "The Red King": {
-  "es": "La Bloodknight: quizá la primera Mazeknight, convertida por la Red Queen en su caballero definitivo.",
-  "en": "The Bloodknight: perhaps the first Mazeknight, turned by the Red Queen into her ultimate knight."
+  "es": [
+   "La Bloodknight es indescriptiblemente temible. Dicen que fue una Mazeknight, quizá de las primeras que nombró la propia Red Queen, que la amaba, y que tomó parte en sus experimentos para crear al Mazeknight definitivo. Salió mal, o salió justo bien: se convirtió en un muerto viviente único y poderoso, con una Armadura de Mazeknight de Sapient Wood, un talismán imposible.",
+   "Es famosa por arrasar Cámaras empapada en sangre, como una tormenta vengativa que mata Incursores y criaturas por igual. No es bienvenida en los dominios de la Reina, que ni siquiera reconoce un Red King, pero le es leal y dedica su horrible existencia a eliminar a los enemigos de las Piezas Rojas. Quizá la Reina creó a los White Kings para enmendar ese error, y hay quien cree que guarda su alma, tal vez en la Armadura."
+  ],
+  "en": [
+   "The Bloodknight is indescribably fearsome. She is said to have been a Mazeknight, perhaps among the first named by the Red Queen herself, who loved her, and to have joined the Queen's experiments to create the ultimate Mazeknight. It went wrong, or exactly right: she became a unique, powerful undead, with a Mazeknight Armor of Sapient Wood, an impossible talisman.",
+   "She is known for rampaging through Chambers drenched in blood, a vengeful storm killing Raiders and creatures alike. She is unwelcome in the Queen's domain, who doesn't even acknowledge a Red King, yet she is loyal and devotes her horrid existence to wiping out the Red Pieces' enemies. Perhaps the Queen made the White Kings to atone for that mistake, and some believe she holds her soul, perhaps in the Armor."
+  ]
  },
  "The Black King": {
-  "es": "Creador de las Piezas Negras, asesino y mago temible que sabe del Laberinto más que nadie.",
-  "en": "Creator of the Black Pieces, a fearsome assassin and mage who knows the Maze better than anyone."
+  "es": [
+   "Creador y comandante de las Piezas Negras, y de las criaturas más poderosas del Laberinto: por su pericia como asesino, su magia y lo que sabe del Laberinto. Unos creen que encarna una de sus dos fuerzas opuestas, el engaño; otros, que fue un prisionero que hizo tantas incursiones que alcanzó un poder increíble, y su lazo de seda en la cintura apoya esa idea.",
+   "Es distante y cruel, sin empatía, un megalómano que impone su autoridad hasta vaciar a sus esbirros de personalidad y disfruta viendo morir despacio a sus enemigos vencidos. Al contrario que la Red Queen, vive con sobriedad. Se dice que es por una derrota total del pasado, que el Laberinto hace aún más amarga: le dejó cicatrices mágicas que le duelen sin tregua y lo volvió un perfeccionista paranoico que teme que un detalle arruine sus planes.",
+   "Se supone que es un hobgoblin. Viste de negro sencillo, como los Hitmen pero de gran calidad, y lleva la máscara blanca arquetípica, un artefacto que solo funciona con él: lo hace invisible e indetectable y solo deja ver sus ojos ámbar verdoso. Puede rastrear a cualquiera en el Laberinto, domina como nadie las artes de asesinato de los Hitmen y lleva una ballesta mágica de Blacksteel y Darkwood."
+  ],
+  "en": [
+   "Creator and commander of the Black Pieces, and one of the mightiest creatures in the Maze: for his skill as an assassin, his magic and his knowledge of the Maze. Some believe he embodies one of its two opposing forces, deception; others, that he was a prisoner who raided so often he reached incredible power, and the silk leash at his waist supports that idea.",
+   "He is distant and cruel, without empathy, a megalomaniac who imposes his authority until his minions are drained of personality, and enjoys watching defeated enemies die slowly. Unlike the Red Queen, he lives soberly. It's said to come from a total defeat in his past, made bitterer by the Maze: it left him magical scars in constant pain and turned him into a paranoid perfectionist who fears a detail will ruin his plans.",
+   "He is assumed to be a hobgoblin. He wears simple black clothes, like the Hitmen's but of great quality, and the archetypal white mask, an artifact that works only for him: it makes him invisible and undetectable and shows only his greenish-amber eyes. He can track anyone in the Maze, masters the Hitmen's assassination arts like no other and carries a magic crossbow of Blacksteel and Darkwood."
+  ]
  },
  "The Red Queen": {
-  "es": "Creadora de la facción Roja, vista como la encarnación de la violencia. Quizá una de las primeras prisioneras del Laberinto.",
-  "en": "Creator of the Red faction, seen as the embodiment of violence. Perhaps one of the Maze's first prisoners."
+  "es": [
+   "Creadora y líder de la facción Roja; algunos la ven como la encarnación de una de las dos fuerzas que gobiernan el Laberinto, la violencia. Los eruditos creen que fue de las primeras prisioneras, junto al Black King, y su sencillo lazo de seda lo apoya. Sea como sea, elevó su poder a un nivel divino, y su locura con él. Manda un ejército de Mazeknights y zombis para adueñarse del Laberinto destruyendo Hogueras y capturando Incursores.",
+   "Se dice que viene de una familia de mercaderes, lo que explicaría su afán por coleccionar objetos mágicos. Al principio parece fría y diplomática, hasta que estalla su locura: es adicta a la violencia y disfruta las carnicerías. Al contrario que el Rey, es hedonista: da fiestas y bailes de máscaras en su Hoguera, donde los Mazeknights sacrifican prisioneros para que se bañe en muerte y sangre. Es a la vez disoluta, impredecible y reflexiva; se dice que un suceso pasado le rompió la mente y le dejó un dolor permanente.",
+   "Es una Tiefling de segunda generación: orejas puntiagudas, cuernos pequeños, sonrisa sedienta de sangre y cola puntiaguda, con la piel joven pese a su edad. Viste vestidos y joyas mágicas, pero también ropa práctica para salir de incursión, y puede conjurar una armadura como la de sus Mazeknights. Domina las artes marciales y arcanas, es maestra nigromante y sabe absorber almas como los Diablos de Contrato."
+  ],
+  "en": [
+   "Creator and leader of the Red faction; some see her as the embodiment of one of the two forces ruling the Maze, violence. Scholars believe she was among the first prisoners, alongside the Black King, and her simple silk leash supports it. Either way, she raised her power to a divine level, and her madness with it. She commands an army of Mazeknights and zombies to seize the Maze by destroying Bonfires and capturing Raiders.",
+   "She is said to come from a merchant family, which would explain her urge to collect magic items. At first she seems cold and diplomatic, until her madness erupts: she is addicted to violence and relishes carnage. Unlike the King, she is a hedonist: she throws parties and masked balls at her Bonfire, where Mazeknights sacrifice prisoners so she can bathe in death and blood. She is at once dissolute, unpredictable and deliberate; a past event is said to have broken her mind and left permanent pain.",
+   "She is a second-generation Tiefling: pointed ears, small horns, a bloodthirsty smile and a pointed tail, with youthful skin despite her age. She wears gowns and magic jewelry, but also practical clothes for raids, and can conjure armor like her Mazeknights'. She masters martial and arcane arts, is a master necromancer and can draw in souls like the Contract Devils."
+  ]
  },
  "The Twelve Punishments": {
-  "es": "Los doce Archidemonios más antiguos del Laberinto. Cada uno guarda una Decan House y mata a quien entra.",
-  "en": "The twelve oldest Archfiends of the Maze. Each guards a Decan House and kills whoever enters."
+  "es": [
+   "Los demonios más poderosos del Laberinto y, se cree, sus criaturas más antiguas. Cada uno vigila una Decan House y mata a quien entra; a menudo la única salida es pasar por encima del Archidemonio, y un Incursor corriente tiene muy poca suerte de escapar o vencer. Aun sobreviviendo, puede quedar marcado para siempre por el Castigo, una maldición que refleja el pecado típico del Laberinto que ese Archidemonio encarna.",
+   "Parecen inteligentes, pero casi nunca tratan con los Incursores: los mueven el odio y la locura de su propio pecado, y disfrutan masacrando intrusos. Llevan armas y armaduras mágicas poderosas; se dice que las armas se las robaron a los Zephyr."
+  ],
+  "en": [
+   "The mightiest demons in the Maze and, it's believed, its oldest creatures. Each guards a Decan House and kills whoever enters; often the only way out is through the Archfiend, and an ordinary Raider has little chance to escape or win. Even surviving, they may be marked forever by the Punishment, a curse reflecting the typical Maze sin that Archfiend embodies.",
+   "They seem intelligent but rarely deal with Raiders: they are driven by the hatred and madness of their own sin, and enjoy slaughtering intruders. They carry powerful magic weapons and armor; the weapons are said to have been stolen from the Zephyr."
+  ]
  },
  "The Ram: Crius, Archfiend of Anger": {
-  "es": "Archidemonio de la ira: humanoide con cabeza de carnero, alas y cola de lagarto, cubierto de ceniza. Demonio de fuego.",
-  "en": "Archfiend of anger: a ram-headed humanoid with wings and a lizard tail, covered in ash. A fire demon."
+  "es": [
+   "Encarna la ira, la desesperación y el enojo: un demonio humanoide con cabeza de carnero, cuernos y rasgos de dragón, como alas y cola de lagarto. Su pelaje blanco está cubierto de ceniza, porque su Decan House está rodeada de Dragon's Fire y brasas, y el calor dentro es agotador.",
+   "Demonio de fuego, durísimo y enloquecido, entra en un frenesí temible para despedazar intrusos entre balidos atronadores. Frustrado por no poder salir a aniquilar toda la vida del Laberinto, ataca con su voulge Wrath y su aliento de fuego. Es imparable e imposible razonar con él, pero, sorprendentemente, es un gran artesano que vuelca su furia en sus creaciones; hay quien cree que hizo los gólems del Laberinto."
+  ],
+  "en": [
+   "He embodies wrath, despair and anger: a humanoid demon with a horned ram's head and draconic traits such as wings and a lizard tail. His white fur is covered in ash, because his Decan House is ringed by Dragon's Fire and embers, and the heat inside is exhausting.",
+   "A fire demon, extremely tough and crazed, he flies into a terrifying frenzy to tear intruders apart amid thundering bleats. Frustrated at being unable to leave and wipe out all life in the Maze, he attacks with his voulge Wrath and fiery breath. He is unstoppable and beyond reason, yet, surprisingly, a fine craftsman who pours his fury into his work; some believe he made the Maze's golems."
+  ]
  },
  "The Bull: Iapet, Archfiend of Sadness": {
-  "es": "Archidemonio de la tristeza: un minotauro enorme y lento que nunca deja de llorar.",
-  "en": "Archfiend of sadness: a huge, slow minotaur who never stops weeping."
+  "es": [
+   "Encarna la tristeza, la depresión, la pereza y la desesperación: un demonio parecido a un minotauro, enorme y musculoso, con púas en la espalda. Siempre llora y está de luto, y se mueve despacio, como cargando un gran peso. Los Incursores de buen corazón se equivocan con él: llora porque querría destruir a más Incursores de los que puede, y le da demasiada pereza esforzarse. Es un demonio de tierra protegido por la Armor of Bliss.",
+   "Su Decan House es deprimente: sus lamentos se oyen desde lejos y del techo gotea por las paredes una sustancia como arcilla, Astral Matter, que atrapa a quien la toca y acaba petrificándolo. El Bull carga contra los atrapados para aplastarlos, o los agarra para empalarlos en sus púas, o los remata con su bardiche Sorrow."
+  ],
+  "en": [
+   "He embodies sadness, depression, sloth and despair: a huge, muscular minotaur-like demon with spikes on his back. He is always weeping and in mourning, and moves slowly, as if carrying a great weight. Kind-hearted Raiders misread him: he weeps because he wishes he could destroy more Raiders than he can, and is too lazy to try. He is an earth demon protected by the Armor of Bliss.",
+   "His Decan House is depressing: his wails carry far, and a clay-like substance, Astral Matter, drips from the ceiling down the walls, trapping whoever touches it and eventually petrifying them. The Bull charges trapped intruders to crush them, grabs them to impale on his spikes, or finishes them with his bardiche Sorrow."
+  ]
  },
  "The Twins: Theie and Dioe, Archfiend of Malice": {
-  "es": "Archidemonio de la maldad: dos demonios gemelos y andróginos, uno frágil en apariencia y otro brutal.",
-  "en": "Archfiend of malice: two androgynous twin demons, one seemingly frail and one brutal."
+  "es": [
+   "Encarnan la maldad, la corrupción, la perversidad y la inmoralidad: dos demonios de aire, humanoides y andróginos, que parecen dos pero son uno solo; matar a uno destruye a ambos. Theie, el Gemelo Izquierdo, es delgado, pálido, semidesnudo, ansioso y empapado en sangre espesa; parece inofensivo, pero está muy corrompido y disfruta empujando a los Incursores a actos malvados y desesperados para salvarse. El Gemelo Derecho, Dioe, es un arlequín loco y sonriente de ropas rojas, rotas y quemadas, descaradamente malicioso, que goza causando dolor.",
+   "Su Decan House es silenciosa y helada: el suelo está lleno de cuerpos congelados de Incursores cubiertos de su sangre helada, y de Angel Feathers ensangrentadas que bloquean la magia curativa. Los dos visten juntos la Armor of Redemption, comparten la espada doble Rancor y uno lleva la Crown of Angel Feathers, que los vuelve inmunes a la magia. Desangran a los Incursores con Rancor y se alimentan de su sangre con ataques rápidos y ágiles."
+  ],
+  "en": [
+   "They embody wickedness, corruption, perversity and immorality: two androgynous humanoid air demons who seem to be two but are one; killing one destroys both. Theie, the Left Twin, is thin, pale, half-naked, anxious and soaked in thick blood; he seems harmless but is deeply corrupt and enjoys pushing Raiders into evil, desperate acts to save themselves. The Right Twin, Dioe, is a grinning mad harlequin in ragged, burnt red clothes, openly malicious, who revels in causing pain.",
+   "Their Decan House is silent and freezing: the floor is strewn with frozen Raider bodies covered in their own frozen blood, and with bloodied Angel Feathers that block healing magic. Together they wear the Armor of Redemption, share the double sword Rancor, and one wears the Crown of Angel Feathers, making them immune to magic. They bleed Raiders with Rancor and feed on their blood with quick, agile attacks."
+  ]
  },
  "The Crustacean: Coes, Demon of Cupidity": {
-  "es": "Demonio de la codicia, mitad cangrejo, que sale de su Casa a robar tesoros para acumularlos.",
-  "en": "Demon of greed, half crab, who slips out of its House to steal treasure and hoard it."
+  "es": [
+   "Encarna la codicia, la avaricia y la rapacidad: mitad humanoide, mitad cangrejo. Es muy listo y se escapa de su Decan House para buscar cosas valiosas y acumularlas, así que en el centro hay un montón enorme de objetos de metal, de madera y hasta mágicos. Por lo demás la Casa está muy limpia, sin cadáveres, salvo unas cuantas estatuas de oro.",
+   "La rodea Night's Water, y su táctica es echar en ella a los Incursores: salen curados de todo, pero sin ningún recuerdo, para siempre. Entonces los tortura y devora sin prisa, confundidos y amnésicos, y se queda sus cosas; los clava al suelo con su corseca Thrift y los rebana con sus pinzas mientras come. Es un simple demonio de agua, pero rebelde: nunca obedece del todo al Serpent Sun y ansía hacerse con el Fierna's Emporium."
+  ],
+  "en": [
+   "He embodies greed, avarice and rapacity: half humanoid, half crab. Very clever, he slips out of his Decan House to seek valuables and hoard them, so its center holds a huge pile of metal, wooden and even magic items. Otherwise the House is spotless, without corpses, except a handful of golden statues.",
+   "It is ringed by Night's Water, and his tactic is to throw Raiders in: they come out fully healed, but with every memory gone forever. Then he tortures and devours them at leisure, confused and amnesiac, and keeps their belongings; he pins them to the ground with his corseque Thrift and slices them with his pincers as he eats. A mere water demon, but a rebel: he never fully obeys the Serpent Sun and covets Fierna's Emporium."
+  ]
  },
  "The Lion: Hyper, Archfiend of Fraud": {
-  "es": "Archidemonio del fraude y el orgullo: un demonio león de fuego que lleva la Armor of Brightness.",
-  "en": "Archfiend of fraud and pride: a fiery lion demon wearing the Armor of Brightness."
+  "es": [
+   "Encarna el fraude, el autoengaño, el orgullo, la oscuridad y la confusión: un hombre gato con cabeza de león, pelaje negro, melena blanca y cuernos largos. Demonio de fuego, fuerte y engreído, luce con orgullo la Armor of Brightness y pelea con chulería, burlándose de quienes cree inferiores y jugando con los Incursores como un gato. Se cree el más poderoso de los Archidemonios, más que el Serpent Sun, pero en el fondo es patético y sabe que es el menor de los Castigos.",
+   "Su Decan House está rodeada de un Infernal Fire de un verde negruzco, corrompido por su voluntad, y cubierta de cuerpos calcinados. Tras fanfarronear ante los intrusos, se esconde entre las llamas, los ataca con su guja Impostor y los empuja al fuego."
+  ],
+  "en": [
+   "He embodies fraud, self-deception, pride, darkness and confusion: a cat-man with a lion's head, black fur, white mane and long horns. A strong, conceited fire demon, he proudly wears the Armor of Brightness and fights with swagger, mocking those he deems inferior and toying with Raiders like a cat. He believes himself the mightiest Archfiend, above even the Serpent Sun, but deep down he is pathetic and knows he is the least of the Punishments.",
+   "His Decan House is ringed by blackish-green Infernal Fire, corrupted by his will, and covered in charred bodies. After boasting to intruders, he hides among the flames, attacks with his glaive Impostor and pushes them into the fire."
+  ]
  },
  "The Maiden: Rhe, Archfiend of Deception": {
-  "es": "Archidemonio del engaño, oculta en el bosque que creció dentro de su Casa; casi nunca muestra su forma real.",
-  "en": "Archfiend of deception, hidden in the forest grown inside her House; she rarely shows her true form."
+  "es": [
+   "Encarna la mentira y el engaño. Vive escondida en el bosque que creció en su Decan House, sobre una capa húmeda de Primordial Soil llena de plantas propias del Laberinto, y casi nunca muestra su forma real. Cuando entran Incursores, se disfraza de joven Incursora inocente atrapada en las enredaderas para conocerlos y leerles la mente, y los lleva al peor rincón de la Casa; si la descubren, se oculta y los mata con ilusiones y encantamientos. Entre el follaje hay cadáveres momificados de quienes no lo superaron, ya parte del bosque.",
+   "Cuenta toda clase de mentiras sobre el origen del Laberinto o cómo escapar. Quien la encuentra ve un demonio hermoso, femenino pero asexuado, de pelo largo, ojos negros y alas de murciélago, semidesnudo bajo la Armor of Truth y cubierto de tierra primordial. Controla las plantas para enredar a sus enemigos, y con su lanza Suspicion los confunde para entrar y salir de su escondite. Disfruta descubriendo pesadillas nuevas en sus mentes."
+  ],
+  "en": [
+   "She embodies lies and deceit. She hides in the forest grown inside her Decan House, on a damp layer of Primordial Soil full of plants native to the Maze, and rarely shows her true form. When Raiders enter, she poses as an innocent young Raider caught in the vines to learn about them and read their minds, then lures them to the House's worst spot; if discovered, she hides and kills them with illusions and enchantments. Among the foliage lie the mummified bodies of those who failed, now part of the forest.",
+   "She tells all kinds of lies about the Maze's origin or how to escape. Whoever finds her sees a beautiful demon, feminine yet sexless, with long hair, black eyes and bat wings, half-naked under the Armor of Truth and covered in primordial soil. She controls the plants to entangle her foes, and with her spear Suspicion confuses them to slip in and out of hiding. She delights in finding new nightmares in their minds."
+  ]
  },
  "The Fate: Them, Archfiend of Injustice": {
-  "es": "Archidemonio de la injusticia, el único neutral: no sirve al Serpent Sun y persigue sus propios fines.",
-  "en": "Archfiend of injustice, the only neutral one: it does not serve the Serpent Sun and follows its own goals."
+  "es": [
+   "Encarna la injusticia y la iniquidad: un demonio cruel e implacable de fines desconocidos. Dicen que es el único Archidemonio neutral, que no sirve al Serpent Sun; parece querer devolver a los Incursores al Laberinto para que cumplan algún propósito, y por eso es el único que no intenta matarlos y los deja cruzar.",
+   "Su Decan House es tranquila y está cubierta de miles de esquivas Blue Flowers, en el suelo, los pilares y el techo. En el centro, firme como un caballero, la guarda con el hacha doble Damnation y la Armor of Justice, que lo cubre entero; un ojo atento ve que su cuerpo es de engranajes, como un mecanismo. Lo rodea un círculo con la inscripción «Nuestro destino nos haría eternos». Quien no toque las flores cruza sin daño; quien las tome, será atacado hasta que muera alguien o la Maldición de la Injusticia caiga sobre uno. Es muy perspicaz: burlarlo es inútil. Se rumorea que abastece de incienso de Blue Flower al Black King por un pacto."
+  ],
+  "en": [
+   "He embodies injustice and iniquity: a cruel, relentless demon of unknown aims. He is said to be the only neutral Archfiend, serving not the Serpent Sun; he seems to want Raiders returned to the Maze to fulfill some purpose, so he is the only one who won't try to kill them and lets them cross.",
+   "His Decan House is calm and covered in thousands of elusive Blue Flowers, on floor, pillars and ceiling. At the center, steady as a knight, he guards it with the double axe Damnation and the Armor of Justice, which covers him completely; a keen eye sees his body is made of gears, like a mechanism. A circle around him reads 'Our fate would make us eternal'. Whoever leaves the flowers alone crosses unharmed; whoever takes them is attacked until someone dies or the Curse of Injustice falls on one. He is very perceptive: tricking him is futile. Rumor says a pact has him supplying the Black King with Blue Flower incense."
+  ]
  },
  "The Scorpion: Achean, Demon of Resentment": {
-  "es": "Demonio de la envidia y la venganza: rostro humano hermoso, armadura completa, pinzas y aguijón venenoso.",
-  "en": "Demon of envy and revenge: a handsome human face, full armor, pincers and a venomous sting."
+  "es": [
+   "Encarna la envidia, el resentimiento y la venganza: un humanoide con armadura completa, cara de humano hermoso y ojos oscuros y malvados, cola segmentada con un aguijón que gotea veneno y más brazos, entre ellos dos pinzas con filo de Black Stone que lo cortan todo. Es muy ágil y coordina todos sus ataques sin esfuerzo.",
+   "Su Decan House es una charca de Ichor, y en el suelo siguen atrapados pedazos de Incursores desmembrados que gimen de dolor: su táctica es debilitar, desmembrar y lisiar a los Incursores para dejarlos agonizando ahí para siempre, envenenándolos con el aguijón y debilitándolos con su lanza Bitterness. El Ichor hace inmortal a quien lo bebe mientras siga en la Casa, pero por su influencia ya no protege del daño. Disfruta quitándoles lo que más quieren; si no guardara la Casa, sería de los peores depredadores del Laberinto. Se dice que su cara era la del Incursor del que lo hicieron."
+  ],
+  "en": [
+   "He embodies envy, resentment and revenge: a humanoid in full armor, with a handsome human face and dark, evil eyes, a segmented tail ending in a dripping venomous sting, and extra arms, including two pincers edged with Black Stone that cut through anything. He is extremely agile and coordinates all his attacks effortlessly.",
+   "His Decan House is a pool of Ichor, and on its floor pieces of dismembered Raiders remain trapped, moaning in pain: his tactic is to weaken, dismember and cripple Raiders and leave them in agony there forever, poisoning them with his sting and sapping them with his spear Bitterness. The Ichor makes whoever drinks it immortal while in the House, but under his influence it no longer protects from harm. He loves taking what Raiders hold dearest; were he not bound to the House, he would be one of the Maze's worst predators. His face is said to have belonged to the Raider he was made from."
+  ]
  },
  "The Master: Cron, Archfiend of Temerity": {
-  "es": "El Archidemonio más joven: un centauro de fuego, estratega del Serpent Sun, que se alimenta del miedo.",
-  "en": "The youngest Archfiend: a fiery centaur, the Serpent Sun's strategist, who feeds on fear."
+  "es": [
+   "El más joven de los Archidemonios: encarna la temeridad, la desgracia y la muerte. Demonio de fuego muy listo, capataz y estratega del Serpent Sun, que se alimenta de las desgracias y el miedo de los Incursores. Tiene forma de centauro poderoso, de piel azul oscura y barba larga, protegido por la Armor of Life.",
+   "Su Decan House está llena de Raw Magic, que venera y reúne por todo el Laberinto convencido de poder destilar de ella la magia más fundamental: las Palabras de la Creación; por eso lo llaman la mano izquierda del Serpent Sun. Cree que el miedo es la clave, así que mata a los Incursores asustados y alimenta la Raw Magic con sus formas astrales. No perdona: siega sus almas con su guadaña de guerra Assurance. Algunos sabios dicen que fue él quien ideó la infección mágica que diezma a los habitantes del Laberinto."
+  ],
+  "en": [
+   "The youngest Archfiend: he embodies temerity, misfortune and death. A clever fire demon, overseer and strategist of the Serpent Sun, who feeds on Raiders' misfortune and fear. He has the form of a mighty centaur with dark blue skin and a long beard, protected by the Armor of Life.",
+   "His Decan House is full of Raw Magic, which he reveres and gathers across the Maze, convinced he can distill from it the most fundamental magic: the Words of Creation; hence he is called the Serpent Sun's left hand. He believes fear is the key, so he kills frightened Raiders and feeds their astral forms to the Raw Magic. He shows no mercy: he reaps their souls with his war scythe Assurance. Some sages claim he devised the magical infection that decimates the Maze's dwellers."
+  ]
  },
  "The Goat: Mnemon, Archfiend of Ignorance": {
-  "es": "Archidemonio de la ignorancia: cabeza de cabra y cola de pez, rápido, perspicaz y prudente en la pelea.",
-  "en": "Archfiend of ignorance: goat-headed and fish-tailed, quick, sharp and cautious in a fight."
+  "es": [
+   "Encarna la ignorancia, la indiscreción, el desconcierto y la incertidumbre: un demonio con cabeza de cabra, escamas, cola de pez y una sonrisa lista y torcida. Archidemonio de tierra, perspicaz y rápido, pelea con cautela y con un plan. Es un erudito del Laberinto, uno de los magos más poderosos entre los Archidemonios y consejero y mano derecha del Serpent Sun; se cree que entra a voluntad en el Observatory y desde allí lo ve todo.",
+   "Su Decan House es oscura y está cubierta de Dipolarita: polvo metálico y rocas flotan en el aire, y sus líneas magnéticas le sirven de telaraña para estudiar a sus rivales y atrapar a quien se acerca a las rocas grandes. Habla con los Incursores y les pone acertijos fingiendo interés, aunque cree que ya lo sabe todo. Desde la oscuridad lanza conjuros que los ralentizan y confunden, y luego se acerca veloz a rematarlos con su alabarda Obtuse."
+  ],
+  "en": [
+   "He embodies ignorance, indiscretion, bewilderment and uncertainty: a goat-headed demon with scales, a fish tail and a clever, crooked smile. A perceptive, fast earth Archfiend, he fights cautiously and to a plan. He is a scholar of the Maze, one of the mightiest mages among the Archfiends and the Serpent Sun's advisor and right hand; he is thought to enter the Observatory at will and watch everything from there.",
+   "His Decan House is dark and covered in Dipolarite: metallic dust and rocks float in the air, and its magnetic lines serve him as a web to study his foes and snare anyone near the large rocks. He talks with Raiders and poses riddles feigning interest, though he believes he already knows everything. From the darkness he casts spells that slow and confuse them, then closes in swiftly to finish them with his halberd Obtuse."
+  ]
  },
  "The Beauty: Phoeb, Archfiend of Luxury": {
-  "es": "Archidemonio de la lujuria y el exceso: un demonio de aire bellísimo y carismático con la Armor of Temperance.",
-  "en": "Archfiend of lust and excess: a beautiful, charismatic air demon wearing the Armor of Temperance."
+  "es": [
+   "Encarna la lujuria, el exceso, la extravagancia y la autocomplacencia: un demonio de aire andrógino y bellísimo, de piel morena perfecta y ojos dorados, semidesnudo entre sedas y la Armor of Temperance. Carismático, se mueve y pelea con gracia sobrenatural y un punto de obscenidad, orgulloso de ser, dicen, la criatura más hermosa del Laberinto.",
+   "Su Decan House es luminosa y todo suena y se ve más armonioso; el aire está cargado de Aether, que potencia la magia. Espera en un trono ante un festín de comida, alcohol y agua que tienta a los Incursores, pero son restos podridos de los muertos de la Casa empapados de Aether. Es el segundo mago más poderoso de los Archidemonios: atrae a los Incursores con encantamientos para acercarse y drenarlos con un beso, y luego los mata con su lanza de orejetas Desire. Es libertino y descuida su deber; se especula que a menudo anda con la Red Queen y va disfrazado a sus Bailes de Máscaras."
+  ],
+  "en": [
+   "He embodies lust, excess, extravagance and self-indulgence: a gorgeous androgynous air demon with flawless brown skin and golden eyes, half-naked among silks and the Armor of Temperance. Charismatic, he moves and fights with supernatural grace and a touch of obscenity, proud to be, it's said, the most beautiful creature in the Maze.",
+   "His Decan House is bright, and every sound and sight feels more harmonious; the air is thick with Aether, which empowers magic. He waits on a throne before a feast of food, drink and water that tempts Raiders, but it is the rotten remains of the House's dead soaked in Aether. The second mightiest mage among the Archfiends, he lures Raiders with enchantments to come close and drain them with a kiss, then kills them with his winged spear Desire. A libertine who neglects his duty, he is rumored to spend time with the Red Queen and attend her Masquerade Balls in disguise."
+  ]
  },
  "The Fish: Thet, Archfiend of Fickleness": {
-  "es": "Archidemonio de la inconstancia: humanoide escamoso de cabeza de pez, mitad negro y mitad blanco, siempre mojado.",
-  "en": "Archfiend of fickleness: a scaly fish-headed humanoid, half black and half white, always wet."
+  "es": [
+   "Encarna la inconstancia, el capricho, la ansiedad y la incertidumbre: un demonio repugnante, como una rana humanoide escamosa con cabeza de pez, de escamas negras y ojo gris a la izquierda y escamas blancas y ojo negro a la derecha. Siempre viscoso y mojado, piensa en cosas al azar, viste harapos y la Armor of Constancy.",
+   "Su Decan House es oscura, fría y húmeda, medio inundada de un líquido lechoso con brillo dorado, las Tears of the Gods, mezclado con un polvo que resulta ser lo que queda de sus visitantes: quien las bebe rejuvenece para siempre. Espera sumergido, inmune a ellas, y se deja ver tras cobrarse su primera víctima; entonces agarra a uno y chantajea al resto con su vida mientras ataca con su martillo de lucerna y su lanza Capricious. Demonio de agua muy resistente, se mueve de forma errática y pelea caóticamente; quiere obligar a los Incursores a beber las Lágrimas hasta volverlos bebés indefensos, o polvo."
+  ],
+  "en": [
+   "He embodies fickleness, caprice, anxiety and uncertainty: a repulsive demon, a scaly frog-like humanoid with a fish head, black scales and a gray eye on the left, white scales and a black eye on the right. Always slimy and wet, he thinks of random things and wears rags and the Armor of Constancy.",
+   "His Decan House is dark, cold and damp, half-flooded with a milky, golden-glowing liquid, the Tears of the Gods, mixed with a dust that turns out to be what's left of his visitors: whoever drinks it grows younger forever. He waits submerged, immune to it, and shows himself after claiming his first victim; then he seizes one and blackmails the rest with their life while attacking with his lucerne hammer and spear Capricious. A very tough water demon, he moves erratically and fights chaotically; he wants to force Raiders to drink the Tears until they become helpless babies, or dust."
+  ]
  },
  "The Serpent Sun, Archfiend of Imbalance": {
-  "es": "El decimotercer Archidemonio, siempre oculto: quizá el propio Laberinto, y amo de los Doce Castigos.",
-  "en": "The hidden thirteenth Archfiend: perhaps the Maze itself, and master of the Twelve Punishments."
+  "es": [
+   "Hay un decimotercer Archidemonio, siempre oculto: el Serpent Sun, que se cree la personificación del propio Laberinto y de todo lo malo que ocurre en él. Es el comandante y creador de los Doce Castigos, sin ser uno de ellos, y amo de la vida y la muerte: encantó sus Armaduras para que quien porte la de un Castigo muerto se convierta poco a poco en él.",
+   "Se alimenta del caos y disfruta viendo cómo Incursores y Piezas se matan entre sí mientras el Laberinto los devora. Es un titiritero que rara vez interviene, porque los Castigos mueven los hilos por él, pero actuará contra quien esté a punto de escapar. Se dice que es humanoide con rasgos de dragón, como un Inquisitor; viste Axis, la Armor of Balance, una armadura de serpiente más poderosa que las de los Zephyr, y empuña The World, una gran espada de sapient metal con raw magic, de rasgos vegetales y brillo cerúleo. Supera en poder a la Red Queen y al Black King.",
+   "Su Decan House suele estar vacía. En el centro crece un árbol de Sapient Metal, sin hojas, flores ni frutos pero vivo, que de vez en cuando suelta astillas de ese metal; su corteza es tan dura que pelear cerca de él es peligroso."
+  ],
+  "en": [
+   "There is a thirteenth Archfiend, always hidden: the Serpent Sun, believed to embody the Maze itself and every evil within it. He commands and created the Twelve Punishments without being one, and is master of life and death: he enchanted their Armors so that whoever wears a dead Punishment's Armor slowly becomes it.",
+   "He feeds on chaos and enjoys watching Raiders and Pieces kill each other while the Maze devours them. A puppeteer, he rarely intervenes, as the Punishments pull the strings for him, but he will act against anyone close to escaping. He is said to be humanoid with draconic traits, like an Inquisitor; he wears Axis, the Armor of Balance, a serpentine armor mightier than the Zephyr's, and wields The World, a greatsword of sapient metal imbued with raw magic, plant-like and glowing cerulean. He surpasses the Red Queen and the Black King in power.",
+   "His Decan House is usually empty. At its center grows a Sapient Metal tree, leafless, flowerless and fruitless but alive, that now and then sheds splinters of that metal; its bark is so hard that fighting near it is dangerous."
+  ]
  },
  "The Ten Zephyr": {
-  "es": "Diez seres celestiales de origen élfico que equilibran el Laberinto frente a los Doce Castigos. Casi nadie los ha visto.",
-  "en": "Ten celestial beings of elven origin who balance the Maze against the Twelve Punishments. Almost no one has seen them."
+  "es": [
+   "Diez seres celestiales de origen élfico que recorren el Laberinto y equilibran la existencia frente a los Doce Castigos; los Azata los tienen por su máxima autoridad. Casi nadie se ha cruzado con uno, así que no se sabe bien cómo son: fueron humanoides alados hermosos, élficos y andróginos, de ojos, pelo y plumas prismáticos, y hoy están demacrados y oscurecidos de formas extrañas por el Laberinto. Aun así, siguen siendo muy buenos y desprecian el mal y la tiranía.",
+   "No tienen nombre ni corte: viajan solos explorando las Cámaras, pero ayudan a Azata o Incursores si se lo piden, y pueden concederles un don ligado al poder divino que representan. La Red Queen y el Black King respetan su pureza y prohíben atacarlos, aunque algún recluta nuevo podría no obedecer. Nadie sabe si los trajeron o si son parte del Laberinto. En la Biblioteca Infinita consta que hubo otros tres, destruidos por los Archidemonios, que los persiguen sin descanso: cuando caiga el último, el Laberinto perderá su equilibrio."
+  ],
+  "en": [
+   "Ten celestial beings of elven origin who roam the Maze and balance existence against the Twelve Punishments; the Azata hold them as their highest authority. Hardly anyone has met one, so their looks are uncertain: they were beautiful winged humanoids, elven and androgynous, with prismatic eyes, hair and feathers, and now they are gaunt and darkened in strange ways by the Maze. Even so, they remain deeply good and despise evil and tyranny.",
+   "They have no name or court: they travel alone exploring the Chambers, but help Azata or Raiders who ask, and can grant them a gift tied to the divine power they embody. The Red Queen and the Black King respect their purity and forbid attacking them, though a new recruit might disobey. No one knows whether they were brought in or are part of the Maze. The Infinite Library records three more, destroyed by the Archfiends, who hunt them relentlessly: when the last one falls, the Maze will lose its balance."
+  ]
  },
  "The Divine Gifts of the Zephyr": {
-  "es": "Bendiciones que un Zephyr concede a un Incursor de corazón puro, dispuesto a dar la vida por su Hoguera.",
-  "en": "Blessings a Zephyr grants to a pure-hearted Raider willing to die for their Bonfire."
+  "es": [
+   "Cuando un Zephyr encuentra a un Incursor de corazón puro, que lucha por su Hoguera y daría la vida por liberar a sus compañeros, le concede un don divino: magia antigua que funciona incluso donde la magia está anulada o prohibida, y que refleja la naturaleza de ese Zephyr. Quien lo recibe lleva un símbolo prismático en la frente. Puede darse a todo un grupo si cada uno lo merece, hay uno por cada Zephyr y se pueden tener varios."
+  ],
+  "en": [
+   "When a Zephyr meets a pure-hearted Raider, one who fights for their Bonfire and would give their life to free their companions, it grants a divine gift: ancient magic that works even where magic is suppressed or forbidden, reflecting that Zephyr's nature. Its bearer wears a prismatic symbol on the forehead. It can be given to a whole party if each deserves it, there is one per Zephyr, and a Raider may hold several."
+  ]
  }
 }
