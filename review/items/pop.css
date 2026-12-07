@@ -1,0 +1,46 @@
+/* Propuesta de la ventana de ficha (prefijo pp-). Se apoya en .pop de ../../css/app.css. */
+.pp-seals { margin-top: 8px; display: flex; gap: 8px; }
+.pp-seal { display: inline-block; padding: 1px 8px; border: 1px solid var(--r, var(--gold)); color: var(--r, var(--gold)); font: 700 11px/1.6 var(--title); letter-spacing: .08em; }
+.pp-seal.is-fragile { --r: var(--danger); }
+.pp-die { display: flex; align-items: baseline; gap: 14px; margin: 2px 0 14px; }
+.pp-die strong { font: 700 44px/1 var(--title); font-variant-numeric: lining-nums; }
+.pp-die strong small { font-size: 26px; color: var(--danger); margin-left: 4px; }
+.pp-die span { color: #c9bfae; font: italic 400 16px var(--text); }
+.pp-sum { font-size: 17px; line-height: 1.5; }
+.pp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.pp-chips > div { padding: 6px 12px; border: 1px solid var(--line); background: #0c0a09; }
+.pp-chips span { display: block; font: italic 400 13px var(--text); color: var(--gold); }
+.pp-chips strong { font: 700 18px var(--title); font-variant-numeric: lining-nums; }
+.pp-block { margin-top: 14px; }
+.pp-block h3 { margin: 0 0 6px; font: 700 14px var(--title); letter-spacing: .04em; }
+.pp-block ul, .pp-block ol { margin: 0; padding: 0; list-style: none; }
+.pp-block li { position: relative; padding: 3px 0 3px 22px; font-size: 16px; line-height: 1.45; }
+.pp-block.is-how li::before { content: ""; position: absolute; left: 3px; top: .62em; width: 9px; height: 9px; background: var(--gold); clip-path: var(--star); }
+.pp-block.is-cost { padding: 8px 12px 6px; background: rgba(179, 18, 30, .08); border-left: 2px solid var(--accent); }
+.pp-block.is-cost h3 { color: var(--danger); }
+.pp-block.is-cost li { padding-left: 18px; }
+.pp-block.is-cost li::before { content: "!"; position: absolute; left: 4px; top: 3px; font: 700 14px var(--title); color: var(--danger); }
+.is-steps ol { counter-reset: st; }
+.is-steps li { counter-increment: st; padding-left: 30px; }
+.is-steps li::before { content: counter(st); position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; font: 700 12px/1 var(--title); color: var(--gold); }
+.pp-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 14px; margin: 14px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 15px; }
+.pp-facts dt { font: italic 400 15px var(--text); color: var(--gold); }
+.pp-facts dd { margin: 0; line-height: 1.45; }
+/* El material del arma o armadura: una ficha dentro de la ficha, con el color de su rareza. */
+.pp-mat { --r: var(--gold-dim); margin-top: 4px; padding: 12px 14px 10px; border: 1px solid var(--line); border-left: 2px solid var(--r); background: linear-gradient(170deg, color-mix(in srgb, var(--r) 8%, transparent), transparent 50%); }
+.pp-mat header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pp-mat-name { font: 700 18px var(--title); color: color-mix(in srgb, var(--r) 45%, var(--fg)); }
+.pp-vit { margin-left: auto; font-size: 15px; color: var(--dim); }
+.pp-vit b { color: var(--fg); font-weight: 600; }
+.pp-mat-sum { margin-top: 6px; font-size: 16px; color: #c9bfae; }
+.pp-pending { margin-top: 4px; padding: 9px 12px; border: 1px dashed var(--gold-dim); color: var(--gold); font-size: 15px; }
+.pp-pending.is-quiet { color: #c9bfae; }
+
+.pp-roll { margin-bottom: 8px; color: #c9bfae; font-size: 15px; } .pp-roll b { color: var(--gold); font-weight: 600; }
+.pp-pick { margin: 10px 0 0; padding: 0; list-style: none; columns: 2 200px; column-gap: 20px; }
+.pp-pick li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+.pp-pick li span { color: color-mix(in srgb, var(--r) 50%, var(--fg)); font: 600 15px var(--title); }
+.pp-pick li em { color: var(--r); font-size: 13px; }
+.pop.is-inline { width: 100%; max-height: none; animation: none; overflow: visible; }
+.pp-die.is-armor strong { font-size: 28px; }
+.pp-agn { display: block; font-style: normal; font: 600 11px var(--title); letter-spacing: .08em; color: var(--gold); margin-top: 2px; }
