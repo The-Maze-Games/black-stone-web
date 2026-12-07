@@ -149,3 +149,16 @@
 }
 .f-sys { display: block; margin-top: 6px; padding: 5px 8px; font-size: 14px; line-height: 1.4; color: var(--dim); border-left: 2px solid var(--gold-dim); background: rgba(255, 255, 255, .02); }
 .f-sys b { font: 600 11.5px var(--title); letter-spacing: .08em; color: var(--gold); margin-right: 4px; }
+
+/* La voz del libro: bajo la cabecera, en cursiva, con capitular */
+.f-lore { margin-top: 18px; padding: 2px 0 2px 18px; border-left: 2px solid var(--gold-dim); max-width: 72ch; }
+.f-lore p { font: italic 400 17.5px/1.6 var(--text); color: #d9cfbe; }
+.f-lore-lead::first-letter { float: left; margin: 6px 8px 0 0; font: 700 46px/.8 var(--title); font-style: normal;
+  color: color-mix(in srgb, var(--danger) calc(var(--heat) * 100%), var(--gold)); }
+.f-lore-more summary { margin-top: 6px; cursor: pointer; font: italic 400 15px var(--text); color: var(--gold); list-style: none; }
+.f-lore-more summary::-webkit-details-marker { display: none; }
+.f-lore-more summary::before { content: "+ "; }
+.f-lore-more[open] summary::before { content: "− "; }
+.f-lore-more p { margin-top: 10px; }
+.f-appear { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--accent); background: linear-gradient(90deg, rgba(179, 18, 30, .16), transparent 70%); }
+.f-appear p + p { margin-top: 2px; line-height: 1.45; }

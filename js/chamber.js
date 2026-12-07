@@ -167,7 +167,7 @@ const STONE_IC = {
 };
 const SKULL = "M12 1.8C6.6 1.8 3 5.6 3 10.3c0 2.8 1.3 4.9 3 6.1V20c0 .6.4 1 1 1h1.8v-2.2h1.7V21h3v-2.2h1.7V21H17c.6 0 1-.4 1-1v-3.6c1.7-1.2 3-3.3 3-6.1 0-4.7-3.6-8.5-9-8.5ZM8.4 14.2a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm7.2 0a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm-3.6 2.6-1.3-2.4h2.6Z";
 /** Tiradas al aparecer, por criatura (la sala ya las tira sola; la ficha recuerda cuáles son). */
-const APPEAR = {
+export const APPEAR = {
   Hydra: { en: "Roll 1d4+1 for the heads of each Hydra (Table D, p. 255). Hit dice: 3d12 per head.", es: "Tira 1d4+1 para las cabezas de cada Hydra (Tabla D, p. 255). Dados de golpe: 3d12 por cabeza." },
   "Moon Giant (Black Rook)": { en: "Roll d% on Table 5.2 Lunar Phases: Full Moon 01-13, Waxing 14-38, Half-moon 39-62, Waning 63-87, New Moon 88-00.", es: "Tira d% en la Tabla 5.2 Fases lunares: Luna Llena 01-13, Creciente 14-38, Media Luna 39-62, Menguante 63-87, Luna Nueva 88-00." },
   "Sun Giant (Red Rook)": { en: "Roll d% on Table 5.3 Solar Phases: Night 01-20, Day 21-80, Sunset 81-00.", es: "Tira d% en la Tabla 5.3 Fases solares: Noche 01-20, Día 21-80, Atardecer 81-00." },
