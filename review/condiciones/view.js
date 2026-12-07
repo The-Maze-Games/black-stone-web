@@ -60,7 +60,7 @@
   let data = null, book = null;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en ?? o.es ?? "");
   const pair = (a) => (lang === "es" ? a[0] : a[1]);
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (s) => BSNums.withNums(String(s)).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = (n) => (n === 100 ? "100" : String(n).padStart(2, "0"));
   const rng = (r) => (r[0] === r[1] ? pad(r[0]) : `${pad(r[0])}–${pad(r[1])}`);
   const hasIssue = (c) => c.audit.some((a) => a.level === "gap" || a.level === "diff");

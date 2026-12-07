@@ -18,7 +18,7 @@
   const COUNTED = new Set(["absent", "short", "diff", "extra", "special-missing", "special-extra", "attack-missing", "attack-extra", "attack-diff", "missing", "webonly"]);
 
   const $ = (s, r = document) => r.querySelector(s);
-  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (s) => BSNums.withNums(String(s ?? "")).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const md = (s) => esc(s).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
   const slug = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const norm = (s) => String(s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");

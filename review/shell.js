@@ -50,8 +50,18 @@ window.BSReview = {
       <nav class="rv-tabs" aria-label="Vistas de revisión">
         ${SECTIONS.map((s) => `<a href="${base}${s.id}/" class="is-${s.status}"${s.id === current ? ' aria-current="page"' : ""}>${s.name}</a>`).join("")}
       </nav>
+      ${window.BSNums ? `<span class="rv-sys" role="radiogroup" aria-label="Sistema de los números" title="Sistema de los números (pp. 22-25)">${BSNums.SYSTEMS.map((s) =>
+        `<button type="button" role="radio" data-system="${s}" aria-checked="${s === BSNums.getSystem()}">${{ "5e": "D&D 5e", pf: "Pathfinder", agnostic: "Agnostic" }[s]}</button>`).join("")}</span>` : ""}
       <a class="rv-app" href="${base}../">Abrir la app</a>`;
     document.body.prepend(bar);
+    // Mismo sistema que la app (se guarda en el navegador); al cambiarlo se vuelve a pintar la página.
+    bar.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-system]");
+      if (!b) return;
+      localStorage.setItem(BSNums.KEY, JSON.stringify(b.dataset.system));
+      localStorage.setItem("bs.agnostic", JSON.stringify(b.dataset.system === "agnostic"));
+      location.reload();
+    });
   }
 
   function hub() {

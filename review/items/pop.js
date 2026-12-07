@@ -2,7 +2,7 @@
    Recibe el nombre tal como sale en la sala («Knife (Aurorum)», «Chain mail (iron)», «Black Armor», «Zinc»)
    y devuelve el HTML de la ventana con el mismo marco .pop de la app. Lo usan la vista de revisión y las capturas. */
 window.BSItemsPop = (function () {
-  const h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const h = (s) => (globalThis.BSNums?.withNums ?? String)(String(s ?? "")).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const fold = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/^\*+/, "").replace(/^the\s+|^\(the\)\s+/, "").trim();
   const RAR = { common: ["Común", "Common"], uncommon: ["Poco común", "Uncommon"], rare: ["Raro", "Rare"], "very-rare": ["Muy raro", "Very rare"], legendary: ["Legendario", "Legendary"], artifact: ["Artefacto", "Artifact"] };
   const KIND = { magic: ["Objeto mágico", "Magic item"], component: ["Componente del Arma Definitiva", "Ultimate Weapon component"], combo: ["Combinación del Arma Definitiva", "Ultimate Weapon combination"],
