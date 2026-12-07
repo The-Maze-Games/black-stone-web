@@ -286,23 +286,30 @@ export class ChamberView {
     const kids = this.children();
     this.fresh = new Set();
     const ids = E.ROLLS.map((x) => x.id).filter((id) => id !== "mimic" || this.mimics);
-    const poster = this.poster(der);
+    // El cartel de la izquierda solo invita a tirar la cámara: con ella tirada, su ficha va arriba de La sala.
+    const poster = r0(d) ? "" : this.poster(der);
     const sections = ids.map((id, i) => this.section(id, i + 1, der, kids)).join("");
     const ladder = this.ladder(ids, der);
+    // Con las siete escritas, la columna se esconde y queda una tira con los números (se puede volver a abrir).
+    const complete = r0(d) && (d.locked || !E.pending(d.rolls, this.t).length);
+    // Mientras se escribe en la columna no se pliega: se pliega al salir de ella.
+    const folded = complete && !this.showRolls && !this.holdRolls;
+    const hideBtn = complete ? `<button type="button" class="quiet side-fold" data-action="rolls-hide">${h(T("hideRolls"))}</button>` : "";
     this.seen = this.fresh;
-    const side = (extra = "") => `<aside class="chamber-side">${poster}${ladder}${extra}</aside>`;
+    const side = (extra = "") => folded ? "" : `<aside class="chamber-side">${poster}${ladder}${extra}${hideBtn}</aside>`;
+    const enter = `<button type="button" class="primary" data-action="enter">${h(T("enter"))}</button>`;
+    const strip = folded ? this.rollStrip(ids, d.locked ? "" : enter) : "";
     if (d.locked) {
-      return `<div class="chamber" data-state="playing">
+      return `<div class="chamber${folded ? " is-folded" : ""}" data-state="playing">
         ${side()}
-        <div class="chamber-body">${this.playing(der, sections, ids)}</div>
+        <div class="chamber-body">${strip}${this.playing(der, sections, ids)}</div>
         ${this.pop()}
       </div>`;
     }
-    const enter = `<button type="button" class="primary" data-action="enter">${h(T("enter"))}</button>`;
-    return `<div class="chamber" data-state="setup">
+    return `<div class="chamber${folded ? " is-folded" : ""}" data-state="setup">
       ${side(r0(d) ? `<div class="side-actions">${enter}</div>` : "")}
       <div class="chamber-body">
-        ${sections}
+        ${strip}${sections}
         <div class="chamber-actions">
           ${enter}
           ${Object.keys(d.rolls).length ? askButton(this.asking, "new", T("newChamber"), T("confirmNew"), T("yes"), T("cancel")) : ""}
@@ -332,10 +339,86 @@ export class ChamberView {
     return `<section class="ladder" aria-label="${h(T("theRolls"))}"><h2 class="ladder-title">${h(T("theRolls"))}</h2><ol>${items}${add}</ol></section>`;
   }
 
+  /** Las siete, plegadas en una tira: el número de cada una, «Ver tiradas» y, antes de entrar, Mímicos y «Entrar». */
+  rollStrip(ids, enter) {
+    const d = this.d, r = d.rolls;
+    const cells = ids.map((id, i) => {
+      const skip = E.skipped(id, r, this.t);
+      return `<li class="${skip ? "is-skipped" : ""}"><span class="ladder-n">${ROMAN[i]}</span><span class="strip-name">${h(T(`roll_${id}`))}</span><b class="strip-v">${r[id] != null ? h(String(r[id])) : "—"}</b></li>`;
+    }).join("");
+    const mimics = !d.locked && !this.mimics ? `<button type="button" class="quiet" data-action="mimics-on">${h(T("useMimics"))} <span class="page">${h(T("page")(85))}</span></button>` : "";
+    return `<nav class="roll-strip" aria-label="${h(T("theRolls"))}"><ol>${cells}</ol>
+      <div class="strip-actions"><button type="button" class="quiet" data-action="rolls-show">${h(T("showRolls"))}</button>${mimics}${enter}</div></nav>`;
+  }
+
   /** « is-new» la primera vez que se pinta algo: así entra con animación y lo de antes se queda quieto. */
   isNew(key) {
     this.fresh?.add(key);
     return this.seen && !this.seen.has(key) ? " is-new" : "";
+  }
+
+  /** Lo que salió de una tirada, en pocas palabras: «7 Weapons», «Veteran Raider (Rook) y 5 Raiders». */
+  tally(id, der, kids) {
+    const d = this.d, r = d.rolls;
+    const all = kids.filter((c) => this.sectionOf(c) === id && !c.extraction);
+    const parentOf = this.treeParents(kids);
+    const top = (c) => { let p = parentOf.get(c.key); while (p && /\.chance$/.test(p)) p = parentOf.get(p); return !p; };
+    const out = [];
+    for (const e of this.fixedLinesOf(id, der, E.skipped(id, r, this.t))) {
+      const of = typeof e.of === "string" ? e.of : E.loc(e.of);
+      if (e.kind === "one") out.push(of);
+      else if (e.kind === "dm") out.push(short(of));
+      else if (e.name) out.push(e.name);
+    }
+    const groups = new Set();
+    for (const c of all) {
+      if (d.typed[c.key] == null || CORPSE.test(c.key) || !top(c)) continue;
+      // «diez tiradas extra de botín · 1…10»: una sola mención, «+10 de botín».
+      const many = /^(.*) · \d+$/.exec(this.label(c));
+      if (c.table && many) { if (!groups.has(many[1])) { groups.add(many[1]); out.push(short(many[1])); } continue; }
+      if (c.table || !["count", "extra", "times"].includes(c.kind) || !c.formula) continue;
+      const gate = parentOf.get(c.key);
+      if (gate && /\.chance$/.test(gate)) { const g = kids.find((x) => x.key === gate); if (g?.chance && !g.chance.passes(d.typed[gate])) continue; }
+      const n = c.formula.total(d.typed[c.key]);
+      // Con nombre propio («Hydras», y la fila dice dónde): «7 Hydras (cerca de la entrada)».
+      if (n > 0) out.push(c.name && c.name !== this.chosenName(c) ? `${n} ${c.name} (${this.chosenName(c).toLowerCase()})` : `${n} ${this.chosenName(c)}`);
+    }
+    return out;
+  }
+
+  /** De quién cuelga cada fila (la misma regla que treeOf). */
+  treeParents(own) {
+    const keys = new Set(own.map((c) => c.key));
+    const parentOf = new Map();
+    for (const c of own) {
+      if (keys.has(`${c.key}.chance`)) { parentOf.set(c.key, `${c.key}.chance`); continue; }
+      const self = c.key.replace(/\.chance$/, "");
+      let p = null;
+      for (const k of keys) if (k !== self && self.startsWith(k + ".") && (!p || k.length > p.length)) p = k;
+      parentOf.set(c.key, p);
+    }
+    return parentOf;
+  }
+
+  /** La lista de la ficha: condición, entradas, temporizador, botín y habitantes, con lo que salió y su página. */
+  ledger(der, kids) {
+    const t = this.t, r = this.d.rolls;
+    const rows = [];
+    const join = (xs) => xs.length > 1 ? `${xs.slice(0, -1).join(", ")} ${T("andWord")} ${xs[xs.length - 1]}` : xs[0] ?? "";
+    const noDice = (x) => String(x).replace(/\s*\((?:\d*d\d+|\d+)[^)]*\)/g, "").trim();
+    const cond = r.condition != null && !E.skipped("condition", r, t) && !der.conditionExcluded ? der.rule?.fixedCondition ?? r.condition : null;
+    if (cond != null && !/^no condition$/i.test(t.name("B", cond))) rows.push(["condition", noDice(t.name("B", cond).replace(/\s+by\s+.+$/, "")), t.page("B", cond)]);
+    if (der.entries != null && (r.entries != null || der.entryChange === "fixed")) rows.push(["entries", String(der.entries)]);
+    if (der.sealed) rows.push(["timer", T("sealed")]);
+    else if (der.open) rows.push(["timer", T("noCountdown")]);
+    else if (der.timer != null) rows.push(["timer", T("rounds")(der.timer)]);
+    for (const [id, tb] of [["loot", "C"], ["inhabitant", "D"]]) {
+      if (r[id] == null || E.skipped(id, r, t)) continue;
+      const got = this.tally(id, der, kids);
+      rows.push([id, got.length ? join(got) : noDice(t.name(tb, r[id])), t.page(tb, r[id])]);
+    }
+    if (!rows.length) return "";
+    return `<dl class="entry-ledger">${rows.map(([k, v, pg]) => `<div class="${this.isNew(`fact:${k}:${v}`).trim()}"><dt>${h(T(`roll_${k}`))}</dt><dd>${h(v)}${pg ? ` <span class="page">${h(T("page")(pg))}</span>` : ""}</dd></div>`).join("")}</dl>`;
   }
 
   /** La cabecera tipo cartel: número y nombre de la cámara, y en una línea lo que ya se sabe de ella. */
@@ -480,8 +563,11 @@ export class ChamberView {
         // El nombre y la descripción en un mismo cartel enmarcado.
         const desc = der.rule?.description ? `<p class="chamber-desc">${h(E.loc(der.rule.description))}</p>` : "";
         const by = t.chamberAuthor(n);
-        const author = by ? `<p class="chamber-author">${h(T("byAuthor")(by))}</p>` : "";
-        return `<div class="chamber-plate${desc ? " has-desc" : ""}">${line(t.chamberName(n), t.page("A", n), " chamber-name")}${author}${desc}</div>${this.chamberRules(der)}`;
+        // Ficha de libro: número y nombre, «por …» alineado con el nombre, la descripción y lo que salió.
+        return `<div class="chamber-entry${this.isNew("entry:" + n)}">
+          <div class="entry-head"><span class="entry-n">${h(String(n).padStart(2, "0"))}</span><h1 class="entry-name">${h(t.chamberName(n))} <span class="page">${h(T("page")(t.page("A", n)))}</span></h1>${by ? `<p class="entry-author">${h(T("byAuthor")(by))}</p>` : ""}</div>
+          ${desc}${this.ledger(der, this.children())}
+        </div>${this.chamberRules(der)}`;
       }
       case "condition": {
         if (der.conditionExcluded) {
@@ -2038,7 +2124,7 @@ export class ChamberView {
     root.addEventListener("input", (ev) => {
       const el = ev.target;
       if (el.dataset.field && el.type !== "radio") { this.d[el.dataset.field] = el.value; this.save(); return; }
-      if (el.dataset.roll) { this.setRoll(el.dataset.roll, el.value); rerender(); }
+      if (el.dataset.roll) { this.holdRolls = true; this.setRoll(el.dataset.roll, el.value); rerender(); }
       else if (el.dataset.child) {
         const st = el.closest(".stack:not(.is-folded)");
         if (st) this.holdStack = st.dataset.node;
@@ -2050,6 +2136,16 @@ export class ChamberView {
       }
     });
     root.addEventListener("focusout", (ev) => {
+      // Al salir de la columna de las siete (no al repintar, que también suelta el foco un instante) se pliega.
+      if (this.holdRolls && ev.target.closest?.(".chamber-side") && !ev.relatedTarget?.closest?.(".chamber-side")) {
+        const to = ev.relatedTarget;
+        setTimeout(() => {
+          if (!this.holdRolls || root.querySelector(".chamber-side")?.contains(document.activeElement)) return;
+          this.holdRolls = false;
+          // A un botón no: su clic ya repinta.
+          if (!to || !to.matches("button")) rerender();
+        }, 0);
+      }
       if (!this.holdStack) return;
       const node = root.querySelector(`[data-node="${CSS.escape(this.holdStack)}"]`);
       if (node && ev.relatedTarget && node.contains(ev.relatedTarget)) return;
@@ -2074,6 +2170,7 @@ export class ChamberView {
       const el = ev.target.closest("button[data-action]");
       if (!el) return;
       const a = el.dataset.action;
+      if (a === "rolls-show" || a === "rolls-hide") { this.showRolls = a === "rolls-show"; rerender(); return; }
       if (a === "mimics-on" || a === "mimics-off") {
         this.mimics = a === "mimics-on";
         store.set("bs.mimics", this.mimics);
