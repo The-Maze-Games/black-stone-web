@@ -163,8 +163,12 @@ export const CHAMBERS = [
   {
     key: "35", name: "Standard Cube", codes: "35, 37, 41, 45, 47, 49, 52, 54, 56, 60, 64, 66, 74", page: 104,
     engine: {},
-    none: L("No special rules: the Maze Master decides its perils, or uses another generic Chamber.", "Sin reglas especiales: el Máster decide sus peligros o usa otra cámara genérica."),
-    rules: [],
+    rules: [
+      { phase: "setup", icon: "star", status: "new", page: 104,
+        title: L("Anything goes", "Aquí pasa de todo"),
+        text: L("Any size and look. The Maze Master decides its perils, loot and creatures, or uses another generic Chamber.", "De cualquier tamaño y aspecto. El Máster decide sus peligros, botín y criaturas, o usa otra cámara genérica."),
+        audit: "El libro no le da reglas (p. 104); esta tarjeta solo dice eso, para que la sala no quede vacía." },
+    ],
   },
   {
     key: "36", name: "Arena", codes: "36, 40, 44, 48, 53, 57, 61, 65", page: 104,
