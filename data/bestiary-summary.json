@@ -1,23 +1,55 @@
 {
  "Azata": {
-  "es": "Hadas celestiales llegadas de fuera que adoptaron el Laberinto como hogar. De rasgos élficos, libres y amantes del arte; suelen ponerse del lado del bien.",
-  "en": "Celestial fey from outside who made the Maze their home. Elf-like, free-spirited and fond of art; they tend to side with good."
+  "es": [
+   "Hadas celestiales, también llamadas Eladrin o elementales del éter. No nacieron en el Laberinto, pero lo hicieron su hogar. De rasgos élficos, salvajes y astutos, aman el arte y la creatividad y defienden la libertad y el bien. No llevan lazo: llegaron mucho antes que la Red Queen y el Black King. Quizá vinieron a frustrar a los Archidemonios, o sirven a los Diez Zephyr.",
+   "Aun así, no son esperanza para nadie: la soledad y la monotonía de las Cámaras los han vuelto locos. Todos tienen títulos de nobleza y pertenecen a alguna Corte feérica, aunque no recuerden su pasado. Compiten por armar la suya juntando Incursores, a los que piden con cortesía música y proezas artísticas, sin acordarse de que necesitan comer.",
+   "Como espíritus libres, se aburren pronto: van «perdiendo» Incursores por las Cámaras hasta quedarse sin Corte, y vuelven a empezar."
+  ],
+  "en": [
+   "Celestial fey, also called Eladrin or aether elementals. They were not born in the Maze but made it their home. Elf-like, wild and cunning, they love art and creativity and champion freedom and good. They wear no leash: they arrived long before the Red Queen and the Black King. Perhaps they came to thwart the Archfiends, or they serve the Ten Zephyr.",
+   "Even so, they are no beacon of hope: the loneliness and sameness of the Chambers have driven them mad. All bear noble titles and belong to some Fey Court, even without memories of their past. They compete to build their own Court by gathering Raiders, whom they politely ask for music and artistic feats, forgetting that Raiders need to eat.",
+   "Free spirits, they bore quickly: they 'lose' Raiders across the Chambers until their Court is empty, then start over."
+  ]
  },
  "Lyrakien": {
-  "es": "La más amable de las hadas celestiales: curiosa, habladora y feliz de intercambiar historias. Un Incursor que se gane su cariño puede tenerla como mensajera o familiar.",
-  "en": "The friendliest celestial fey: curious, chatty and happy to swap stories. A Raider who wins its heart may gain a messenger or familiar."
+  "es": [
+   "La más amistosa de las hadas celestiales: amable, enérgica y atenta con los Incursores. Curiosa, le encanta oír sus historias y contar lo que ha visto. Si un Incursor se gana su corazón, puede ser su mensajera o incluso su familiar.",
+   "Es una pequeña hada élfica con alas de insecto y ojos prismáticos, la más inofensiva de los Azata, aunque obligará a los Incursores a tocar música con ella. Todos los Lyrakien se hacen llamar Barones o Baronesas."
+  ],
+  "en": [
+   "The friendliest celestial fey: kind, lively and attentive to Raiders. Curious, it loves hearing their stories and sharing what it has seen. A Raider who wins its heart may gain a messenger or even a familiar.",
+   "A tiny elf-like fey with insect wings and prismatic eyes, the most harmless Azata, though it will make Raiders play music with it. Every Lyrakien calls itself Baron or Baroness."
+  ]
  },
  "Bralani": {
-  "es": "Hada celestial salvaje y competitiva, de aspecto élfico pálido y ojos prismáticos. Recorre las Cámaras buscando retos; odia el mal, pero es impredecible.",
-  "en": "A wild, competitive celestial fey, pale and elf-like with prismatic eyes. It roams the Chambers seeking challenges; it hates evil but is unpredictable."
+  "es": [
+   "La más salvaje de las hadas celestiales: impredecible y violenta, recorre las Cámaras buscando retos. Parece un elfo pálido y desnutrido, de pelo plateado y ojos prismáticos.",
+   "Competitiva y enemiga del mal, ayuda a los Incursores, pero a cambio los quiere como cortesanos en pruebas de fuerza y placeres. Todos los Bralani se hacen llamar Condes o Condesas."
+  ],
+  "en": [
+   "The wildest celestial fey: unpredictable and violent, it roams the Chambers seeking challenges. It looks like a pale, gaunt elf with silver hair and prismatic eyes.",
+   "Competitive and an enemy of evil, it helps Raiders, but wants them as courtiers in trials of strength and pleasure. Every Bralani calls itself Count or Countess."
+  ]
  },
  "Ghaele": {
-  "es": "Hada celestial heroica, dorada y brillante, que caza bestias sin descanso. Invita «con cortesía» a los Incursores a seguirla en gestas que suelen acabar mal.",
-  "en": "A heroic, shining golden celestial fey that hunts beasts endlessly. It 'politely' recruits Raiders for quests that tend to end badly."
+  "es": [
+   "La más heroica de las hadas celestiales: vive cazando bestias por todo el Laberinto, en una búsqueda sin fin. Violenta, invita «con cortesía» a los Incursores a ser sus campeones en gestas épicas que acaban arruinándolos.",
+   "Parece un elfo dorado y reluciente pero desnutrido, de pelo dorado y ojos prismáticos. Todos los Ghaele se hacen llamar Duques o Duquesas."
+  ],
+  "en": [
+   "The most heroic celestial fey: it lives hunting beasts across the Maze on an endless quest. Violent, it 'politely' invites Raiders to be its champions in epic deeds that end up ruining them.",
+   "It looks like a shining but gaunt golden elf, with golden hair and prismatic eyes. Every Ghaele calls itself Duke or Duchess."
+  ]
  },
  "Lillend": {
-  "es": "La sabia de las hadas celestiales: barda y cronista del Laberinto. Busca arte e historias por las Cámaras, aunque el Laberinto le ha robado parte de la memoria.",
-  "en": "The wise one among celestial fey: bard and chronicler of the Maze. It seeks art and stories in the Chambers, though the Maze has dulled its memory."
+  "es": [
+   "La más sabia de las hadas celestiales: barda y cuentacuentos del Laberinto, que toca música, guarda historias y reúne saberes. El Laberinto la ha vuelto olvidadiza, así que recorre las Cámaras buscando arte e historias para la Biblioteca Infinita, e invita a los Incursores a acompañarla como artistas y coleccionistas. Es muy pacífica y serena.",
+   "De la cintura arriba es una mujer élfica alada; abajo, una serpiente; ojos, plumas y escamas prismáticos. Es rara y muy apreciada, porque sabe llegar a la Biblioteca Infinita. Todas se hacen llamar Princesas; se dice que hay Lillend de aspecto masculino, llamados Príncipes."
+  ],
+  "en": [
+   "The wisest celestial fey: bard and storyteller of the Maze, who plays music, keeps stories and gathers lore. The Maze has made it forgetful, so it roams the Chambers seeking art and tales for the Infinite Library, inviting Raiders along as artists and collectors. It is very peaceful and serene.",
+   "Above the waist a winged elven woman; below, a serpent; eyes, feathers and scales all prismatic. Rare and highly valued, since it knows the way to the Infinite Library. All call themselves Princess; male-looking Lillend, called Princes, are said to exist."
+  ]
  },
  "Builders": {
   "es": "Enanos antiquísimos, de tatuajes rojos que brillan y ojos negros, a los que se atribuye haber construido partes del Laberinto.",

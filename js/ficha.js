@@ -293,8 +293,9 @@ export function fichaHtml(view, name, opts = {}) {
   // En español se lee la traducción (desc_es, también cifrada); el original queda plegado debajo.
   // En la app no va el texto del libro (repo público): va un resumen propio (data/bestiary-summary.json).
   const sum = opts.desc ? null : view.beastSum?.[e.name];
-  const descEn = (opts.desc ?? (sum?.en ? [sum.en] : [])).filter(Boolean);
-  const descEs = (opts.desc_es ?? (sum?.es ? [sum.es] : [])).filter(Boolean);
+  // El resumen puede ser un texto o varios párrafos: el primero a la vista, el resto en «Seguir leyendo».
+  const descEn = (opts.desc ?? [].concat(sum?.en ?? [])).filter(Boolean);
+  const descEs = (opts.desc_es ?? [].concat(sum?.es ?? [])).filter(Boolean);
   const desc = es && descEs.length ? descEs : descEn;
   const plain = (x) => h(String(x)).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
   const first = desc[0] ?? "";
