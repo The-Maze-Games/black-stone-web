@@ -223,7 +223,7 @@
     const desc = e.desc ?? [];
     return `<article class="hb-card hb-appcard" id="${slug(e.name)}" data-id="${slug(e.name)}">
       <div class="hb-app" data-app="${esc(e.name)}"><p class="hb-loading">Cargando la ficha de la app…</p></div>
-      ${desc.length ? `<details class="hb-desc"><summary>Descripción del libro</summary>${desc.map((x) => `<p>${md(x)}</p>`).join("")}</details>` : ""}
+      ${desc.length && mode !== "new" ? `<details class="hb-desc"><summary>Descripción del libro</summary>${desc.map((x) => `<p>${md(x)}</p>`).join("")}</details>` : ""}
     </article>`;
   }
 
@@ -233,7 +233,8 @@
     const ev = mode === "new" ? "bs-ficha" : "bs-app-card";
     const has = () => (mode === "new" ? window.BSFicha : window.BSAppCard);
     if (!has()) await new Promise((r) => window.addEventListener(ev, r, { once: true }));
-    const paint = mode === "new" ? (n) => window.BSFicha.ficha(n) : (n) => window.BSAppCard.html(n, true);
+    const descOf = (n) => data.entries.find((x) => x.name === n)?.desc ?? [];
+    const paint = mode === "new" ? (n) => window.BSFicha.ficha(n, { desc: descOf(n) }) : (n) => window.BSAppCard.html(n, true);
     for (const slot of document.querySelectorAll("[data-app]")) {
       if (run !== fillRun) return;
       const name = slot.dataset.app;

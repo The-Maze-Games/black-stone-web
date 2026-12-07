@@ -4,6 +4,7 @@
    - Runas: nivel 1 por defecto; solo se dice el nivel si es mayor.
    Usa los datos y ayudas de la app (data/bestiary.json, traducciones, números del sistema), así se lleva tal cual a la app. */
 import { ready } from "../app-card.js";
+import { APPEAR } from "../../js/chamber.js";
 import { T, lang } from "../../js/i18n.js";
 import { acNum, atkNum, distNum, getSystem, h, hpNum, withRes, withSpeed } from "../../js/util.js";
 import { classOf, runeName, runesOf, savesOf, sendasOf, skillsOf } from "../../js/incursion.js";
@@ -17,7 +18,7 @@ const W = {
     wanderer: "Errante: puede salir en cualquier cámara", bonus: "Bono", reach: "Alcance", area: "Área", cone: "Cono", line: "Línea",
     radius: "Radio", ranged: "A distancia", perTurn: "Por turno", runes: "Runas", runeLv: (n) => `nivel ${n}`, notes: "Notas del libro",
     members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.",
-    relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes",
+    relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes", more: "Seguir leyendo",
   },
   en: {
     family: "Species", fromFamily: (f) => `As a ${f}`, inherited: (f) => `from ${f}`, numbers: "In combat", ac: "AC", hp: "HP",
@@ -27,7 +28,7 @@ const W = {
     wanderer: "Wanderer: can appear in any chamber", bonus: "Bonus", reach: "Reach", area: "Area", cone: "Cone", line: "Line",
     radius: "Radius", ranged: "Ranged", perTurn: "Per turn", runes: "Runes", runeLv: (n) => `rank ${n}`, notes: "Book notes",
     members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.",
-    relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components",
+    relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components", more: "Keep reading",
   },
 };
 const w = () => W[lang()] ?? W.es;
@@ -84,7 +85,7 @@ function mendSpecials(st) {
   return { sps, notes };
 }
 
-export async function ficha(name) {
+export async function ficha(name, opts = {}) {
   const view = await ready;
   const f = view.lookup(name, name);
   const e = f?.entry;
@@ -253,8 +254,22 @@ export async function ficha(name) {
   const members = isGroup ? `<section class="f-sec"><h3 class="f-h">${h(L.members)}</h3><p class="f-members">${view.db.creatures.filter((c) => c.family === e.name).map((c) => `<a href="#${slugOf(c.name)}">${h(c.name)}</a>`).join("")}</p></section>` : "";
   const nost = st.nostats ? `<p class="f-nostats">${h(L.nostats)}</p>` : "";
 
+  // La descripción del libro (Giovani, 2026-12-07): bajo el nombre, como la voz del libro. El primer párrafo a la vista;
+  // si es larga, el resto se despliega. Solo en /review/ (va cifrada: el texto íntegro no entra en claro al repo).
+  const desc = (opts.desc ?? []).filter(Boolean);
+  const plain = (x) => h(String(x)).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
+  const first = desc[0] ?? "";
+  const cut = first.length > 420 ? first.lastIndexOf(". ", 380) + 1 : 0;
+  const lead = cut > 0 ? first.slice(0, cut) : first;
+  const rest = [cut > 0 ? first.slice(cut).trim() : "", ...desc.slice(1)].filter(Boolean);
+  const lore = desc.length ? `<section class="f-lore">
+      <p class="f-lore-lead">${plain(lead)}</p>
+      ${rest.length ? `<details class="f-lore-more"><summary>${h(L.more)}</summary>${rest.map((x) => `<p>${plain(x)}</p>`).join("")}</details>` : ""}
+    </section>` : "";
+
   return `<article class="f-card${step >= 0 ? "" : " is-plain"}${isGroup ? " is-group" : ""}" style="--t:${Math.max(step, 0)}">
-    ${head}${nost}
+    ${head}${lore}${nost}
+    ${APPEAR[e.name] ? `<section class="f-appear"><p class="f-def-lab">${h(B.appear)}</p><p>${md(APPEAR[e.name][lang()] ?? APPEAR[e.name].en)}</p></section>` : ""}
     ${numbers}${senses}
     <div class="f-cols"><div class="f-main">${attacks}${abilities}</div><div class="f-side">${defenses}${where}</div></div>
     ${members}${defeat}${relics}${table}${noteHtml}
