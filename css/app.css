@@ -1386,3 +1386,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 
 /* Sin título en la condición: la cuenta del mercado («13 Myconid Market») ya está en la ficha; quedan las tarjetas. */
 .derived:has(> .vendor-cards) > .derived-row[data-key^="condition."] { display: none; }
+/* El Arma Definitiva, bajo la lista del Botín, con su mismo borde izquierdo y ancho (Giovani, 2026-12-07). */
+.loot-src > .derived { margin: 0; padding-left: 0; }
+.loot-src > .derived > *::before { display: none; }
+.loot-src .ultimate-group { max-width: 640px; box-sizing: border-box; margin-top: 4px; }
