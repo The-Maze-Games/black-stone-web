@@ -1,6 +1,6 @@
 // Sin conexión: guarda la app entera la primera vez. Con red, siempre sirve lo nuevo;
 // lo guardado sale si no hay red o si la red tarda demasiado (ver más abajo).
-const VERSION = "bs-71";
+const VERSION = "bs-72";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/main.js", "js/engine.js", "js/i18n.js", "js/chamber.js", "js/rule-icons.js", "js/items-es.js", "js/reference.js", "js/db.js", "js/util.js", "js/nums.js",
@@ -14,7 +14,7 @@ const FILES = [
   "data/table-3-8.json", "data/table-3-9.json", "data/table-3-10.json",
   "data/table-4-1.json", "data/table-4-2.json", "data/table-4-3.json", "data/table-4-4.json", "data/table-4-5.json",
   "data/table-4-6.json", "data/table-4-7.json", "data/table-4-8.json", "data/table-4-9.json",
-  "data/bestiary.json", "data/agnostic.json",
+  "data/bestiary.json", "data/bestiary-es.json", "data/agnostic.json",
 ];
 
 self.addEventListener("install", (ev) => {

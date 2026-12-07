@@ -2,7 +2,7 @@
 import * as E from "./engine.js";
 import { Db, tableId } from "./db.js";
 import { ChamberView } from "./chamber.js";
-import { setSystem, withDC, withRes, withSpeed } from "./util.js";
+import { setNumMode, setSystem, withDC, withRes, withSpeed } from "./util.js";
 
 const results = [];
 const test = (name, fn) => {
@@ -238,6 +238,20 @@ test("Tres sistemas: 5e, Pathfinder y Agnostic (pp. 22-25)", () => {
     eq(withSpeed("Quick, (Fly, Swift)"), "Quick 40–60 ft, (Fly, Swift 70–120 ft)");
     eq(withDC("penalizador pequeño, gran penalización, distancia media"), "penalizador pequeño (−2), gran penalización (−6), distancia media (30 ft)");
   } finally { setSystem("pf"); }
+});
+
+test("Solo números y patrones en español (Giovani, 2026-12-07)", () => {
+  try {
+    setSystem("pf");
+    eq(withDC("Natural (CA alta), PV muy altos, CD Alta, ranged (distant)"), "Natural (CA alta 20), PV muy altos ≤150, CD Alta 20, ranged (distant >100 ft)");
+    eq(withSpeed("Rápida, (Vuelo, Veloz)"), "Rápida 40–60 ft, (Vuelo, Veloz 70–120 ft)");
+    setNumMode("only");
+    eq(withDC("Stamina save negates (Very Hard DC). High AC, Low HP, a medium bonus"), "Stamina save negates (DC 25). AC 20, HP ≤40, a +4 bonus");
+    eq(withDC("salvación Mental Difícil (CD Media), CA moderada, PV bajos, bonificador pequeño, radio cercano"), "salvación Mental CD 20 (CD 15), CA 15, PV ≤40, bonificador +2, radio 10 ft");
+    eq(withSpeed("Quick, (Fly, Swift)"), "40–60 ft, (Fly, 70–120 ft)");
+    eq(withRes("magic (legendary)"), "magic (25)");
+    const once = withDC("Hard DC, CD Difícil, Low AC, PV altos"); eq(withDC(once), once, "dos veces");
+  } finally { setNumMode("both"); setSystem("pf"); }
 });
 
 const ul = document.getElementById("results");

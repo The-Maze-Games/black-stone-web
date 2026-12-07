@@ -133,6 +133,8 @@ export class Tables {
     const tables = new Tables(Object.fromEntries(entries));
     // El bestiario sólo da la página de cada criatura en Habitantes; si no carga, la cámara sigue igual.
     try { tables.bestiary = (await (await fetch(`${base}bestiary.json`)).json()).items ?? []; } catch { tables.bestiary = []; }
+    // Las fichas de criaturas en español: texto inglés → español (sin él, la ficha sale en inglés).
+    try { tables.bestiaryEs = (await (await fetch(`${base}bestiary-es.json`)).json()).es ?? {}; } catch { tables.bestiaryEs = {}; }
     return tables;
   }
 
