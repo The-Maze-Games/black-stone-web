@@ -4,6 +4,32 @@ import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
 import { askButton, h, idOf, store } from "./util.js";
 import { Db, clean } from "./db.js";
+import { I as RULE_PATHS } from "./rule-icons.js";
+
+/** La ficha de una condición: resumen, pruebas con su CD (cinco rombos), pasos (numerados si son secuencia), cura y Máster.
+ *  Las tiradas que la app ya tira van en el árbol de abajo; aquí solo las que se tiran en la mesa (`info`). */
+const DC_STEPS = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5 };
+function conditionRuleHtml(cr) {
+  const L = (o) => E.loc(o) ?? "";
+  const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= (DC_STEPS[d] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
+  const block = (b) => {
+    switch (b.kind) {
+      case "effect": return `<p class="cond-effect">${h(L(b.text))}</p>`;
+      case "lore": return `<p class="cond-lore">${h(L(b.text))}</p>`;
+      case "mm": return `<p class="cond-note cond-mm"><span class="cond-k">${h(T("condMM"))}</span>${h(L(b.text))}</p>`;
+      case "cure": return `<p class="cond-note cond-cure"><span class="cond-k">${h(T("condCure"))}</span>${h(L(b.text))}</p>`;
+      case "check": return `<div class="cond-check"><span class="cond-k">${h(/save/i.test(b.test.en) ? T("condSave") : T("condCheck"))}</span>
+        <div><p class="cond-check-test">${h(L(b.test))}</p><p class="cond-check-who">${h(L(b.who))}</p>${b.text ? `<p class="cond-check-more">${h(L(b.text))}</p>` : ""}</div>${dc(b.dc)}</div>`;
+      case "roll": return b.info ? `<div class="cond-roll"><span class="cond-dice">${h(b.die)}</span><p>${h(L(b.of))}${b.table ? `<span class="cond-tref">${h(T("table"))} ${h(b.table)}</span>` : ""}</p></div>` : "";
+      case "steps": {
+        const tag = b.ordered ? "ol" : "ul";
+        return `<div class="cond-steps"><p class="cond-steps-h">${h(L(b.title))}</p><${tag}>${b.items.map((i) => `<li>${i.label ? `<b>${h(L(i.label))}</b>` : ""}<span>${h(L(i.text))}</span></li>`).join("")}</${tag}></div>`;
+      }
+    }
+    return "";
+  };
+  return `<div class="cond-rule tone-${h(cr.tone ?? "gold")}"><p class="cond-summary">${h(L(cr.summary))}</p>${(cr.blocks ?? []).map(block).join("")}</div>`;
+}
 
 const EMPTY = () => ({ rolls: {}, typed: {}, buffers: {}, round: 0, locked: false, mimicHidden: true,
   live: [], liveBuffers: {}, deaths: 0, kills: {}, tab: "room", notes: "", outcome: null });
@@ -28,20 +54,7 @@ const ICON = {
   warn: svg('<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.5"/>'),
 };
 /** Los iconos de las reglas especiales de una cámara: puerta falsa, luz que muere, infección. */
-const RULE_ICON = {
-  door: svg('<path d="M6 21V9a6 6 0 0 1 12 0v12"/><path d="M3 21h18"/><path d="M10 21v-6a2 2 0 0 1 4 0v6" stroke-dasharray="2 2"/><path d="M15.5 13.5h.01"/>'),
-  flame: svg('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 0 2 1 3 2 3.5C11 9 11 6 12 3z"/><path d="M4 4l16 16"/>'),
-  eye: svg('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
-  nest: svg('<path d="M3 14c3 4 15 4 18 0"/><path d="M4 12c3 3 13 3 16 0"/><ellipse cx="9" cy="10" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="10" rx="2.2" ry="2.8"/>'),
-  lock: svg('<rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><path d="M12 15v2"/>'),
-  fall: svg('<path d="M12 3v13"/><path d="M7 11l5 5 5-5"/><path d="M4 21c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 4-1.5"/>'),
-  drop: svg('<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>'),
-  skull: svg('<path d="M5 11a7 7 0 0 1 14 0v3l-2 1v3H7v-3l-2-1z"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><path d="M10 18v2M14 18v2M12 15l-.8 1.4h1.6z"/>'),
-  mind: svg('<path d="M12 12c0-1.2 1-2 2-2s2.5 1 2.5 2.6c0 2.3-2 4-4.5 4s-5-2.2-5-5.2C7 8 9.5 5.5 12.5 5.5S19 8 19 12"/><path d="M4 18c1.2-.6 2.2-.6 3.4 0M17 18.5c1-.5 2-.5 3 0M3 6.5c1-.4 1.8-.4 2.6 0"/>'),
-  sword: svg('<path d="M20 4l-1 4-9.5 9.5-2-2L17 6z"/><path d="M6 13.5l4.5 4.5"/><path d="M7.5 16.5L4 20"/>'),
-  stairs: svg('<path d="M3 20h5v-5h5v-5h5V5h3"/><path d="M3 20v1M21 5v15"/>'),
-  infection: svg('<circle cx="12" cy="12" r="3"/><path d="M12 9V4M12 20v-5M9 12H4M20 12h-5M9.9 9.9 6.3 6.3M17.7 17.7l-3.6-3.6M14.1 9.9l3.6-3.6M6.3 17.7l3.6-3.6"/><circle cx="12" cy="3.5" r="1"/><circle cx="12" cy="20.5" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="20.5" cy="12" r="1"/>'),
-};
+const RULE_ICON = Object.fromEntries(Object.entries(RULE_PATHS).map(([k, p]) => [k, svg(p)]));
 /** Etiquetas del libro en corto: sin «(p. 101 dice…)», sin la tabla («— Tabla 4.5», «· 4.3»: basta la página), «; requiere explorar el nido» fuera
     (ya lo dice el título del grupo), y «diez tiradas extra de botín de cámara» → «+10 de botín». */
 const CORPSE = /\.corpse\d+\./;
@@ -357,12 +370,13 @@ export class ChamberView {
     const own = all.filter((c) => c !== win);
     const fixedLines = this.fixedLinesOf(id, der, skip);
     const lootDm = id === "loot" && r.loot != null && !skip && !own.some((c) => c.from === "loot") && !NOT_AMOUNTS.test(t.name("C", r.loot));
-    if (id === "inhabitant") this.infected = !!der.rule?.infected;
+    // Magically Infected Monster (17-21, p. 89): los habitantes también llevan la etiqueta «Infectado».
+    if (id === "inhabitant") this.infected = !!der.rule?.infected || (!der.conditionExcluded && E.inRange(der.rule?.fixedCondition ?? r.condition, 17, 21));
     // En Habitantes, si las filas de abajo ya nombran a cada criatura, el renglón de arriba repetía lo mismo.
     const covered = id === "inhabitant" && (own.some((c) => c.from === "inhabitant") || fixedLines.some((e) => e.kind === "one"));
     const body = skip && !fixed ? "" : win ? this.timerLine(der, win) : covered ? "" : this.result(id, der);
     // Las tiradas que ya se ven dentro de su tarjeta de regla («niveles») no dejan rama vacía en el árbol.
-    const ruled = new Set((der.rule?.specials ?? []).filter((x) => x.value).map((x) => `chamber.extra.${x.value}`));
+    const ruled = new Set((der.rule?.specials ?? []).flatMap((x) => [x.value ?? []].flat()).map((v) => `chamber.extra.${v}`));
     const onlyRuled = own.length > 0 && !fixedLines.length && own.every((c) => ruled.has(c.key));
     const derived = own.length || fixedLines.length ? (onlyRuled ? `<div style="display:none">${this.derivedList(own, fixedLines, page)}</div>` : this.derivedList(own, fixedLines, page)) : "";
     const current = !d.locked && (r.chamber == null ? id === "chamber" : E.pending(r, t)[0] === id);
@@ -474,6 +488,12 @@ export class ChamberView {
           return line(t.name("B", n), null, " is-invalid") + `<p class="result-hint">${h(der.rule?.reroll ? E.loc(der.rule.reroll) : T("excluded"))}</p>`;
         }
         const c = der.rule?.fixedCondition ?? n;
+        const cr = t.conditionRule(c);
+        if (cr) {
+          const nm = t.name("B", c).replace(/\s+by\s+.+$/, "");
+          const by = cr.author ? `<p class="chamber-author">${h(T("byAuthor")(cr.author))}</p>` : "";
+          return line(nm, t.page("B", c)) + by + conditionRuleHtml(cr);
+        }
         // El efecto se lee de una vez, sin desplegarlo.
         const fx = E.loc(der.fx?.note);
         return line(t.name("B", c), t.page("B", c)) + (fx ? `<p class="effect-text">${h(fx)}</p>` : "");
@@ -494,7 +514,7 @@ export class ChamberView {
         const mark = /^\*+|[†ª]+$/.exec(raw)?.[0] ?? (raw.includes("(") ? "plain" : null);
         const foot = mark && !(READING_NOTES[tb] ?? []).includes(mark) && !(tb === "C" && mark === "*") ? t.footnote(tb, n) : null;
         // En Habitantes no van descripciones: cada criatura lleva su página del bestiario (petición de Giovani).
-        if (tb === "D") return line(t.name(tb, n), t.page(tb, n), "", der.rule?.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : "");
+        if (tb === "D") return line(t.name(tb, n), t.page(tb, n), "", this.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : "");
         return line(t.name(tb, n), t.page(tb, n)) + note(T("note"), E.loc(t.noteOf(tb, n)), E.loc(foot));
       }
       case "mimic":
@@ -510,30 +530,48 @@ export class ChamberView {
     const specials = rule?.specials ?? [];
     const excl = rule?.excludes ?? [];
     if (!specials.length) return "";
-    const cards = specials.map((s) => {
-      const text = E.loc(s.text);
-      // Una regla con su tirada ya hecha («1d10+5 niveles»): el número va grande dentro de la tarjeta.
-      const vc = s.value ? this.children().find((x) => x.key === `chamber.extra.${s.value}`) : null;
-      const vv = vc && d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null;
-      const value = vc ? `<p class="rule-value"><span class="rule-value-n">${vv ?? "—"}</span><span class="rule-value-cap">${h(E.loc(s.valueLabel))}</span><span class="rule-dice">${h(vc.formula.label)}</span></p>` : "";
+    // Formato 2026-12-07 (aprobado en /review/reglas): las reglas van agrupadas por el momento de la partida en que se usan,
+    // con pasos en línea de tiempo, casillas de éxitos/fallos, casos excluyentes y tabla de visitas.
+    const L = (o) => E.loc(o) ?? "";
+    const DC = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5, "Nearly Impossible": 5 };
+    const valueOf = (id) => {
+      const vc = this.children().find((x) => x.key === `chamber.extra.${id}`);
+      return vc ? { n: d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null, label: vc.formula.label } : null;
+    };
+    const card = (s) => {
+      const text = L(s.text);
       const said0 = s.linkText ?? "Magical Infection";
-      const body = s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
-      // Una regla por pasos (1.º, 2.º y 3.er éxito): una lista numerada, porque sí es una secuencia.
-      const steps = s.steps?.length ? `<ol class="rule-steps">${s.steps.map((x) => `<li>${h(E.loc(x))}</li>`).join("")}</ol>` : "";
+      const body = !text ? "" : s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
+      const vals = [s.value ?? []].flat().map(valueOf).filter(Boolean);
+      const value = vals.length ? `<div class="rc-value">${vals.map((v) => `<span class="rc-value-n">${v.n ?? "—"}</span>`).join('<span class="rc-value-sep">·</span>')}<span class="rc-value-cap">${h(L(s.valueLabel))}<span class="rc-value-dice">${h(vals[0].label)}</span></span></div>` : "";
+      const save = s.save ? `<span class="rc-tag is-save" title="${h(T("dcName")(s.save.dc))}">${h(L(s.save.stat))}<span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5].map((i) => `<i${i <= (DC[s.save.dc] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(s.save.dc))}</span>` : "";
+      const dice = s.dice && !s.live && !vals.length ? `<span class="rc-tag">${h(s.dice)}</span>` : "";
+      const when = s.when && !s.live ? `<p class="rc-when"><span>${h(T("ruleWhen"))}</span> ${h(L(s.when))}</p>` : "";
+      const quote = s.quote ? `<blockquote class="rc-quote">${h(L(s.quote))}</blockquote>` : "";
+      const track = s.track ? `<div class="rc-track"><span class="rc-pips is-good"><b>${h(T("ruleSuccesses"))}</b>${"<i></i>".repeat(s.track.success)}</span><span class="rc-pips is-bad"><b>${h(T("ruleFailures"))}</b>${"<i></i>".repeat(s.track.fail)}</span></div>` : "";
+      const steps = s.steps?.length ? `<ol class="rc-steps">${s.steps.map((x, i) => `<li${x.good ? ' class="is-good"' : ""}><span class="rc-step-n">${i + 1}</span><div>${x.label ? `<b>${h(L(x.label))}</b>` : ""}<span>${h(L(x.text ?? x))}</span></div></li>`).join("")}</ol>` : "";
+      const fail = s.fail ? `<p class="rc-fail"><b>${h(T("ruleOtherwise"))}</b> ${h(L(s.fail))}</p>` : "";
+      const pick = s.branch && vals[0]?.n != null ? s.branch.findIndex((b) => b.max == null || vals[0].n <= b.max) : -1;
+      const branch = s.branch ? `<div class="rc-branch${pick >= 0 ? " has-pick" : ""}">${s.branch.map((b, i) => `<div class="rc-case${i === pick ? " is-picked" : ""}"><b>${h(L(b.when))}</b><span>${h(L(b.text))}</span></div>`).join("")}</div>` : "";
+      const odds = s.odds ? `<table class="rc-odds"><tbody>${s.odds.map((o) => `<tr><th scope="row">${h(L(o.who))}</th><td>${h(o.chance)}</td></tr>`).join("")}</tbody></table>` : "";
+      const tag = s.numbered ? "ol" : "ul";
+      const list = s.list ? `<${tag} class="rc-points${s.numbered ? " is-numbered" : ""}">${s.list.map((x) => `<li>${h(L(x))}</li>`).join("")}</${tag}>` : "";
+      // Una tirada que se hace jugando (Entradas falsas): botón después de entrar; lo que sale se ve 5 s y queda en Extraer.
       const key = s.live ? `chamber.extra.${s.live}` : null;
       const last = key ? [...d.live].reverse().find((x) => x.key === key) : null;
-      const u = s.unit ? E.loc(s.unit) : null;
-      const unit = (n) => (u ? ` ${Array.isArray(u) ? u[n === 1 ? 0 : 1] : u}` : "");
-      const said = last ? (last.value != null ? `${last.value}${unit(last.value)}` : last.text) : "";
-      // Lo que sale se ve un momento junto al botón y se desvanece: queda anotado en Extraer.
+      const said = last ? (last.value != null ? String(last.value) : last.text) : "";
       const fresh = last && Date.now() - (last.at ?? 0) < 5000;
       const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${fresh ? `<span class="rule-flash" role="status">${h(said)}</span>` : `<span class="rule-where">${h(T("loggedInExtract"))}</span>`}</div>`
-        : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(E.loc(s.when) || T("rollWhilePlaying"))}</p>` : "";
-      return `<article class="rule-card rule-${h(s.icon ?? "x")}${value ? " has-value" : ""}"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? ICON.warn}</span>
-        <div class="rule-body"><h3 class="rule-title">${h(E.loc(s.title))}</h3>${value}<p class="rule-text">${body}</p>${steps}${live}</div></article>`;
-    }).join("");
+        : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(L(s.when) || T("rollWhilePlaying"))}</p>` : "";
+      const wide = s.steps || s.branch || s.track || s.odds;
+      return `<article class="rule-card rc-card${wide ? " is-wide" : ""}"><header class="rc-head"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? RULE_ICON.star}</span><h3 class="rule-title">${h(L(s.title))}</h3>${save}${dice}</header>
+        ${when}${value}${body ? `<p class="rule-text">${body}</p>` : ""}${quote}${track}${steps}${fail}${branch}${odds}${list}${live}</article>`;
+    };
+    const PH = ["setup", "enter", "inside", "exit", "after"];
+    const cards = PH.map((p) => [p, specials.filter((s) => (s.phase ?? "inside") === p)]).filter(([, l]) => l.length)
+      .map(([p, l]) => `<div class="rc-phase ph-${p}"><p class="rc-phase-name">${h(T("rulePhase")[p])}</p><div class="rule-cards">${l.map(card).join("")}</div></div>`).join("");
     const no = ""; // «Aquí no aplican»: Giovani lo quitó; la condición ya se re-tira sola.
-    return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p><div class="rule-cards">${cards}</div>` : ""}${no}</div>`;
+    return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p>${cards}` : ""}${no}</div>`;
   }
 
   timerLine(der, c) {
@@ -794,7 +832,7 @@ export class ChamberView {
     const agn = store.get("bs.agnostic", false);
     const A = this.agn;
     const rarity = this.rarityOf(f);
-    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "";
+    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "";
 
     // Una ficha de oficio: casillas cortas en fila (coste, material, PV, dureza) y el uso del material debajo.
     const inch = (v) => (v ? String(v).replace(/\/inch$/, ` / ${T("inch")}`) : "");
@@ -848,29 +886,13 @@ export class ChamberView {
       name = e.name; page = e.page;
       kind = T("kind")[e.type] ?? "";
       if (e.type === "creature") {
-        sub = [st["S&T"], st.Role, e.family].filter(Boolean).join(" · ");
-        // «Bite (piercing) [High, close reach, 1d10+5]» → nombre, tipo, el dado grande y lo demás en pequeño.
-        const attack = (x) => {
-          const mm = /^(.*?)(?:\s*\(([^)]*)\))?\s*(?:\[(.*)\])?$/.exec(String(x).trim()) ?? [];
-          const parts = (mm[3] ?? "").split(/,\s*/).filter(Boolean);
-          // Sólo la tirada va en grande («3d10+8»); lo que sigue («plus 3d6 plus sicken. Ma: 3») va en pequeño.
-          const at = parts.findIndex((y) => /\d+d\d+/.test(y));
-          const dm = at >= 0 ? /\d+d\d+(?:\s*[+−-]\s*\d+(?!d))?/.exec(parts[at]) : null;
-          const die = dm?.[0];
-          const tail = dm ? parts[at].replace(dm[0], "").replace(/^[\s.,;]+/, "").trim() : "";
-          const rest = parts.filter((_, i) => i !== at).concat(tail ? [tail] : []);
-          return `<li class="pop-attack"><span class="pop-attack-name">${val(mm[1] || x)}${mm[2] ? ` <em>${val(mm[2])}</em>` : ""}</span>
-            ${rest.length ? `<span class="pop-attack-meta">${val(rest.join(" · "))}</span>` : ""}
-            ${die ? `<strong class="pop-attack-die">${val(die)}</strong>` : ""}</li>`;
-        };
-        body = chips([["AL", st.AL], ["Armor", st.Armor], ["Speed", st.Speed], ["Perception", st.Perception]])
-          + (st.Attacks?.length ? `<h3 class="pop-sub">${h(L.Attacks)}</h3><ul class="pop-attacks">${st.Attacks.map(attack).join("")}</ul>` : "")
-          + (st.Special?.length ? `<h3 class="pop-sub">${h(L.Special)}</h3><p class="pop-tags">${st.Special.map((x) => `<span>${val(x)}</span>`).join("")}</p>` : "")
-          + dl([["Savings", st.Savings], ["Immunities", st.Immunities], ["Resistances", st.Resistances], ["Weaknesses", st.Weaknesses]])
-          + (st["L&Y"] ? `<div class="pop-drops"><span>${h(L["L&Y"])}</span><p>${val(st["L&Y"])}</p></div>` : "")
-          + dl([["ST", st.ST], ["Chamber", st.Chamber]], "pop-stats pop-foot-stats");
+        popCls = " is-beast";
+        sub = [st["S&T"], st.Role].filter(Boolean).join(" · ");
+        body = this.beastBody(e, st, L, val);
       } else if (e.type === "condition") {
-        body = dl([[T("effect"), txt(e.effect?.note)]]);
+        const cr = e.rule;
+        body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
+        if (cr?.author) sub = T("byAuthor")(cr.author);
       } else if (e.type === "material") {
         sub = T("materialKind")[e.kind] ?? e.kind ?? "";
         body = specs([[L.HP, inch(st.HP)], [L.Hardness, st.Hardness]]) + uses(e);
@@ -884,7 +906,7 @@ export class ChamberView {
     }
     return `<div class="pop-layer">
       <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
-      <section class="pop${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+      <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
         <header class="pop-head">
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
           <h2 id="pop-title" class="pop-name">${h(name)}</h2>
@@ -894,6 +916,86 @@ export class ChamberView {
         <div class="pop-body">${body || `<p class="empty">${h(T("noText"))}</p>`}</div>
       </section>
     </div>`;
+  }
+
+  /** La ficha de una criatura, como el bloque del libro: nivel en la escalera de las 7 amenazas, defensas,
+      ataques con el daño grande, habilidades con su texto, debilidades, lo que deja al morir y sus reliquias. */
+  beastBody(e, st, L, val) {
+    const B = T("beast");
+    const md = (x) => val(x).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
+    const row = (k, v, lab = L[k] ?? B[k] ?? k) => (v ? `<div><dt>${h(lab)}</dt><dd>${md(v)}</dd></div>` : "");
+    const out = [];
+    if (e.family && e.family !== e.name) out.push(`<p class="bst-family">${h(B.family)}: ${this.named(e.family)}</p>`);
+    if (st.nostats) out.push(`<p class="bst-nostats">${h(B.nostats)}</p>`);
+    // «High (3d12 + 3d12 per extra head, Very High HP)» → escalón, dados y PV
+    const al = /^\s*([A-Za-z]+)\s*\((.*)\)\s*$/.exec(st.AL ?? "");
+    const EN = ["low", "moderate", "high", "serious", "severe", "critical", "archfiend"];
+    const step = al ? EN.indexOf(al[1].toLowerCase()) : -1;
+    if (step >= 0) {
+      const [dice, ...hp] = al[2].split(/,\s*/);
+      out.push(`<div class="bst-threat">
+        <ol class="bst-ladder" aria-label="${h(B.threatOf(step + 1))}">${EN.map((_, i) => `<li class="${i <= step ? "on" : ""}${i === step ? " at" : ""}"></li>`).join("")}</ol>
+        <p class="bst-threat-name">${h(B.threat[step])}</p>
+        <p class="bst-threat-dice"><strong>${md(dice)}</strong>${hp.length ? ` · ${md(hp.join(", "))}` : ""}</p></div>`);
+    } else if (st.AL) out.push(`<dl class="bst-grid">${row("AL", st.AL, B.level)}</dl>`);
+    const core = ["Armor", "Speed", "Perception", "Savings"].map((k) => row(k, st[k])).join("");
+    if (core) out.push(`<dl class="bst-grid">${core}</dl>`);
+    const def = ["Immunities", "Resistances", "Vulnerabilities"].map((k) => row(k, st[k])).join("");
+    if (def) out.push(`<dl class="bst-grid bst-wide">${def}</dl>`);
+    // Ataques: con dados, en columnas y el daño grande; sin dados (Multiattack, Charge), como regla.
+    const atks = st.attacks ?? (st.Attacks ?? []).map((x) => {
+      const m = /^(.*?)(?:\s*\(([^)]*)\))?\s*(?:\[(.*)\])?$/.exec(String(x).trim()) ?? [];
+      return { name: m[1] || x, type: m[2], stats: m[3] };
+    });
+    const attack = (a) => {
+      if (!a.stats) return `<li class="bst-atk is-rule"><p><b>${md(a.name)}.</b>${a.type ? ` <em>${md(a.type)}</em>` : ""} ${md(a.text ?? "")}</p></li>`;
+      let s2 = a.stats, ma = "";
+      const mm = /[.,]?\s*Ma\s*:\s*(\w+)\s*$/i.exec(s2);
+      if (mm) { ma = { two: "2", three: "3", four: "4" }[mm[1].toLowerCase()] ?? mm[1]; s2 = s2.slice(0, mm.index); }
+      const parts = s2.split(/,\s*/).filter(Boolean);
+      const area = /area|cone|line|radius/i.test(parts[0] ?? "");
+      const bonus = area ? "" : parts.shift();
+      const at = parts.findIndex((y) => /\d+d\d+|^\d+$/.test(y.trim()));
+      let die = "", tail = "";
+      if (at >= 0) {
+        const dm = /\d+d\d+(?:\s*[+−-]\s*\d+(?!d))?|^\d+$/.exec(parts[at].trim());
+        die = dm[0]; tail = parts[at].trim().replace(dm[0], "").replace(/^[\s.,;]+/, "");
+        parts.splice(at, 1);
+      }
+      const cells = [[B.bonus, bonus], [area ? B.area : B.reach, parts.join(", ")], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
+      const note = [tail, a.text].filter(Boolean).join(". ");
+      return `<li class="bst-atk">
+        <p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? ` <em>${md(a.type)}</em>` : ""}</p>
+        ${cells.length ? `<dl class="bst-atk-cells">${cells.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${die ? `<strong class="bst-die">${h(die)}</strong>` : ""}
+        ${note ? `<p class="bst-atk-note">${md(note)}</p>` : ""}</li>`;
+    };
+    if (atks.length) out.push(`<h3 class="pop-sub">${h(L.Attacks)}</h3><ul class="bst-atks">${atks.map(attack).join("")}</ul>`);
+    const sps = st.specials ?? (st.Special ?? []).map((x) => ({ name: x }));
+    if (sps.length) out.push(`<h3 class="pop-sub">${h(B.special)}</h3><ul class="bst-sps">${sps.map((x) => `<li>
+      ${x.name ? `<p class="bst-sp-name">${md(x.name)}</p>` : ""}${x.text ? `<p>${md(x.text)}</p>` : ""}
+      ${x.sub?.length ? `<ul class="bst-sp-sub">${x.sub.map((y) => `<li>${md(y)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`);
+    const named = (title, base, list, cls = "") => (base || list?.length ? `<section class="bst-box${cls}"><h3>${h(title)}</h3>
+      ${base && !(list?.length && list.map((x) => x.name).join("; ") === base) ? `<p>${md(base)}</p>` : ""}
+      ${list?.length ? `<ul>${list.map((x) => `<li><b>${md(x.name)}.</b> ${md(x.text)}</li>`).join("")}</ul>` : ""}</section>` : "");
+    out.push(named(B.weak, st.Weaknesses, st.weaknesses, " is-weak"));
+    out.push(named(B.loot, st["L&Y"], st.loot));
+    if (st.gifts?.length) out.push(named(B.gifts, "", st.gifts));
+    if (st.notes?.length) out.push(`<section class="bst-box is-notes"><h3>${h(B.notes)}</h3>${st.notes.map((x) => `<p>${md(x)}</p>`).join("")}</section>`);
+    const foot = row("ST", st.ST) + row("Chamber", st.Chamber);
+    if (foot) out.push(`<dl class="bst-grid bst-foot">${foot}</dl>`);
+    for (const r of st.relics ?? []) {
+      const rest = Object.entries(r).filter(([k]) => !["name", "page", "Category", "Rarity", "Description"].includes(k));
+      out.push(`<aside class="bst-relic"><p class="bst-relic-kind">${h(B.relic)}${r.Category ? ` · ${md(r.Category)}` : ""}${r.Rarity ? ` · ${md(r.Rarity)}` : ""} · ${h(T("page")(r.page))}</p>
+        <h4>${md(r.name)}</h4>${r.Description ? `<p>${md(r.Description)}</p>` : ""}
+        ${rest.length ? `<dl class="bst-grid bst-wide">${rest.map(([k, v]) => row(k, v, L[k] ?? B[k] ?? k)).join("")}</dl>` : ""}</aside>`);
+    }
+    if (st.table?.length) {
+      const rows = st.table.filter((x) => !/^\|\s*-/.test(x)).map((x) => x.split("|").slice(1, -1).map((c) => c.trim()));
+      const [hd, ...bd] = rows;
+      out.push(`<table class="bst-table"><thead><tr>${hd.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${bd.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+    }
+    return out.join("");
   }
 
   /** La rareza que pinta la ficha: la del objeto mágico; los componentes son legendarios; lo de metal especial, raro. */
@@ -1366,7 +1468,7 @@ export class ChamberView {
     if (c.kind === "inside") return `<p class="fixed-line">${h(c.of)}</p>`;
     if (this.isPunishment(c) && d.typed[c.key] != null) return this.archfiendRow(c);
     // Una tirada que muestra su tarjeta de regla especial («niveles»): aquí sólo queda la casilla, escondida.
-    if ((E.derive(d.rolls, t).rule?.specials ?? []).some((x) => x.value && c.key === `chamber.extra.${x.value}`)) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
+    if ((E.derive(d.rolls, t).rule?.specials ?? []).some((x) => [x.value ?? []].flat().some((v) => c.key === `chamber.extra.${v}`))) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
     if (c.secret && d.mimicHidden) return "";
     const v = d.typed[c.key];
     const raw = d.buffers[c.key] ?? "";

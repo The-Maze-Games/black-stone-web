@@ -3363,6 +3363,9 @@
     }
    }
   ],
+  "creatures": [
+   "creature:the-black-king"
+  ],
   "appears_in": [
    {
     "table": "table:a",
@@ -5240,6 +5243,9 @@
      "es": "Hoguera fortificada y mansión de la Reina Roja, tras una puerta de Madera Sapiente. Sin la llave obtenida de una Pieza Roja Mayor, vuelve a tirar la Cámara. Siempre hay Niebla Necromántica (pp. 133-134). Con >50% se celebra una fiesta o mascarada: permite infiltrarse, pero termina en ejecuciones. Tira por separado por cada Pieza Roja superviviente: Peones >25%, Alfiles y Caballos >50%, Torres >75%. Las provisiones y el botín quedan a criterio del Amo; hay 1d4 componentes del Arma Definitiva elegidos por él."
     }
    }
+  ],
+  "creatures": [
+   "creature:the-red-queen"
   ],
   "appears_in": [
    {

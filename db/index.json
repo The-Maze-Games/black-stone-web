@@ -2,7 +2,7 @@
  "name": "Black Stone · The Maze database",
  "source": "The Maze, M. A. Bastarrachea Magnani (Axo stories). Built from web/data; do not edit by hand.",
  "schema_version": 1,
- "generated": "2026-12-07T00:54Z",
+ "generated": "2026-12-07T01:28Z",
  "conventions": {
   "id": "'<type>:<slug>' — stable, lowercase, ascii. Tables use their number: table:a, table:3-1.",
   "page": "printed page of the rulebook (same as PDF page); null = no dedicated description",
@@ -26,7 +26,7 @@
   },
   "creatures": {
    "file": "creatures.json",
-   "count": 109
+   "count": 112
   },
   "items": {
    "file": "items.json",
@@ -43,6 +43,6 @@
  },
  "search": {
   "file": "search.json",
-  "count": 1037
+  "count": 1040
  }
 }
