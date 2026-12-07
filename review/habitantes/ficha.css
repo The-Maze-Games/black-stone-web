@@ -1,0 +1,151 @@
+/* Ficha de criatura v2 (propuesta en /review/habitantes). Una sola cosa llamativa: la calavera y el calor de la cabecera;
+   lo demás quieto, en el orden de la partida. Negro, hueso, oro viejo y carmesí; Cinzel en títulos, Alegreya en el texto. */
+.f-card { --heat: calc(var(--t, 0) / 6); position: relative; max-width: 900px; padding: 0 0 22px; color: var(--fg);
+  background: linear-gradient(180deg, #0c0908, #060504 40%); border: 1px solid var(--gold-dim); outline: 1px solid rgba(168, 134, 79, .18); outline-offset: -6px; }
+.f-card::before { content: ""; position: absolute; top: -7px; left: calc(50% - 7px); width: 14px; height: 14px; background: var(--gold); clip-path: var(--star); }
+.f-card > * { margin-left: 26px; margin-right: 26px; }
+
+/* Cabecera: sello de amenaza a la izquierda, nombre grande, especie y clase como insignias */
+.f-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; margin: 0 0 0; padding: 22px 26px 20px;
+  margin-left: 0; margin-right: 0;
+  background: radial-gradient(220px 160px at 70px 60px, color-mix(in srgb, #b3121e calc(var(--heat) * 45%), transparent), transparent 75%),
+    linear-gradient(180deg, color-mix(in srgb, #2a0508 calc(var(--heat) * 100%), #0c0908), transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--danger) calc(var(--heat) * 100%), var(--gold-dim)); }
+.f-head .bst-seal { width: 104px; }
+.f-head .bst-seal-n { width: 84px; height: 84px; }
+.f-seal-none { display: grid; place-items: center; width: 84px; height: 84px; color: var(--gold); }
+.f-seal-none svg { width: 54px; height: 54px; fill: currentColor; opacity: .7; }
+.f-kicker { font: italic 400 15px var(--text); color: var(--gold); }
+.f-name { margin: 2px 0 4px; font: 700 clamp(28px, 3.4vw, 38px)/1.02 var(--title); letter-spacing: .02em;
+  text-shadow: 0 0 calc(var(--heat) * 22px) rgba(179, 18, 30, calc(var(--heat) * .75)); }
+.f-type { font: italic 400 17px/1.35 var(--text); color: #d8cdb9; }
+.f-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.f-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 4px; font: 600 13px/1.2 var(--title); letter-spacing: .06em;
+  border: 1px solid var(--gold-dim); color: var(--fg); text-decoration: none; }
+.f-badge.is-family { border-color: var(--gold); color: var(--gold); background: rgba(168, 134, 79, .08); }
+.f-badge.is-family:hover { background: rgba(168, 134, 79, .2); }
+.f-badge.is-class { background: var(--gold); color: #120c05; border-color: var(--gold); }
+.f-badge.is-class b { font-weight: 800; }
+.f-badge.is-role { color: #cfc4b2; font-weight: 400; }
+.f-badge-ic { width: 12px; height: 12px; fill: currentColor; }
+
+/* La marca de «esto viene de su especie»: pequeña, dorada, al final de lo heredado */
+.f-from { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 0 6px; vertical-align: 2px;
+  font: italic 400 12px/1.5 var(--text); color: var(--gold); border: 1px dashed rgba(168, 134, 79, .55); white-space: nowrap; }
+.f-from-ic { width: 9px; height: 9px; fill: currentColor; }
+
+/* Números de combate */
+.f-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 20px; }
+.f-stone { position: relative; overflow: hidden; display: grid; align-content: start; gap: 1px; min-height: 92px; padding: 10px 14px 12px;
+  border: 1px solid var(--line); border-top: 2px solid var(--gold-dim); background: linear-gradient(180deg, #110d0b, #080605); }
+.f-stone > .f-ic { position: absolute; right: -8px; bottom: -10px; width: 64px; height: 64px; fill: currentColor; color: var(--gold); opacity: .08; }
+.f-stone.is-hp { border-top-color: #9b2a32; }
+.f-stone.is-hp > .f-ic { color: var(--accent); opacity: .16; }
+.f-stone.is-ac { border-top-color: #8e877c; }
+.f-stone-lab { font: italic 400 14px var(--text); color: var(--gold); }
+.f-stone.is-hp .f-stone-lab { color: #d98a90; }
+.f-stone strong { font: 700 32px/1.05 var(--title); font-variant-numeric: lining-nums tabular-nums; }
+.f-stone.is-speed strong { font-size: 22px; line-height: 1.25; }
+.f-stone small { font-size: 14px; line-height: 1.3; color: var(--dim); }
+.f-saves { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.f-saves span { padding: 2px 8px; font: 600 14px var(--title); letter-spacing: .04em; border: 1px solid var(--gold-dim); background: rgba(168, 134, 79, .08); }
+.f-stone .f-from { margin: 6px 0 0; justify-self: start; }
+
+.f-senses, .f-skills, .f-where { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 14px; font-size: 16px; }
+.f-senses > .f-ic, .f-where > .f-ic { width: 18px; height: 18px; fill: var(--gold); }
+.f-senses-lab, .f-where-lab, .f-skills > span:first-child { font: italic 400 15px var(--text); color: var(--gold); margin-right: 4px; }
+.f-chip { display: inline-flex; align-items: center; padding: 2px 9px 3px; font-size: 15.5px; line-height: 1.3; border: 1px solid var(--line); background: #0d0a09; }
+.f-chip.is-inh { border-style: dashed; border-color: rgba(168, 134, 79, .45); }
+.f-chip .f-from { margin-left: 6px; border: 0; padding: 0; }
+
+/* Dos columnas: lo que hace (ataques, habilidades) y lo que aguanta */
+.f-cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; margin-top: 8px; }
+.f-h { display: flex; align-items: center; gap: 10px; margin: 24px 0 12px; font: 700 15px var(--title); letter-spacing: .1em; color: var(--gold); }
+.f-h::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold-dim), transparent); }
+.f-h-ic { width: 18px; height: 18px; fill: currentColor; }
+
+.f-atks, .f-abs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.f-atk { border: 1px solid rgba(179, 18, 30, .35); border-left: 3px solid var(--accent);
+  background: linear-gradient(90deg, rgba(179, 18, 30, .14), rgba(179, 18, 30, .02) 70%), #0a0606; }
+.f-atk-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; }
+.f-atk-name { font: 700 17px var(--title); letter-spacing: .03em; }
+.f-atk-name em { margin-left: 6px; font: italic 400 14px var(--text); color: #cfa9a9; letter-spacing: 0; }
+.f-die { flex: none; padding: 3px 12px; font: 800 22px var(--text); border: 1px solid var(--accent); background: #050303; box-shadow: 0 0 14px rgba(179, 18, 30, .25); }
+.f-atk-cells { display: flex; gap: 0; margin: 0; border-top: 1px solid rgba(179, 18, 30, .22); }
+.f-atk-cells div { padding: 6px 14px 8px; border-right: 1px solid rgba(179, 18, 30, .22); }
+.f-atk-cells dt { font: italic 400 13px var(--text); color: var(--gold); }
+.f-atk-cells dd { margin: 0; font: 700 17px var(--title); }
+.f-atk-note { padding: 8px 14px 10px; border-top: 1px solid rgba(179, 18, 30, .15); color: #d4cabb; font-size: 15.5px; line-height: 1.45; }
+.f-atk.is-rule { border-color: var(--line); border-left-color: var(--gold-dim); background: #0a0807; }
+.f-atk.is-rule .f-atk-name { padding: 10px 14px 0; }
+.f-atk.is-rule .f-atk-note { border: 0; }
+
+.f-ab { padding: 10px 14px 12px; border: 1px solid var(--line); border-left: 2px solid var(--gold-dim); background: linear-gradient(90deg, rgba(168, 134, 79, .06), transparent 60%); }
+.f-ab.is-inh { border-left-style: dashed; }
+.f-ab.is-magic { border-left-color: var(--gold); }
+.f-ab-name { margin-bottom: 3px; font: 700 15.5px var(--title); letter-spacing: .03em; }
+.f-ab-text { line-height: 1.5; }
+.f-ab-sub { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.f-ab-sub li { display: grid; gap: 4px; padding: 6px 10px; background: rgba(0, 0, 0, .35); border: 1px solid #1d1916; }
+.f-runes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.f-rune { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 6px; font: 600 12.5px/1.4 var(--title); letter-spacing: .06em;
+  color: #e9d6ad; border: 1px solid var(--gold); background: linear-gradient(180deg, rgba(168, 134, 79, .22), rgba(168, 134, 79, .06)); }
+.f-rune i { font: italic 400 12px var(--text); color: var(--fg); letter-spacing: 0; padding-left: 5px; border-left: 1px solid var(--gold-dim); }
+.f-rune-ic { width: 12px; height: 12px; fill: var(--gold); }
+.f-sub-h { display: flex; align-items: center; gap: 6px; margin: 18px 0 8px; font: italic 600 16px var(--text); color: var(--gold); }
+.f-sub-ic { width: 13px; height: 13px; fill: currentColor; }
+.f-skills { margin: 0 0 12px; }
+
+/* Lo que aguanta */
+.f-defs { display: grid; gap: 12px; margin: 0; }
+.f-def dt { font: italic 400 14px var(--text); color: var(--gold); margin-bottom: 4px; }
+.f-def dd { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.f-def.is-immune .f-chip { color: var(--fg); border-color: #5a544c; }
+.f-def.is-resist .f-chip { border-color: var(--gold-dim); }
+.f-def.is-vuln .f-chip { border-color: var(--accent); color: #f2b6b9; }
+.f-weak { margin-top: 16px; padding: 10px 12px 12px; border: 1px solid rgba(179, 18, 30, .45); background: linear-gradient(180deg, rgba(179, 18, 30, .16), rgba(179, 18, 30, .04)); }
+.f-weak-h { display: flex; align-items: center; gap: 6px; font: 700 14px var(--title); letter-spacing: .08em; color: #f0a2a7; margin-bottom: 6px; }
+.f-weak-h .f-ic { width: 16px; height: 16px; fill: currentColor; }
+.f-weak ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.f-weak li { line-height: 1.45; font-size: 15.5px; }
+.f-where { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15.5px; }
+
+/* Al derrotarla: la franja de cierre, como lápida */
+.f-defeat { margin-top: 26px; padding: 4px 18px 16px; border: 1px solid var(--gold-dim); border-top: 3px solid var(--accent);
+  background: radial-gradient(120% 140% at 50% 0, rgba(179, 18, 30, .12), transparent 60%), #070505; }
+.f-defeat .f-h { margin-top: 14px; color: var(--fg); }
+.f-defeat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.f-def-cell { position: relative; padding: 4px 0 0 34px; line-height: 1.45; }
+.f-def-cell > .f-ic { position: absolute; left: 0; top: 4px; width: 24px; height: 24px; fill: var(--gold); }
+.f-def-cell.is-happens > .f-ic { fill: var(--danger); }
+.f-def-lab { font: 700 13px var(--title); letter-spacing: .08em; color: var(--gold); margin-bottom: 3px; }
+.f-def-cell p + p { margin-top: 6px; }
+.f-def-cell p.is-inh { color: #cfc4b2; }
+.f-def-cell ul { margin: 6px 0 0; padding-left: 16px; }
+
+.f-relic { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--gold); background: rgba(168, 134, 79, .07); }
+.f-relic-kind { font: italic 400 14px var(--text); color: var(--gold); }
+.f-relic h4 { font: 700 18px var(--title); margin: 2px 0 4px; }
+.f-rolltable { margin-top: 20px; border: 1px solid var(--gold-dim); }
+.f-rolltable header { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--gold-dim); font: 700 15px var(--title); }
+.f-rt-die { padding: 1px 8px; background: var(--gold); color: #120c05; }
+.f-rolltable ol { list-style: none; margin: 0; padding: 8px 12px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 18px; }
+.f-rolltable li { display: flex; align-items: baseline; gap: 10px; }
+.f-rt-range { min-width: 56px; padding: 1px 6px; text-align: center; font: 700 13px var(--title); border: 1px solid rgba(179, 18, 30, .6); background: #1a0607; }
+.f-rolltable a { color: var(--fg); text-decoration: underline dotted var(--gold-dim); }
+.f-notes { margin-top: 18px; color: var(--dim); }
+.f-notes summary { cursor: pointer; font-style: italic; color: var(--gold); }
+.f-notes p { margin-top: 6px; line-height: 1.5; }
+.f-members { display: flex; flex-wrap: wrap; gap: 6px; }
+.f-members a { padding: 3px 10px; border: 1px solid var(--gold-dim); color: var(--fg); text-decoration: none; font-style: italic; }
+.f-nostats { margin-top: 16px; padding: 10px 12px; border: 1px dashed var(--gold-dim); color: #d8cdb9; font-style: italic; }
+.f-card em { font-style: italic; }
+
+@media (max-width: 860px) {
+  .f-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .f-card > * { margin-left: 16px; margin-right: 16px; }
+  .f-head { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; margin-left: 0; margin-right: 0; }
+  .f-head .bst-seal { justify-self: start; }
+}
+.f-sys { display: block; margin-top: 6px; padding: 5px 8px; font-size: 14px; line-height: 1.4; color: var(--dim); border-left: 2px solid var(--gold-dim); background: rgba(255, 255, 255, .02); }
+.f-sys b { font: 600 11.5px var(--title); letter-spacing: .08em; color: var(--gold); margin-right: 4px; }

@@ -25,3 +25,4 @@ window.BSAppCard = {
   },
 };
 window.dispatchEvent(new Event("bs-app-card"));
+export { ready };

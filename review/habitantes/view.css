@@ -158,3 +158,4 @@ html { scroll-behavior: smooth; }
 .hb-appcard > .hb-desc { max-width: 760px; margin-top: 10px; }
 .hb-app.is-missing > .hb-web { margin-bottom: 8px; }
 body.hb-mode-app .hb-compare { display: none; }
+.hb-app .f-card { margin: 0; }
