@@ -818,7 +818,7 @@ export class ChamberView {
     const agn = store.get("bs.agnostic", false);
     const A = this.agn;
     const rarity = this.rarityOf(f);
-    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "";
+    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "";
 
     // Una ficha de oficio: casillas cortas en fila (coste, material, PV, dureza) y el uso del material debajo.
     const inch = (v) => (v ? String(v).replace(/\/inch$/, ` / ${T("inch")}`) : "");
@@ -872,27 +872,9 @@ export class ChamberView {
       name = e.name; page = e.page;
       kind = T("kind")[e.type] ?? "";
       if (e.type === "creature") {
-        sub = [st["S&T"], st.Role, e.family].filter(Boolean).join(" · ");
-        // «Bite (piercing) [High, close reach, 1d10+5]» → nombre, tipo, el dado grande y lo demás en pequeño.
-        const attack = (x) => {
-          const mm = /^(.*?)(?:\s*\(([^)]*)\))?\s*(?:\[(.*)\])?$/.exec(String(x).trim()) ?? [];
-          const parts = (mm[3] ?? "").split(/,\s*/).filter(Boolean);
-          // Sólo la tirada va en grande («3d10+8»); lo que sigue («plus 3d6 plus sicken. Ma: 3») va en pequeño.
-          const at = parts.findIndex((y) => /\d+d\d+/.test(y));
-          const dm = at >= 0 ? /\d+d\d+(?:\s*[+−-]\s*\d+(?!d))?/.exec(parts[at]) : null;
-          const die = dm?.[0];
-          const tail = dm ? parts[at].replace(dm[0], "").replace(/^[\s.,;]+/, "").trim() : "";
-          const rest = parts.filter((_, i) => i !== at).concat(tail ? [tail] : []);
-          return `<li class="pop-attack"><span class="pop-attack-name">${val(mm[1] || x)}${mm[2] ? ` <em>${val(mm[2])}</em>` : ""}</span>
-            ${rest.length ? `<span class="pop-attack-meta">${val(rest.join(" · "))}</span>` : ""}
-            ${die ? `<strong class="pop-attack-die">${val(die)}</strong>` : ""}</li>`;
-        };
-        body = chips([["AL", st.AL], ["Armor", st.Armor], ["Speed", st.Speed], ["Perception", st.Perception]])
-          + (st.Attacks?.length ? `<h3 class="pop-sub">${h(L.Attacks)}</h3><ul class="pop-attacks">${st.Attacks.map(attack).join("")}</ul>` : "")
-          + (st.Special?.length ? `<h3 class="pop-sub">${h(L.Special)}</h3><p class="pop-tags">${st.Special.map((x) => `<span>${val(x)}</span>`).join("")}</p>` : "")
-          + dl([["Savings", st.Savings], ["Immunities", st.Immunities], ["Resistances", st.Resistances], ["Weaknesses", st.Weaknesses]])
-          + (st["L&Y"] ? `<div class="pop-drops"><span>${h(L["L&Y"])}</span><p>${val(st["L&Y"])}</p></div>` : "")
-          + dl([["ST", st.ST], ["Chamber", st.Chamber]], "pop-stats pop-foot-stats");
+        popCls = " is-beast";
+        sub = [st["S&T"], st.Role].filter(Boolean).join(" · ");
+        body = this.beastBody(e, st, L, val);
       } else if (e.type === "condition") {
         const cr = e.rule;
         body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
@@ -910,7 +892,7 @@ export class ChamberView {
     }
     return `<div class="pop-layer">
       <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
-      <section class="pop${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+      <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
         <header class="pop-head">
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
           <h2 id="pop-title" class="pop-name">${h(name)}</h2>
@@ -920,6 +902,86 @@ export class ChamberView {
         <div class="pop-body">${body || `<p class="empty">${h(T("noText"))}</p>`}</div>
       </section>
     </div>`;
+  }
+
+  /** La ficha de una criatura, como el bloque del libro: nivel en la escalera de las 7 amenazas, defensas,
+      ataques con el daño grande, habilidades con su texto, debilidades, lo que deja al morir y sus reliquias. */
+  beastBody(e, st, L, val) {
+    const B = T("beast");
+    const md = (x) => val(x).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
+    const row = (k, v, lab = L[k] ?? B[k] ?? k) => (v ? `<div><dt>${h(lab)}</dt><dd>${md(v)}</dd></div>` : "");
+    const out = [];
+    if (e.family && e.family !== e.name) out.push(`<p class="bst-family">${h(B.family)}: ${this.named(e.family)}</p>`);
+    if (st.nostats) out.push(`<p class="bst-nostats">${h(B.nostats)}</p>`);
+    // «High (3d12 + 3d12 per extra head, Very High HP)» → escalón, dados y PV
+    const al = /^\s*([A-Za-z]+)\s*\((.*)\)\s*$/.exec(st.AL ?? "");
+    const EN = ["low", "moderate", "high", "serious", "severe", "critical", "archfiend"];
+    const step = al ? EN.indexOf(al[1].toLowerCase()) : -1;
+    if (step >= 0) {
+      const [dice, ...hp] = al[2].split(/,\s*/);
+      out.push(`<div class="bst-threat">
+        <ol class="bst-ladder" aria-label="${h(B.threatOf(step + 1))}">${EN.map((_, i) => `<li class="${i <= step ? "on" : ""}${i === step ? " at" : ""}"></li>`).join("")}</ol>
+        <p class="bst-threat-name">${h(B.threat[step])}</p>
+        <p class="bst-threat-dice"><strong>${md(dice)}</strong>${hp.length ? ` · ${md(hp.join(", "))}` : ""}</p></div>`);
+    } else if (st.AL) out.push(`<dl class="bst-grid">${row("AL", st.AL, B.level)}</dl>`);
+    const core = ["Armor", "Speed", "Perception", "Savings"].map((k) => row(k, st[k])).join("");
+    if (core) out.push(`<dl class="bst-grid">${core}</dl>`);
+    const def = ["Immunities", "Resistances", "Vulnerabilities"].map((k) => row(k, st[k])).join("");
+    if (def) out.push(`<dl class="bst-grid bst-wide">${def}</dl>`);
+    // Ataques: con dados, en columnas y el daño grande; sin dados (Multiattack, Charge), como regla.
+    const atks = st.attacks ?? (st.Attacks ?? []).map((x) => {
+      const m = /^(.*?)(?:\s*\(([^)]*)\))?\s*(?:\[(.*)\])?$/.exec(String(x).trim()) ?? [];
+      return { name: m[1] || x, type: m[2], stats: m[3] };
+    });
+    const attack = (a) => {
+      if (!a.stats) return `<li class="bst-atk is-rule"><p><b>${md(a.name)}.</b>${a.type ? ` <em>${md(a.type)}</em>` : ""} ${md(a.text ?? "")}</p></li>`;
+      let s2 = a.stats, ma = "";
+      const mm = /[.,]?\s*Ma\s*:\s*(\w+)\s*$/i.exec(s2);
+      if (mm) { ma = { two: "2", three: "3", four: "4" }[mm[1].toLowerCase()] ?? mm[1]; s2 = s2.slice(0, mm.index); }
+      const parts = s2.split(/,\s*/).filter(Boolean);
+      const area = /area|cone|line|radius/i.test(parts[0] ?? "");
+      const bonus = area ? "" : parts.shift();
+      const at = parts.findIndex((y) => /\d+d\d+|^\d+$/.test(y.trim()));
+      let die = "", tail = "";
+      if (at >= 0) {
+        const dm = /\d+d\d+(?:\s*[+−-]\s*\d+(?!d))?|^\d+$/.exec(parts[at].trim());
+        die = dm[0]; tail = parts[at].trim().replace(dm[0], "").replace(/^[\s.,;]+/, "");
+        parts.splice(at, 1);
+      }
+      const cells = [[B.bonus, bonus], [area ? B.area : B.reach, parts.join(", ")], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
+      const note = [tail, a.text].filter(Boolean).join(". ");
+      return `<li class="bst-atk">
+        <p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? ` <em>${md(a.type)}</em>` : ""}</p>
+        ${cells.length ? `<dl class="bst-atk-cells">${cells.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl>` : ""}
+        ${die ? `<strong class="bst-die">${h(die)}</strong>` : ""}
+        ${note ? `<p class="bst-atk-note">${md(note)}</p>` : ""}</li>`;
+    };
+    if (atks.length) out.push(`<h3 class="pop-sub">${h(L.Attacks)}</h3><ul class="bst-atks">${atks.map(attack).join("")}</ul>`);
+    const sps = st.specials ?? (st.Special ?? []).map((x) => ({ name: x }));
+    if (sps.length) out.push(`<h3 class="pop-sub">${h(B.special)}</h3><ul class="bst-sps">${sps.map((x) => `<li>
+      ${x.name ? `<p class="bst-sp-name">${md(x.name)}</p>` : ""}${x.text ? `<p>${md(x.text)}</p>` : ""}
+      ${x.sub?.length ? `<ul class="bst-sp-sub">${x.sub.map((y) => `<li>${md(y)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`);
+    const named = (title, base, list, cls = "") => (base || list?.length ? `<section class="bst-box${cls}"><h3>${h(title)}</h3>
+      ${base && !(list?.length && list.map((x) => x.name).join("; ") === base) ? `<p>${md(base)}</p>` : ""}
+      ${list?.length ? `<ul>${list.map((x) => `<li><b>${md(x.name)}.</b> ${md(x.text)}</li>`).join("")}</ul>` : ""}</section>` : "");
+    out.push(named(B.weak, st.Weaknesses, st.weaknesses, " is-weak"));
+    out.push(named(B.loot, st["L&Y"], st.loot));
+    if (st.gifts?.length) out.push(named(B.gifts, "", st.gifts));
+    if (st.notes?.length) out.push(`<section class="bst-box is-notes"><h3>${h(B.notes)}</h3>${st.notes.map((x) => `<p>${md(x)}</p>`).join("")}</section>`);
+    const foot = row("ST", st.ST) + row("Chamber", st.Chamber);
+    if (foot) out.push(`<dl class="bst-grid bst-foot">${foot}</dl>`);
+    for (const r of st.relics ?? []) {
+      const rest = Object.entries(r).filter(([k]) => !["name", "page", "Category", "Rarity", "Description"].includes(k));
+      out.push(`<aside class="bst-relic"><p class="bst-relic-kind">${h(B.relic)}${r.Category ? ` · ${md(r.Category)}` : ""}${r.Rarity ? ` · ${md(r.Rarity)}` : ""} · ${h(T("page")(r.page))}</p>
+        <h4>${md(r.name)}</h4>${r.Description ? `<p>${md(r.Description)}</p>` : ""}
+        ${rest.length ? `<dl class="bst-grid bst-wide">${rest.map(([k, v]) => row(k, v, L[k] ?? B[k] ?? k)).join("")}</dl>` : ""}</aside>`);
+    }
+    if (st.table?.length) {
+      const rows = st.table.filter((x) => !/^\|\s*-/.test(x)).map((x) => x.split("|").slice(1, -1).map((c) => c.trim()));
+      const [hd, ...bd] = rows;
+      out.push(`<table class="bst-table"><thead><tr>${hd.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${bd.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
+    }
+    return out.join("");
   }
 
   /** La rareza que pinta la ficha: la del objeto mágico; los componentes son legendarios; lo de metal especial, raro. */

@@ -1165,3 +1165,54 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .cond-steps ul li::before { content: ""; position: absolute; left: 9px; top: 7px; width: 8px; height: 8px; transform: rotate(45deg); background: var(--c); }
 @media (max-width: 560px) { .cond-check { grid-template-columns: 1fr; } .cond-dc { justify-items: start; } }
 .pop .cond-rule { margin-top: 0; }
+
+/* Ficha de criatura (auditoría 2026-12-06): el bloque del libro entero. Más ancha que las demás fichas.
+   Escalera de las 7 amenazas, datos en rejilla, ataques con el daño grande y habilidades con su texto. */
+.pop.is-beast { width: min(780px, 100%); max-height: min(88vh, 900px); }
+.bst-family { margin: -4px 0 10px; font: italic 400 15px var(--text); color: var(--dim); }
+.bst-family .name-link { color: var(--gold); }
+.bst-nostats { margin: 6px 0 12px; padding: 8px 12px; border-left: 2px solid var(--gold); color: var(--dim); font-style: italic; }
+.bst-threat { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.bst-ladder { grid-row: span 2; display: flex; align-items: end; gap: 3px; height: 36px; margin: 0; padding: 0; list-style: none; }
+.bst-ladder li { width: 7px; background: #231f1b; }
+.bst-ladder li:nth-child(1) { height: 30%; } .bst-ladder li:nth-child(2) { height: 40%; } .bst-ladder li:nth-child(3) { height: 50%; }
+.bst-ladder li:nth-child(4) { height: 62%; } .bst-ladder li:nth-child(5) { height: 74%; } .bst-ladder li:nth-child(6) { height: 87%; }
+.bst-ladder li:nth-child(7) { height: 100%; }
+.bst-ladder li.on { background: var(--accent); }
+.bst-ladder li.at { background: var(--danger); box-shadow: 0 0 8px rgba(224, 67, 77, .55); }
+.bst-threat-name { font: 700 18px/1.1 var(--title); }
+.bst-threat-dice { color: var(--dim); font-size: 15px; }
+.bst-threat-dice strong { color: var(--fg); font: 800 17px var(--text); }
+.bst-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 20px; margin: 0; padding: 8px 0; border-bottom: 1px dotted var(--line); }
+.bst-grid > div { padding: 4px 0; }
+.bst-grid dt, .bst-atk-cells dt, .bst-box h3 { font: italic 400 14px var(--text); color: var(--gold); }
+.bst-grid dd { margin: 0; line-height: 1.4; font-size: 16px; }
+.bst-wide > div { grid-column: 1 / -1; }
+.bst-foot { border-bottom: 0; border-top: 1px solid var(--line); margin-top: 12px; }
+.bst-atks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.bst-atk { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.bst-atk > :not(.bst-die) { grid-column: 1; }
+.bst-atk-name em, .bst-atk.is-rule em { color: #c9bfae; }
+.bst-atk-cells { display: flex; flex-wrap: wrap; gap: 0 22px; margin: 2px 0 0; }
+.bst-atk-cells dd { margin: 0; font-size: 15px; }
+.bst-die { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 800 20px var(--text); padding: 2px 10px; border: 1px solid var(--gold-dim); background: #0a0807; white-space: nowrap; }
+.bst-atk-note { color: var(--dim); font-size: 15px; margin-top: 2px; }
+.bst-atk.is-rule p { font-size: 15.5px; }
+.bst-sps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.bst-sp-name { font: 700 15px var(--title); letter-spacing: .02em; }
+.bst-sps p { line-height: 1.45; }
+.bst-sp-sub { margin: 4px 0 0; padding-left: 18px; }
+.bst-sp-sub li::marker { content: "✦  "; color: var(--gold); font-size: 10px; }
+.bst-box { margin-top: 14px; padding: 10px 12px; border-left: 2px solid var(--gold); background: rgba(168, 134, 79, .06); }
+.bst-box.is-weak { border-left-color: var(--accent); background: rgba(179, 18, 30, .08); }
+.bst-box.is-notes { border-left-color: var(--line); background: none; }
+.bst-box.is-notes p { color: var(--dim); }
+.bst-box h3 { margin: 0 0 4px; }
+.bst-box p, .bst-box li { line-height: 1.45; }
+.bst-box ul { margin: 4px 0 0; padding-left: 18px; }
+.bst-relic { margin-top: 14px; padding: 10px 14px; border: 1px solid var(--gold-dim); }
+.bst-relic-kind { font: italic 400 14px var(--text); color: var(--gold); }
+.bst-relic h4 { margin: 2px 0 4px; font: 700 17px var(--title); }
+.bst-table { margin-top: 14px; border-collapse: collapse; font-size: 14px; }
+.bst-table th, .bst-table td { padding: 3px 12px 3px 0; text-align: left; border-bottom: 1px dotted var(--line); }
+.bst-table th { color: var(--gold); font-weight: 600; }
