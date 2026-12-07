@@ -293,18 +293,14 @@ export function fichaHtml(view, name, opts = {}) {
   // En español se lee la traducción (desc_es, también cifrada); el original queda plegado debajo.
   // En la app no va el texto del libro (repo público): va un resumen propio (data/bestiary-summary.json).
   const sum = opts.desc ? null : view.beastSum?.[e.name];
-  // El resumen puede ser un texto o varios párrafos: el primero a la vista, el resto en «Seguir leyendo».
+  // El resumen puede ser un texto o varios párrafos.
   const descEn = (opts.desc ?? [].concat(sum?.en ?? [])).filter(Boolean);
   const descEs = (opts.desc_es ?? [].concat(sum?.es ?? [])).filter(Boolean);
   const desc = es && descEs.length ? descEs : descEn;
   const plain = (x) => h(String(x)).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "");
-  const first = desc[0] ?? "";
-  const cut = first.length > 420 ? first.lastIndexOf(". ", 380) + 1 : 0;
-  const lead = cut > 0 ? first.slice(0, cut) : first;
-  const rest = [cut > 0 ? first.slice(cut).trim() : "", ...desc.slice(1)].filter(Boolean);
+  // Toda la descripción a la vista (Giovani, 2026-12-07: sin «Seguir leyendo»); letra capital en el primer párrafo.
   const lore = desc.length ? `<section class="f-lore">
-      <p class="f-lore-lead">${plain(lead)}</p>
-      ${rest.length ? `<details class="f-lore-more"><summary>${h(L.more)}</summary>${rest.map((x) => `<p>${plain(x)}</p>`).join("")}</details>` : ""}
+      ${desc.map((x, i) => `<p${i ? "" : ` class="f-lore-lead"`}>${plain(x)}</p>`).join("")}
       ${opts.desc && desc !== descEn && descEn.length ? `<details class="f-lore-orig"><summary>${h(L.orig)}</summary>${descEn.map((x) => `<p>${plain(x)}</p>`).join("")}</details>` : ""}
     </section>` : "";
 

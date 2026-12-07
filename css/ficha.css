@@ -160,6 +160,7 @@
 .f-lore-more summary::before { content: "+ "; }
 .f-lore-more[open] summary::before { content: "− "; }
 .f-lore-more p { margin-top: 10px; }
+.f-lore > p + p { margin-top: 10px; }
 .f-appear { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--accent); background: linear-gradient(90deg, rgba(179, 18, 30, .16), transparent 70%); }
 .f-appear p + p { margin-top: 2px; line-height: 1.45; }
 /* Lo que la ficha copia de otra criatura («As per the ability of the Crocodile») */
