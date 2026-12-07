@@ -6,7 +6,7 @@
   const state = { mode: "summary", lang: "es", q: "" };
   const data = await fetch("salas.json", { cache: "no-cache" }).then((r) => r.json());
   let full = null; // se llena al pasar la puerta
-  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const esc = (s) => BSNums.withNums(String(s)).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const pad = (n) => (n === 100 ? "00" : String(n).padStart(2, "0"));
 
   // Agrupa las tiradas en tramos: 8,9,10 → 08–10

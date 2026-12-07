@@ -2,7 +2,7 @@
 // El marcado lleva clases con nombre (roll-section, derived-row, dice-row…) para el diseño final.
 import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
-import { askButton, h, idOf, store } from "./util.js";
+import { askButton, atkNum, dcStep, h, idOf, store, withRes, withSpeed } from "./util.js";
 import { Db, clean } from "./db.js";
 import { I as RULE_PATHS } from "./rule-icons.js";
 import { itemEs } from "./items-es.js";
@@ -18,10 +18,9 @@ const LEGEND_AUTHORS = { "Bookburner": "Alastor Guzman", "Bonebreaker": "Nadia R
 /** School Forbiddance en el Sistema de Incursión (Agnostic): la escuela de la Tabla 3.4 se lee como su escuela de runas (manual, p. IV). */
 const SCHOOL_RUNE = { Abjuration: "Protección", Conjuration: "Tiempo-Espacio", Divination: "Clarividencia", Enchantment: "Comando",
   Evocation: "Elementos", Illusion: "Ilusión", Necromancy: "Muerte", Transmutation: "Alteración" };
-const DC_STEPS = { "Very Easy": 1, "Easy": 2, "Average": 3, "Hard": 4, "Very Hard": 5, "Legendary": 6, "Nearly Impossible": 7 };
 function conditionRuleHtml(cr, rolled = null) {
   const L = (o) => E.loc(o) ?? "";
-  const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<i${i <= (DC_STEPS[d] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
+  const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<i${i <= dcStep(d) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
   const block = (b) => {
     switch (b.kind) {
       case "effect": return `<p class="cond-effect">${h(L(b.text))}</p>`;
@@ -632,7 +631,7 @@ export class ChamberView {
         if (der.open) return line(T("noCountdown"));
         const ops = der.steps.slice(1).map((s) => ({ extended: "×2", reduced: "÷2", "one-entry": T("oneEntry") })[s.kind]).filter(Boolean);
         const jam = der.steps.some((s) => s.kind === "jammed");
-        return `<p class="result"><span class="result-name">${h(T("rounds")(der.timer))}</span>${ops.length ? ` <span class="result-hint">${h(der.steps[0].value)} ${h(ops.join(" "))}</span>` : ""}</p>${jam ? `<p class="result-hint">${h(T("jammed"))}</p>` : ""}`;
+        return `<p class="result"><span class="result-name">${h(T("rounds")(der.timer))}</span>${ops.length ? ` <span class="result-hint">${h(der.steps[0].value)} ${h(ops.join(" "))}</span>` : ""}</p>${jam ? `<p class="result-hint">${h(T("jammed")())}</p>` : ""}`;
       }
       case "loot":
       case "inhabitant": {
@@ -660,7 +659,6 @@ export class ChamberView {
     // Formato 2026-12-07 (aprobado en /review/reglas): las reglas van agrupadas por el momento de la partida en que se usan,
     // con pasos en línea de tiempo, casillas de éxitos/fallos, casos excluyentes y tabla de visitas.
     const L = (o) => E.loc(o) ?? "";
-    const DC = DC_STEPS;
     const valueOf = (id) => {
       const vc = this.children().find((x) => x.key === `chamber.extra.${id}`);
       return vc ? { n: d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null, label: vc.formula.label } : null;
@@ -671,7 +669,7 @@ export class ChamberView {
       const body = !text ? "" : s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
       const vals = [s.value ?? []].flat().map(valueOf).filter(Boolean);
       const value = vals.length ? `<div class="rc-value">${vals.map((v) => `<span class="rc-value-n">${v.n ?? "—"}</span>`).join('<span class="rc-value-sep">·</span>')}<span class="rc-value-cap">${h(L(s.valueLabel))}<span class="rc-value-dice">${h(vals[0].label)}</span></span></div>` : "";
-      const save = s.save ? `<span class="rc-tag is-save" title="${h(T("dcName")(s.save.dc))}">${h(L(s.save.stat))}<span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7].map((i) => `<i${i <= (DC[s.save.dc] ?? 0) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(s.save.dc))}</span>` : "";
+      const save = s.save ? `<span class="rc-tag is-save" title="${h(T("dcName")(s.save.dc))}">${h(L(s.save.stat))}<span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<i${i <= dcStep(s.save.dc) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(s.save.dc))}</span>` : "";
       const dice = s.dice && !s.live && !vals.length ? `<span class="rc-tag">${h(s.dice)}</span>` : "";
       const when = s.when && !s.live ? `<p class="rc-when"><span>${h(T("ruleWhen"))}</span> ${h(L(s.when))}</p>` : "";
       const quote = s.quote ? `<blockquote class="rc-quote">${h(L(s.quote))}</blockquote>` : "";
@@ -711,7 +709,7 @@ export class ChamberView {
     return `<div class="timer-line${this.isNew(`r:timer:${der.timer}`)}">
       <div class="timer-stat"><span class="timer-n">${h(der.timer)}</span><span class="timer-cap">${h(T("timerCap"))}${ops.length ? `<span class="timer-ops">${h(der.steps[0].value)} ${h(ops.join(" "))}</span>` : ""}</span></div>
       <div class="timer-stat is-window"><span class="timer-n">${this.input(c)}</span><span class="timer-cap"><label for="${idOf(c.key)}">${h(T("windowCap"))}</label></span></div>
-    </div>${jam ? `<p class="result-hint">${h(T("jammed"))}</p>` : ""}`;
+    </div>${jam ? `<p class="result-hint">${h(T("jammed")())}</p>` : ""}`;
   }
 
   /** Black Spot (p. 331): en cada cámara se pregunta si el grupo lleva la marca de los Ghouls. No se guarda entre cámaras. */
@@ -1090,9 +1088,11 @@ export class ChamberView {
         <p class="bst-threat-name">${h(B.threat[step])}</p>
         <p class="bst-threat-dice"><strong>${md(dice)}</strong>${hp.length ? ` · ${md(hp.join(", "))}` : ""}</p></div>`);
     } else if (st.AL) out.push(`<dl class="bst-grid">${row("AL", st.AL, B.level)}</dl>`);
-    const core = ["Armor", "Speed", "Perception", "Savings"].map((k) => row(k, st[k])).join("");
+    // Tabla 1.3 y velocidades (p. 25): la CA del libro a veces sale como «(Epic DC)».
+    const fix = { Armor: (v) => String(v).replace(/\(([A-Za-z ]+?) DC\)/g, "($1 AC)"), Speed: withSpeed };
+    const core = ["Armor", "Speed", "Perception", "Savings"].map((k) => row(k, st[k] && (fix[k] ?? String)(st[k]))).join("");
     if (core) out.push(`<dl class="bst-grid">${core}</dl>`);
-    const def = ["Immunities", "Resistances", "Vulnerabilities"].map((k) => row(k, st[k])).join("");
+    const def = ["Immunities", "Resistances", "Vulnerabilities"].map((k) => row(k, k === "Resistances" && st[k] ? withRes(st[k]) : st[k])).join("");
     if (def) out.push(`<dl class="bst-grid bst-wide">${def}</dl>`);
     // Ataques: con dados, en columnas y el daño grande; sin dados (Multiattack, Charge), como regla.
     const atks = st.attacks ?? (st.Attacks ?? []).map((x) => {
@@ -1114,7 +1114,7 @@ export class ChamberView {
         die = dm[0]; tail = parts[at].trim().replace(dm[0], "").replace(/^[\s.,;]+/, "");
         parts.splice(at, 1);
       }
-      const cells = [[B.bonus, bonus], [area ? B.area : B.reach, parts.join(", ")], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
+      const cells = [[B.bonus, atkNum(bonus) ? `${bonus} ${atkNum(bonus)}` : bonus], [area ? B.area : B.reach, parts.join(", ")], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
       const note = [tail, a.text].filter(Boolean).join(". ");
       return `<li class="bst-atk">
         <p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? ` <em>${md(a.type)}</em>` : ""}</p>

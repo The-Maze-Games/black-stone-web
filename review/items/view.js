@@ -3,7 +3,7 @@
    el texto íntegro del libro va cifrado en book-text.enc.json. */
 (function () {
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.es ?? "");
-  const h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const h = (s) => BSNums.withNums(String(s ?? "")).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const em = (s) => h(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");
   const UI = {
     title: { es: "Ítems", en: "Items" },

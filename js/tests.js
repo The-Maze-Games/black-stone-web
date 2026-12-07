@@ -2,7 +2,7 @@
 import * as E from "./engine.js";
 import { Db, tableId } from "./db.js";
 import { ChamberView } from "./chamber.js";
-import { withDC } from "./util.js";
+import { setSystem, withDC, withRes, withSpeed } from "./util.js";
 
 const results = [];
 const test = (name, fn) => {
@@ -221,6 +221,23 @@ test("Dificultades: número Pathfinder de la Tabla 1.1 (p. 22)", () => {
   eq(withDC("prueba Muy Difícil de arcanos (CD Media, Fácil si sabes)"), "prueba Muy Difícil 25 de arcanos (CD Media 15, Fácil 10 si sabes)");
   eq(withDC("magic (legendary)"), "magic (legendary)");
   const once = withDC("Hard DC, CD Difícil, DC Easy"); eq(withDC(once), once, "dos veces");
+});
+
+test("Tres sistemas: 5e, Pathfinder y Agnostic (pp. 22-25)", () => {
+  try {
+    setSystem("5e");
+    eq(withDC("(Average DC), (Epic DC), Nearly Impossible DC"), "(Average DC 12), (Epic DC 28), Nearly Impossible DC 30+");
+    eq(withDC("Low AC, Low HP"), "Low AC 10, Low HP ≤40");
+    eq(withDC("gives an edge on"), "gives an edge (advantage) on");
+    eq(withRes("magic (high)"), "magic (high)");
+    setSystem("agnostic");
+    eq(withDC("(Epic DC), Moderate AC, an edge in"), "(Epic DC 35), Moderate AC 15, an edge (+10) in");
+    eq(withRes("magic (high)"), "magic (high 15)");
+    setSystem("pf");
+    eq(withDC("a medium bonus, minor penalty, Medium radius"), "a medium bonus (+4), minor penalty (−1), Medium (30 ft) radius");
+    eq(withSpeed("Quick, (Fly, Swift)"), "Quick 40–60 ft, (Fly, Swift 70–120 ft)");
+    eq(withDC("penalizador pequeño, gran penalización, distancia media"), "penalizador pequeño (−2), gran penalización (−6), distancia media (30 ft)");
+  } finally { setSystem("pf"); }
 });
 
 const ul = document.getElementById("results");

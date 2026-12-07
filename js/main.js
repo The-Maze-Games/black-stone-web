@@ -3,7 +3,7 @@ import { Tables } from "./engine.js";
 import { T, lang, setLang } from "./i18n.js";
 import { ChamberView } from "./chamber.js";
 import { ReferenceView } from "./reference.js";
-import { askButton, h, keepFocus, store } from "./util.js";
+import { SYSTEMS, askButton, getSystem, h, keepFocus, setSystem, store } from "./util.js";
 
 const main = document.getElementById("main");
 const nav = document.getElementById("nav");
@@ -41,15 +41,24 @@ function render() {
   // Por ahora la web sólo genera cámaras (decisión del 2026-11-26): el Registro y la Referencia siguen
   // en #/log y #/ref, pero no salen en el menú. Desde ellas, un enlace de vuelta a la Cámara.
   nav.innerHTML = view === "chamber" ? "" : `<a href="#/chamber">${h(T("backChamber"))}</a>`;
-  // Modo Agnostic: el sistema de reglas opcional del autor. Muestra el daño de las armas y la clase de las armaduras.
-  const agn = store.get("bs.agnostic", false);
-  langs.innerHTML = `<button type="button" class="agnostic-toggle" data-agnostic role="switch" aria-checked="${agn}"><span class="switch" aria-hidden="true"><span></span></span>${h(T("agnostic"))}</button>`
+  // Sistema de los números (pp. 22-25): D&D 5e, Pathfinder o Agnostic (el sistema del autor, con números de
+  // Pathfinder; además muestra el daño de las armas y la clase de las armaduras).
+  langs.innerHTML = `<span class="system-switch" role="radiogroup" aria-label="${h(T("systemLabel"))}" title="${h(T("systemLabel"))}" style="--i:${SYSTEMS.indexOf(getSystem())}">${SYSTEMS.map((s) =>
+    `<button type="button" role="radio" data-system="${s}" aria-checked="${s === getSystem()}">${h(T("systemName")[s])}</button>`).join("")}</span>`
     + ["es", "en"].map((l) => `<button type="button" data-lang="${l}" aria-pressed="${l === lang()}">${l.toUpperCase()}</button>`).join("");
   keepFocus(() => {
     main.innerHTML = view === "ref" ? reference.render(sub, rest) : view === "log" ? renderLog() : chamber.render();
   });
   document.documentElement.dataset.ready = "1";
 }
+
+/** Guarda el sistema elegido; «bs.agnostic» sigue diciendo si es Agnostic (lo leen las fichas). */
+function pickSystem(s) {
+  setSystem(s);
+  store.set("bs.system", getSystem());
+  store.set("bs.agnostic", getSystem() === "agnostic");
+}
+setSystem(store.get("bs.system", store.get("bs.agnostic", false) ? "agnostic" : "pf"));
 
 async function start() {
   main.innerHTML = `<p class="empty">${h(T("loading"))}</p>`;
@@ -79,7 +88,8 @@ async function start() {
     }
   });
   langs.addEventListener("click", (ev) => {
-    if (ev.target.closest("[data-agnostic]")) { store.set("bs.agnostic", !store.get("bs.agnostic", false)); render(); return; }
+    const sys = ev.target.closest("[data-system]");
+    if (sys) { pickSystem(sys.dataset.system); render(); return; }
     const l = ev.target.closest("[data-lang]")?.dataset.lang;
     if (l && l !== lang()) { setLang(l); render(); }
   });

@@ -56,3 +56,8 @@ html.rv-locked body > :not(.rv-gate) { display: none !important; }
   font: 700 15px var(--title); letter-spacing: .08em; cursor: pointer; }
 .rv-gate button:hover { background: #8e0e18; }
 .rv-gate-err { color: var(--danger); }
+
+/* Sistema de los números (igual que en la app). */
+.rv-sys { display: inline-flex; border: 1px solid rgba(168, 134, 79, .35); margin-left: auto; }
+.rv-sys button { border: 0; background: none; color: inherit; opacity: .6; padding: 5px 10px; font: inherit; font-size: 12px; letter-spacing: .06em; cursor: pointer; }
+.rv-sys button[aria-checked="true"] { opacity: 1; background: rgba(168, 134, 79, .16); box-shadow: inset 0 -2px 0 #a8864f; }

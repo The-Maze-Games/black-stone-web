@@ -4,7 +4,7 @@ import { CHAMBERS, PHASES, STATUS } from "./reglas.js";
 import { I } from "../../js/rule-icons.js";
 
 const $ = (s, el = document) => el.querySelector(s);
-const h = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const h = (x) => BSNums.withNums(String(x ?? "")).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 let lang = localStorage.getItem("sr-lang") || "es";
 const t = (x) => (x == null ? "" : typeof x === "string" ? x : x[lang] ?? x.es ?? x.en ?? "");
 const UI = {
@@ -64,7 +64,7 @@ function card(rule) {
   const id = `sr-${uid++}`;
   const wide = rule.steps || rule.branch || rule.odds || rule.track;
   const chips = [
-    rule.save ? `<span class="sr-tag is-save">${h(t(rule.save.stat))} · ${h(rule.save.dc)} DC</span>` : "",
+    rule.save ? `<span class="sr-tag is-save">${h(t(rule.save.stat))} · ${h(rule.save.dc + " DC")}</span>` : "",
     rule.dice && !rule.odds ? `<span class="sr-tag is-dice">${h(rule.dice)}</span>` : "",
   ].join("");
   const when = rule.when ? `<p class="sr-when"><span>${h(u("when"))}</span> ${h(t(rule.when))}</p>` : "";

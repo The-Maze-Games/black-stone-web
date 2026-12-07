@@ -45,6 +45,12 @@ a { color: var(--fg); text-decoration-color: var(--accent); }
 .switch > span { position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--dim); transition: transform .2s ease, background .2s, box-shadow .2s; }
 .agnostic-toggle[aria-checked="true"] .switch { border-color: var(--gold); background: rgba(168, 134, 79, .18); }
 .agnostic-toggle[aria-checked="true"] .switch > span { transform: translateX(14px); background: var(--gold); box-shadow: 0 0 8px rgba(233, 195, 122, .7); }
+/* Sistema de los números: tres posiciones y una placa de oro que se desliza a la elegida. */
+.system-switch { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-right: 14px; border: 1px solid var(--line); background: #0a0807; }
+.system-switch::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(100% / 3); transform: translateX(calc(var(--i, 1) * 100%)); border: 1px solid var(--gold-dim); background: rgba(168, 134, 79, .14); box-shadow: inset 0 -2px 0 var(--gold); transition: transform .25s ease; }
+.lang-switch .system-switch button { position: relative; padding: 7px 12px; white-space: nowrap; letter-spacing: .08em; }
+.lang-switch .system-switch button[aria-checked="true"] { color: var(--fg); }
+.lang-switch .system-switch button::before { content: none; }
 .app-main { max-width: 1320px; margin: 0 auto; padding: 0 max(4vw, 16px) 56px; outline: none; }
 
 /* Campos y botones */

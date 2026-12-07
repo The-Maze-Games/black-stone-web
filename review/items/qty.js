@@ -3,7 +3,7 @@
 // Solo para la mesa de revisión: se monta encima de la app real con los datos que la app ya pintó.
 // Necesita BSItemsPop (pop.js) cargado.
 window.BSQty = (function () {
-  const h = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const h = (s) => (globalThis.BSNums?.withNums ?? String)(String(s ?? "")).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const OWNER = /^(Cadáver|Incursor|Corpse|Raider)\s+(\d+)\s+·\s+/;
   const GROUPS = [
     ["dm", "Lo decide el Máster"], ["owners", ""], ["relic", "Arma Definitiva"], ["magic", "Mágico"], ["weapon", "Armas"], ["armor", "Armaduras"],
