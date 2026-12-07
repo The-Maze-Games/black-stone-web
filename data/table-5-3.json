@@ -1,0 +1,407 @@
+{
+ "table": "5.3 · Solar Phases",
+ "die": "d%",
+ "page": 365,
+ "results": {
+  "1": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "2": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "3": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "4": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "5": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "6": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "7": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "8": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "9": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "10": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "11": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "12": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "13": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "14": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "15": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "16": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "17": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "18": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "19": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "20": {
+   "result": "Night Phase",
+   "page": 365
+  },
+  "21": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "22": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "23": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "24": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "25": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "26": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "27": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "28": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "29": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "30": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "31": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "32": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "33": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "34": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "35": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "36": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "37": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "38": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "39": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "40": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "41": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "42": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "43": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "44": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "45": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "46": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "47": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "48": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "49": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "50": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "51": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "52": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "53": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "54": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "55": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "56": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "57": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "58": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "59": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "60": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "61": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "62": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "63": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "64": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "65": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "66": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "67": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "68": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "69": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "70": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "71": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "72": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "73": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "74": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "75": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "76": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "77": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "78": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "79": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "80": {
+   "result": "Day Phase",
+   "page": 365
+  },
+  "81": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "82": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "83": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "84": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "85": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "86": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "87": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "88": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "89": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "90": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "91": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "92": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "93": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "94": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "95": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "96": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "97": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "98": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "99": {
+   "result": "Sunset Phase",
+   "page": 365
+  },
+  "100": {
+   "result": "Sunset Phase",
+   "page": 365
+  }
+ }
+}

@@ -9,6 +9,7 @@ export const FILES = {
   "3.8": "table-3-8", "3.9": "table-3-9", "3.10": "table-3-10",
   "4.1": "table-4-1", "4.2": "table-4-2", "4.3": "table-4-3", "4.4": "table-4-4", "4.5": "table-4-5",
   "4.6": "table-4-6", "4.7": "table-4-7", "4.8": "table-4-8", "4.9": "table-4-9",
+  "5.1": "table-5-1", "5.2": "table-5-2", "5.3": "table-5-3",
 };
 
 const ENCOUNTER = new Set(["3.5", "3.6", "3.7", "3.8", "3.9", "3.10", "3.2", "3.2.spark", "3.2.wall", "3.3", "3.4", "4.1"]);
@@ -466,6 +467,31 @@ export function fixedExtras(rule) {
     .map((e) => ({ of: e.of, kind: e.kind, section: sectionOf(e.kind), ...(e.name ? { name: e.name } : {}), ...(e.single ? { single: true } : {}), ...(e.perKill ? { perKill: e.perKill, part: e.part ?? null, items: e.items, beast: e.beast } : {}) }));
 }
 
+/** Lo que el libro manda tirar al aparecer un enemigo (Giovani, 2026-12-07: «sus tiradas al crear»):
+ *  * las cabezas de cada Hydra (1d4+1, Tabla D p. 255), ** qué bestia (Tabla 5.1, p. 276),
+ *  la fase del Moon Giant (Tabla 5.2, p. 362) y la del Sun Giant (Tabla 5.3, p. 365). */
+function creationRolls(list, raw, typed) {
+  const at = { from: "inhabitant", section: "inhabitant", required: false, creation: true };
+  const count = () => {
+    const f = formulaOf(raw);
+    if (!f) return 1;
+    const v = typed["inhabitant.0"];
+    return v == null ? 0 : f.total(v);
+  };
+  if (/^\*(?!\*)/.test(raw)) {
+    for (let i = 0; i < count(); i++) {
+      list.push(child(`inhabitant.hydra${i + 1}.heads`, "extra", new Formula(1, 4, 1),
+        loc({ en: `Hydra ${i + 1} · heads`, es: `Hydra ${i + 1} · cabezas` }), 255, { ...at, beast: "Hydra", heads: i + 1 }));
+    }
+  } else if (/^\*\*/.test(raw)) {
+    list.push(child("inhabitant.beast", "extra", D100, loc({ en: "Which beast · Table 5.1", es: "Qué bestia · Tabla 5.1" }), 276, { ...at, table: "5.1" }));
+  } else if (/Moon Giant/.test(raw)) {
+    list.push(child("inhabitant.phase", "extra", D100, loc({ en: "Lunar phase · Table 5.2", es: "Fase lunar · Tabla 5.2" }), 362, { ...at, table: "5.2", beast: "Moon Giant (Black Rook)" }));
+  } else if (/Sun Giant/.test(raw)) {
+    list.push(child("inhabitant.phase", "extra", D100, loc({ en: "Solar phase · Table 5.3", es: "Fase solar · Tabla 5.3" }), 365, { ...at, table: "5.3", beast: "Sun Giant (Red Rook)" }));
+  }
+}
+
 /** Las filas hijas de la cámara, en orden: la ventana de la entrada y cada dado que traen los resultados. */
 export function children(r, d, t, typed = {}) {
   const list = [];
@@ -484,6 +510,7 @@ export function children(r, d, t, typed = {}) {
       if (["inhabitant", "condition"].includes(roll) && PLAIN_RAIDERS.test(String(what).trim())) bodyGear(list, `${roll}.${i}`, formula, typed, t, "fighter", roll);
     });
     if (roll === "loot") list.push(...lootChildren(raw, typed, t));
+    if (roll === "inhabitant") creationRolls(list, raw, typed);
   }
   const extras = d.rule?.extras ?? [];
   extras.forEach((e, i) => {

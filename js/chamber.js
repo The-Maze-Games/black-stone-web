@@ -2,7 +2,8 @@
 // El marcado lleva clases con nombre (roll-section, derived-row, dice-row…) para el diseño final.
 import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
-import { askButton, atkNum, dcStep, getNumMode, h, idOf, store, withRes, withSpeed } from "./util.js";
+import { acNum, askButton, atkNum, dcStep, distNum, getNumMode, getSystem, h, hpNum, idOf, store, withRes, withSpeed } from "./util.js";
+import { ITEM_RUNES, classOf, runeName, runesOf, savesOf, sendasOf, skillsOf } from "./incursion.js";
 import { Db, clean } from "./db.js";
 import { I as RULE_PATHS } from "./rule-icons.js";
 import { itemEs } from "./items-es.js";
@@ -131,6 +132,16 @@ const splitContext = (text) => {
 const isRedirect = (x) => /^(?:common metal|special metal|mineral)$/i.test(String(x).trim());
 const withMetal = (gear, metal) => (isRedirect(metal) ? gear : gear.replace(METAL_SLOT, `(${noUnits(metal).replace(/\s*\(.*\)$/, "")})`));
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
+const L_HP = () => T("statLabels").HP ?? "HP";
+/** Calavera de la escala de amenaza (una por escalón, como las dificultades de un shooter). */
+const SKULL = "M12 1.8C6.6 1.8 3 5.6 3 10.3c0 2.8 1.3 4.9 3 6.1V20c0 .6.4 1 1 1h1.8v-2.2h1.7V21h3v-2.2h1.7V21H17c.6 0 1-.4 1-1v-3.6c1.7-1.2 3-3.3 3-6.1 0-4.7-3.6-8.5-9-8.5ZM8.4 14.2a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm7.2 0a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm-3.6 2.6-1.3-2.4h2.6Z";
+/** Tiradas al aparecer, por criatura (la sala ya las tira sola; la ficha recuerda cuáles son). */
+const APPEAR = {
+  Hydra: { en: "Roll 1d4+1 for the heads of each Hydra (Table D, p. 255). Hit dice: 3d12 per head.", es: "Tira 1d4+1 para las cabezas de cada Hydra (Tabla D, p. 255). Dados de golpe: 3d12 por cabeza." },
+  "Moon Giant (Black Rook)": { en: "Roll d% on Table 5.2 Lunar Phases: Full Moon 01-13, Waxing 14-38, Half-moon 39-62, Waning 63-87, New Moon 88-00.", es: "Tira d% en la Tabla 5.2 Fases lunares: Luna Llena 01-13, Creciente 14-38, Media Luna 39-62, Menguante 63-87, Luna Nueva 88-00." },
+  "Sun Giant (Red Rook)": { en: "Roll d% on Table 5.3 Solar Phases: Night 01-20, Day 21-80, Sunset 81-00.", es: "Tira d% en la Tabla 5.3 Fases solares: Noche 01-20, Día 21-80, Atardecer 81-00." },
+  "Dire Wolf": { en: "When Table D says Beasts, roll d% on Table 5.1 (below) for which beast.", es: "Cuando la Tabla D dice Beasts, tira d% en la Tabla 5.1 (abajo) para saber qué bestia." },
+};
 const r0 = (d) => d.rolls.chamber != null;
 
 export class ChamberView {
@@ -983,7 +994,7 @@ export class ChamberView {
     const agn = store.get("bs.agnostic", false);
     const A = this.agn;
     const rarity = this.rarityOf(f);
-    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "";
+    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "", headSeal = "";
 
     // Una ficha de oficio: casillas cortas en fila (coste, material, PV, dureza) y el uso del material debajo.
     const inch = (v) => (v ? String(v).replace(/\/inch$/, ` / ${T("inch")}`) : "");
@@ -1044,6 +1055,8 @@ export class ChamberView {
         popCls = " is-beast";
         sub = [st["S&T"], st.Role].filter(Boolean).map((x) => this.beastEs(x)).join(" · ");
         body = this.beastBody(e, st, L, val);
+        // El sello de amenaza va arriba a la izquierda, junto al nombre (Giovani, 2026-12-07).
+        headSeal = this.threatSeal(this.beastSummary(st).step);
       } else if (e.type === "condition") {
         const cr = e.rule;
         body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
@@ -1054,6 +1067,9 @@ export class ChamberView {
       } else {
         sub = [st.Category, e.kind === "component" ? T("component") : null].filter(Boolean).map((x) => itemWordEs(String(x).replace(/^:\s*/, ""))).join(" · ");
         body = dl(Object.entries(st).filter(([k]) => k !== "Category" && k !== "Rarity").map(([k, v]) => [k, itemWordEs(v)]));
+        // Agnostic: la escuela de runas del objeto mágico o componente (Sistema de Incursión).
+        const runes = ITEM_RUNES[e.name];
+        if (getSystem() === "agnostic" && runes) body += `<section class="bst-incursion"><p class="bst-incursion-title">${h(T("beast").incursion)}</p><dl><div><dt>${h(T("beast").runes)}</dt><dd><span class="bst-runes">${runes.map((k) => `<span class="bst-rune">${h(runeName(k, lang()))}</span>`).join("")}</span></dd></div></dl></section>`;
       }
     } else {
       kind = `${T("table")} ${f.table?.code ?? ""}`; name = clean(f.row.label ?? f.row.name); page = f.row.page;
@@ -1062,7 +1078,7 @@ export class ChamberView {
     return `<div class="pop-layer">
       <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
       <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
-        <header class="pop-head">
+        <header class="pop-head${headSeal ? " has-seal" : ""}">${headSeal}
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
           <h2 id="pop-title" class="pop-name">${h(esName(name))}</h2>${esName(name) !== name ? `<p class="pop-orig">${h(name)}</p>` : ""}
           ${subHtml || sub ? `<p class="pop-subtitle">${subHtml || h(sub)}</p>` : ""}
@@ -1083,19 +1099,20 @@ export class ChamberView {
     const out = [];
     if (e.family && e.family !== e.name) out.push(`<p class="bst-family">${h(B.family)}: ${this.named(e.family)}</p>`);
     if (st.nostats) out.push(`<p class="bst-nostats">${h(B.nostats)}</p>`);
+    const agn = getSystem() === "agnostic";
+    const allText = [...(st.specials ?? []).flatMap((x) => [x.text, ...(x.sub ?? [])]), ...(st.notes ?? [])];
+    const cls = classOf(allText, lang());
+    if (cls) out.push(`<p class="bst-class"><span class="bst-class-lv">${h(B.lv)} ${cls.level}</span><span class="bst-class-name">${h(cls.name)}</span>${agn ? `<span class="bst-class-senda">${h(cls.senda)}</span>` : ""}</p>`);
     // «High (3d12 + 3d12 per extra head, Very High HP)» → escalón, dados y PV
     const al = /^\s*([A-Za-z]+)\s*\((.*)\)\s*$/.exec(st.AL ?? "");
     const EN = ["low", "moderate", "high", "serious", "severe", "critical", "archfiend"];
     const step = al ? EN.indexOf(al[1].toLowerCase()) : -1;
-    if (step >= 0) {
-      const [dice, ...hp0] = al[2].split(/,\s*/);
-      // «8d10+8d8, Very High» (sin «HP») → «Very High HP»
-      const hp = hp0.map((x) => (/^\s*(Very Low|Low|Moderate|Very High|High|Legendary|Epic)\s*$/i.test(x) ? `${x.trim()} HP` : x));
-      out.push(`<div class="bst-threat">
-        <ol class="bst-ladder" aria-label="${h(B.threatOf(step + 1))}">${EN.map((_, i) => `<li class="${i <= step ? "on" : ""}${i === step ? " at" : ""}"></li>`).join("")}</ol>
-        <p class="bst-threat-name">${h(B.threat[step])}</p>
-        <p class="bst-threat-dice"><strong>${md(dice)}</strong>${hp.length ? ` · ${md(hp.join(", "))}` : ""}</p></div>`);
-    } else if (st.AL) out.push(`<dl class="bst-grid">${row("AL", st.AL, B.level)}</dl>`);
+    const sm = this.beastSummary(st);
+    if (step >= 0) out.push(`<div class="bst-hero"><div class="bst-stones">${this.beastStones(sm)}</div></div>`);
+    // Lo que el libro manda tirar al aparecer (Tabla D, p. 255; Tablas 5.2 y 5.3).
+    const appear = APPEAR[e.name];
+    if (appear) out.push(`<section class="bst-box is-appear"><h3>${h(B.appear)}</h3><p>${md(E.loc(appear))}</p></section>`);
+    if (step < 0 && st.AL) out.push(`<dl class="bst-grid">${row("AL", st.AL, B.level)}</dl>`);
     // Tabla 1.3 y velocidades (p. 25): la CA del libro a veces sale como «(Epic DC)».
     const fix = { Armor: (v) => String(v).replace(/\((Very Low|Low|Moderate|Very High|High|Legendary|Epic)(?: DC)?\)/g, "($1 AC)"), Speed: (v) => withSpeed(tr(v)) };
     // Traducida, la CA ya viene como «(CA alta)»; sin traducción se arregla el inglés.
@@ -1123,20 +1140,34 @@ export class ChamberView {
         die = dm[0]; tail = parts[at].trim().replace(dm[0], "").replace(/^[\s.,;]+/, "");
         parts.splice(at, 1);
       }
-      const word = B.tiers?.[String(bonus ?? "").toLowerCase()] ?? bonus;
-      const cells = [[B.bonus, atkNum(bonus) ? (getNumMode() === "only" ? atkNum(bonus) : `${word} ${atkNum(bonus)}`) : word], [area ? B.area : B.reach, tr(parts.join(", "))], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
+      // Bono, alcance y área: solo el número de las Tablas 1.3 y 1.4 (Giovani, 2026-12-07).
+      const where = parts.join(", ");
+      const dw = /\b(very close|close|shallow|medium|very long|long|wide|distant)\b/i.exec(where)?.[1];
+      const shape = area ? (/cone/i.test(where) ? B.cone : /line/i.test(where) ? B.line : /radius/i.test(where) ? B.radius : B.area) : /ranged/i.test(where) ? B.ranged : B.reach;
+      const reach = dw && distNum(dw) ? distNum(dw) : tr(where);
+      const cells = [[B.bonus, atkNum(bonus) ?? (bonus ? tr(bonus) : "")], [shape, where ? reach : ""], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
       const note = [tr(tail), tr(a.text)].filter(Boolean).join(". ");
       return `<li class="bst-atk">
-        <p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? ` <em>${md(a.type)}</em>` : ""}</p>
+        <div class="bst-atk-head"><p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? `<span class="bst-atk-type">${md(a.type)}</span>` : ""}</p>
+        ${die ? `<strong class="bst-die">${h(die)}</strong>` : ""}</div>
         ${cells.length ? `<dl class="bst-atk-cells">${cells.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl>` : ""}
-        ${die ? `<strong class="bst-die">${h(die)}</strong>` : ""}
         ${note ? `<p class="bst-atk-note">${md(note)}</p>` : ""}</li>`;
     };
+    if (agn) {
+      const rs = new Map();
+      for (const x of st.specials ?? []) for (const r of runesOf([x.text, ...(x.sub ?? [])].join(" "))) rs.set(r.key, Math.max(rs.get(r.key) ?? 0, r.rank ?? 0));
+      const rowsI = [[B.senda, sendasOf(st.Role, lang()).join(", ")], [B.saves, savesOf(st.Savings, lang()).join(", ")],
+        [B.skills, skillsOf(allText, lang()).join(", ")],
+        [B.runes, [...rs].map(([k, r]) => `${runeName(k, lang())}${r ? ` ${ROMAN[r - 1]}` : ""}`).join(", ")]].filter(([, v]) => v);
+      if (rowsI.length) out.push(`<section class="bst-incursion"><p class="bst-incursion-title">${h(B.incursion)}</p><dl>${rowsI.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl></section>`);
+    }
     if (atks.length) out.push(`<h3 class="pop-sub">${h(L.Attacks)}</h3><ul class="bst-atks">${atks.map(attack).join("")}</ul>`);
     const sps = st.specials ?? (st.Special ?? []).map((x) => ({ name: x }));
+    // Agnostic: cada habilidad con conjuros lleva sus runas (Sistema de Incursión).
+    const runeChips = (x) => { if (!agn) return ""; const rs = runesOf([x.text, ...(x.sub ?? [])].join(" ")); return rs.length ? `<p class="bst-runes">${rs.map((r) => `<span class="bst-rune">${h(runeName(r.key, lang()))}${r.rank ? ` <i>${ROMAN[r.rank - 1]}</i>` : ""}</span>`).join("")}</p>` : ""; };
     if (sps.length) out.push(`<h3 class="pop-sub">${h(B.special)}</h3><ul class="bst-sps">${sps.map((x) => `<li>
       ${x.name ? `<p class="bst-sp-name">${md(x.name)}</p>` : ""}${x.text ? `<p>${md(x.text)}</p>` : ""}
-      ${x.sub?.length ? `<ul class="bst-sp-sub">${x.sub.map((y) => `<li>${md(y)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`);
+      ${x.sub?.length ? `<ul class="bst-sp-sub">${x.sub.map((y) => `<li>${md(y)}</li>`).join("")}</ul>` : ""}${runeChips(x)}</li>`).join("")}</ul>`);
     const named = (title, base, list, cls = "") => (base || list?.length ? `<section class="bst-box${cls}"><h3>${h(title)}</h3>
       ${base && !(list?.length && list.map((x) => x.name).join("; ") === base) ? `<p>${md(base)}</p>` : ""}
       ${list?.length ? `<ul>${list.map((x) => `<li><b>${md(x.name)}.</b> ${md(x.text)}</li>`).join("")}</ul>` : ""}</section>` : "");
@@ -1158,6 +1189,66 @@ export class ChamberView {
       out.push(`<table class="bst-table"><thead><tr>${hd.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>${bd.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`);
     }
     return out.join("");
+  }
+
+  /** Lo esencial de una criatura para su tarjeta: escalón de amenaza (1-7), dados de golpe, PV y CA por categoría
+      (Tabla 1.3) y su primer ataque con dados. */
+  beastSummary(st) {
+    const TIER = /(Very Low|Low|Moderate|Very High|High|Legendary|Epic)/i;
+    const al = /^\s*([A-Za-z]+)\s*\((.*)\)\s*$/.exec(st?.AL ?? "");
+    const EN = ["low", "moderate", "high", "serious", "severe", "critical", "archfiend"];
+    const step = al ? EN.indexOf(al[1].toLowerCase()) : -1;
+    const parts = al ? al[2].split(/,\s*/) : [];
+    const hpT = TIER.exec(parts.slice(1).join(" "))?.[1] ?? null;
+    const acT = /\((Very Low|Low|Moderate|Very High|High|Legendary|Epic)(?: AC| DC)?\)/i.exec(st?.Armor ?? "")?.[1] ?? null;
+    const a = (st?.attacks ?? []).find((x) => x.stats && /\d+d\d+/.test(x.stats));
+    let atk = null;
+    if (a) {
+      const first = a.stats.split(/,\s*/)[0];
+      const bonus = /area|cone|line|radius/i.test(first) ? null : TIER.exec(first)?.[1] ?? null;
+      atk = { name: a.name, bonus, die: /\d+d\d+(?:\s*[+−-]\s*\d+(?!d))?/.exec(a.stats)?.[0] ?? null };
+    }
+    return { step, dice: parts[0] ?? null, hpT, acT, atk };
+  }
+
+  /** Las piedras de la tarjeta: CA, PV y ataque con su número grande; la palabra del libro debajo (no con «Solo números»). */
+  beastStones(sm) {
+    // Solo el número de la tabla (Giovani, 2026-12-07); la palabra del libro queda en el texto de la ficha.
+    const B = T("beast"), word = () => "";
+    const L = T("statLabels");
+    const stone = (lab, big, small, cls = "") => (big ? `<div class="bst-stone${cls}"><span class="bst-stone-lab">${h(lab)}</span><strong class="bst-stone-n">${h(big)}</strong>${small ? `<span class="bst-stone-sub">${h(small)}</span>` : ""}</div>` : "");
+    return [
+      stone(B.ac, sm.acT ? acNum(sm.acT) : "", word(sm.acT)),
+      stone(L.HP ?? "HP", sm.hpT ? hpNum(sm.hpT) : sm.dice ? "—" : "", [word(sm.hpT), this.beastEs(sm.dice)].filter(Boolean).join(" · ")),
+      sm.atk ? stone(B.bonus, sm.atk.bonus ? atkNum(sm.atk.bonus) : "—", word(sm.atk.bonus)) : "",
+      sm.atk?.die ? stone(this.beastEs(sm.atk.name), sm.atk.die, "", " is-die") : "",
+    ].join("");
+  }
+
+  /** El sello de amenaza: el número romano del escalón (I-VII) y la escalera. */
+  threatSeal(step, small = false) {
+    if (step < 0) return "";
+    const B = T("beast");
+    return `<div class="bst-seal${small ? " is-small" : ""}" style="--t:${step}" title="${h(B.threatOf(step + 1))}">
+      <span class="bst-seal-n">${ROMAN[step]}</span>
+      <span class="bst-skulls" aria-hidden="true">${ROMAN.map((_, i) => `<svg class="${i <= step ? "on" : ""}${i === step ? " at" : ""}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${SKULL}"/></svg>`).join("")}</span>
+      <span class="bst-seal-name">${h(B.threat[step])}</span></div>`;
+  }
+
+  /** Lo que se tiró al aparecer (Hydras: cabezas y PV de cada una; fases de los Gigantes). */
+  creationOf(name) {
+    const d = this.d, t = this.t, B = T("beast");
+    const n = String(name);
+    if (/^hydras?$/i.test(n.trim())) {
+      const heads = this.children().filter((c) => c.heads && d.typed[c.key] != null);
+      if (!heads.length) return "";
+      return `<ul class="bst-made">${heads.map((c) => { const v = c.formula.total(d.typed[c.key]); return `<li><span class="bst-made-who">Hydra ${c.heads}</span><strong>${v}</strong> ${h(B.heads)}<span class="bst-made-hp">${h(L_HP())} ${3 * v}d12</span></li>`; }).join("")}</ul>`;
+    }
+    const ph = this.children().find((c) => c.key === "inhabitant.phase" && d.typed[c.key] != null && n.startsWith(c.beast.split(" (")[0]));
+    const PH = { "Full Moon Phase": "Luna Llena", "Waxing Phase": "Creciente", "Half-moon Phase": "Media Luna", "Waning Moon Phase": "Menguante", "New Moon Phase": "Luna Nueva", "Night Phase": "Noche", "Day Phase": "Día", "Sunset Phase": "Atardecer" };
+    const phName = (x) => (lang() === "es" ? PH[x] ?? x : x);
+    if (ph) return `<ul class="bst-made"><li><span class="bst-made-who">${h(B.phase)}</span><strong>${h(phName(t.name(ph.table, d.typed[ph.key])))}</strong></li></ul>`;
+    return "";
   }
 
   /** Un texto de la ficha de criatura en español (data/bestiary-es.json); en inglés, o si falta, el original. */
@@ -1980,11 +2071,18 @@ export class ChamberView {
       const n = typeof it.qty === "number" ? it.qty : null;
       const k = kills[it.name] ?? 0;
       const cleared = n != null && k >= n;
-      return `<li class="beast${cleared ? " is-cleared" : ""}" style="--i:${i}">
+      const e = this.lookup(it.name, it.beastId)?.entry;
+      const sm = e?.type === "creature" ? this.beastSummary(e.stats) : null;
+      const made = this.creationOf(it.name);
+      return `<li class="beast${cleared ? " is-cleared" : ""}${sm ? "" : " is-plain"}" style="--i:${i}">
+        ${sm ? this.threatSeal(sm.step, true) : ""}
         <div class="beast-id">
           <p class="beast-name">${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</p>
+          ${e?.stats?.["S&T"] ? `<p class="beast-kind">${h(this.beastEs(e.stats["S&T"]))}</p>` : ""}
           ${it.notes?.length ? `<p class="beast-note">${it.notes.map(h).join(" · ")}</p>` : ""}
         </div>
+        ${sm ? `<div class="beast-stones">${this.beastStones(sm)}</div>` : ""}
+        ${made ? `<div class="beast-made">${made}</div>` : ""}
         <p class="beast-count">${n != null ? `<span class="beast-left${this.isNew(`left:${it.name}:${n - k}`)}">${Math.max(0, n - k)}</span><span class="beast-of">/ ${n}</span>` : DM_BOX()}</p>
         <p class="beast-pips" aria-hidden="true">${n != null && n <= 30 ? Array.from({ length: n }, (_, j) => `<span class="pip${j < k ? " is-dead" : ""}"></span>`).join("") : ""}</p>
         <div class="kill-counter">
@@ -2050,6 +2148,8 @@ export class ChamberView {
       for (const c of kids.filter((x) => this.sectionOf(x) === id && x.kind !== "inside")) {
         const v = typed[c.key];
         if (v == null) continue;
+        // Las tiradas al aparecer (cabezas, fase, qué bestia) van en la tarjeta del enemigo, no como enemigo aparte.
+        if (c.creation) continue;
         // Una hoja: nada con valor cuelga de ella (la puerta «X.chance» de «X» no cuenta como hija).
         const hasKids = keys.some((k) => k !== c.key && k.startsWith(c.key + ".") && !k.endsWith(".chance") && kids.some((x) => x.key === k));
         if (hasKids) continue;
@@ -2090,8 +2190,14 @@ export class ChamberView {
         }
         // Enemigos que trae la propia cámara («Hydras en la cámara»): van también al Bestiario con su ficha.
         const beast = id === "chamber" ? this.beastIn(c.of) : null;
-        add({ name: label, page: id === "inhabitant" ? this.creaturePage(c.of) ?? c.page : beast?.page ?? null, qty: c.formula.total(v), kind: relic ? "relic" : null, stack: !!c.levels,
+        // «1d8+1 Beasts»: la Tabla 5.1 dice cuál («9 Giant Elk»).
+        const which = id === "inhabitant" && /^beasts?$/i.test(String(label).trim()) && typed["inhabitant.beast"] != null ? t.name("5.1", typed["inhabitant.beast"]) : null;
+        add({ name: which ?? label, page: which ? this.creaturePage(which) ?? t.page("5.1", typed["inhabitant.beast"]) : id === "inhabitant" ? this.creaturePage(c.of) ?? c.page : beast?.page ?? null, qty: c.formula.total(v), kind: relic ? "relic" : null, stack: !!c.levels,
           beast: beast ? { id: beast.name, words: beast.name.trim().split(/\s+/).length } : null });
+      }
+      if (!items.length && id === "inhabitant" && typed["inhabitant.beast"] != null) {
+        const which = t.name("5.1", typed["inhabitant.beast"]);
+        items.push({ name: which, page: this.creaturePage(which) ?? t.page("5.1", typed["inhabitant.beast"]), qty: 1 });
       }
       if (!items.length && (id === "loot" || id === "inhabitant") && r[id] != null) {
         const tb = id === "loot" ? "C" : "D";

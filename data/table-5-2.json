@@ -1,0 +1,407 @@
+{
+ "table": "5.2 · Lunar Phases",
+ "die": "d%",
+ "page": 362,
+ "results": {
+  "1": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "2": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "3": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "4": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "5": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "6": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "7": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "8": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "9": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "10": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "11": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "12": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "13": {
+   "result": "Full Moon Phase",
+   "page": 362
+  },
+  "14": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "15": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "16": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "17": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "18": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "19": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "20": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "21": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "22": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "23": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "24": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "25": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "26": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "27": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "28": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "29": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "30": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "31": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "32": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "33": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "34": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "35": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "36": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "37": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "38": {
+   "result": "Waxing Phase",
+   "page": 362
+  },
+  "39": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "40": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "41": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "42": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "43": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "44": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "45": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "46": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "47": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "48": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "49": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "50": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "51": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "52": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "53": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "54": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "55": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "56": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "57": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "58": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "59": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "60": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "61": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "62": {
+   "result": "Half-moon Phase",
+   "page": 362
+  },
+  "63": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "64": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "65": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "66": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "67": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "68": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "69": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "70": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "71": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "72": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "73": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "74": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "75": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "76": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "77": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "78": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "79": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "80": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "81": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "82": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "83": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "84": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "85": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "86": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "87": {
+   "result": "Waning Moon Phase",
+   "page": 362
+  },
+  "88": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "89": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "90": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "91": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "92": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "93": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "94": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "95": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "96": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "97": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "98": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "99": {
+   "result": "New Moon Phase",
+   "page": 362
+  },
+  "100": {
+   "result": "New Moon Phase",
+   "page": 362
+  }
+ }
+}

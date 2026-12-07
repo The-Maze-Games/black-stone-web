@@ -1,9 +1,9 @@
 // Sin conexión: guarda la app entera la primera vez. Con red, siempre sirve lo nuevo;
 // lo guardado sale si no hay red o si la red tarda demasiado (ver más abajo).
-const VERSION = "bs-72";
+const VERSION = "bs-74";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
-  "js/main.js", "js/engine.js", "js/i18n.js", "js/chamber.js", "js/rule-icons.js", "js/items-es.js", "js/reference.js", "js/db.js", "js/util.js", "js/nums.js",
+  "js/main.js", "js/engine.js", "js/i18n.js", "js/chamber.js", "js/rule-icons.js", "js/items-es.js", "js/incursion.js", "js/reference.js", "js/db.js", "js/util.js", "js/nums.js",
   "fonts/Cinzel-Variable.woff2", "fonts/Alegreya-Variable.woff2", "fonts/Alegreya-Italic.woff2",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png",
   "db/index.json", "db/search.json", "db/tables.json", "db/chambers.json", "db/conditions.json",
@@ -13,7 +13,7 @@ const FILES = [
   "data/table-3-3.json", "data/table-3-4.json", "data/table-3-5.json", "data/table-3-6.json", "data/table-3-7.json",
   "data/table-3-8.json", "data/table-3-9.json", "data/table-3-10.json",
   "data/table-4-1.json", "data/table-4-2.json", "data/table-4-3.json", "data/table-4-4.json", "data/table-4-5.json",
-  "data/table-4-6.json", "data/table-4-7.json", "data/table-4-8.json", "data/table-4-9.json",
+  "data/table-4-6.json", "data/table-4-7.json", "data/table-4-8.json", "data/table-4-9.json", "data/table-5-1.json", "data/table-5-2.json", "data/table-5-3.json",
   "data/bestiary.json", "data/bestiary-es.json", "data/agnostic.json",
 ];
 

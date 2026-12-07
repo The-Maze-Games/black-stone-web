@@ -36,6 +36,11 @@ const tier = (g) => TIERS.indexOf(String(g ?? "").toLowerCase().replace(/^medium
 const col = (o) => o[is5e() ? "5e" : "pf"];
 /** Bono de ataque de la Tabla 1.3 («Low» → +4 en PFR). */
 const atkNum = (g) => (tier(g) >= 0 ? col(THREAT.atk)[tier(g)] : null);
+/** Distancia de la Tabla 1.4 («distant» → «>100 ft»). */
+const distNum = (g) => DIST[String(g ?? "").toLowerCase()] ?? null;
+/** CA y PV de la Tabla 1.3 por categoría («High» → 20 en PFR, «≤100»). */
+const acNum = (g) => (tier(g) >= 0 ? col(THREAT.ac)[tier(g)] : null);
+const hpNum = (g) => (tier(g) >= 0 ? THREAT.hp[tier(g)] : null);
 /** Resistencia de la Tabla 1.3: número en PFR; en 5e la resistencia es «mitad de daño» (mágica: ventaja). */
 const RES_ES = { "very low": "muy baja", low: "baja", moderate: "moderada", medium: "moderada", high: "alta", "very high": "muy alta", legendary: "legendaria", epic: "épica" };
 const withRes = (s) => String(s ?? "").replace(/\((very low|low|moderate|medium|high|very high|legendary|epic)\)/gi, (m, g) => {
@@ -115,5 +120,5 @@ const NUM_RX = [
 const withNums = (s) => NUM_RX.reduce((t, [rx, f]) => t.replace(rx, f), String(s ?? ""));
 
 
-globalThis.BSNums = { SYSTEMS, KEY, getSystem, setSystem, getNumMode, setNumMode, dcNum, dcStep, atkNum, withRes, withSpeed, withNums };
+globalThis.BSNums = { SYSTEMS, KEY, getSystem, setSystem, getNumMode, setNumMode, acNum, hpNum, distNum, dcNum, dcStep, atkNum, withRes, withSpeed, withNums };
 })();

@@ -8948,5 +8948,271 @@
     }
    }
   ]
+ },
+ {
+  "id": "table:5-1",
+  "type": "table",
+  "code": "5.1",
+  "name": "5.1 · Beasts",
+  "roll": null,
+  "die": "d%",
+  "page": 276,
+  "source_file": "data/table-5-1.json",
+  "note": null,
+  "footnotes": null,
+  "rows": [
+   {
+    "range": [
+     1,
+     5
+    ],
+    "label": "Tyrannosaurus",
+    "page": 276
+   },
+   {
+    "range": [
+     6,
+     10
+    ],
+    "label": "Giant Ape",
+    "page": 276
+   },
+   {
+    "range": [
+     11,
+     15
+    ],
+    "label": "Giant Crocodile",
+    "page": 276
+   },
+   {
+    "range": [
+     16,
+     20
+    ],
+    "label": "Giant, Venomous, Constrictor Snake",
+    "page": 276
+   },
+   {
+    "range": [
+     21,
+     25
+    ],
+    "label": "Giant Scorpion",
+    "page": 276
+   },
+   {
+    "range": [
+     26,
+     30
+    ],
+    "label": "Saber-Toothed Tiger",
+    "page": 276
+   },
+   {
+    "range": [
+     31,
+     35
+    ],
+    "label": "Giant Spider",
+    "page": 276
+   },
+   {
+    "range": [
+     36,
+     40
+    ],
+    "label": "Lion",
+    "page": 276
+   },
+   {
+    "range": [
+     41,
+     45
+    ],
+    "label": "Rhinoceros",
+    "page": 276
+   },
+   {
+    "range": [
+     46,
+     50
+    ],
+    "label": "Giant Elk",
+    "page": 276
+   },
+   {
+    "range": [
+     51,
+     55
+    ],
+    "label": "Dire Wolf",
+    "page": 276
+   },
+   {
+    "range": [
+     56,
+     60
+    ],
+    "label": "Giant Boar",
+    "page": 276
+   },
+   {
+    "range": [
+     61,
+     65
+    ],
+    "label": "Bear",
+    "page": 276
+   },
+   {
+    "range": [
+     66,
+     70
+    ],
+    "label": "Raptor",
+    "page": 276
+   },
+   {
+    "range": [
+     71,
+     75
+    ],
+    "label": "Diatryma",
+    "page": 276
+   },
+   {
+    "range": [
+     76,
+     80
+    ],
+    "label": "Giant Goat",
+    "page": 276
+   },
+   {
+    "range": [
+     81,
+     85
+    ],
+    "label": "Crocodile",
+    "page": 276
+   },
+   {
+    "range": [
+     86,
+     90
+    ],
+    "label": "Boar",
+    "page": 276
+   },
+   {
+    "range": [
+     91,
+     95
+    ],
+    "label": "Giant Centipede",
+    "page": 276
+   },
+   {
+    "range": [
+     96,
+     100
+    ],
+    "label": "Elk or Deer",
+    "page": 276
+   }
+  ]
+ },
+ {
+  "id": "table:5-2",
+  "type": "table",
+  "code": "5.2",
+  "name": "5.2 · Lunar Phases",
+  "roll": null,
+  "die": "d%",
+  "page": 362,
+  "source_file": "data/table-5-2.json",
+  "note": null,
+  "footnotes": null,
+  "rows": [
+   {
+    "range": [
+     1,
+     13
+    ],
+    "label": "Full Moon Phase",
+    "page": 362
+   },
+   {
+    "range": [
+     14,
+     38
+    ],
+    "label": "Waxing Phase",
+    "page": 362
+   },
+   {
+    "range": [
+     39,
+     62
+    ],
+    "label": "Half-moon Phase",
+    "page": 362
+   },
+   {
+    "range": [
+     63,
+     87
+    ],
+    "label": "Waning Moon Phase",
+    "page": 362
+   },
+   {
+    "range": [
+     88,
+     100
+    ],
+    "label": "New Moon Phase",
+    "page": 362
+   }
+  ]
+ },
+ {
+  "id": "table:5-3",
+  "type": "table",
+  "code": "5.3",
+  "name": "5.3 · Solar Phases",
+  "roll": null,
+  "die": "d%",
+  "page": 365,
+  "source_file": "data/table-5-3.json",
+  "note": null,
+  "footnotes": null,
+  "rows": [
+   {
+    "range": [
+     1,
+     20
+    ],
+    "label": "Night Phase",
+    "page": 365
+   },
+   {
+    "range": [
+     21,
+     80
+    ],
+    "label": "Day Phase",
+    "page": 365
+   },
+   {
+    "range": [
+     81,
+     100
+    ],
+    "label": "Sunset Phase",
+    "page": 365
+   }
+  ]
  }
 ]
