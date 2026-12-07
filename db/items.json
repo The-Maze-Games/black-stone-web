@@ -283,6 +283,39 @@
   }
  },
  {
+  "id": "item:the-amulet-of-fire",
+  "type": "item",
+  "name": "The Amulet of Fire",
+  "page": 121,
+  "kind": "magic",
+  "stats": {
+   "Category": "Wondrous Item",
+   "Rarity": "Artifact"
+  }
+ },
+ {
+  "id": "item:the-counts-blade",
+  "type": "item",
+  "name": "The Count's Blade",
+  "page": 122,
+  "kind": "magic",
+  "stats": {
+   "Category": "Weapon",
+   "Rarity": "Artifact"
+  }
+ },
+ {
+  "id": "item:the-endless-scroll",
+  "type": "item",
+  "name": "The Endless Scroll",
+  "page": 122,
+  "kind": "magic",
+  "stats": {
+   "Category": "Wondrous Item",
+   "Rarity": "Artifact"
+  }
+ },
+ {
   "id": "item:the-impassible-clay",
   "type": "item",
   "name": "The Impassible Clay",
@@ -310,6 +343,17 @@
   "kind": "component",
   "stats": {
    "element": null
+  }
+ },
+ {
+  "id": "item:the-pearls-of-truth",
+  "type": "item",
+  "name": "The Pearls of Truth",
+  "page": 122,
+  "kind": "magic",
+  "stats": {
+   "Category": "Wondrous Item",
+   "Rarity": "Artifact"
   }
  },
  {
