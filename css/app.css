@@ -624,6 +624,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .pop-head { position: relative; padding-right: 40px; margin-bottom: 12px; border-bottom: 1px solid var(--gold-dim); padding-bottom: 10px; }
 .pop-kind { font: italic 400 15px var(--text); color: var(--gold); }
 .pop-name { margin: 4px 0 0; font: 700 26px/1.1 var(--title); letter-spacing: .02em; }
+.pop-orig { margin: 2px 0 0; font: italic 400 14px var(--text); color: var(--dim, #8b7d68); }
 .pop-close { position: absolute; top: -4px; right: -6px; width: 36px; height: 36px; }
 .pop-stats { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; font-size: 16px; }
 .pop-stats dt { color: var(--gold); font: italic 400 15px var(--text); }

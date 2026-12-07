@@ -5,6 +5,9 @@ import { T, lang } from "./i18n.js";
 import { askButton, h, idOf, store } from "./util.js";
 import { Db, clean } from "./db.js";
 import { I as RULE_PATHS } from "./rule-icons.js";
+import { itemEs } from "./items-es.js";
+/** El nombre de un ítem para mostrar: en español si la app está en español; los datos siguen en inglés. */
+const esName = (n) => (lang() === "es" ? itemEs(n) : n);
 
 /** La ficha de una condición: resumen, pruebas con su CD (cinco rombos), pasos (numerados si son secuencia), cura y Máster.
  *  Las tiradas que la app ya tira van en el árbol de abajo; aquí solo las que se tiran en la mesa (`info`). */
@@ -564,7 +567,7 @@ export class ChamberView {
     if (n == null) return "";
     if (id === "mimic" && this.d.mimicHidden) return `<p class="result is-hidden">${h(T("hidden"))}</p>`;
     // Con `ref` (tabla, número) el nombre lleva a su ficha en la Referencia.
-    const line = (name, page, cls = "", extra = "") => `<p class="result${cls}${this.isNew(`r:${id}:${n}:${name}`)}"><span class="result-name">${h(name)}</span>${page ? ` <span class="page">${h(T("page")(page))}</span>` : ""}${extra}</p>`;
+    const line = (name, page, cls = "", extra = "") => `<p class="result${cls}${this.isNew(`r:${id}:${n}:${name}`)}"><span class="result-name">${h(esName(name))}</span>${page ? ` <span class="page">${h(T("page")(page))}</span>` : ""}${extra}</p>`;
     const note = (title, ...texts) => {
       const body = texts.filter(Boolean).map((x) => `<p>${h(x)}</p>`).join("");
       return body ? `<details class="roll-note"><summary>${h(title)}</summary>${body}</details>` : "";
@@ -913,6 +916,7 @@ export class ChamberView {
 
   /** El nombre de algo con ficha (bestia, ítem): se pulsa el propio nombre para abrirla. Sin ficha, texto normal. */
   named(name, beastId = null, text = name) {
+    if (text === name && !beastId) text = esName(name);
     if (!this.lookup(name, beastId)) return h(text);
     return `<button type="button" class="name-link" data-action="info" data-name="${h(name)}"${beastId ? ` data-beast="${h(beastId)}"` : ""} title="${h(T("infoAbout")(name))}">${h(text)}</button>`;
   }
@@ -1017,7 +1021,7 @@ export class ChamberView {
       <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
         <header class="pop-head">
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
-          <h2 id="pop-title" class="pop-name">${h(name)}</h2>
+          <h2 id="pop-title" class="pop-name">${h(esName(name))}</h2>${esName(name) !== name ? `<p class="pop-orig">${h(name)}</p>` : ""}
           ${subHtml || sub ? `<p class="pop-subtitle">${subHtml || h(sub)}</p>` : ""}
           <button type="button" class="icon-btn pop-close" data-action="pop-close" aria-label="${h(T("closeWord"))}">${ICON.close}</button>
         </header>
@@ -1200,7 +1204,7 @@ export class ChamberView {
         });
         const branches = [...stacks].map(([name, xs]) => (xs.length > 1 ? this.stack(name, xs, kidsOf, page)
           : `<div class="node branch" data-node="${h(xs[0][0].key)}">
-            ${["times", "count"].includes(kidsOf(xs[0][0].key)[0]?.kind) ? "" : `<p class="branch-title"><span class="result-name">${h(name)}</span></p>`}
+            ${["times", "count"].includes(kidsOf(xs[0][0].key)[0]?.kind) ? "" : `<p class="branch-title"><span class="result-name">${h(esName(name))}</span></p>`}
             <div class="derived">${this.nodes(kidsOf(xs[0][0].key), kidsOf, page).join("")}</div></div>`)).join("");
         rows.push(this.diceRow(group, page, new Set([...stacks.values()].flat().map(([x]) => x.key)), kidsOf) + branches);
         continue;
@@ -1270,7 +1274,7 @@ export class ChamberView {
       const name = v != null ? t.name(c.table, v) : null;
       const redirect = name && i < steps.length - 1;
       const out = name == null ? "" : redirect ? `<span class="path-via">${h(noUnits(name))}</span>`
-        : `<span class="result-name">${h(name)}</span> <span class="page">${h(T("page")(t.page(c.table, v)))}</span>`;
+        : `<span class="result-name">${h(esName(name))}</span> <span class="page">${h(T("page")(t.page(c.table, v)))}</span>`;
       return `${i ? `<span class="path-arrow" aria-hidden="true">→</span>` : ""}<span class="path-step${name != null ? " is-done" : ""}${redirect ? " is-via" : ""}"${i ? ` data-node="${h(steps[i - 1].key)}"` : ""}>
         <span class="metal-tag">${h(tag(c))}</span>${this.input(c, "derived-input path-input", `aria-label="${h(tag(c))}"`)}${out}</span>`;
     }).join("");
@@ -1300,7 +1304,7 @@ export class ChamberView {
     }).join("");
     const sum = [...tally.values()].map((l) => `<li>${this.lootItem(l.name, l.n, l.page ? ` <span class="page">${h(T("page")(l.page))}</span>` : "", "span", l.magic)}</li>`).join("");
     const key = xs[0][0].key;
-    const title = `<span class="result-name">${h(name)}</span> <span class="stack-count">×${xs.length}</span>`;
+    const title = `<span class="result-name">${h(esName(name))}</span> <span class="stack-count">×${xs.length}</span>`;
     const head = `<p class="stack-head${first.required ? " is-required" : " is-optional"}"><span class="derived-label">${h(base)}</span>${first.page ? ` <span class="page">${h(T("page")(first.page))}</span>` : ""}</p>`;
     // Llena se pliega, pero no mientras escribes en ella: espera a que salgas («8» de «80» no la cierra).
     if (!state.empty && sum && this.holdStack !== key) {
@@ -1997,7 +2001,7 @@ export class ChamberView {
       const raw = d.liveBuffers[key]?.total ?? "";
       const bad = String(raw).trim() !== "" && !(/^\d+$/.test(String(raw).trim()) && +raw > 0);
       return `<div class="live-row extract-row is-dm">
-        <p class="live-label"><span class="live-name">${h(T("extract")(it.name))}</span>${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</p>
+        <p class="live-label"><span class="live-name">${h(T("extract")(esName(it.name)))}</span>${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</p>
         <div class="live-inputs"><input id="${idOf(key)}-x" class="dice-cell${bad ? " is-invalid" : ""}" data-live="${h(key)}" data-part="total" data-name="${h(it.name)}" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${h(raw)}" placeholder="${h(T("units"))}" aria-label="${h(T("units"))}"><button type="button" class="record-btn" data-action="extract-dm" data-sign="1" data-key="${h(key)}" data-name="${h(it.name)}">+ ${h(T("record"))}</button></div>
       </div>`;
     }).join("");
@@ -2027,7 +2031,7 @@ export class ChamberView {
         return `<input id="${idOf(x.key)}-x" class="dice-cell${bad ? " is-invalid" : ""}" data-live="${h(x.key)}" data-part="total" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${h(raw)}" placeholder="${h(x.formula.label)}" aria-label="${h(T("extract")(x.of))} ${i + 1}">`;
       }).join("");
       return `<div class="live-row extract-row">
-        <p class="live-label"><span class="live-name">${h(T("extract")(c.of))}</span>${cs.length > 1 ? ` <span class="stack-count">×${cs.length}</span>` : ""}${c.page ? ` <span class="page">${h(T("page")(c.page))}</span>` : ""}</p>
+        <p class="live-label"><span class="live-name">${h(T("extract")(esName(c.of)))}</span>${cs.length > 1 ? ` <span class="stack-count">×${cs.length}</span>` : ""}${c.page ? ` <span class="page">${h(T("page")(c.page))}</span>` : ""}</p>
         <div class="live-inputs">${cells}<button type="button" class="record-btn" data-action="extract" data-keys="${h(cs.map((x) => x.key).join(","))}">${h(T("record"))}</button></div>
       </div>`;
     }).join("");
@@ -2039,7 +2043,7 @@ export class ChamberView {
       const key = `lose.${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
       const raw = d.liveBuffers[key]?.total ?? "";
       return `<div class="live-row bag-row">
-        <p class="live-label"><span class="live-name">${h(name)}</span> <span class="m-qty">${n}</span></p>
+        <p class="live-label"><span class="live-name">${h(esName(name))}</span> <span class="m-qty">${n}</span></p>
         <div class="live-inputs"><input id="${idOf(key)}-x" class="dice-cell" data-live="${h(key)}" data-part="total" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${h(raw)}" placeholder="${h(T("units"))}" aria-label="${h(T("removeWhat")(name))}"><button type="button" class="record-btn is-minus" data-action="lose" data-key="${h(key)}" data-name="${h(name)}">− ${h(T("remove"))}</button></div>
       </div>`;
     }).join("");
@@ -2069,7 +2073,7 @@ export class ChamberView {
           const key = `body.${c.key}.${b.n}.${g.name}`;
           const got = taken.has(key);
           return `<li><button type="button" class="take${got ? " is-taken" : ""}" data-action="take" data-key="${h(key)}" data-name="${h(g.name)}" data-n="${g.units ?? g.n ?? 1}" data-who="${h(`${T(b.alive ? "raiderWord" : "corpseWord")} ${b.n}`)}" aria-pressed="${got}" ${got ? "disabled" : ""}>
-            <span class="take-box" aria-hidden="true"></span><span class="take-name${g.magic ? " is-magic" : ""}">${h(g.name)}</span>${(g.units ?? g.n) > 1 ? ` <span class="stack-count">×${g.units ?? g.n}</span>` : ""}</button></li>`;
+            <span class="take-box" aria-hidden="true"></span><span class="take-name${g.magic ? " is-magic" : ""}">${h(esName(g.name))}</span>${(g.units ?? g.n) > 1 ? ` <span class="stack-count">×${g.units ?? g.n}</span>` : ""}</button></li>`;
         }).join("");
         return `<li class="corpse-card${b.alive ? " is-alive" : ""}"><p class="corpse-title"><span class="corpse-n">${b.n}</span>${h(T(b.alive ? "raiderWord" : "corpseWord"))}</p><ul class="take-list">${items}</ul></li>`;
       }).join("");
