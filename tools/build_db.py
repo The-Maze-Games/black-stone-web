@@ -269,6 +269,9 @@ for fname, t, trec in tables:
         rec = put("conditions", {"id": cid, "type": "condition", "name": p["base"], "page": row["page"],
                                  "faces": [], "effect": row.get("fx")})
         rec["faces"].append(row["range"])
+        rule = t.get("rules", {}).get(p["base"])
+        if rule:
+            rec["rule"] = rule
         row["refs"] = [cid]
         backref(cid, {"table": trec["id"], "range": row["range"]})
 
