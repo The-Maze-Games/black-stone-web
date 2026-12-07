@@ -2,7 +2,8 @@
 // El marcado lleva clases con nombre (roll-section, derived-row, dice-row…) para el diseño final.
 import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
-import { acNum, askButton, atkNum, dcStep, getNumMode, h, hpNum, idOf, store, withRes, withSpeed } from "./util.js";
+import { acNum, askButton, atkNum, dcStep, distNum, getNumMode, getSystem, h, hpNum, idOf, store, withRes, withSpeed } from "./util.js";
+import { ITEM_RUNES, classOf, runeName, runesOf, savesOf, sendasOf, skillsOf } from "./incursion.js";
 import { Db, clean } from "./db.js";
 import { I as RULE_PATHS } from "./rule-icons.js";
 import { itemEs } from "./items-es.js";
@@ -132,6 +133,8 @@ const isRedirect = (x) => /^(?:common metal|special metal|mineral)$/i.test(Strin
 const withMetal = (gear, metal) => (isRedirect(metal) ? gear : gear.replace(METAL_SLOT, `(${noUnits(metal).replace(/\s*\(.*\)$/, "")})`));
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 const L_HP = () => T("statLabels").HP ?? "HP";
+/** Calavera de la escala de amenaza (una por escalón, como las dificultades de un shooter). */
+const SKULL = "M12 1.8C6.6 1.8 3 5.6 3 10.3c0 2.8 1.3 4.9 3 6.1V20c0 .6.4 1 1 1h1.8v-2.2h1.7V21h3v-2.2h1.7V21H17c.6 0 1-.4 1-1v-3.6c1.7-1.2 3-3.3 3-6.1 0-4.7-3.6-8.5-9-8.5ZM8.4 14.2a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm7.2 0a2.4 2.6 0 1 1 0-5.2 2.4 2.6 0 0 1 0 5.2Zm-3.6 2.6-1.3-2.4h2.6Z";
 /** Tiradas al aparecer, por criatura (la sala ya las tira sola; la ficha recuerda cuáles son). */
 const APPEAR = {
   Hydra: { en: "Roll 1d4+1 for the heads of each Hydra (Table D, p. 255). Hit dice: 3d12 per head.", es: "Tira 1d4+1 para las cabezas de cada Hydra (Tabla D, p. 255). Dados de golpe: 3d12 por cabeza." },
@@ -991,7 +994,7 @@ export class ChamberView {
     const agn = store.get("bs.agnostic", false);
     const A = this.agn;
     const rarity = this.rarityOf(f);
-    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "";
+    let kind = "", name = this.popFor.name, page = null, sub = "", subHtml = "", body = "", popCls = "", headSeal = "";
 
     // Una ficha de oficio: casillas cortas en fila (coste, material, PV, dureza) y el uso del material debajo.
     const inch = (v) => (v ? String(v).replace(/\/inch$/, ` / ${T("inch")}`) : "");
@@ -1052,6 +1055,8 @@ export class ChamberView {
         popCls = " is-beast";
         sub = [st["S&T"], st.Role].filter(Boolean).map((x) => this.beastEs(x)).join(" · ");
         body = this.beastBody(e, st, L, val);
+        // El sello de amenaza va arriba a la izquierda, junto al nombre (Giovani, 2026-12-07).
+        headSeal = this.threatSeal(this.beastSummary(st).step);
       } else if (e.type === "condition") {
         const cr = e.rule;
         body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
@@ -1062,6 +1067,9 @@ export class ChamberView {
       } else {
         sub = [st.Category, e.kind === "component" ? T("component") : null].filter(Boolean).map((x) => itemWordEs(String(x).replace(/^:\s*/, ""))).join(" · ");
         body = dl(Object.entries(st).filter(([k]) => k !== "Category" && k !== "Rarity").map(([k, v]) => [k, itemWordEs(v)]));
+        // Agnostic: la escuela de runas del objeto mágico o componente (Sistema de Incursión).
+        const runes = ITEM_RUNES[e.name];
+        if (getSystem() === "agnostic" && runes) body += `<section class="bst-incursion"><p class="bst-incursion-title">${h(T("beast").incursion)}</p><dl><div><dt>${h(T("beast").runes)}</dt><dd><span class="bst-runes">${runes.map((k) => `<span class="bst-rune">${h(runeName(k, lang()))}</span>`).join("")}</span></dd></div></dl></section>`;
       }
     } else {
       kind = `${T("table")} ${f.table?.code ?? ""}`; name = clean(f.row.label ?? f.row.name); page = f.row.page;
@@ -1070,7 +1078,7 @@ export class ChamberView {
     return `<div class="pop-layer">
       <button type="button" class="pop-backdrop" data-action="pop-close" tabindex="-1" aria-label="${h(T("closeWord"))}"></button>
       <section class="pop${popCls}${rarity ? ` rarity-${rarity.slug}` : ""}" role="dialog" aria-modal="true" aria-labelledby="pop-title">
-        <header class="pop-head">
+        <header class="pop-head${headSeal ? " has-seal" : ""}">${headSeal}
           <p class="pop-kind">${h(kind)}${rarity ? ` · <span class="rarity-label">${h(rarity.label)}</span>` : ""}${page ? ` · <span class="page">${h(T("page")(page))}</span>` : ""}</p>
           <h2 id="pop-title" class="pop-name">${h(esName(name))}</h2>${esName(name) !== name ? `<p class="pop-orig">${h(name)}</p>` : ""}
           ${subHtml || sub ? `<p class="pop-subtitle">${subHtml || h(sub)}</p>` : ""}
@@ -1091,12 +1099,16 @@ export class ChamberView {
     const out = [];
     if (e.family && e.family !== e.name) out.push(`<p class="bst-family">${h(B.family)}: ${this.named(e.family)}</p>`);
     if (st.nostats) out.push(`<p class="bst-nostats">${h(B.nostats)}</p>`);
+    const agn = getSystem() === "agnostic";
+    const allText = [...(st.specials ?? []).flatMap((x) => [x.text, ...(x.sub ?? [])]), ...(st.notes ?? [])];
+    const cls = classOf(allText, lang());
+    if (cls) out.push(`<p class="bst-class"><span class="bst-class-lv">${h(B.lv)} ${cls.level}</span><span class="bst-class-name">${h(cls.name)}</span>${agn ? `<span class="bst-class-senda">${h(cls.senda)}</span>` : ""}</p>`);
     // «High (3d12 + 3d12 per extra head, Very High HP)» → escalón, dados y PV
     const al = /^\s*([A-Za-z]+)\s*\((.*)\)\s*$/.exec(st.AL ?? "");
     const EN = ["low", "moderate", "high", "serious", "severe", "critical", "archfiend"];
     const step = al ? EN.indexOf(al[1].toLowerCase()) : -1;
     const sm = this.beastSummary(st);
-    if (step >= 0) out.push(`<div class="bst-hero">${this.threatSeal(step)}<div class="bst-stones">${this.beastStones(sm)}</div></div>`);
+    if (step >= 0) out.push(`<div class="bst-hero"><div class="bst-stones">${this.beastStones(sm)}</div></div>`);
     // Lo que el libro manda tirar al aparecer (Tabla D, p. 255; Tablas 5.2 y 5.3).
     const appear = APPEAR[e.name];
     if (appear) out.push(`<section class="bst-box is-appear"><h3>${h(B.appear)}</h3><p>${md(E.loc(appear))}</p></section>`);
@@ -1128,20 +1140,34 @@ export class ChamberView {
         die = dm[0]; tail = parts[at].trim().replace(dm[0], "").replace(/^[\s.,;]+/, "");
         parts.splice(at, 1);
       }
-      const word = B.tiers?.[String(bonus ?? "").toLowerCase()] ?? bonus;
-      const cells = [[B.bonus, atkNum(bonus) ? (getNumMode() === "only" ? atkNum(bonus) : `${word} ${atkNum(bonus)}`) : word], [area ? B.area : B.reach, tr(parts.join(", "))], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
+      // Bono, alcance y área: solo el número de las Tablas 1.3 y 1.4 (Giovani, 2026-12-07).
+      const where = parts.join(", ");
+      const dw = /\b(very close|close|shallow|medium|very long|long|wide|distant)\b/i.exec(where)?.[1];
+      const shape = area ? (/cone/i.test(where) ? B.cone : /line/i.test(where) ? B.line : /radius/i.test(where) ? B.radius : B.area) : /ranged/i.test(where) ? B.ranged : B.reach;
+      const reach = dw && distNum(dw) ? distNum(dw) : tr(where);
+      const cells = [[B.bonus, atkNum(bonus) ?? (bonus ? tr(bonus) : "")], [shape, where ? reach : ""], [B.perTurn, ma ? `×${ma}` : ""]].filter(([, v]) => v);
       const note = [tr(tail), tr(a.text)].filter(Boolean).join(". ");
       return `<li class="bst-atk">
-        <p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? ` <em>${md(a.type)}</em>` : ""}</p>
+        <div class="bst-atk-head"><p class="bst-atk-name"><b>${md(a.name)}</b>${a.type ? `<span class="bst-atk-type">${md(a.type)}</span>` : ""}</p>
+        ${die ? `<strong class="bst-die">${h(die)}</strong>` : ""}</div>
         ${cells.length ? `<dl class="bst-atk-cells">${cells.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${md(v)}</dd></div>`).join("")}</dl>` : ""}
-        ${die ? `<strong class="bst-die">${h(die)}</strong>` : ""}
         ${note ? `<p class="bst-atk-note">${md(note)}</p>` : ""}</li>`;
     };
+    if (agn) {
+      const rs = new Map();
+      for (const x of st.specials ?? []) for (const r of runesOf([x.text, ...(x.sub ?? [])].join(" "))) rs.set(r.key, Math.max(rs.get(r.key) ?? 0, r.rank ?? 0));
+      const rowsI = [[B.senda, sendasOf(st.Role, lang()).join(", ")], [B.saves, savesOf(st.Savings, lang()).join(", ")],
+        [B.skills, skillsOf(allText, lang()).join(", ")],
+        [B.runes, [...rs].map(([k, r]) => `${runeName(k, lang())}${r ? ` ${ROMAN[r - 1]}` : ""}`).join(", ")]].filter(([, v]) => v);
+      if (rowsI.length) out.push(`<section class="bst-incursion"><p class="bst-incursion-title">${h(B.incursion)}</p><dl>${rowsI.map(([k, v]) => `<div><dt>${h(k)}</dt><dd>${h(v)}</dd></div>`).join("")}</dl></section>`);
+    }
     if (atks.length) out.push(`<h3 class="pop-sub">${h(L.Attacks)}</h3><ul class="bst-atks">${atks.map(attack).join("")}</ul>`);
     const sps = st.specials ?? (st.Special ?? []).map((x) => ({ name: x }));
+    // Agnostic: cada habilidad con conjuros lleva sus runas (Sistema de Incursión).
+    const runeChips = (x) => { if (!agn) return ""; const rs = runesOf([x.text, ...(x.sub ?? [])].join(" ")); return rs.length ? `<p class="bst-runes">${rs.map((r) => `<span class="bst-rune">${h(runeName(r.key, lang()))}${r.rank ? ` <i>${ROMAN[r.rank - 1]}</i>` : ""}</span>`).join("")}</p>` : ""; };
     if (sps.length) out.push(`<h3 class="pop-sub">${h(B.special)}</h3><ul class="bst-sps">${sps.map((x) => `<li>
       ${x.name ? `<p class="bst-sp-name">${md(x.name)}</p>` : ""}${x.text ? `<p>${md(x.text)}</p>` : ""}
-      ${x.sub?.length ? `<ul class="bst-sp-sub">${x.sub.map((y) => `<li>${md(y)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ul>`);
+      ${x.sub?.length ? `<ul class="bst-sp-sub">${x.sub.map((y) => `<li>${md(y)}</li>`).join("")}</ul>` : ""}${runeChips(x)}</li>`).join("")}</ul>`);
     const named = (title, base, list, cls = "") => (base || list?.length ? `<section class="bst-box${cls}"><h3>${h(title)}</h3>
       ${base && !(list?.length && list.map((x) => x.name).join("; ") === base) ? `<p>${md(base)}</p>` : ""}
       ${list?.length ? `<ul>${list.map((x) => `<li><b>${md(x.name)}.</b> ${md(x.text)}</li>`).join("")}</ul>` : ""}</section>` : "");
@@ -1187,7 +1213,8 @@ export class ChamberView {
 
   /** Las piedras de la tarjeta: CA, PV y ataque con su número grande; la palabra del libro debajo (no con «Solo números»). */
   beastStones(sm) {
-    const B = T("beast"), word = (x) => (getNumMode() === "only" || !x ? "" : B.tiers?.[x.toLowerCase()] ?? x);
+    // Solo el número de la tabla (Giovani, 2026-12-07); la palabra del libro queda en el texto de la ficha.
+    const B = T("beast"), word = () => "";
     const L = T("statLabels");
     const stone = (lab, big, small, cls = "") => (big ? `<div class="bst-stone${cls}"><span class="bst-stone-lab">${h(lab)}</span><strong class="bst-stone-n">${h(big)}</strong>${small ? `<span class="bst-stone-sub">${h(small)}</span>` : ""}</div>` : "");
     return [
@@ -1204,7 +1231,7 @@ export class ChamberView {
     const B = T("beast");
     return `<div class="bst-seal${small ? " is-small" : ""}" style="--t:${step}" title="${h(B.threatOf(step + 1))}">
       <span class="bst-seal-n">${ROMAN[step]}</span>
-      <ol class="bst-ladder" aria-hidden="true">${ROMAN.map((_, i) => `<li class="${i <= step ? "on" : ""}${i === step ? " at" : ""}"></li>`).join("")}</ol>
+      <span class="bst-skulls" aria-hidden="true">${ROMAN.map((_, i) => `<svg class="${i <= step ? "on" : ""}${i === step ? " at" : ""}" viewBox="0 0 24 24"><path fill-rule="evenodd" d="${SKULL}"/></svg>`).join("")}</span>
       <span class="bst-seal-name">${h(B.threat[step])}</span></div>`;
   }
 

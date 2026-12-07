@@ -1455,3 +1455,46 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .bst-hero { grid-template-columns: 1fr; justify-items: start; gap: 8px; }
   .bst-stone { flex: 1 1 40%; }
 }
+
+/* Calaveras en lugar de la escalera y sello junto al nombre (Giovani, 2026-12-07). */
+.bst-skulls { display: flex; gap: 1px; }
+.bst-skulls svg { width: 11px; height: 11px; fill: #2c2522; }
+.bst-skulls svg.on { fill: var(--accent); }
+.bst-skulls svg.at { fill: var(--danger); filter: drop-shadow(0 0 3px rgba(224, 67, 77, .8)); }
+.bst-seal.is-small .bst-skulls svg { width: 9px; height: 9px; }
+.pop-head.has-seal { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: start; }
+.pop-head.has-seal > .bst-seal { grid-row: 1 / span 4; width: 92px; margin-top: -2px; }
+.pop-head.has-seal > :not(.bst-seal):not(.pop-close) { grid-column: 2; }
+.bst-hero { grid-template-columns: minmax(0, 1fr); padding-top: 2px; }
+/* Clase de la criatura («se considera un clérigo de nivel 10»): insignia. */
+.bst-class { display: inline-flex; align-items: stretch; margin: 0 0 12px; border: 1px solid var(--gold-dim); background: linear-gradient(90deg, rgba(168, 134, 79, .14), transparent); }
+.bst-class > span { padding: 4px 12px; display: flex; align-items: center; }
+.bst-class-lv { font: 700 13px var(--title); letter-spacing: .08em; color: #0b0807; background: var(--gold); }
+.bst-class-name { font: 700 15px var(--title); letter-spacing: .04em; }
+.bst-class-senda { font: italic 400 14px var(--text); color: #e6a3a7; border-left: 1px solid var(--gold-dim); }
+/* Sistema de Incursión (Agnostic): senda, salvaciones, habilidades y runas. */
+.bst-incursion { margin: 14px 0 4px; padding: 10px 14px; border: 1px solid rgba(168, 134, 79, .45); background: radial-gradient(120% 140% at 0 0, rgba(168, 134, 79, .12), transparent 60%), #090706; }
+.bst-incursion-title { font: 700 12px var(--title); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+.bst-incursion dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+.bst-incursion dl > div { display: contents; }
+.bst-incursion dt { font: italic 400 14px var(--text); color: var(--gold); }
+.bst-incursion dd { margin: 0; font-size: 15.5px; }
+.bst-runes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.bst-rune { padding: 2px 10px; border: 1px solid rgba(168, 134, 79, .55); font: 600 12.5px var(--title); letter-spacing: .05em; color: #e9d7b0; background: rgba(168, 134, 79, .1); }
+.bst-rune i { font-style: normal; color: var(--gold); margin-left: 2px; }
+/* Ataques: cada uno en su contenedor, con el daño en un sello. */
+.bst-atks { border-top: 0; display: grid; gap: 10px; }
+.bst-atk { display: block; padding: 0; border: 1px solid #2f2421; border-left: 3px solid var(--accent); background: linear-gradient(180deg, rgba(179, 18, 30, .1), transparent 55%), #0a0706; }
+.bst-atk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #2a201d; }
+.bst-atk-name { font: 700 16px var(--title); letter-spacing: .03em; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.bst-atk-type { font: italic 400 14px var(--text); letter-spacing: 0; color: #c9bfae; }
+.bst-atk .bst-die { grid: none; font-size: 19px; padding: 3px 12px; }
+.bst-atk-cells { gap: 0; margin: 0; padding: 0 4px; }
+.bst-atk-cells > div { padding: 6px 12px; border-right: 1px dotted #2f2421; }
+.bst-atk-cells > div:last-child { border-right: 0; }
+.bst-atk-cells dd { font: 700 17px var(--title); }
+.bst-atk-note { padding: 0 12px 9px; margin: 0; }
+.bst-atk-cells + .bst-atk-note { border-top: 1px dotted #2a201d; padding-top: 7px; }
+.bst-atk.is-rule { padding: 9px 12px; border-left-color: var(--gold-dim); background: #0a0807; }
+.pop-head.has-seal .bst-skulls svg { width: 13px; height: 13px; }
+.bst-incursion dd .bst-runes { margin: 0; }
