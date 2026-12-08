@@ -27,7 +27,8 @@ const dcStep = (grade) => Object.keys(DC_PFR).indexOf(dcKey(grade)) + 1;
 // Tabla 1.3 por categoría: muy baja, baja, moderada, alta, muy alta, legendaria, épica.
 const TIERS = ["very low", "low", "moderate", "high", "very high", "legendary", "epic"];
 const THREAT = {
-  atk: { "5e": ["+1−", "+2", "+4", "+6", "+8", "+12", "+14"], pf: ["+1−", "+4", "+6", "+10", "+16", "+24", "+30+"] },
+  // El libro escribe «+1-» (muy bajo: +1 o menos) y «+30+» (épico: +30 o más); aquí ≤+1 y ≥+30 para que no parezca un error.
+  atk: { "5e": ["≤+1", "+2", "+4", "+6", "+8", "+12", "+14"], pf: ["≤+1", "+4", "+6", "+10", "+16", "+24", "≥+30"] },
   hp: ["≤20", "≤40", "≤60", "≤100", "≤150", "≤200", "300+"],
   ac: { "5e": ["<10", "10", "12", "14", "15", "18", "20+"], pf: ["<10", "10", "15", "20", "25", "30", "35+"] },
   res: ["1", "5", "10", "15", "20", "25", "25+"],
