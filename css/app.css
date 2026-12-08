@@ -167,13 +167,14 @@ button:disabled { opacity: .35; cursor: default; }
 .is-current .ladder-label { color: var(--fg); }
 .is-current .ladder-n { color: var(--accent); }
 
-.side-actions { margin-top: 18px; }
+.side-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 .side-actions button { width: 100%; }
+.side-actions .ask { display: flex; flex-wrap: wrap; gap: 8px; }
+.side-actions .ask button { flex: 1 1 0; width: auto; }
 
 @media (max-width: 900px) {
   .chamber { grid-template-columns: minmax(0, 1fr); }
   .chamber-side { position: static; max-height: none; overflow: visible; padding: 20px 0 4px; }
-  .side-actions { display: none; }
   .chamber[data-state="playing"] .ladder { display: none; }
   .poster { padding: 26px 18px 20px; }
   .poster:not(.is-empty) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 18px; text-align: left; align-items: center; }
@@ -364,6 +365,8 @@ button:disabled { opacity: .35; cursor: default; }
 .m-title { display: flex; align-items: center; gap: 4px; margin: 0 0 6px; font: 700 15px var(--title); letter-spacing: .06em; }
 .m-title .roll-n { width: 30px; height: 30px; font-size: 12px; margin-right: 4px; }
 .m-title .roll-n::before { inset: 5px; }
+/* Sin títulos de tirada en La sala (Giovani: «jamás»): siguen para el lector de pantalla. */
+.manifest .m-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
 .m-list { list-style: none; margin: 0; padding: 0; }
 .m-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 0; border-top: 1px solid #1a1714; font-size: 17px; }
 .m-item:first-child { border-top: 0; }
@@ -1150,7 +1153,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .derived-row.is-text.is-missed .text-luck { color: var(--dim); font: italic 400 14px var(--text); letter-spacing: 0; text-transform: none; }
 
 /* Sin títulos de sección una vez tirada: la sala se lee seguida (el título queda para lectores de pantalla). */
-.roll-section:not(.is-waiting):not(.is-current) > .roll-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.roll-section > .roll-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .roll-section:not(.is-waiting):not(.is-current) { padding: 14px 0 12px; }
 .roll-section:not(.is-waiting):not(.is-current) > .derived, .roll-section:not(.is-waiting):not(.is-current) > .roll-result { margin-left: 0; }
 /* Sin la guía de líneas: cada tirada es una frase, y lo que cuelga va con una sangría suave. */
@@ -1542,3 +1545,20 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .creature summary .bst-seal.is-small .bst-seal-n { width: 34px; height: 34px; }
 .creature details > .pop.is-inline { max-width: 760px; margin: 6px 0 4px; }
 .ref-body > article > .pop.is-inline, .ref-body .pop.is-inline:only-child { max-width: 760px; }
+
+/* Lo que deja cada enemigo al morir: una fila por enemigo (Giovani: compacto, como la sala 11). */
+.ore.is-drop { --r: #c23a3a; grid-template-columns: 18px minmax(0, 1fr) auto; }
+.ore.is-drop .ore-gem { border-radius: 50% 50% 2px 50%; }
+.ore.is-drop .ore-tier { display: none; }
+.drop-what, .m-drop, .entity-drop { color: color-mix(in srgb, var(--fg) 68%, transparent); }
+.drop-part { display: inline-flex; align-items: center; }
+.drop-part + .drop-part::before { content: ""; width: 5px; height: 5px; margin: 0 9px; background: var(--gold-dim); clip-path: var(--star); }
+.m-item.is-drop { align-items: flex-start; }
+.m-drop { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.45; }
+.m-qty.is-each { background: none; box-shadow: none; color: var(--fg); border: 1px solid var(--gold-dim); }
+.entity.is-drop { grid-template-areas: "mark rar" "name qty" "kind kind" "drop drop"; align-content: start; }
+.entity-kind { grid-area: kind; margin: 2px 0 0; font: italic 400 14px var(--text); color: var(--dim); }
+.entity-drop { grid-area: drop; margin: 6px 0 0; font-size: 14.5px; line-height: 1.45; }
+.beast-drop { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: color-mix(in srgb, var(--fg) 72%, transparent); }
+.beast-drop-lab { font: italic 400 14px var(--text); color: var(--gold); margin-right: 4px; }
+.entity.is-drop { --r: #c23a3a; } .entity.is-drop .entity-mark { background: var(--accent); }
