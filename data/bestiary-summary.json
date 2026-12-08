@@ -843,20 +843,28 @@
    "When a Zephyr meets a pure-hearted Raider, one who fights for their Bonfire and would give their life to free their companions, it grants a divine gift: ancient magic that works even where magic is suppressed or forbidden, reflecting that Zephyr's nature. Its bearer wears a prismatic symbol on the forehead. It can be given to a whole party if each deserves it, there is one per Zephyr, and a Raider may hold several."
   ]
  },
- "Giant Skeletons": {
+ "Dwarven Skeletons": {
   "es": [
-   "Esqueletos de gigantes que duermen en ataúdes enormes al fondo de las Deep Tombs; los Builders los pusieron ahí. Despiertan con el ruido y atacan como los demás no muertos."
+   "Duermen en los ataúdes de mármol negro o granito de las Deep Tombs, la cámara de varios niveles que tallaron los Builders; el libro dice que podrían ser los obreros que la construyeron (pp. 96–97). Los enterraron con armadura ligera y armas de acero de buena calidad, casi siempre martillos y hachas, que siguen intactas. Son muy sensibles al ruido, que no pasa bien de un nivel a otro, y tras matar a los Incursores vuelven a sus ataúdes. Hay 1d% por nivel (p. 97)."
   ],
   "en": [
-   "Skeletons of giants that sleep in huge coffins at the bottom of the Deep Tombs, where the Builders laid them. They wake at any noise and attack like the other undead."
+   "They lie dormant in the black Marble or Granite coffins of the Deep Tombs, the many-leveled Chamber carved by the Builders; the book says they could be the workers who built it (pp. 96–97). They were buried with light armor and good steel weapons, mostly hammers and axes, still in perfect condition. They are highly sensitive to noise, which is muffled between levels, and after killing the Raiders they return to their coffins. There are 1d% per level (p. 97)."
+  ]
+ },
+ "Giant Skeletons": {
+  "es": [
+   "Esqueletos de criaturas grandes, como gigantes, que descansan en unos pocos ataúdes grandes en lo más hondo de las Deep Tombs. Salen 1d4 al fondo y el Máster decide si son gigantes o ángeles. Como los Dwarven Skeletons, atacan a los Incursores cuando despiertan (p. 97)."
+  ],
+  "en": [
+   "Skeletons of large creatures such as giants, resting in a few large coffins deep inside the Deep Tombs. There are 1d4 at the bottom, and the Maze Master chooses whether they are giants or angels. Like the Dwarven Skeletons, they attack the Raiders when awoken (p. 97)."
   ]
  },
  "Angel Skeletons": {
   "es": [
-   "Restos de los Ángeles que hubo en el Laberinto, destruidos por medios desconocidos. Los Builders los guardaron en ataúdes enormes al fondo de las Deep Tombs, y de ahí salen las Angel's Feathers."
+   "Esqueletos de ángeles en los pocos ataúdes grandes de lo más hondo de las Deep Tombs; salen 1d4 y el Máster decide si son gigantes o ángeles. Atacan a los Incursores cuando despiertan (p. 97). El libro cuenta que hubo Ángeles en el Laberinto y que fueron destruidos por medios desconocidos (p. 218)."
   ],
   "en": [
-   "Remains of the Angels that once lived in the Maze, destroyed by unknown means. The Builders kept them in huge coffins at the bottom of the Deep Tombs, which is where Angel's Feathers come from."
+   "Skeletons of angels in the few large coffins deep inside the Deep Tombs; there are 1d4, and the Maze Master chooses whether they are giants or angels. They attack the Raiders when awoken (p. 97). The book says there were Angels in the Maze in the past, destroyed by unknown means (p. 218)."
   ]
  }
 }

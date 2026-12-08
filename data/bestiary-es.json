@@ -1,6 +1,10 @@
 {
 "_": "Textos de las fichas de criaturas en español (clave = texto en inglés de data/bestiary.json). Los nombres propios del libro siguen en inglés.",
 "es": {
+"Medium Undead (dwarf)": "Muerto viviente mediano (enano)",
+"Deep Tombs (1d% per level)": "Deep Tombs (1d% por nivel)",
+"Bone as a large creature. The book lists no gear for them.": "Hueso como criatura grande. El libro no les da equipo.",
+"Each one leaves its coffin, light armor, a steel hammer or axe, and bone as a medium creature.": "Cada uno deja su ataúd, su armadura ligera, un martillo o hacha de acero y hueso como criatura mediana.",
 "Large Undead": "Muerto viviente grande",
 "Large Undead (fallen angel)": "Muerto viviente grande (ángel caído)",
 "Armor scraps": "Restos de armadura",

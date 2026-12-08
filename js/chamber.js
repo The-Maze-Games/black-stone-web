@@ -560,7 +560,7 @@ export class ChamberView {
     // Una tirada que la cámara anula pero a la que la cámara añade algo (el Castigo de la Decan House) se ve normal.
     // En la Condición lo que salió (la niebla, el Legendary Raider, la escuela) va al principio, bajo el resumen.
     // Botín: sólo lo que salió; el árbol de tiradas queda debajo, escondido salvo el Arma Definitiva y el Castigo.
-    const flat = id === "loot" && !onlyRuled && (derived || r.loot != null && !skip) ? this.lootFlat(der) : "";
+    const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
     let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : derived, choiceHtml = id === "condition" ? this.choices(der) : id === "inhabitant" ? this.blackSpotChoice() : "";
     if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
@@ -900,7 +900,7 @@ export class ChamberView {
   levelRow(cs, page) {
     const first = cs[0];
     const name = first.beast ?? first.base;
-    const label = `<p class="derived-label">${this.named(name)} <span class="page">${h(T("page")(first.page))}</span></p>`;
+    const label = `<p class="derived-label">${this.named(name)} <span class="page">${h(T("page")(this.creaturePage(name) ?? first.page))}</span></p>`;
     if (first.kind === "inside") return `<div class="derived-row level-row is-waiting${this.isNew("lv:" + first.key)}">${label}<p class="level-wait">${h(T("levelsFirst"))}</p></div>`;
     const total = this.levelTotal(first.levels);
     // Arriba el total, como cualquier otra fila; debajo, en pequeño, cuántos hay en cada nivel.
@@ -1302,21 +1302,12 @@ export class ChamberView {
     ].join("");
   }
 
-  /** La amenaza de una criatura sin números en el libro (Giant/Angel Skeletons): la que puso el Máster, o la sugerida. */
-  threatOf(name, base = -1) { return this.d?.threats?.[name] ?? this.refThreats?.[name] ?? base; }
-
-  setThreat(name, v) {
-    const t = this.d ? (this.d.threats ??= {}) : (this.refThreats ??= {});
-    if (v == null) delete t[name]; else t[name] = v;
-    if (this.d) this.save();
-  }
-
-  /** Números sugeridos para una criatura que el libro deja sin números: siguen la amenaza que elija el Máster.
-   *  La escalera sale de lo típico de cada amenaza en el bestiario del libro (dados de golpe, CA, PV, ataque). */
+  /** Números sugeridos para una criatura que el libro deja sin números: una sugerencia fija, la de su amenaza
+   *  (Giovani: siempre los mismos, no cambian con cada cámara). La escalera sale de lo típico de cada amenaza en el bestiario. */
   suggestedStats(e) {
     const sg = e?.stats?.suggest;
     if (!sg) return e?.stats;
-    const step = Math.max(0, Math.min(6, this.threatOf(e.name, sg.base)));
+    const step = sg.base;
     const R = SUGGEST_LADDER[step];
     const out = { ...e.stats, suggested: { step, base: sg.base } };
     out.AL = `${THREAT_EN[step]} (${R.hd}${sg.hd}, ${R.hp} HP)`;
@@ -1328,12 +1319,9 @@ export class ChamberView {
     return out;
   }
 
-  /** La amenaza que el Máster puede mover: la calavera con ‹ › a los lados y un aro punteado (se puede personalizar). */
+  /** La amenaza sugerida (el libro no la da): la calavera con un aro punteado, para que se lea como sugerencia. */
   threatFlex(name, step, base, small = false) {
-    const B = T("beast");
-    const btn = (d, path, lab, off) => `<button type="button" class="tf-btn" data-action="threat-step" data-name="${h(name)}" data-d="${d}" aria-label="${h(lab)}" title="${h(lab)}" ${off ? "disabled" : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg></button>`;
-    return `<div class="threat-flex${small ? " is-small" : ""}${step !== base ? " is-moved" : ""}" role="group" aria-label="${h(B.threatAdjust)}">
-      ${btn(-1, "M15 5 8 12l7 7", B.threatDown, step <= 0)}${this.threatSeal(step, small)}${btn(1, "M9 5l7 7-7 7", B.threatUp, step >= 6)}</div>`;
+    return `<div class="threat-flex${small ? " is-small" : ""}" title="${h(T("beast").suggestedTag)}">${this.threatSeal(step, small)}</div>`;
   }
 
   /** El sello de amenaza: el número romano del escalón (I-VII) y la escalera. */
@@ -1717,8 +1705,7 @@ export class ChamberView {
       ...this.children().filter((c) => c.group === "ultimate").map((c) => splitContext(c.of)[0]),
       ...this.fixedLinesOf("loot", der, false).filter((e) => e.kind === "ultimate").map((e) => (typeof e.of === "string" ? e.of : E.loc(e.of)))].map((x) => fold(x)));
     const items = (this.manifest(der, ["loot"])[0]?.items ?? []).filter((it) => it.kind !== "relic" && it.kind !== "head" && !relics.has(fold(it.name)));
-    const drops = this.dropsOf(der, this.beastList(this.manifest(der, ["chamber", "inhabitant", "mimic"])));
-    if (!items.length && !drops.length) return "";
+    if (!items.length) return "";
     const order = ["artifact", "legendary", "very-rare", "magic", "rare", "uncommon", "common"];
     const rows = items.map((it) => {
       // Botín único con lo que hace detrás («Count’s Blade (p. 122): …»): el nombre abre la ficha, el resto va debajo.
@@ -1750,7 +1737,7 @@ export class ChamberView {
     return `<ul class="ore-list loot-flat">${rows.map((it) => {
       const n = typeof it.qty === "number" ? it.qty : null;
       return `<li class="ore rarity-${it.slug}${it.kind === "sure" ? " is-sure" : ""}${it.magic ? " is-magic" : ""}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, null, esName(it.name).replace(/^./, (c) => c.toUpperCase()))}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}${it.magic && it.slug !== "magic" ? ` <span class="magic-tag">${h(T("magicTag"))}</span>` : ""}${it.note ? `<span class="ore-note">${h(it.note.charAt(0).toUpperCase() + it.note.slice(1))}</span>` : ""}</span><span class="ore-kind">${h(kindOf(it))}</span><span class="ore-tier">${it.qty === "DM" ? DM_BOX() : h(it.slug === "magic" ? T("magicTag") : R[it.slug] ?? it.slug)}</span></li>`;
-    }).join("")}${drops.map((it) => `<li class="ore is-drop" title="${h(T("perKillHint"))}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, it.beastId)}${it.qty != null ? ` <span class="stack-count">×${it.qty}</span>` : ""}<span class="ore-note drop-what">${this.dropWhat(it)}</span></span><span class="ore-kind">${h(K.perkill)}</span><span class="ore-tier"></span></li>`).join("")}</ul>`;
+    }).join("")}</ul>`;
   }
 
   /** La lista de metales y minerales: de la más épica a la más común, cada una con su color de rareza. */
@@ -2099,13 +2086,8 @@ export class ChamberView {
     const d = this.d;
     const pending = this.extractable().length + E.live(d.rolls, der).length;
     const groups = this.manifest(der, ids);
-    // Lo que deja cada enemigo al morir: una fila por enemigo en el Botín (y en Ítems), no una por pieza.
+    // Lo que deja cada enemigo al morir no es botín de la sala (Giovani, 2026-12-08): va en su tarjeta del Bestiario y en su ficha.
     const drops = this.dropsOf(der, this.beastList(groups));
-    if (drops.length) {
-      let g = groups.find((x) => x.id === "loot");
-      if (!g) { g = { id: "loot", title: T("roll_loot"), items: [] }; groups.splice(groups.findIndex((x) => x.id === "inhabitant") + 1 || groups.length, 0, g); }
-      g.items.push(...drops);
-    }
     // Ítems y Bestiario sólo si hay botín o criaturas. Las fichas con stats llegan después.
     const items = groups.filter((g) => g.id === "loot").flatMap((g) => g.items).filter((it) => it.kind !== "head" || !groups.find((g) => g.id === "loot").items.some((x) => x.kind !== "head"));
     const beasts = this.beastList(groups);
@@ -2256,7 +2238,7 @@ export class ChamberView {
       if (covered.has(b.name) || out.some((x) => x.name === b.name)) continue;
       const e = this.lookup(b.name, b.beastId)?.entry;
       if (e?.type !== "creature" || /raider/i.test(`${e.family ?? ""} ${e.name}`)) continue;
-      const fam = e.family && e.family !== e.name ? this.lookup(e.family)?.entry : null;
+      const fam = e.family && e.family !== e.name && !e.stats?.lootOwn ? this.lookup(e.family)?.entry : null;
       const texts = [e.stats?.["L&Y"], fam?.stats?.["L&Y"]].filter((x) => x && !/^none\.?$/i.test(String(x).trim()));
       if (!texts.length) continue;
       out.push({ name: b.name, beastId: b.beastId, qty: typeof b.qty === "number" ? b.qty : null, kind: "drop", text: [...new Set(texts)].map((x) => this.beastEs(x)).join(" ") });
@@ -2610,13 +2592,6 @@ export class ChamberView {
       const el = ev.target.closest("button[data-action]");
       if (!el) return;
       const a = el.dataset.action;
-      // La amenaza sugerida se mueve un escalón; volver a la sugerida la deja como estaba.
-      if (a === "threat-step" || a === "threat-reset") {
-        const n = el.dataset.name, base = this.lookup(n, n)?.entry?.stats?.suggest?.base ?? 0;
-        const v = a === "threat-reset" ? base : Math.max(0, Math.min(6, this.threatOf(n, base) + +el.dataset.d));
-        this.setThreat(n, v === base ? null : v);
-        rerender(); return;
-      }
       if (a === "rolls-show" || a === "rolls-hide") { this.showRolls = a === "rolls-show"; rerender(); return; }
       if (a === "mimics-on" || a === "mimics-off") {
         this.mimics = a === "mimics-on";

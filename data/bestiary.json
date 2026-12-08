@@ -3412,11 +3412,41 @@
    ]
   },
   {
+   "name": "Dwarven Skeletons",
+   "family": "Skeletons",
+   "page": 96,
+   "shared": null,
+   "S&T": "Medium Undead (dwarf)",
+   "AL": "Low (2d8, Very Low HP)",
+   "Armor": "Armor scraps (Moderate AC)",
+   "Chamber": "Deep Tombs (1d% per level)",
+   "L&Y": "Each one leaves its coffin, light armor, a steel hammer or axe, and bone as a medium creature.",
+   "lootOwn": true,
+   "Attacks": [
+    "Blade (slashing) [Low, 1d6+2]",
+    "Claws (slashing) [Low, 1d4+2]"
+   ],
+   "attacks": [
+    {
+     "name": "Blade",
+     "type": "slashing",
+     "stats": "Low, 1d6+2"
+    },
+    {
+     "name": "Claws",
+     "type": "slashing",
+     "stats": "Low, 1d4+2"
+    }
+   ]
+  },
+  {
    "name": "Giant Skeletons",
    "family": "Skeletons",
    "page": 96,
    "shared": null,
    "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom), Tombs, Graveyard of Behemoths",
+   "L&Y": "Bone as a large creature. The book lists no gear for them.",
+   "lootOwn": true,
    "nostats": true,
    "suggest": {
     "base": 2,
@@ -3456,6 +3486,8 @@
    "page": 96,
    "shared": null,
    "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom)",
+   "L&Y": "Bone as a large creature. The book lists no gear for them.",
+   "lootOwn": true,
    "nostats": true,
    "suggest": {
     "base": 3,

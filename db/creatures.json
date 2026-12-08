@@ -72,6 +72,7 @@
   "family": "Skeletons",
   "shared": null,
   "stats": {
+   "L&Y": "Bone as a large creature. The book lists no gear for them.",
    "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom)",
    "nostats": true,
    "suggest": {
@@ -116,7 +117,8 @@
       ]
      }
     ]
-   }
+   },
+   "lootOwn": true
   }
  },
  {
@@ -1496,6 +1498,43 @@
   }
  },
  {
+  "id": "creature:dwarven-skeletons",
+  "type": "creature",
+  "name": "Dwarven Skeletons",
+  "page": 96,
+  "family": "Skeletons",
+  "shared": null,
+  "stats": {
+   "S&T": "Medium Undead (dwarf)",
+   "AL": "Low (2d8, Very Low HP)",
+   "Armor": "Armor scraps (Moderate AC)",
+   "L&Y": "Each one leaves its coffin, light armor, a steel hammer or axe, and bone as a medium creature.",
+   "Chamber": "Deep Tombs (1d% per level)",
+   "Attacks": [
+    "Blade (slashing) [Low, 1d6+2]",
+    "Claws (slashing) [Low, 1d4+2]"
+   ],
+   "attacks": [
+    {
+     "name": "Blade",
+     "type": "slashing",
+     "stats": "Low, 1d6+2"
+    },
+    {
+     "name": "Claws",
+     "type": "slashing",
+     "stats": "Low, 1d4+2"
+    }
+   ],
+   "lootOwn": true
+  },
+  "appears_in": [
+   {
+    "chamber": "chamber:deep-tombs"
+   }
+  ]
+ },
+ {
   "id": "creature:earth-elemental",
   "type": "creature",
   "name": "Earth Elemental",
@@ -2487,6 +2526,7 @@
   "family": "Skeletons",
   "shared": null,
   "stats": {
+   "L&Y": "Bone as a large creature. The book lists no gear for them.",
    "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom), Tombs, Graveyard of Behemoths",
    "nostats": true,
    "suggest": {
@@ -2519,7 +2559,8 @@
       "text": "It has an edge on combat maneuvers to shove or knock down Medium or smaller Raiders."
      }
     ]
-   }
+   },
+   "lootOwn": true
   }
  },
  {
