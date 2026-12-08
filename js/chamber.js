@@ -377,7 +377,7 @@ export class ChamberView {
     const sections = ids.map((id, i) => this.section(id, i + 1, der, kids)).join("");
     const ladder = this.ladder(ids, der);
     // Con las siete escritas, la columna se esconde y queda una tira con los números (se puede volver a abrir).
-    const complete = r0(d) && (d.locked || !E.pending(d.rolls, this.t).length);
+    const complete = r0(d) && (d.locked || this.rollsDone());
     // Mientras se escribe en la columna no se pliega: se pliega al salir de ella.
     const folded = complete && !this.showRolls && !this.holdRolls;
     const hideBtn = complete ? `<button type="button" class="quiet side-fold" data-action="rolls-hide">${h(T("hideRolls"))}</button>` : "";
@@ -420,7 +420,7 @@ export class ChamberView {
     // Mímicos (p. 85) es opcional: arriba, un botón que se vuelve la tirada VII al pulsarlo.
     const add = !d.locked && !this.mimics ? `<li class="ladder-item ladder-add"><button type="button" data-action="mimics-on">
         <span class="ladder-n">VII</span><span class="ladder-name">${h(T("useMimics"))}</span><span class="page">${h(T("page")(85))}</span></button></li>` : "";
-    return `<section class="ladder" aria-label="${h(T("theRolls"))}"><h2 class="ladder-title">${h(T("theRolls"))}</h2><ol>${items}${add}</ol></section>`;
+    return `<section class="ladder" aria-label="${h(T("theRolls"))}"><h2 class="ladder-title">${h(T("theRolls"))}</h2><ol>${items}${add}</ol>${d.locked ? "" : this.blackSpotChoice()}</section>`;
   }
 
   /** Las siete, plegadas en una tira: el número de cada una, «Ver tiradas» y, antes de entrar, Mímicos y «Entrar». */
@@ -562,7 +562,7 @@ export class ChamberView {
     // Botín: sólo lo que salió; el árbol de tiradas queda debajo, escondido salvo el Arma Definitiva y el Castigo.
     const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
-    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : derived, choiceHtml = id === "condition" ? this.choices(der) : id === "inhabitant" ? this.blackSpotChoice() : "";
+    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
     if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
       bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derived}</div>`); derivedHtml = ""; choiceHtml = "";
     }
@@ -771,15 +771,39 @@ export class ChamberView {
     </div>${jam ? `<p class="result-hint">${h(T("jammed")())}</p>` : ""}`;
   }
 
-  /** Black Spot (p. 331): en cada cámara se pregunta si el grupo lleva la marca de los Ghouls. No se guarda entre cámaras. */
+  /** Las siete escritas y la pregunta de los Ghouls contestada: entonces la columna se puede plegar. */
+  rollsDone() {
+    const d = this.d;
+    return d.rolls.chamber != null && !E.pending(d.rolls, this.t).length && !E.blackSpotPending(d.rolls, d.typed, this.t);
+  }
+
+  /** Pliega la columna de tiradas tras una pausa, cuando ya está todo (no a media cifra). */
+  scheduleFold(rerender) {
+    clearTimeout(this.foldTimer);
+    if (this.showRolls || !this.rollsDone()) return;
+    this.holdRolls = true;
+    this.foldTimer = setTimeout(() => {
+      if (!this.holdRolls || this.showRolls || !this.rollsDone()) return;
+      this.holdRolls = false;
+      if (document.querySelector(".chamber-side")?.contains(document.activeElement)) document.activeElement.blur();
+      rerender();
+    }, 1200);
+  }
+
+  /** Black Spot (p. 331): en cada cámara se pregunta si el grupo lleva la marca de los Ghouls. No se guarda entre cámaras.
+   *  Va con las siete tiradas (Giovani): sin contestarla, la columna no se pliega ni se entra. */
   blackSpotChoice() {
     const d = this.d, r = d.rolls;
     if (r.chamber == null || E.skipped("inhabitant", r, this.t)) return "";
     const v = d.typed[E.BLACK_SPOT];
-    const opt = (value, label) => `<label class="pick-opt${v === value ? " is-on" : ""}"><input type="radio" name="black-spot" data-choice="${E.BLACK_SPOT}" value="${value}" ${v === value ? "checked" : ""} ${d.locked ? "disabled" : ""}><span>${h(label)}</span></label>`;
-    return `<div class="black-spot${v == null ? " is-needed" : ""}" role="radiogroup" aria-label="${h(T("blackSpotQ"))}">
-      <p class="black-spot-q">${h(T("blackSpotQ"))} <span class="black-spot-hint" title="${h(T("blackSpotHint"))}">${h(T("blackSpotShort"))}</span></p>
-      <span class="pick">${opt(1, T("yesWord"))}${opt(0, T("noWord"))}</span></div>`;
+    const waiting = v == null && !E.pending(r, this.t).length;
+    const opt = (value, label) => `<label class="gq-opt${v === value ? " is-on" : ""}"><input type="radio" name="black-spot" data-choice="${E.BLACK_SPOT}" value="${value}" ${v === value ? "checked" : ""}><span>${h(label)}</span></label>`;
+    return `<div class="ghoul-q${v == null ? " is-needed" : " is-answered"}${waiting ? " is-waiting" : ""}" role="radiogroup" aria-labelledby="ghoul-q-text">
+      <svg class="gq-ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 0 6 3 9 4s5 4 4 8-1 5 0 8-3 6-7 5-5 1-8 0-6-1-8-4-2-6-1-9-1-6 2-8 5-4 9-4Z"/><circle cx="12.5" cy="14" r="2.2"/><circle cx="20" cy="14" r="2.2"/><path d="M12 21.5c2.6 1.8 5.4 1.8 8 0" fill="none"/></svg>
+      <p class="gq-text" id="ghoul-q-text">${h(T("blackSpotQ"))}</p>
+      <p class="gq-src" title="${h(T("blackSpotHint"))}">${h(T("blackSpotShort"))}</p>
+      <span class="gq-pick">${opt(1, T("yesWord"))}${opt(0, T("noWord"))}</span>
+      ${waiting ? `<p class="gq-need">${h(T("blackSpotNeed"))}</p>` : ""}</div>`;
   }
 
   choices(der) {
@@ -2534,16 +2558,8 @@ export class ChamberView {
       if (el.dataset.field && el.type !== "radio") { this.d[el.dataset.field] = el.value; this.save(); return; }
       if (el.dataset.roll) {
         this.holdRolls = true; this.setRoll(el.dataset.roll, el.value); rerender();
-        // Con la última de las siete escrita, la columna se pliega sola tras una pausa (no a media cifra).
-        clearTimeout(this.foldTimer);
-        if (!this.showRolls && this.d.rolls.chamber != null && !E.pending(this.d.rolls, this.t).length) {
-          this.foldTimer = setTimeout(() => {
-            if (!this.holdRolls || this.showRolls || E.pending(this.d.rolls, this.t).length) return;
-            this.holdRolls = false;
-            if (root.querySelector(".chamber-side")?.contains(document.activeElement)) document.activeElement.blur();
-            rerender();
-          }, 1200);
-        }
+        // Con la última de las siete escrita (y la pregunta de los Ghouls contestada), la columna se pliega sola.
+        this.scheduleFold(rerender);
       }
       else if (el.dataset.child) {
         const st = el.closest(".stack:not(.is-folded)");
@@ -2576,7 +2592,7 @@ export class ChamberView {
     root.addEventListener("change", (ev) => {
       const el = ev.target;
       if (el.dataset.field && el.type === "radio") { this.d[el.dataset.field] = el.value; this.save(); }
-      else if (el.dataset.choice) { this.setChoice(el.dataset.choice, +el.value); rerender(); }
+      else if (el.dataset.choice) { this.setChoice(el.dataset.choice, +el.value); if (el.dataset.choice === E.BLACK_SPOT) this.scheduleFold(rerender); rerender(); }
       else if (el.dataset.flag) {
         if (el.checked) this.d.typed[el.dataset.flag] = 1; else delete this.d.typed[el.dataset.flag];
         this.save(); rerender();

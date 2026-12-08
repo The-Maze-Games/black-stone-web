@@ -167,6 +167,30 @@ button:disabled { opacity: .35; cursor: default; }
 .is-current .ladder-label { color: var(--fg); }
 .is-current .ladder-n { color: var(--accent); }
 
+/* La pregunta de los Ghouls (Black Spot, p. 331): con las siete, obligatoria para plegar la columna y entrar. */
+.ghoul-q { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; align-items: start; margin-top: 14px; padding: 12px 12px 12px 10px;
+  border: 1px solid var(--gold-dim); background: linear-gradient(180deg, rgba(168, 134, 79, .06), transparent 70%); }
+.ghoul-q.is-needed { border-color: color-mix(in srgb, var(--accent) 70%, transparent); background: linear-gradient(180deg, var(--ember), transparent 80%); }
+.gq-ic { grid-row: span 2; width: 34px; height: 34px; margin-top: 2px; }
+.gq-ic path:first-child { fill: #0b0909; stroke: var(--gold); stroke-width: 1.2; }
+.gq-ic circle { fill: var(--gold); }
+.gq-ic path:last-child { stroke: var(--gold); stroke-width: 1.4; stroke-linecap: round; }
+.is-needed .gq-ic path:first-child { stroke: var(--accent); }
+.is-needed .gq-ic circle { fill: var(--accent); }
+.is-needed .gq-ic path:last-child { stroke: var(--accent); }
+.gq-text { margin: 0; font: 400 16.5px/1.35 var(--text); color: var(--fg); }
+.gq-src { margin: 0; font: italic 400 13.5px var(--text); color: var(--dim); cursor: help; }
+.gq-pick { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.gq-opt { position: relative; display: grid; place-items: center; min-height: 40px; border: 1px solid var(--gold-dim); font: 600 14px var(--title); letter-spacing: .08em; color: #b8ae9f; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s; }
+.gq-opt input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.gq-opt:hover { color: var(--fg); border-color: var(--gold); }
+.gq-opt.is-on { background: var(--gold); border-color: var(--gold); color: #120d08; }
+.gq-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gq-need { grid-column: 1 / -1; margin: 8px 0 0; font: italic 400 14px var(--text); color: #e0656c; }
+.ghoul-q.is-waiting { animation: gq-pulse 1.6s ease-in-out 2; }
+@keyframes gq-pulse { 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 22px var(--ember); } }
+@media (prefers-reduced-motion: reduce) { .ghoul-q.is-waiting { animation: none; } }
+
 .side-actions { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
 .side-actions button { width: 100%; }
 .side-actions .ask { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1375,10 +1399,6 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .cond-top .text-res .result-name { font-size: 19px; }
 .cond-top .choice { padding-left: 0; border-left: 0; }
 /* Black Spot: una sola línea, la pregunta y Sí/No al lado. */
-.black-spot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; margin: 6px 0 10px; padding: 6px 0 6px 12px; border-left: 2px solid var(--gold-dim); }
-.black-spot.is-needed { border-left-color: var(--accent); }
-.black-spot-q { font: 400 16px/1.35 var(--text); color: var(--fg); }
-.black-spot-hint { margin-left: 6px; font: italic 400 13.5px var(--text); color: var(--dim); white-space: nowrap; cursor: help; }
 
 /* Botín antes de entrar, sólo con lo que salió, con el aspecto de la lista de metales (2026-12-07). */
 .loot-flat { margin: 10px 0 6px; }
