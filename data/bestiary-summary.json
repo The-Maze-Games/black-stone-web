@@ -842,5 +842,21 @@
   "en": [
    "When a Zephyr meets a pure-hearted Raider, one who fights for their Bonfire and would give their life to free their companions, it grants a divine gift: ancient magic that works even where magic is suppressed or forbidden, reflecting that Zephyr's nature. Its bearer wears a prismatic symbol on the forehead. It can be given to a whole party if each deserves it, there is one per Zephyr, and a Raider may hold several."
   ]
+ },
+ "Giant Skeletons": {
+  "es": [
+   "Esqueletos de gigantes que duermen en ataúdes enormes al fondo de las Deep Tombs; los Builders los pusieron ahí. Despiertan con el ruido y atacan como los demás no muertos."
+  ],
+  "en": [
+   "Skeletons of giants that sleep in huge coffins at the bottom of the Deep Tombs, where the Builders laid them. They wake at any noise and attack like the other undead."
+  ]
+ },
+ "Angel Skeletons": {
+  "es": [
+   "Restos de los Ángeles que hubo en el Laberinto, destruidos por medios desconocidos. Los Builders los guardaron en ataúdes enormes al fondo de las Deep Tombs, y de ahí salen las Angel's Feathers."
+  ],
+  "en": [
+   "Remains of the Angels that once lived in the Maze, destroyed by unknown means. The Builders kept them in huge coffins at the bottom of the Deep Tombs, which is where Angel's Feathers come from."
+  ]
  }
 }

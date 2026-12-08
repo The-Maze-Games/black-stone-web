@@ -1,6 +1,8 @@
 {
 "_": "Textos de las fichas de criaturas en español (clave = texto en inglés de data/bestiary.json). Los nombres propios del libro siguen en inglés.",
 "es": {
+"Deep Tombs (1d4, in the large coffins at the bottom), Tombs, Graveyard of Behemoths": "Deep Tombs (1d4, en los ataúdes grandes del fondo), Tombs, Graveyard of Behemoths",
+"Deep Tombs (1d4, in the large coffins at the bottom)": "Deep Tombs (1d4, en los ataúdes grandes del fondo)",
 "electricity, poison, and petrification": "electricidad, veneno y petrificación",
 "cold, fire (moderate) and physical damage (moderate)": "frío, fuego (moderate) y daño físico (moderate)",
 "Cold iron or evil-aligned weapons overcome their damage resistance.": "Las armas de hierro frío o de alineamiento maligno superan su resistencia al daño.",

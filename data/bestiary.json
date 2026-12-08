@@ -3412,6 +3412,24 @@
    ]
   },
   {
+   "name": "Giant Skeletons",
+   "family": "Undead",
+   "page": 96,
+   "shared": null,
+   "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom), Tombs, Graveyard of Behemoths",
+   "nostats": true,
+   "pickThreat": true
+  },
+  {
+   "name": "Angel Skeletons",
+   "family": "Undead",
+   "page": 96,
+   "shared": null,
+   "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom)",
+   "nostats": true,
+   "pickThreat": true
+  },
+  {
    "name": "Ghost",
    "family": "Undead",
    "page": 328,

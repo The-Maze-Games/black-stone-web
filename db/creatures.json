@@ -65,6 +65,19 @@
   ]
  },
  {
+  "id": "creature:angel-skeletons",
+  "type": "creature",
+  "name": "Angel Skeletons",
+  "page": 96,
+  "family": "Undead",
+  "shared": null,
+  "stats": {
+   "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom)",
+   "nostats": true,
+   "pickThreat": true
+  }
+ },
+ {
   "id": "creature:azata",
   "type": "creature",
   "name": "Azata",
@@ -2422,6 +2435,19 @@
      "text": "Stamina save halves (Average DC) [PFR: injury, 1d4 Str and 1d4 Con and staggered, 6 rounds, 2 save to cure]"
     }
    ]
+  }
+ },
+ {
+  "id": "creature:giant-skeletons",
+  "type": "creature",
+  "name": "Giant Skeletons",
+  "page": 96,
+  "family": "Undead",
+  "shared": null,
+  "stats": {
+   "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom), Tombs, Graveyard of Behemoths",
+   "nostats": true,
+   "pickThreat": true
   }
  },
  {
