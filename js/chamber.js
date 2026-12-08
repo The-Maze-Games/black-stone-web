@@ -1,6 +1,6 @@
 // La cámara: las Siete Tiradas con lo que cuelga de cada una, el juego dentro y el cierre.
 // El marcado lleva clases con nombre (roll-section, derived-row, dice-row…) para el diseño final.
-import { fichaHtml } from "./ficha.js";
+import { fichaHtml, familyName } from "./ficha.js";
 import * as E from "./engine.js";
 import { T, lang } from "./i18n.js";
 import { acNum, askButton, atkNum, dcStep, distNum, getNumMode, getSystem, h, hpNum, idOf, store, withRes, withSpeed } from "./util.js";
@@ -1291,6 +1291,9 @@ export class ChamberView {
     ].join("");
   }
 
+  /** La amenaza que puso el Máster a una criatura sin números (Giant/Angel Skeletons), en esta cámara; -1 si aún no. */
+  threatOf(name) { return this.d?.threats?.[name] ?? -1; }
+
   /** El sello de amenaza: el número romano del escalón (I-VII) y la escalera. */
   threatSeal(step, small = false) {
     if (step < 0) return "";
@@ -2139,12 +2142,14 @@ export class ChamberView {
       const cleared = n != null && k >= n;
       const e = this.lookup(it.name, it.beastId)?.entry;
       const sm = e?.type === "creature" ? this.beastSummary(e.stats) : null;
+      if (sm && sm.step < 0 && e.stats?.pickThreat) sm.step = this.threatOf(e.name);
       const made = this.creationOf(it.name);
       return `<li class="beast${cleared ? " is-cleared" : ""}${sm ? "" : " is-plain"}" style="--i:${i}">
         ${sm ? this.threatSeal(sm.step, true) : ""}
         <div class="beast-id">
           <p class="beast-name">${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</p>
           ${e?.stats?.["S&T"] ? `<p class="beast-kind">${h(this.beastEs(e.stats["S&T"]))}</p>` : ""}
+          ${e?.stats?.nostats ? `<p class="beast-kind">${e.family ? `${h(familyName(e.family, lang() === "es"))} · ` : ""}${h(T("beast").nostatsShort)}</p>${e.stats.pickThreat && sm?.step < 0 ? `<p class="beast-note">${h(T("beast").threatOpen)}</p>` : ""}` : ""}
           ${it.notes?.length ? `<p class="beast-note">${it.notes.map(h).join(" · ")}</p>` : ""}
         </div>
         ${sm ? `<div class="beast-stones">${this.beastStones(sm)}</div>` : ""}
@@ -2490,6 +2495,11 @@ export class ChamberView {
       const el = ev.target.closest("button[data-action]");
       if (!el) return;
       const a = el.dataset.action;
+      if (a === "threat-pick") {
+        const t = (this.d.threats ??= {}), n = el.dataset.name, v = +el.dataset.step;
+        if (t[n] === v) delete t[n]; else t[n] = v;
+        this.save(); rerender(); return;
+      }
       if (a === "rolls-show" || a === "rolls-hide") { this.showRolls = a === "rolls-show"; rerender(); return; }
       if (a === "mimics-on" || a === "mimics-off") {
         this.mimics = a === "mimics-on";

@@ -16,7 +16,7 @@ const W = {
     defeat: "Al derrotarla", loot: "Deja", title: "Título que se gana", happens: "Qué pasa", where: "Dónde aparece",
     wanderer: "Errante: puede salir en cualquier cámara", bonus: "Bono", reach: "Alcance", area: "Área", cone: "Cono", line: "Línea",
     radius: "Radio", ranged: "A distancia", perTurn: "Por turno", runes: "Runas", runeLv: (n) => `nivel ${n}`, notes: "Notas del libro",
-    members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.",
+    members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.", pickThreat: "Amenaza, la elige el Máster", threatHint: "Toca una para ponerla. Se puede cambiar cuando quieras.", threatSet: "Elegida por el Máster. Toca otra para cambiarla, o la misma para quitarla.",
     relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes", more: "Seguir leyendo", orig: "Texto original del libro (inglés)", asIn: (n) => `Así lo dice la ficha de ${n}`,
   },
   en: {
@@ -26,7 +26,7 @@ const W = {
     defeat: "When defeated", loot: "Leaves", title: "Title earned", happens: "What happens", where: "Where it appears",
     wanderer: "Wanderer: can appear in any chamber", bonus: "Bonus", reach: "Reach", area: "Area", cone: "Cone", line: "Line",
     radius: "Radius", ranged: "Ranged", perTurn: "Per turn", runes: "Runes", runeLv: (n) => `rank ${n}`, notes: "Book notes",
-    members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.",
+    members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.", pickThreat: "Threat, set by the Maze Master", threatHint: "Tap one to set it. You can change it any time.", threatSet: "Set by the Maze Master. Tap another to change it, or the same one to clear it.",
     relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components", more: "Keep reading", orig: "Original book text", asIn: (n) => `As the ${n} card says`,
   },
 };
@@ -87,6 +87,10 @@ function mendSpecials(st) {
 /** La ficha de una criatura (HTML). `view` es la ChamberView de la app (datos, traducciones, sello de amenaza).
     opts.desc / opts.desc_es: párrafos de la descripción (en /review/, los del libro; en la app, el resumen propio).
     opts.link(nombre, html, clase): cómo enlazar a otra criatura (en la app abre su ficha; en /review/, un ancla). */
+const FAMILY_ES = { Beasts: "Bestia", Raiders: "Incursor", "Veteran Raider": "Incursor veterano", Undead: "No muerto", Mimics: "Mímico", Elemental: "Elemental", Gargoyle: "Gárgola", Golem: "Gólem", Ooze: "Cieno", Myconid: "Micónido", Azata: "Azata", Mazeknights: "Caballero del Laberinto", "The Twelve Punishments": "Los Doce Castigos", "Oktar's Hitmen": "Sicarios de Oktar", "Contract Devil": "Diablo de contrato" };
+/** Nombre de una familia de criaturas en el idioma de la página. */
+export const familyName = (name, es) => (es ? FAMILY_ES[name] ?? name : name);
+
 export function fichaHtml(view, name, opts = {}) {
   const go = opts.link ?? ((n, inner, cls = "") => `<button type="button" class="f-go ${cls}" data-action="info" data-name="${h(n)}" data-beast="${h(n)}">${inner}</button>`);
   const f = view.lookup(name, name);
@@ -100,7 +104,7 @@ export function fichaHtml(view, name, opts = {}) {
   const md = (x) => h(String(tr(x) ?? "")).replace(/_([^_]+)_/g, "<em>$1</em>").replace(/_/g, "")
     .replace(/\s*\[(5e|PFR):\s*([^\]]*)\]/g, (m, sys, body) => (sys === sysTag ? ` <span class="f-sys"><b>${sys === "PFR" ? "Pathfinder" : "D&amp;D 5e"}</b> ${body}</span>` : ""));
   const chain = chainOf(view, st);
-  const fname = (fe) => (es ? { Beasts: "Bestia", Raiders: "Incursor", "Veteran Raider": "Incursor veterano", Undead: "No muerto", Mimics: "Mímico", Elemental: "Elemental", Gargoyle: "Gárgola", Golem: "Gólem", Ooze: "Cieno", Myconid: "Micónido", Azata: "Azata", Mazeknights: "Caballero del Laberinto", "The Twelve Punishments": "Los Doce Castigos", "Oktar's Hitmen": "Sicarios de Oktar", "Contract Devil": "Diablo de contrato" }[fe.name] ?? fe.name : fe.name);
+  const fname = (fe) => (es ? FAMILY_ES[fe.name] ?? fe.name : fe.name);
   const famTag = (fe) => `<span class="f-from" title="${h(L.inherited(fname(fe)))}">${icon("sigil", "f-from-ic")}${h(fname(fe))}</span>`;
   // «As per the ability of the Crocodile», «as the Adhesive ability of a common mimic», «same innate spells as a Ghaele»:
   // la ficha copia aquí lo que dice la otra criatura, para no depender de que esa salga en la sala (Giovani, 2026-12-07).
@@ -139,7 +143,9 @@ export function fichaHtml(view, name, opts = {}) {
   // ---------------------------------------------------------------- cabecera
   const sm = view.beastSummary(st);
   // Los Doce Castigos no traen escalón en su ficha: son Archidemonios (amenaza 7 de 7).
-  const step = sm.step >= 0 ? sm.step : chain.some((x) => x.name === "The Twelve Punishments") ? 6 : -1;
+  // Sin números en el libro (Giant/Angel Skeletons): la amenaza la pone el Máster y se puede mover (Giovani, 2026-12-08).
+  const chosen = st.pickThreat ? view.threatOf?.(e.name) ?? -1 : -1;
+  const step = sm.step >= 0 ? sm.step : chosen >= 0 ? chosen : chain.some((x) => x.name === "The Twelve Punishments") ? 6 : -1;
   const { sps, notes } = mendSpecials(st);
   const allText = [...sps.flatMap((x) => [x.text, ...(x.sub ?? [])]), ...notes];
   const cls = classOf(allText, lang());
@@ -287,6 +293,10 @@ export function fichaHtml(view, name, opts = {}) {
   const noteHtml = notes.filter((x) => !/^Table 5\.\d/.test(x)).length ? `<details class="f-notes"><summary>${h(L.notes)}</summary>${notes.map((x) => `<p>${md(x)}</p>`).join("")}</details>` : "";
   const members = isGroup ? `<section class="f-sec"><h3 class="f-h">${h(L.members)}</h3><p class="f-members">${view.db.creatures.filter((c) => c.family === e.name).map((c) => go(c.name, h(c.name))).join("")}</p></section>` : "";
   const nost = st.nostats ? `<p class="f-nostats">${h(L.nostats)}</p>` : "";
+  // Las siete calaveras para elegir la amenaza; otra vez la misma la quita.
+  const picker = st.pickThreat ? `<section class="f-threat-pick" aria-label="${h(L.pickThreat)}"><p class="f-def-lab">${h(L.pickThreat)}</p>
+      <div class="f-threat-row" role="radiogroup">${B.threat.map((nm, i) => `<button type="button" class="f-threat-opt${i === chosen ? " is-on" : ""}${i <= chosen ? " is-lit" : ""}" style="--t:${i}" role="radio" aria-checked="${i === chosen}" data-action="threat-pick" data-name="${h(e.name)}" data-step="${i}"><span class="f-threat-n">${i + 1}</span><span>${h(nm)}</span></button>`).join("")}</div>
+      <p class="f-threat-hint">${h(chosen >= 0 ? L.threatSet : L.threatHint)}</p></section>` : "";
 
   // La descripción del libro (Giovani, 2026-12-07): bajo el nombre, como la voz del libro. El primer párrafo a la vista;
   // si es larga, el resto se despliega. Solo en /review/ (va cifrada: el texto íntegro no entra en claro al repo).
@@ -305,7 +315,7 @@ export function fichaHtml(view, name, opts = {}) {
     </section>` : "";
 
   return `<article class="f-card${step >= 0 ? "" : " is-plain"}${isGroup ? " is-group" : ""}" style="--t:${Math.max(step, 0)}">
-    ${head}${lore}${nost}
+    ${head}${lore}${nost}${picker}
     ${APPEAR[e.name] ? `<section class="f-appear"><p class="f-def-lab">${h(B.appear)}</p><p>${md(APPEAR[e.name][lang()] ?? APPEAR[e.name].en)}</p></section>` : ""}
     ${numbers}${senses}
     <div class="f-cols"><div class="f-main">${attacks}${abilities}</div><div class="f-side">${defenses}${where}</div></div>
