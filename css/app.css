@@ -1102,22 +1102,22 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .rule-value .rule-dice { margin-left: auto; color: var(--dim); }
 .derived-row.is-ruled { display: none !important; }
 
-/* Habitantes (híbrido B + C, 2026-12-08): un solo recuadro como trozo de página, con la lista de tropa dentro.
-   Cantidad grande en rojo, nombre y su subtítulo; sin iconos, sin la tirada ni el tipo («Undead»). Los gigantes, dentro. */
-.roll-section[data-section=inhabitant] > .derived { margin-top: 8px; padding: 6px 20px 10px; border: 1px solid var(--gold-dim);
-  background: linear-gradient(180deg, #140d0c, #070505); }
+/* Habitantes (índice del libro, A sobria, 2026-12-08): un solo recuadro con filete fino; cada renglón es nombre, puntos guía
+   y la cantidad en rojo al final, como el índice de un libro. Sin iconos, sin la tirada ni el tipo («Undead»). Los gigantes, dentro. */
+.roll-section[data-section=inhabitant] > .derived { margin-top: 8px; padding: 10px 22px 12px; border: 1px solid var(--gold-dim); background: #080606; }
 .roll-section[data-section=inhabitant] > .derived > .derived-row,
-.roll-section[data-section=inhabitant] > .derived > .node > .derived-row { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.roll-section[data-section=inhabitant] > .derived > :last-child > .derived-row:last-child,
-.roll-section[data-section=inhabitant] > .derived > .derived-row:last-child { border-bottom: 0; }
+.roll-section[data-section=inhabitant] > .derived > .node > .derived-row { margin: 0; padding: 7px 0; border-bottom: 0; }
 .roll-section[data-section=inhabitant] .derived-row.is-count.derived-row {
-  grid-template-columns: 2.4em minmax(0, 1fr) auto; grid-template-areas: "input label label" "input die result" "note note note" "extra extra extra"; gap: 0 16px; padding-left: 0; }
-.roll-section[data-section=inhabitant] .derived-row.is-count.level-row { grid-template-areas: "total label label" "crypt crypt crypt"; }
+  grid-template-columns: minmax(0, max-content) minmax(18px, 1fr) auto; grid-template-areas: "label dots input" "die die result" "note note note" "extra extra extra";
+  gap: 0 10px; padding-left: 0; }
+.roll-section[data-section=inhabitant] .derived-row.is-count.level-row { grid-template-areas: "label dots total" "crypt crypt crypt"; }
+.roll-section[data-section=inhabitant] .derived-row.is-count::after,
+.split-beast::after { content: ""; grid-area: dots; align-self: start; height: 21px; border-bottom: 1px dotted var(--gold-dim); }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed,
-.roll-section[data-section=inhabitant] .derived-row.is-count > .dm-box { grid-area: input; justify-self: end; align-self: center; min-width: 0; padding: 0;
-  border: 0; background: none; box-shadow: none; font: 700 32px/1 var(--title); font-size: 32px !important; min-height: 0 !important; width: auto; color: var(--accent); text-align: right; font-variant-numeric: lining-nums; }
-.roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed.level-total { grid-area: total; align-self: start; padding-top: 4px; }
-.roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label { align-self: center; margin: 0; font-size: 18px; }
+.roll-section[data-section=inhabitant] .derived-row.is-count > .dm-box { grid-area: input; justify-self: end; align-self: start; min-width: 0; padding: 0;
+  border: 0; background: none; box-shadow: none; font: 600 24px/28px var(--title); font-size: 24px !important; min-height: 0 !important; width: auto; color: var(--accent); text-align: right; font-variant-numeric: lining-nums; }
+.roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed.level-total { grid-area: total; }
+.roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label { grid-area: label; align-self: start; margin: 0; font-size: 18px; line-height: 28px; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-link,
 .roll-section[data-section=inhabitant] .split-name .name-link { font: 500 19px var(--text); font-variant-caps: small-caps; letter-spacing: .03em; color: #efe4cf; }
 .roll-section[data-section=inhabitant] .derived-label:has(.troop-sub) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
@@ -1127,34 +1127,34 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .crypt { grid-area: crypt; margin: 6px 0 0 0; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .row-extra { padding-left: 0; }
 .troop-sub { display: block; margin-top: 1px; font: italic 400 15px/1.3 var(--text); color: var(--dim); }
-.troop-mark { color: var(--danger); font: 700 13px var(--title); margin-left: 5px; vertical-align: super; }
+.troop-mark { color: var(--danger); font: 700 12px var(--title); margin-left: 4px; vertical-align: super; }
 /* El reparto (Tombs): el renglón del tipo («28 Undead») no se ve; sus partes son renglones como los demás. */
 .roll-section[data-section=inhabitant] .derived-row.is-count:has(.split) { grid-template-areas: "extra extra extra"; padding: 0; }
+.roll-section[data-section=inhabitant] .derived-row.is-count:has(.split)::after,
 .roll-section[data-section=inhabitant] .derived-row.is-count:has(.split) > :not(.row-extra) { display: none; }
 .split { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
-.split-beast { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); gap: 0 16px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-.split-beast .split-q { font: 700 32px/1 var(--title); color: var(--accent); text-align: right; min-width: 0; }
+.split-beast { display: grid; grid-template-columns: minmax(0, max-content) minmax(18px, 1fr) auto; grid-template-areas: "label dots q"; gap: 0 10px; align-items: start; padding: 7px 0; }
+.split-beast > .split-name { grid-area: label; line-height: 28px; }
+.split-beast > .split-q { grid-area: q; font: 600 24px/28px var(--title); color: var(--accent); text-align: right; min-width: 0; }
 .split-beast.is-zero { display: none; }
-.split-master { list-style: none; margin: 0; padding: 4px 0 4px; }
-.split-master::before { content: "✦"; display: flex; align-items: center; gap: 12px; color: var(--gold); font-size: 12px; margin: 8px 0 10px;
-  background: linear-gradient(var(--gold-dim), var(--gold-dim)) left center / calc(50% - 14px) 1px no-repeat, linear-gradient(var(--gold-dim), var(--gold-dim)) right center / calc(50% - 14px) 1px no-repeat; justify-content: center; }
-.split-master-q { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font: italic 400 17px/1.4 var(--text); color: #d9cfbf; }
+.split-master { list-style: none; margin: 10px 0 0; padding: 12px 0 2px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.split-master-q { display: flex; align-items: baseline; gap: 6px; margin: 0; font: italic 400 16px/1.4 var(--text); color: var(--dim); }
 .split-master-q .troop-mark { margin: 0; vertical-align: 0; }
 .split-master-ctl { display: inline-flex; align-items: center; border: 1px solid var(--gold-dim); }
 .split-master-ctl .round-btn { width: 40px; height: 40px; min-height: 40px; font-size: 20px; border: 0; background: none; color: var(--gold); }
 .split-master-ctl .round-btn:hover:not(:disabled) { background: rgba(168, 134, 79, .12); color: var(--fg); }
-.split-master-ctl .split-q { min-width: 2.2ch; text-align: center; font: 700 20px/1 var(--title); color: #f6e8cf; }
+.split-master-ctl .split-q { min-width: 2.2ch; text-align: center; font: 600 19px/1 var(--title); color: #f6e8cf; }
 .split-master.is-zero .split-master-ctl .split-q { color: var(--dim); }
-/* En el celular, la lista se lee igual de grande. */
+/* En el celular, la lista se lee grande. */
 @media (max-width: 600px) {
-  .roll-section[data-section=inhabitant] > .derived { padding: 4px 14px 8px; }
-  .roll-section[data-section=inhabitant] .derived-row.is-count.derived-row, .split-beast { grid-template-columns: 2.3em minmax(0, 1fr); gap: 0 12px; }
-  .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed { font-size: 30px !important; }
-  .split-beast .split-q { font-size: 30px; }
+  .roll-section[data-section=inhabitant] > .derived { padding: 8px 14px 10px; }
+  .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed, .split-beast > .split-q { font-size: 26px !important; }
   .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-link,
-  .roll-section[data-section=inhabitant] .split-name .name-link { font-size: 20px; }
-  .troop-sub { font-size: 16px; }
+  .roll-section[data-section=inhabitant] .split-name .name-link { font-size: 21px; }
+  .troop-sub { font-size: 17px; }
   .split-master-q { font-size: 18px; }
+  .split-master-ctl .round-btn { width: 48px; height: 48px; min-height: 48px; }
 }
 .rule-value { flex-wrap: wrap; row-gap: 2px; }
 .rule-value-cap { flex: 1 1 7em; line-height: 1.3; }
