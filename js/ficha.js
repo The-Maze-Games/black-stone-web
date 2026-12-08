@@ -16,7 +16,7 @@ const W = {
     defeat: "Al derrotarla", loot: "Deja", title: "Título que se gana", happens: "Qué pasa", where: "Dónde aparece",
     wanderer: "Errante: puede salir en cualquier cámara", bonus: "Bono", reach: "Alcance", area: "Área", cone: "Cono", line: "Línea",
     radius: "Radio", ranged: "A distancia", perTurn: "Por turno", runes: "Runas", runeLv: (n) => `nivel ${n}`, notes: "Notas del libro",
-    members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.", pickThreat: "Amenaza, la elige el Máster", threatHint: "Toca una para ponerla. Se puede cambiar cuando quieras.", threatSet: "Elegida por el Máster. Toca otra para cambiarla, o la misma para quitarla.",
+    members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.", suggestH: "Números sugeridos", suggestTxt: (b) => `El libro no da sus números. Estos son una sugerencia para el Máster: salen de lo típico de cada amenaza en el bestiario y cambian al moverla con ‹ › junto a la calavera. Sugerida: ${b}.`, suggestReset: (b) => `Volver a ${b}`,
     relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes", more: "Seguir leyendo", orig: "Texto original del libro (inglés)", asIn: (n) => `Así lo dice la ficha de ${n}`,
   },
   en: {
@@ -26,7 +26,7 @@ const W = {
     defeat: "When defeated", loot: "Leaves", title: "Title earned", happens: "What happens", where: "Where it appears",
     wanderer: "Wanderer: can appear in any chamber", bonus: "Bonus", reach: "Reach", area: "Area", cone: "Cone", line: "Line",
     radius: "Radius", ranged: "Ranged", perTurn: "Per turn", runes: "Runes", runeLv: (n) => `rank ${n}`, notes: "Book notes",
-    members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.", pickThreat: "Threat, set by the Maze Master", threatHint: "Tap one to set it. You can change it any time.", threatSet: "Set by the Maze Master. Tap another to change it, or the same one to clear it.",
+    members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.", suggestH: "Suggested numbers", suggestTxt: (b) => `The book gives no numbers. These are a suggestion for the Maze Master: they follow what is typical for each threat in the bestiary and change when you move it with ‹ › next to the skull. Suggested: ${b}.`, suggestReset: (b) => `Back to ${b}`,
     relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components", more: "Keep reading", orig: "Original book text", asIn: (n) => `As the ${n} card says`,
   },
 };
@@ -96,7 +96,8 @@ export function fichaHtml(view, name, opts = {}) {
   const f = view.lookup(name, name);
   const e = f?.entry;
   if (!e) return "";
-  const st = { ...(e.stats ?? {}), family: e.family };
+  // Sin números en el libro (Giant/Angel Skeletons): los sugeridos para la amenaza que puso el Máster (o la sugerida).
+  const st = { ...(view.suggestedStats?.(e) ?? e.stats ?? {}), family: e.family };
   const L = w(), B = T("beast"), es = lang() === "es", agn = getSystem() === "agnostic";
   const tr = (x) => (MENDED.has(x) && lang() === "es" ? MENDED.get(x).map((y) => view.beastEs(y)).join(" ") : view.beastEs(x));
   // «[5e: …] [PFR: …]»: solo la del sistema elegido (Agnostic usa los números de Pathfinder), en letra chica.
@@ -144,8 +145,7 @@ export function fichaHtml(view, name, opts = {}) {
   const sm = view.beastSummary(st);
   // Los Doce Castigos no traen escalón en su ficha: son Archidemonios (amenaza 7 de 7).
   // Sin números en el libro (Giant/Angel Skeletons): la amenaza la pone el Máster y se puede mover (Giovani, 2026-12-08).
-  const chosen = st.pickThreat ? view.threatOf?.(e.name) ?? -1 : -1;
-  const step = sm.step >= 0 ? sm.step : chosen >= 0 ? chosen : chain.some((x) => x.name === "The Twelve Punishments") ? 6 : -1;
+  const step = sm.step >= 0 ? sm.step : chain.some((x) => x.name === "The Twelve Punishments") ? 6 : -1;
   const { sps, notes } = mendSpecials(st);
   const allText = [...sps.flatMap((x) => [x.text, ...(x.sub ?? [])]), ...notes];
   const cls = classOf(allText, lang());
@@ -153,7 +153,7 @@ export function fichaHtml(view, name, opts = {}) {
   const sendas = role ? sendasOf(role.v, lang()) : [];
   const sizeType = pick("S&T");
   const head = `<header class="f-head">
-      ${step >= 0 ? view.threatSeal(step) : `<div class="f-seal-none">${icon(isGroup ? "sigil" : "grave")}</div>`}
+      ${st.suggested && view.threatFlex ? view.threatFlex(e.name, step, st.suggested.base) : step >= 0 ? view.threatSeal(step) : `<div class="f-seal-none">${icon(isGroup ? "sigil" : "grave")}</div>`}
       <div class="f-id">
         <p class="f-kicker">${h(isGroup ? L.family : T("kind").creature ?? "")} · <span class="page">${h(T("page")(e.page))}</span></p>
         <h2 class="f-name">${h(e.name)}</h2>
@@ -173,7 +173,7 @@ export function fichaHtml(view, name, opts = {}) {
   const saveList = saves ? (agn ? savesOf(saves.v, lang()) : splitList(tr(saves.v))) : [];
   const stone = (k, lab, big, sub, from) => (big ? `<div class="f-stone is-${k}">${icon(k)}<span class="f-stone-lab">${h(lab)}</span><strong>${big}</strong>${sub ? `<small>${sub}</small>` : ""}${from ? famTag(from) : ""}</div>` : "");
   const numbers = step >= 0 || armor || speed ? `<section class="f-numbers" aria-label="${h(L.numbers)}">
-      ${stone("ac", L.ac, sm.acT ? h(acNum(sm.acT)) : "", armor ? md(String(tr(armor.v)).replace(/\s*\((?:CA|AC)?[^)]*\)\s*$/i, "")) : "", armor?.from)}
+      ${stone("ac", L.ac, sm.acT ? h(acNum(sm.acT)) : "", armor ? md((tr(armor.v) !== armor.v ? String(tr(armor.v)) : String(tr(String(armor.v).replace(/\s*\([^)]*\)\s*$/, "")))).replace(/\s*\((?:CA|AC)?[^)]*\)\s*$/i, "")) : "", armor?.from)}
       ${stone("hp", L.hp, sm.hpT ? h(hpNum(sm.hpT)) : "", sm.dice ? `${md(sm.dice)} ${h(L.dies)}` : "", null)}
       ${stone("speed", L.speed, h(spMain), spRest ? h(spRest) : "", speed?.from)}
       ${saveList.length ? `<div class="f-stone is-saves">${icon("shield")}<span class="f-stone-lab">${h(L.saves)}</span><p class="f-saves">${saveList.map((s) => `<span>${h(s)}</span>`).join("")}</p>${saves.from ? famTag(saves.from) : ""}</div>` : ""}
@@ -184,10 +184,11 @@ export function fichaHtml(view, name, opts = {}) {
   const famAtks = chain.flatMap((fe) => (fe.stats?.attacks ?? []).filter((a) => a.name).map((a) => ({ ...a, from: fe })));
   const own = (st.attacks ?? []).map((a) => {
     const fa = famAtks.find((x) => x.name === a.name);
-    return fa && !a.text ? { ...a, text: fa.text, from: fa.from } : a;
+    return fa && !a.text && fa.text ? { ...a, text: fa.text, from: fa.from } : a;
   });
   // Las de la especie que valen para todas (Golem «Magic weapon», Myconid «Spore Cloud»); las de Bestias son «algunas tienen», van solo si la tiene.
-  const extra = famAtks.filter((x) => !own.some((a) => a.name === x.name) && !(x.from.stats?.attacks ?? []).some((y) => !y.name && /several/i.test(y.text ?? "")));
+  // Con números sugeridos, sus ataques ya están completos: no se le suman los de su especie (la Hoja del Skeleton común).
+  const extra = st.suggested ? [] : famAtks.filter((x) => !own.some((a) => a.name === x.name) && !(x.from.stats?.attacks ?? []).some((y) => !y.name && /several/i.test(y.text ?? "")));
   const attack = (a) => {
     if (!a.stats) return `<li class="f-atk is-rule"><p class="f-atk-name">${md(a.name)}${a.type ? ` <em>${md(a.type)}</em>` : ""}${a.from ? famTag(a.from) : ""}</p>${a.text ? `<p class="f-atk-note">${md(a.text)}</p>` : ""}${refBox(a)}</li>`;
     let s2 = a.stats, ma = "";
@@ -292,11 +293,12 @@ export function fichaHtml(view, name, opts = {}) {
   const table = st.table?.length ? rollTable(st.table, md, go) : "";
   const noteHtml = notes.filter((x) => !/^Table 5\.\d/.test(x)).length ? `<details class="f-notes"><summary>${h(L.notes)}</summary>${notes.map((x) => `<p>${md(x)}</p>`).join("")}</details>` : "";
   const members = isGroup ? `<section class="f-sec"><h3 class="f-h">${h(L.members)}</h3><p class="f-members">${view.db.creatures.filter((c) => c.family === e.name).map((c) => go(c.name, h(c.name))).join("")}</p></section>` : "";
-  const nost = st.nostats ? `<p class="f-nostats">${h(L.nostats)}</p>` : "";
-  // Las siete calaveras para elegir la amenaza; otra vez la misma la quita.
-  const picker = st.pickThreat ? `<section class="f-threat-pick" aria-label="${h(L.pickThreat)}"><p class="f-def-lab">${h(L.pickThreat)}</p>
-      <div class="f-threat-row" role="radiogroup">${B.threat.map((nm, i) => `<button type="button" class="f-threat-opt${i === chosen ? " is-on" : ""}${i <= chosen ? " is-lit" : ""}" style="--t:${i}" role="radio" aria-checked="${i === chosen}" data-action="threat-pick" data-name="${h(e.name)}" data-step="${i}"><span class="f-threat-n">${i + 1}</span><span>${h(nm)}</span></button>`).join("")}</div>
-      <p class="f-threat-hint">${h(chosen >= 0 ? L.threatSet : L.threatHint)}</p></section>` : "";
+  // El aviso: el libro no los da; son sugeridos, siguen la amenaza y se vuelve a la sugerida con un toque.
+  const sgd = st.suggested;
+  const nost = sgd ? `<section class="f-suggest">${icon("sigil", "f-suggest-ic")}<div><p class="f-suggest-h">${h(L.suggestH)}</p>
+      <p>${h(L.suggestTxt(B.threat[sgd.base]))}</p>
+      ${sgd.step !== sgd.base ? `<button type="button" class="quiet f-suggest-reset" data-action="threat-reset" data-name="${h(e.name)}">${h(L.suggestReset(B.threat[sgd.base]))}</button>` : ""}</div></section>`
+    : st.nostats ? `<p class="f-nostats">${h(L.nostats)}</p>` : "";
 
   // La descripción del libro (Giovani, 2026-12-07): bajo el nombre, como la voz del libro. El primer párrafo a la vista;
   // si es larga, el resto se despliega. Solo en /review/ (va cifrada: el texto íntegro no entra en claro al repo).
@@ -314,8 +316,8 @@ export function fichaHtml(view, name, opts = {}) {
       ${opts.desc && desc !== descEn && descEn.length ? `<details class="f-lore-orig"><summary>${h(L.orig)}</summary>${descEn.map((x) => `<p>${plain(x)}</p>`).join("")}</details>` : ""}
     </section>` : "";
 
-  return `<article class="f-card${step >= 0 ? "" : " is-plain"}${isGroup ? " is-group" : ""}" style="--t:${Math.max(step, 0)}">
-    ${head}${lore}${nost}${picker}
+  return `<article class="f-card${step >= 0 ? "" : " is-plain"}${isGroup ? " is-group" : ""}${st.suggested ? " is-suggested" : ""}" style="--t:${Math.max(step, 0)}">
+    ${head}${lore}${nost}
     ${APPEAR[e.name] ? `<section class="f-appear"><p class="f-def-lab">${h(B.appear)}</p><p>${md(APPEAR[e.name][lang()] ?? APPEAR[e.name].en)}</p></section>` : ""}
     ${numbers}${senses}
     <div class="f-cols"><div class="f-main">${attacks}${abilities}</div><div class="f-side">${defenses}${where}</div></div>
