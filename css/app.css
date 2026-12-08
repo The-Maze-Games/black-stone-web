@@ -1673,3 +1673,23 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .mp-main .rc-branch.has-pick .rc-case:not(.is-picked) { opacity: .55; }
 .mp-main .rc-fail { padding: 0 0 0 12px; background: none; }
 .mp-main .rc-steps { padding-left: 4px; }
+
+/* Acomodo para PC (Giovani, 2026-12-08): en pantallas anchas la cámara usa dos columnas.
+   A la izquierda se lee (la ficha y «Lo que sabe el Máster»); a la derecha, lo que hay en la sala. */
+@media (min-width: 1500px) {
+  .app-header, .app-main { max-width: 1640px; }
+}
+@media (min-width: 1200px) {
+  .chamber.is-folded .chamber-body { max-width: 1440px; }
+  /* Preparación (la ficha ya plegada): la cámara a la izquierda, el resto de tiradas a la derecha. */
+  .chamber.is-folded .chamber-body:has(> .roll-section[data-section=chamber]) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); gap: 0 clamp(28px, 3vw, 48px); align-items: start; grid-auto-flow: row dense; }
+  .chamber.is-folded .chamber-body > .roll-strip { grid-column: 1 / -1; }
+  .chamber.is-folded .chamber-body > .roll-section[data-section=chamber] { grid-column: 1; grid-row: 2 / span 12; }
+  .chamber.is-folded .chamber-body > .roll-section:not([data-section=chamber]) { grid-column: 2; }
+  .chamber.is-folded .chamber-body > .roll-section:not([data-section=chamber]) .timer-line { flex-wrap: wrap; }
+  /* Jugando: «Lo que sabe el Máster» a la izquierda y lo que hay en la sala fijo a la derecha. */
+  .play-panel.tab-room:has(> .master-page) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); gap: 0 clamp(28px, 3vw, 48px); align-items: start; }
+  .play-panel.tab-room:has(> .master-page) > :not(.manifest) { grid-column: 1; }
+  .play-panel.tab-room:has(> .master-page) > .manifest { grid-column: 2; grid-row: 1 / span 6; grid-template-columns: minmax(0, 1fr); position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+}
