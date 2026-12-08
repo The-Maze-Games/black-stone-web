@@ -69,12 +69,54 @@
   "type": "creature",
   "name": "Angel Skeletons",
   "page": 96,
-  "family": "Undead",
+  "family": "Skeletons",
   "shared": null,
   "stats": {
    "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom)",
    "nostats": true,
-   "pickThreat": true
+   "suggest": {
+    "base": 3,
+    "hd": "d10",
+    "S&T": "Large Undead (fallen angel)",
+    "Role": "Brute, Mystic",
+    "armor": "Bone plates",
+    "Speed": "Normal, (Fly, Slow)",
+    "Perception": "Darkvision, see invisibility",
+    "attacks": [
+     {
+      "name": "Greatsword",
+      "type": "slashing, unholy, necrotic",
+      "reach": "close reach",
+      "die": "2d6"
+     },
+     {
+      "name": "Ray of dark light",
+      "type": "necrotic",
+      "reach": "ranged (distant)",
+      "die": "2d10",
+      "plus": false
+     }
+    ],
+    "specials": [
+     {
+      "name": "Broken Wings",
+      "text": "Its bone wings still lift it, but only in short flights: it must end its turn on the ground or perched."
+     },
+     {
+      "name": "Dark Halo",
+      "text": "A Raider who starts their turn next to it makes a Spiritual saving throw (Hard DC) or has a hindrance on their next attack."
+     },
+     {
+      "name": "Innate Magic",
+      "text": "It can use the following spells without components.",
+      "sub": [
+       "At will: _darkness_ and _detecting magic_ spells",
+       "3/Chamber: _bestow curse_ and _protection from good_ spells",
+       "1/Chamber: _animate undead_ spell (Hard DC)."
+      ]
+     }
+    ]
+   }
   }
  },
  {
@@ -2442,12 +2484,42 @@
   "type": "creature",
   "name": "Giant Skeletons",
   "page": 96,
-  "family": "Undead",
+  "family": "Skeletons",
   "shared": null,
   "stats": {
    "Chamber": "Deep Tombs (1d4, in the large coffins at the bottom), Tombs, Graveyard of Behemoths",
    "nostats": true,
-   "pickThreat": true
+   "suggest": {
+    "base": 2,
+    "hd": "d10",
+    "S&T": "Large Undead",
+    "Role": "Brute",
+    "armor": "Armor scraps",
+    "attacks": [
+     {
+      "name": "Blade",
+      "type": "large, slashing",
+      "reach": "close reach",
+      "die": "2d8"
+     },
+     {
+      "name": "Claws",
+      "type": "large, slashing",
+      "reach": "close reach",
+      "die": "2d4"
+     }
+    ],
+    "specials": [
+     {
+      "name": "Sweeping Blow",
+      "text": "When its Blade hits, every other Raider within its close reach also takes half the damage (Agile saving throw, Moderate DC, negates)."
+     },
+     {
+      "name": "Crushing Weight",
+      "text": "It has an edge on combat maneuvers to shove or knock down Medium or smaller Raiders."
+     }
+    ]
+   }
   }
  },
  {

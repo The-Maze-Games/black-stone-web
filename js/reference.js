@@ -261,7 +261,7 @@ export class ReferenceView {
       ${list.length ? `<ul class="creature-list">${list.map((c) => {
         const s = c.stats ?? {};
         const ch = this.chamber?.db ? this.chamber : null;
-        const step = ch ? ch.beastSummary(s).step : -1;
+        const step = ch ? ch.beastSummary(ch.suggestedStats({ ...c, stats: s }) ?? s).step : -1;
         // Con la sala lista, cada criatura abre su ficha nueva (calavera, piedras, ataques) dentro de la lista.
         if (ch) return `<li class="creature"><details${this.open === c.id ? " open" : ""} data-creature="${h(c.id)}">
         <summary>${step >= 0 ? ch.threatSeal(step, true) : ""}<span class="result-name">${h(c.name)}</span>${c.family ? ` <span class="creature-family">${h(c.family)}</span>` : ""} ${pageOf(c.page)}</summary>
