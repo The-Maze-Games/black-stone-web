@@ -562,7 +562,7 @@ export class ChamberView {
     // Botín: sólo lo que salió; el árbol de tiradas queda debajo, escondido salvo el Arma Definitiva y el Castigo.
     const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
-    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
+    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : id === "inhabitant" ? this.troopSubs(derived) : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
     if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
       bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derived}</div>`); derivedHtml = ""; choiceHtml = "";
     }
@@ -950,19 +950,26 @@ export class ChamberView {
   /** El reparto de los no muertos: cada criatura con su ficha y cuántos; los gigantes con − y +. */
   splitRow(c) {
     const sp = this.splitOf(c), S = c.split, key = `${c.key}.giants`;
-    const beast = (name, q) => `<li class="split-beast${q ? "" : " is-zero"}"><span class="split-q">${q}</span> <span>${this.named(name)}</span></li>`;
+    // Híbrido B + C (2026-12-08): las partes como renglones de tropa; los gigantes, con su llamada ✠, y la decisión del Máster
+    // como nota al pie dentro del mismo recuadro.
+    const beast = (name, q, mark = "") => `<li class="split-beast${q ? "" : " is-zero"}"><span class="split-q">${q}</span><span class="split-name">${this.named(name)}${mark}${this.page(this.creaturePage(name), {})}</span></li>`;
+    const mark = `<span class="troop-mark" aria-hidden="true">✠</span>`;
     return `<ul class="split">
-      ${beast(S.main, sp.main - sp.giant)}${beast(S.extra, sp.extra)}
+      ${beast(S.main, sp.main - sp.giant)}${sp.giant ? beast(S.giant, sp.giant, mark) : ""}${beast(S.extra, sp.extra)}
       <li class="split-master${sp.giant ? "" : " is-zero"}">
-        <p class="split-master-q"><span class="split-master-mark" aria-hidden="true">${RULE_ICON.skull}</span>${h(T("giantQ"))}</p>
+        <p class="split-master-q">${mark}${h(T("giantNote")(esName(S.main)))}</p>
         <div class="split-master-ctl">
           <button type="button" class="round-btn" data-action="step" data-key="${h(key)}" data-d="-1" data-max="${sp.main}" aria-label="−1 ${h(S.giant)}" ${sp.giant ? "" : "disabled"}>−</button>
           <span class="split-q">${sp.giant}</span>
           <button type="button" class="round-btn is-next" data-action="step" data-key="${h(key)}" data-d="1" data-max="${sp.main}" aria-label="+1 ${h(S.giant)}" ${sp.giant < sp.main ? "" : "disabled"}>+</button>
-          <span class="split-master-name">${this.named(S.giant)}</span>
-        </div>
-        <p class="row-hint">${h(T("giantHint"))}</p></li>
+        </div></li>
     </ul>`;
+  }
+
+  /** Habitantes: «Veteran Raider (Horse)» se lee como nombre y, debajo, su subtítulo («Horse»). */
+  troopSubs(html) {
+    return html.replace(/(<button type="button" class="name-link"[^>]*>)([^<]+?)\s*\(([^)<]+)\)<\/button>/g,
+      (m, open, name, sub) => `${open}${name}</button><span class="troop-sub">${sub}</span>`);
   }
 
   /** El nombre con lo que eligió el Máster: «Angel Skeletons», «Builder's Tool (Pick)». */
