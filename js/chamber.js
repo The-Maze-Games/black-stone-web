@@ -644,6 +644,19 @@ export class ChamberView {
         : `<span id="${input}-die" class="roll-die${bad ? " is-invalid" : ""}">${h(bad ? `${a}–${b}` : die)}</span>`}`;
   }
 
+  /** El lore de la sala (Giovani eligió la A): un recuadro para leer a los jugadores y, debajo, lo que sabe el Máster.
+   *  Los puntos «key» son importantes; los «ask» piden algo a la mesa. Texto nuestro, resumido del libro. */
+  loreHtml(lore) {
+    if (!lore) return "";
+    const L = T("lore");
+    const read = lore.read ? `<p class="lore-lab">${h(L.read)}</p><p class="lore-read">${h(E.loc(lore.read))}</p>` : "";
+    const pts = (lore.points ?? []).map((x) => {
+      const tag = x.tag ? E.loc(x.tag) : x.mark === "key" ? L.key : "";
+      return `<li${x.mark ? ` class="is-${x.mark}"` : ""}>${h(E.loc(x))}${tag ? ` <span class="lore-tag">${h(tag)}</span>` : ""}</li>`;
+    }).join("");
+    return `<div class="lore">${read}${pts ? `<p class="lore-lab">${h(L.dm)}</p><ul class="lore-list">${pts}</ul>` : ""}</div>`;
+  }
+
   /** El nombre del resultado con su página, y la nota plegada. */
   result(id, der) {
     const t = this.t, r = this.d.rolls, n = r[id];
@@ -664,7 +677,7 @@ export class ChamberView {
         // Ficha de libro: número y nombre, «por …» alineado con el nombre, la descripción y lo que salió.
         return `<div class="chamber-entry${this.isNew("entry:" + n)}">
           <div class="entry-head"><span class="entry-n">${h(String(n).padStart(2, "0"))}</span><h1 class="entry-name">${h(t.chamberName(n))} <span class="page">${h(T("page")(t.page("A", n)))}</span></h1>${by ? `<p class="entry-author">${h(T("byAuthor")(by))}</p>` : ""}</div>
-          ${desc}${this.ledger(der, this.children())}
+          ${desc}${this.loreHtml(der.rule?.lore)}${this.ledger(der, this.children())}
         </div>${this.chamberRules(der)}`;
       }
       case "condition": {

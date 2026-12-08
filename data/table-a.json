@@ -7346,6 +7346,41 @@
         "en": "Vaugrelokht, a lonely and ancient being driven mad by the Maze, feeds on minds. His illusion drops each Raider, alone and without memory, into an endless sunlit garden of flowers and fruit trees, where a being called Vesall, in whatever form the Raider finds attractive, grants every wish for power, knowledge or pleasure. The truth is a clean, quiet Chamber of surgical tables, stained with the blood of his latest meals: the victims lie there unbound, their gear stored apart, while he waits to eat their brains.",
         "es": "Vaugrelokht, un ser antiguo y solitario al que el Laberinto volvió loco, se alimenta de mentes. Su ilusión deja a cada Incursor, solo y sin memoria, en un jardín soleado sin fin, de flores y árboles frutales, donde un ser llamado Vesall, con la forma que al Incursor le resulte atractiva, cumple todo deseo de poder, saber o placer. La verdad es una Cámara limpia y callada de mesas quirúrgicas, manchada con la sangre de sus últimas comidas: las víctimas yacen ahí sin ataduras, con su equipo guardado aparte, mientras él espera para comerse sus cerebros."
       },
+      "lore": {
+        "read": {
+          "en": "You open your eyes in a garden without end. It is warm, like a sunny day; there are flowers everywhere and trees heavy with fruit. You are alone and cannot remember how you got here. Someone approaches and smiles at you: they call themselves Vesall.",
+          "es": "Abres los ojos en un jardín que no termina. Hace calor, como en un día de sol; hay flores por todas partes y árboles cargados de fruta. Estás solo y no recuerdas cómo llegaste. Alguien se acerca y te sonríe: dice llamarse Vesall."
+        },
+        "points": [
+          {
+            "mark": "key",
+            "en": "Vaugrelokht fills his victims' minds with joy because he hopes to feel that happiness himself as he devours them.",
+            "es": "Vaugrelokht llena de alegría la mente de sus víctimas porque espera sentir él mismo esa felicidad mientras las devora."
+          },
+          {
+            "mark": "key",
+            "en": "Vesall reshapes the illusion to grant desires of power, knowledge or pleasure.",
+            "es": "Vesall cambia la ilusión para cumplir deseos de poder, saber o placer."
+          },
+          {
+            "en": "He trusts the illusion so much that he has no plan for an escape: that is why no one is bound.",
+            "es": "Confía tanto en la ilusión que no tiene previsto que alguien escape: por eso nadie está atado."
+          },
+          {
+            "en": "The real Chamber is clean and tidy, except for the blood and fluids of his latest meals.",
+            "es": "La Cámara real está limpia y ordenada, salvo la sangre y los fluidos de sus últimas comidas."
+          },
+          {
+            "mark": "ask",
+            "tag": {
+              "en": "if they died here before",
+              "es": "si ya murieron aquí"
+            },
+            "en": "If the new characters end up here again, describe the fates of the earlier ones as something almost familiar.",
+            "es": "Si los nuevos personajes vuelven a caer aquí, describe el destino de los anteriores como algo casi familiar."
+          }
+        ]
+      },
       "specials": [
         {
           "phase": "enter",
