@@ -371,7 +371,9 @@ export class ChamberView {
     this.seen = this.fresh;
     const side = (extra = "") => folded ? "" : `<aside class="chamber-side">${poster}${ladder}${extra}${hideBtn}</aside>`;
     const enter = `<button type="button" class="primary" data-action="enter">${h(T("enter"))}</button>`;
-    const strip = folded ? this.rollStrip(ids, d.locked ? "" : enter) : "";
+    // «Entrar» y «Nueva cámara» viven en un solo lugar: con las tiradas (la columna, o la tira cuando se pliega).
+    const again = Object.keys(d.rolls).length ? askButton(this.asking, "new", T("newChamber"), T("confirmNew"), T("yes"), T("cancel")) : "";
+    const strip = folded ? this.rollStrip(ids, d.locked ? "" : enter + again) : "";
     if (d.locked) {
       return `<div class="chamber${folded ? " is-folded" : ""}" data-state="playing">
         ${side()}
@@ -380,13 +382,9 @@ export class ChamberView {
       </div>`;
     }
     return `<div class="chamber${folded ? " is-folded" : ""}" data-state="setup">
-      ${side(r0(d) ? `<div class="side-actions">${enter}</div>` : "")}
+      ${side(r0(d) ? `<div class="side-actions">${enter}${again}</div>` : "")}
       <div class="chamber-body">
         ${strip}${sections}
-        <div class="chamber-actions">
-          ${enter}
-          ${Object.keys(d.rolls).length ? askButton(this.asking, "new", T("newChamber"), T("confirmNew"), T("yes"), T("cancel")) : ""}
-        </div>
       </div>
       ${this.pop()}
     </div>`;
@@ -549,7 +547,7 @@ export class ChamberView {
     // Una tirada que la cámara anula pero a la que la cámara añade algo (el Castigo de la Decan House) se ve normal.
     // En la Condición lo que salió (la niebla, el Legendary Raider, la escuela) va al principio, bajo el resumen.
     // Botín: sólo lo que salió; el árbol de tiradas queda debajo, escondido salvo el Arma Definitiva y el Castigo.
-    const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
+    const flat = id === "loot" && !onlyRuled && (derived || r.loot != null && !skip) ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
     let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : derived, choiceHtml = id === "condition" ? this.choices(der) : id === "inhabitant" ? this.blackSpotChoice() : "";
     if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
@@ -1675,7 +1673,8 @@ export class ChamberView {
       ...this.children().filter((c) => c.group === "ultimate").map((c) => splitContext(c.of)[0]),
       ...this.fixedLinesOf("loot", der, false).filter((e) => e.kind === "ultimate").map((e) => (typeof e.of === "string" ? e.of : E.loc(e.of)))].map((x) => fold(x)));
     const items = (this.manifest(der, ["loot"])[0]?.items ?? []).filter((it) => it.kind !== "relic" && it.kind !== "head" && !relics.has(fold(it.name)));
-    if (!items.length) return "";
+    const drops = this.dropsOf(der, this.beastList(this.manifest(der, ["chamber", "inhabitant", "mimic"])));
+    if (!items.length && !drops.length) return "";
     const order = ["artifact", "legendary", "very-rare", "magic", "rare", "uncommon", "common"];
     const rows = items.map((it) => {
       // Botín único con lo que hace detrás («Count’s Blade (p. 122): …»): el nombre abre la ficha, el resto va debajo.
@@ -1707,7 +1706,7 @@ export class ChamberView {
     return `<ul class="ore-list loot-flat">${rows.map((it) => {
       const n = typeof it.qty === "number" ? it.qty : null;
       return `<li class="ore rarity-${it.slug}${it.kind === "sure" ? " is-sure" : ""}${it.magic ? " is-magic" : ""}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, null, esName(it.name).replace(/^./, (c) => c.toUpperCase()))}${n > 1 ? ` <span class="stack-count">×${n}</span>` : ""}${it.magic && it.slug !== "magic" ? ` <span class="magic-tag">${h(T("magicTag"))}</span>` : ""}${it.note ? `<span class="ore-note">${h(it.note.charAt(0).toUpperCase() + it.note.slice(1))}</span>` : ""}</span><span class="ore-kind">${h(kindOf(it))}</span><span class="ore-tier">${it.qty === "DM" ? DM_BOX() : h(it.slug === "magic" ? T("magicTag") : R[it.slug] ?? it.slug)}</span></li>`;
-    }).join("")}</ul>`;
+    }).join("")}${drops.map((it) => `<li class="ore is-drop" title="${h(T("perKillHint"))}"><span class="ore-gem" aria-hidden="true"></span><span class="ore-name">${this.named(it.name, it.beastId)}${it.qty != null ? ` <span class="stack-count">×${it.qty}</span>` : ""}<span class="ore-note drop-what">${this.dropWhat(it)}</span></span><span class="ore-kind">${h(K.perkill)}</span><span class="ore-tier"></span></li>`).join("")}</ul>`;
   }
 
   /** La lista de metales y minerales: de la más épica a la más común, cada una con su color de rareza. */
@@ -2054,25 +2053,21 @@ export class ChamberView {
     const d = this.d;
     const pending = this.extractable().length + E.live(d.rolls, der).length;
     const groups = this.manifest(der, ids);
+    // Lo que deja cada enemigo al morir: una fila por enemigo en el Botín (y en Ítems), no una por pieza.
+    const drops = this.dropsOf(der, this.beastList(groups));
+    if (drops.length) {
+      let g = groups.find((x) => x.id === "loot");
+      if (!g) { g = { id: "loot", title: T("roll_loot"), items: [] }; groups.splice(groups.findIndex((x) => x.id === "inhabitant") + 1 || groups.length, 0, g); }
+      g.items.push(...drops);
+    }
     // Ítems y Bestiario sólo si hay botín o criaturas. Las fichas con stats llegan después.
     const items = groups.filter((g) => g.id === "loot").flatMap((g) => g.items).filter((it) => it.kind !== "head" || !groups.find((g) => g.id === "loot").items.some((x) => x.kind !== "head"));
-    // Los enemigos de la cámara van juntos por criatura: «Hydras» con «3 cerca de la entrada» debajo.
-    const byBeast = new Map();
-    for (const it of groups.filter((g) => g.id === "chamber").flatMap((g) => g.items).filter((x) => x.beast)) {
-      const words = it.name.split(/\s+/);
-      const head = words.slice(0, it.beast.words).join(" ");
-      const rest = words.slice(it.beast.words).join(" ");
-      const b = byBeast.get(it.beast.id);
-      if (!b) byBeast.set(it.beast.id, { name: head, page: it.page, qty: it.qty, notes: [], beastId: it.beast.id });
-      else b.notes.push(`${it.qty} ${rest}`);
-    }
-    const beasts = [...byBeast.values(),
-      ...groups.filter((g) => g.id === "inhabitant" || g.id === "mimic").flatMap((g) => g.items).filter((it) => it.kind !== "head")];
+    const beasts = this.beastList(groups);
     const tabs = [["room", T("tabRoom"), ""], items.length && ["items", T("tabItems"), String(items.length)], beasts.length && ["beasts", T("tabBeasts"), String(beasts.length)],
       ["extract", T("tabExtract"), pending ? String(pending) : ""], ["end", T("tabEnd"), ""]].filter(Boolean);
     const tab = tabs.some(([k]) => k === d.tab) ? d.tab : "room";
     const body = tab === "extract" ? this.extractTab(der, items.filter((it) => it.qty === "DM")) : tab === "end" ? this.endTab(beasts)
-      : tab === "items" ? this.listTab(items, "items") : tab === "beasts" ? this.beastTab(beasts) : this.roomTab(der, sections, ids, groups);
+      : tab === "items" ? this.listTab(items, "items") : tab === "beasts" ? this.beastTab(beasts, drops) : this.roomTab(der, sections, ids, groups);
     return `${this.roundBar(der)}
       <nav class="play-tabs" role="tablist" aria-label="${h(T("inChamber"))}">
         ${tabs.map(([k, label, badge]) => `<button type="button" role="tab" class="play-tab" data-action="tab" data-tab="${k}" aria-selected="${k === tab}" id="tab-${k}">${h(label)}${badge ? ` <span class="tab-badge">${h(badge)}</span>` : ""}</button>`).join("")}
@@ -2123,7 +2118,7 @@ export class ChamberView {
     const qty = (it) => (it.qty === "DM" ? DM_BOX() : it.qty != null ? `<span class="m-qty">${h(it.qty)}</span>` : "");
     const cards = groups.map((g) => `<div class="m-card m-${g.id}">
       <h3 class="m-title"><span class="roll-n">${ROMAN[ids.indexOf(g.id)] ?? ""}</span>${h(g.title)}</h3>
-      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}</span>${qty(it)}</li>`).join("")}</ul>
+      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${it.kind === "drop" ? `<span class="m-drop">${this.dropWhat(it)}</span>` : ""}</span>${it.kind === "drop" && it.qty != null ? `<span class="m-qty is-each" title="${h(T("perKillHint"))}">×${h(it.qty)}</span>` : qty(it)}</li>`).join("")}</ul>
     </div>`).join("");
     return `${this.chamberRules(der)}${E.circle(r, t) ? `<p class="circle-note">${h(T("circle"))}</p>` : ""}
       ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded ? `<fieldset class="choice"><legend>${h(T("torcherTitle"))}</legend>
@@ -2134,7 +2129,7 @@ export class ChamberView {
 
   /** «Ítems» o «Bestiario»: una ficha por cosa, con su página y cuántas hay. Aquí irán sus stats. */
   /** «Bestiario»: cada enemigo con su cantidad en grande y su cuenta de eliminados. Aquí irán sus stats. */
-  beastTab(list) {
+  beastTab(list, drops = []) {
     const kills = this.d.kills ?? {};
     return `<ul class="beast-grid">${list.map((it, i) => {
       const n = typeof it.qty === "number" ? it.qty : null;
@@ -2144,6 +2139,7 @@ export class ChamberView {
       const sm = e?.type === "creature" ? this.beastSummary(e.stats) : null;
       if (sm && sm.step < 0 && e.stats?.pickThreat) sm.step = this.threatOf(e.name);
       const made = this.creationOf(it.name);
+      const drop = drops.find((x) => x.name === it.name || x.who?.includes(it.name));
       return `<li class="beast${cleared ? " is-cleared" : ""}${sm ? "" : " is-plain"}" style="--i:${i}">
         ${sm ? this.threatSeal(sm.step, true) : ""}
         <div class="beast-id">
@@ -2151,6 +2147,7 @@ export class ChamberView {
           ${e?.stats?.["S&T"] ? `<p class="beast-kind">${h(this.beastEs(e.stats["S&T"]))}</p>` : ""}
           ${e?.stats?.nostats ? `<p class="beast-kind">${e.family ? `${h(familyName(e.family, lang() === "es"))} · ` : ""}${h(T("beast").nostatsShort)}</p>${e.stats.pickThreat && sm?.step < 0 ? `<p class="beast-note">${h(T("beast").threatOpen)}</p>` : ""}` : ""}
           ${it.notes?.length ? `<p class="beast-note">${it.notes.map(h).join(" · ")}</p>` : ""}
+          ${drop ? `<p class="beast-drop"${drop.text ? ` title="${h(drop.text)}"` : ""}><span class="beast-drop-lab">${h(T("beast").loot)}</span> ${this.dropWhat(drop)}</p>` : ""}
         </div>
         ${sm ? `<div class="beast-stones">${this.beastStones(sm)}</div>` : ""}
         ${made ? `<div class="beast-made">${made}</div>` : ""}
@@ -2168,14 +2165,61 @@ export class ChamberView {
   listTab(list, kind) {
     const qty = (it) => (it.qty === "DM" ? DM_BOX() : it.qty != null ? `<span class="m-qty">${h(it.qty)}</span>` : "");
     return `<ul class="entity-grid is-${kind}">${list.map((it, i) => {
-      const r = this.rarityOf(this.lookup(it.name));
+      const r = it.kind === "drop" ? null : this.rarityOf(this.lookup(it.name));
       return `<li class="entity${it.kind ? ` is-${it.kind}` : ""}${r ? ` rarity-${r.slug}` : ""}" style="--i:${i}">
       <span class="entity-mark" aria-hidden="true"></span>${r ? `<span class="rarity-label">${h(r.label)}</span>` : ""}
-      <p class="entity-name">${this.named(it.name)}</p>
+      <p class="entity-name">${this.named(it.name, it.beastId)}</p>
+      ${it.kind === "drop" ? `<p class="entity-kind">${h(T("lootKind").perkill)}</p><p class="entity-drop">${this.dropWhat(it)}</p>` : ""}
       ${it.page ? `<p class="page">${h(T("page")(it.page))}</p>` : ""}
-      ${qty(it)}
+      ${it.kind === "drop" ? (it.qty != null ? `<span class="m-qty is-each">×${h(it.qty)}</span>` : "") : qty(it)}
     </li>`;
     }).join("")}</ul>`;
+  }
+
+  /** Los enemigos de la cámara: los que trae la propia cámara juntos por criatura, y los de Habitantes y Mímicos. */
+  beastList(groups) {
+    // Los enemigos de la cámara van juntos por criatura: «Hydras» con «3 cerca de la entrada» debajo.
+    const byBeast = new Map();
+    for (const it of groups.filter((g) => g.id === "chamber").flatMap((g) => g.items).filter((x) => x.beast)) {
+      const words = it.name.split(/\s+/);
+      const head = words.slice(0, it.beast.words).join(" ");
+      const rest = words.slice(it.beast.words).join(" ");
+      const b = byBeast.get(it.beast.id);
+      if (!b) byBeast.set(it.beast.id, { name: head, page: it.page, qty: it.qty, notes: [], beastId: it.beast.id });
+      else b.notes.push(`${it.qty} ${rest}`);
+    }
+    return [...byBeast.values(),
+      ...groups.filter((g) => g.id === "inhabitant" || g.id === "mimic").flatMap((g) => g.items).filter((it) => it.kind !== "head")];
+  }
+
+  /** Lo que deja cada enemigo al morir, una fila por enemigo: las piezas que fija la cámara («Por cada Skeleton derrotado»)
+   *  o, si no, lo que dice su ficha del bestiario (L&Y, suya y de su familia). Los Incursores van aparte, en Extraer. */
+  dropsOf(der, beasts) {
+    const out = [], covered = new Set();
+    if (this.d.rolls.chamber != null) {
+      for (const e of E.fixedExtras(der.rule).filter((x) => x.perKill)) {
+        const n = this.countOf(e.perKill, e.part);
+        if (n === 0) continue;
+        const who = [].concat(e.beast ?? []);
+        who.forEach((b) => covered.add(b));
+        out.push({ name: who[0] ?? E.loc(e.of), who, qty: n, kind: "drop", parts: e.items });
+      }
+    }
+    for (const b of beasts) {
+      if (covered.has(b.name) || out.some((x) => x.name === b.name)) continue;
+      const e = this.lookup(b.name, b.beastId)?.entry;
+      if (e?.type !== "creature" || /raider/i.test(`${e.family ?? ""} ${e.name}`)) continue;
+      const fam = e.family && e.family !== e.name ? this.lookup(e.family)?.entry : null;
+      const texts = [e.stats?.["L&Y"], fam?.stats?.["L&Y"]].filter((x) => x && !/^none\.?$/i.test(String(x).trim()));
+      if (!texts.length) continue;
+      out.push({ name: b.name, beastId: b.beastId, qty: typeof b.qty === "number" ? b.qty : null, kind: "drop", text: [...new Set(texts)].map((x) => this.beastEs(x)).join(" ") });
+    }
+    return out;
+  }
+
+  /** Una fila de «lo que deja»: el enemigo (abre su ficha), cuántos hay y, debajo, lo que deja cada uno. */
+  dropWhat(it) {
+    return it.parts ? it.parts.map((x) => `<span class="drop-part">${this.named(x)}</span>`).join("") : h(it.text);
   }
 
   /** Lo que hay en la cámara, por tirada: el resultado y, debajo, cada cosa que salió con su cantidad.
@@ -2209,7 +2253,8 @@ export class ChamberView {
       }
       for (const e of this.fixedLinesOf(id, der, skip)) {
         const name = (e.name ?? (e.kind === "ultimate" && typeof e.of !== "string" ? splitContext(E.loc(e.of))[0] : typeof e.of === "string" ? e.of : E.loc(e.of))).replace(/^./, (m) => m.toUpperCase());
-        if (e.perKill) { const n = this.countOf(e.perKill, e.part); if (n === 0) continue; e.items.forEach((x) => items.push({ name: x, qty: n, kind: "perkill" })); continue; }
+        // Lo que deja cada enemigo va en una fila por enemigo (dropsOf), no pieza por pieza.
+        if (e.perKill) continue;
         if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of), qty: 1, stack: true });
         else if (e.kind === "dm" || ["loot", "exclusiveLoot", "ultimate"].includes(e.kind) && !NOT_AMOUNTS.test(name)) items.push({ name, page: e.page, qty: "DM", kind: "sure" });
         else items.push({ name });
@@ -2257,6 +2302,17 @@ export class ChamberView {
             const k = typed[`${c.key}.kind${i}`];
             add({ name: k ? `${label} (${c.pick[k - 1]})` : label, page: c.page, qty: 1, stack: true });
           }
+          continue;
+        }
+        // Habitantes con nombre y lugar («Hydras» en la cámara / cerca de la entrada): una sola criatura con su ficha,
+        // la suma de todos y, debajo, cuántos hay en cada lugar.
+        if (id === "inhabitant" && c.name && c.beast && c.name !== label) {
+          const q = c.formula.total(v);
+          if (!(q > 0)) continue;
+          const where = `${q} ${label.charAt(0).toLowerCase()}${label.slice(1)}`;
+          const prev = items.find((x) => x.name === c.name && x.notes);
+          if (prev) { prev.qty += q; prev.notes.push(where); }
+          else items.push({ name: c.name, beastId: c.beast, page: c.page ?? this.creaturePage(c.name), qty: q, notes: [where] });
           continue;
         }
         // Enemigos que trae la propia cámara («Hydras en la cámara»): van también al Bestiario con su ficha.
@@ -2449,7 +2505,19 @@ export class ChamberView {
     root.addEventListener("input", (ev) => {
       const el = ev.target;
       if (el.dataset.field && el.type !== "radio") { this.d[el.dataset.field] = el.value; this.save(); return; }
-      if (el.dataset.roll) { this.holdRolls = true; this.setRoll(el.dataset.roll, el.value); rerender(); }
+      if (el.dataset.roll) {
+        this.holdRolls = true; this.setRoll(el.dataset.roll, el.value); rerender();
+        // Con la última de las siete escrita, la columna se pliega sola tras una pausa (no a media cifra).
+        clearTimeout(this.foldTimer);
+        if (!this.showRolls && this.d.rolls.chamber != null && !E.pending(this.d.rolls, this.t).length) {
+          this.foldTimer = setTimeout(() => {
+            if (!this.holdRolls || this.showRolls || E.pending(this.d.rolls, this.t).length) return;
+            this.holdRolls = false;
+            if (root.querySelector(".chamber-side")?.contains(document.activeElement)) document.activeElement.blur();
+            rerender();
+          }, 1200);
+        }
+      }
       else if (el.dataset.child) {
         const st = el.closest(".stack:not(.is-folded)");
         if (st) this.holdStack = st.dataset.node;

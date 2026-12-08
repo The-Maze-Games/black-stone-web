@@ -52,6 +52,8 @@ const UNIT = { units: "uds.", unit: "ud.", vials: "viales", flasks: "frascos", b
 
 // Metales y materiales comunes sueltos (Tablas 4.3 y 4.5, Tabla C).
 const ONE = {
+  // Lo que deja cada enemigo en Deep Tombs y Tombs (data/table-a.json, perKill).
+  Coffin: "Ataúd", "Light armor": "Armadura ligera", "Steel hammer or axe": "Martillo o hacha de acero", Weapon: "Arma",
   Brass: "Latón", Bronze: "Bronce", Copper: "Cobre", Electrum: "Electro", Gold: "Oro", Iron: "Hierro", Lead: "Plomo", Pewter: "Peltre", Silver: "Plata",
   Steel: "Acero", Tin: "Estaño", Zinc: "Zinc", Bone: "Hueso", Chitin: "Quitina", Leather: "Cuero", Wood: "Madera", Chalk: "Tiza", "Flint stone": "Piedra de pedernal",
   Water: "Agua", Alcohol: "Alcohol", "Dry Wood": "Leña seca", Forest: "Bosque", "Textile Plant": "Planta textil", "Magical Infection": "Infección mágica",
