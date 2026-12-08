@@ -169,6 +169,7 @@
         </div>
       </header>
       ${e.kind === "webonly" ? webOnly(e) : ""}
+      ${e.origin === "app" ? `<p class="hb-web"><b>Ficha propia de la app.</b> El libro los nombra en la descripción de la cámara (p. ${esc(e.page)}), sin ficha en el capítulo 5.</p>` : ""}
       ${status}
       ${ladder(e)}
       ${["Armor", "Speed", "Perception", "Savings"].some((k) => f[k]) ? `<dl class="hb-stats">${["Armor", "Speed", "Perception", "Savings"].map((k) => row(e, k, f[k])).join("")}</dl>` : ""}
@@ -233,8 +234,9 @@
     const ev = mode === "new" ? "bs-ficha" : "bs-app-card";
     const has = () => (mode === "new" ? window.BSFicha : window.BSAppCard);
     if (!has()) await new Promise((r) => window.addEventListener(ev, r, { once: true }));
-    const descOf = (n) => data.entries.find((x) => x.name === n)?.desc ?? [];
-    const descEsOf = (n) => data.entries.find((x) => x.name === n)?.desc_es ?? [];
+    // Sin texto del libro (criaturas que añadió la app, como los esqueletos de Deep Tombs): sale el resumen de la app.
+    const descOf = (n) => { const d = data.entries.find((x) => x.name === n)?.desc; return d?.length ? d : undefined; };
+    const descEsOf = (n) => { const d = data.entries.find((x) => x.name === n)?.desc_es; return d?.length ? d : undefined; };
     const paint = mode === "new" ? (n) => window.BSFicha.ficha(n, { desc: descOf(n), desc_es: descEsOf(n) }) : (n) => window.BSAppCard.html(n, true);
     for (const slot of document.querySelectorAll("[data-app]")) {
       if (run !== fillRun) return;
