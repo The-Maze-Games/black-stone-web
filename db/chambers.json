@@ -539,10 +539,13 @@
       "perKill": "audit20260921-1",
       "beast": "Dwarven Skeletons",
       "items": [
-       "Coffin",
+       "Coffin (black marble or granite)",
        "Light armor",
        "Steel hammer or axe",
        "Bone"
+      ],
+      "optional": [
+       "Coffin (black marble or granite)"
       ]
      },
      {
@@ -634,10 +637,13 @@
       "perKill": "audit20260921-1",
       "beast": "Dwarven Skeletons",
       "items": [
-       "Coffin",
+       "Coffin (black marble or granite)",
        "Light armor",
        "Steel hammer or axe",
        "Bone"
+      ],
+      "optional": [
+       "Coffin (black marble or granite)"
       ]
      },
      {
@@ -729,10 +735,13 @@
       "perKill": "audit20260921-1",
       "beast": "Dwarven Skeletons",
       "items": [
-       "Coffin",
+       "Coffin (black marble or granite)",
        "Light armor",
        "Steel hammer or axe",
        "Bone"
+      ],
+      "optional": [
+       "Coffin (black marble or granite)"
       ]
      },
      {
@@ -849,9 +858,12 @@
        "Giant Skeletons"
       ],
       "items": [
-       "Coffin",
+       "Granite coffin",
        "Weapon",
        "Bone"
+      ],
+      "optional": [
+       "Granite coffin"
       ]
      },
      {
@@ -922,9 +934,12 @@
        "Giant Skeletons"
       ],
       "items": [
-       "Coffin",
+       "Granite coffin",
        "Weapon",
        "Bone"
+      ],
+      "optional": [
+       "Granite coffin"
       ]
      },
      {
@@ -996,9 +1011,12 @@
        "Giant Skeletons"
       ],
       "items": [
-       "Coffin",
+       "Granite coffin",
        "Weapon",
        "Bone"
+      ],
+      "optional": [
+       "Granite coffin"
       ]
      },
      {
@@ -1069,9 +1087,12 @@
        "Giant Skeletons"
       ],
       "items": [
-       "Coffin",
+       "Granite coffin",
        "Weapon",
        "Bone"
+      ],
+      "optional": [
+       "Granite coffin"
       ]
      },
      {

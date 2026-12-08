@@ -464,7 +464,7 @@ export function sectionOf(kind) {
 /** Lo que la cámara trae sin tirar nada: «agua abundante», «Tears of the Gods». Va como línea fija en su tirada. */
 export function fixedExtras(rule) {
   return (rule?.extras ?? []).filter((e) => !e.die && !e.chance && !e.repeat)
-    .map((e) => ({ of: e.of, kind: e.kind, section: sectionOf(e.kind), ...(e.name ? { name: e.name } : {}), ...(e.single ? { single: true } : {}), ...(e.perKill ? { perKill: e.perKill, part: e.part ?? null, items: e.items, beast: e.beast } : {}) }));
+    .map((e) => ({ of: e.of, kind: e.kind, section: sectionOf(e.kind), ...(e.name ? { name: e.name } : {}), ...(e.single ? { single: true } : {}), ...(e.perKill ? { perKill: e.perKill, part: e.part ?? null, items: e.items, beast: e.beast, optional: e.optional ?? [] } : {}) }));
 }
 
 /** Lo que el libro manda tirar al aparecer un enemigo (Giovani, 2026-12-07: «sus tiradas al crear»):
