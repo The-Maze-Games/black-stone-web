@@ -111,7 +111,7 @@ creature_by_name = {}
 STAT_KEYS = ["ST", "Role", "S&T", "AL", "Perception", "Speed", "Armor", "Savings",
              "Immunities", "Resistances", "Vulnerabilities", "Weaknesses", "L&Y", "Chamber", "Attacks", "Special",
              # Ficha completa (auditoría 2026-12-06): textos del libro por ataque, habilidad, debilidad y botín.
-             "attacks", "specials", "weaknesses", "loot", "notes", "relics", "table", "gifts", "nostats", "suggest"]
+             "attacks", "specials", "weaknesses", "loot", "notes", "relics", "table", "gifts", "nostats", "suggest", "lootOwn"]
 for it in best["items"]:
     cid = "creature:" + slug(it["name"])
     rec = put("creatures", {

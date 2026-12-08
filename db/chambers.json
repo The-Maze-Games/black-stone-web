@@ -766,6 +766,9 @@
     }
    }
   ],
+  "creatures": [
+   "creature:dwarven-skeletons"
+  ],
   "appears_in": [
    {
     "table": "table:a",

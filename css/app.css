@@ -1559,7 +1559,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .entity.is-drop { grid-template-areas: "mark rar" "name qty" "kind kind" "drop drop"; align-content: start; }
 .entity-kind { grid-area: kind; margin: 2px 0 0; font: italic 400 14px var(--text); color: var(--dim); }
 .entity-drop { grid-area: drop; margin: 6px 0 0; font-size: 14.5px; line-height: 1.45; }
-.beast-drop { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: color-mix(in srgb, var(--fg) 72%, transparent); }
+.beast-drop { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; margin-top: 6px; font-size: 14.5px; line-height: 1.45; color: color-mix(in srgb, var(--fg) 72%, transparent); }
 .beast-drop-lab { font: italic 400 14px var(--text); color: var(--gold); margin-right: 4px; }
 .entity.is-drop { --r: #c23a3a; } .entity.is-drop .entity-mark { background: var(--accent); }
 
@@ -1570,14 +1570,6 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .threat-flex .bst-seal-n { position: relative; }
 .threat-flex .bst-seal-n::after { content: ""; position: absolute; inset: -4px; border: 1.5px dashed color-mix(in srgb, var(--gold) 70%, transparent); border-radius: 50%;
   animation: flex-ring 24s linear infinite; pointer-events: none; }
-.threat-flex.is-moved .bst-seal-n::after { border-color: color-mix(in srgb, var(--accent) 80%, transparent); }
 @keyframes flex-ring { to { transform: rotate(360deg); } }
-.tf-btn { display: grid; place-items: center; width: 26px; height: 40px; padding: 0; border: 1px solid transparent; background: none; color: var(--gold); cursor: pointer; border-radius: 2px; }
-.tf-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.tf-btn:hover:not(:disabled) { border-color: var(--gold-dim); background: rgba(168, 134, 79, .08); color: var(--fg); }
-.tf-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.tf-btn:disabled { opacity: .25; cursor: default; }
-.threat-flex.is-small .tf-btn { width: 20px; height: 32px; }
-.threat-flex.is-small .tf-btn svg { width: 13px; height: 13px; }
 .beast-suggested { font-style: italic; color: var(--gold); }
 @media (prefers-reduced-motion: reduce) { .threat-flex .bst-seal-n::after { animation: none; } }

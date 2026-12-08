@@ -16,7 +16,7 @@ const W = {
     defeat: "Al derrotarla", loot: "Deja", title: "Título que se gana", happens: "Qué pasa", where: "Dónde aparece",
     wanderer: "Errante: puede salir en cualquier cámara", bonus: "Bono", reach: "Alcance", area: "Área", cone: "Cono", line: "Línea",
     radius: "Radio", ranged: "A distancia", perTurn: "Por turno", runes: "Runas", runeLv: (n) => `nivel ${n}`, notes: "Notas del libro",
-    members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.", suggestH: "Números sugeridos", suggestTxt: (b) => `El libro no da sus números. Estos son una sugerencia para el Máster: salen de lo típico de cada amenaza en el bestiario y cambian al moverla con ‹ › junto a la calavera. Sugerida: ${b}.`, suggestReset: (b) => `Volver a ${b}`,
+    members: "Criaturas de esta especie", shared: "Lo que comparten todas", nostats: "El libro no da sus números: quedan a criterio del Máster.", suggestH: "Números sugeridos", suggestTxt: "El libro no da sus números. Estos son una sugerencia para el Máster.",
     relic: "Reliquia", table: "Tabla", lv: "Nv.", none: "Nada especial", dies: "dados de golpe", senda: "Senda", innate: "sin componentes", more: "Seguir leyendo", orig: "Texto original del libro (inglés)", asIn: (n) => `Así lo dice la ficha de ${n}`,
   },
   en: {
@@ -26,7 +26,7 @@ const W = {
     defeat: "When defeated", loot: "Leaves", title: "Title earned", happens: "What happens", where: "Where it appears",
     wanderer: "Wanderer: can appear in any chamber", bonus: "Bonus", reach: "Reach", area: "Area", cone: "Cone", line: "Line",
     radius: "Radius", ranged: "Ranged", perTurn: "Per turn", runes: "Runes", runeLv: (n) => `rank ${n}`, notes: "Book notes",
-    members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.", suggestH: "Suggested numbers", suggestTxt: (b) => `The book gives no numbers. These are a suggestion for the Maze Master: they follow what is typical for each threat in the bestiary and change when you move it with ‹ › next to the skull. Suggested: ${b}.`, suggestReset: (b) => `Back to ${b}`,
+    members: "Creatures of this species", shared: "What they all share", nostats: "The book gives no numbers: they are up to the Maze Master.", suggestH: "Suggested numbers", suggestTxt: "The book gives no numbers. These are a suggestion for the Maze Master.",
     relic: "Relic", table: "Table", lv: "Lv.", none: "Nothing special", dies: "hit dice", senda: "Path", innate: "no components", more: "Keep reading", orig: "Original book text", asIn: (n) => `As the ${n} card says`,
   },
 };
@@ -275,7 +275,8 @@ export function fichaHtml(view, name, opts = {}) {
   // ---------------------------------------------------------------- al derrotarla
   const ly = pick("L&Y"), stt = pick("ST");
   const lootOwn = st.loot ?? [];
-  const famLy = chain.filter((fe) => fe.stats?.["L&Y"] && ly?.from !== fe && st["L&Y"]);
+  // lootOwn: su botín sustituye al de la familia (Dwarven Skeletons no dejan la armadura rota y la hoja de los Skeletons).
+  const famLy = st.lootOwn ? [] : chain.filter((fe) => fe.stats?.["L&Y"] && ly?.from !== fe && st["L&Y"]);
   const defeatCells = [
     ly || lootOwn.length ? `<div class="f-def-cell is-loot">${icon("sack")}<p class="f-def-lab">${h(L.loot)}</p>
       ${ly ? `<p>${md(ly.v)}${ly.from ? famTag(ly.from) : ""}</p>` : ""}
@@ -296,8 +297,7 @@ export function fichaHtml(view, name, opts = {}) {
   // El aviso: el libro no los da; son sugeridos, siguen la amenaza y se vuelve a la sugerida con un toque.
   const sgd = st.suggested;
   const nost = sgd ? `<section class="f-suggest">${icon("sigil", "f-suggest-ic")}<div><p class="f-suggest-h">${h(L.suggestH)}</p>
-      <p>${h(L.suggestTxt(B.threat[sgd.base]))}</p>
-      ${sgd.step !== sgd.base ? `<button type="button" class="quiet f-suggest-reset" data-action="threat-reset" data-name="${h(e.name)}">${h(L.suggestReset(B.threat[sgd.base]))}</button>` : ""}</div></section>`
+      <p>${h(L.suggestTxt)}</p></div></section>`
     : st.nostats ? `<p class="f-nostats">${h(L.nostats)}</p>` : "";
 
   // La descripción del libro (Giovani, 2026-12-07): bajo el nombre, como la voz del libro. El primer párrafo a la vista;
