@@ -186,7 +186,6 @@ button:disabled { opacity: .35; cursor: default; }
 .gq-opt:hover { color: var(--fg); border-color: var(--gold); }
 .gq-opt.is-on { background: var(--gold); border-color: var(--gold); color: #120d08; }
 .gq-opt:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-.gq-need { grid-column: 1 / -1; margin: 8px 0 0; font: italic 400 14px var(--text); color: #e0656c; }
 .ghoul-q.is-waiting { animation: gq-pulse 1.6s ease-in-out 2; }
 @keyframes gq-pulse { 50% { box-shadow: 0 0 0 1px var(--accent), 0 0 22px var(--ember); } }
 @media (prefers-reduced-motion: reduce) { .ghoul-q.is-waiting { animation: none; } }
