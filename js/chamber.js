@@ -647,14 +647,9 @@ export class ChamberView {
   /** El lore de la sala (Giovani eligió la A): un recuadro para leer a los jugadores y, debajo, lo que sabe el Máster.
    *  Los puntos «key» son importantes; los «ask» piden algo a la mesa. Texto nuestro, resumido del libro. */
   loreHtml(lore) {
-    if (!lore) return "";
+    if (!lore?.read) return "";
     const L = T("lore");
-    const read = lore.read ? `<p class="lore-lab">${h(L.read)}</p><p class="lore-read">${h(E.loc(lore.read))}</p>` : "";
-    const pts = (lore.points ?? []).map((x) => {
-      const tag = x.tag ? E.loc(x.tag) : x.mark === "key" ? L.key : "";
-      return `<li${x.mark ? ` class="is-${x.mark}"` : ""}>${h(E.loc(x))}${tag ? ` <span class="lore-tag">${h(tag)}</span>` : ""}</li>`;
-    }).join("");
-    return `<div class="lore">${read}${pts ? `<p class="lore-lab">${h(L.dm)}</p><ul class="lore-list">${pts}</ul>` : ""}</div>`;
+    return `<div class="lore"><p class="lore-lab">${h(L.read)}</p><p class="lore-read">${h(E.loc(lore.read))}</p></div>`;
   }
 
   /** El nombre del resultado con su página, y la nota plegada. */
@@ -726,16 +721,18 @@ export class ChamberView {
   chamberRules(der) {
     const rule = der.rule, d = this.d;
     const specials = rule?.specials ?? [];
-    const excl = rule?.excludes ?? [];
-    if (!specials.length) return "";
-    // Formato 2026-12-07 (aprobado en /review/reglas): las reglas van agrupadas por el momento de la partida en que se usan,
-    // con pasos en línea de tiempo, casillas de éxitos/fallos, casos excluyentes y tabla de visitas.
+    const points = rule?.lore?.points ?? [];
+    if (!specials.length && !points.length) return "";
+    // Propuesta D (Giovani, 2026-12-08): «Lo que sabe el Máster» como una página del libro. Primero el lore suelto;
+    // luego las reglas por el momento de la partida, cada una en la columna principal (capitular solo en la primera
+    // de cada momento, opción 2) y, al margen, lo que sabe el Máster de esa regla, unido por su llamada.
     const L = (o) => E.loc(o) ?? "";
+    let fn = 0;
     const valueOf = (id) => {
       const vc = this.children().find((x) => x.key === `chamber.extra.${id}`);
       return vc ? { n: d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null, label: vc.formula.label } : null;
     };
-    const card = (s) => {
+    const row = (s, first, notes) => {
       const text = L(s.text);
       const said0 = s.linkText ?? "Magical Infection";
       const body = !text ? "" : s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
@@ -760,15 +757,23 @@ export class ChamberView {
       const fresh = last && Date.now() - (last.at ?? 0) < 5000;
       const live = key && d.locked ? `<div class="rule-live"><button type="button" class="rule-roll" data-action="live-roll" data-key="${h(key)}">${h(T("rollNow"))} <span class="rule-dice">${h(s.dice ?? "")}</span></button>${fresh ? `<span class="rule-flash" role="status">${h(said)}</span>` : `<span class="rule-where">${h(T("loggedInExtract"))}</span>`}</div>`
         : key ? `<p class="rule-live is-idle"><span class="rule-dice">${h(s.dice ?? "")}</span> ${h(L(s.when) || T("rollWhilePlaying"))}</p>` : "";
-      const wide = s.steps || s.branch || s.track || s.odds;
-      return `<article class="rule-card rc-card${wide ? " is-wide" : ""}"><header class="rc-head"><span class="rule-icon" aria-hidden="true">${RULE_ICON[s.icon] ?? RULE_ICON.star}</span><h3 class="rule-title">${h(L(s.title))}</h3>${save}${dice}</header>
-        ${when}${value}${body ? `<p class="rule-text">${body}</p>` : ""}${quote}${track}${steps}${fail}${branch}${odds}${list}${live}</article>`;
+      const num = notes.length ? ++fn : 0;
+      const title = L(s.title);
+      const head = first && title ? `<span class="mp-cap" aria-hidden="true">${h(title[0])}</span><b class="mp-t"><span class="sr-only">${h(title[0])}</span>${h(title.slice(1))}.</b>` : `<b class="mp-t">${h(title)}.</b>`;
+      const sup = num ? `<sup class="mp-fn">${num}</sup>` : "";
+      const side = notes.map((x, i) => `<p${x.mark === "key" ? ' class="is-key"' : ""}>${i === 0 ? `<sup class="mp-fn">${num}</sup>` : ""}${h(E.loc(x))}</p>`).join("");
+      return `<div class="mp-row${notes.length ? "" : " no-side"}"><div class="mp-main">
+        <p class="mp-lead">${head} ${save}${dice}${body}${sup}${this.page(s.page, {})}</p>
+        ${when}${value}${quote}${track}${steps}${fail}${branch}${odds}${list}${live}</div>${side ? `<div class="mp-side">${side}</div>` : ""}</div>`;
     };
+    const titles = new Set(specials.map((s) => s.title?.en));
+    const notesOf = (s) => points.filter((x) => x.rule && x.rule === s.title?.en);
+    const prose = points.filter((x) => !x.rule || !titles.has(x.rule));
+    const proseHtml = prose.length ? `<div class="mp-prose">${prose.map((x) => `<p${x.mark === "key" ? ' class="is-key"' : ""}>${h(E.loc(x))}</p>`).join("")}</div>` : "";
     const PH = ["setup", "enter", "inside", "exit", "after"];
-    const cards = PH.map((p) => [p, specials.filter((s) => (s.phase ?? "inside") === p)]).filter(([, l]) => l.length)
-      .map(([p, l]) => `<div class="rc-phase ph-${p}"><p class="rc-phase-name">${h(T("rulePhase")[p])}</p><div class="rule-cards">${l.map(card).join("")}</div></div>`).join("");
-    const no = ""; // «Aquí no aplican»: Giovani lo quitó; la condición ya se re-tira sola.
-    return `<div class="chamber-rules">${cards ? `<p class="group-title rules-title">${h(T("specialRules"))}</p>${cards}` : ""}${no}</div>`;
+    const phases = PH.map((p) => [p, specials.filter((s) => (s.phase ?? "inside") === p)]).filter(([, l]) => l.length)
+      .map(([p, l]) => `<div class="mp-phase ph-${p}"><p class="mp-orn"><span>${h(T("rulePhase")[p])}</span></p>${l.map((s, i) => row(s, i === 0, notesOf(s))).join("")}</div>`).join("");
+    return `<div class="chamber-rules master-page"><p class="group-title rules-title">${h(T("lore").dm)}</p><div class="mp-page">${proseHtml}${phases}</div></div>`;
   }
 
   timerLine(der, c) {

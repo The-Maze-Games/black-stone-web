@@ -528,7 +528,8 @@
           },
           {
             "en": "No one can tell exactly how many coffins there are.",
-            "es": "Es imposible saber cuántos ataúdes hay exactamente."
+            "es": "Es imposible saber cuántos ataúdes hay exactamente.",
+            "rule": "Levels"
           }
         ]
       },
@@ -688,7 +689,8 @@
           },
           {
             "en": "No one can tell exactly how many coffins there are.",
-            "es": "Es imposible saber cuántos ataúdes hay exactamente."
+            "es": "Es imposible saber cuántos ataúdes hay exactamente.",
+            "rule": "Levels"
           }
         ]
       },
@@ -848,7 +850,8 @@
           },
           {
             "en": "No one can tell exactly how many coffins there are.",
-            "es": "Es imposible saber cuántos ataúdes hay exactamente."
+            "es": "Es imposible saber cuántos ataúdes hay exactamente.",
+            "rule": "Levels"
           }
         ]
       },
@@ -2993,7 +2996,8 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it usually has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada.",
+            "rule": "No way back"
           }
         ]
       },
@@ -3100,7 +3104,8 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it usually has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada.",
+            "rule": "No way back"
           }
         ]
       },
@@ -3207,7 +3212,8 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it usually has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada.",
+            "rule": "No way back"
           }
         ]
       },
@@ -3314,7 +3320,8 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it usually has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; suele tener más de una Entrada.",
+            "rule": "No way back"
           }
         ]
       },
@@ -3430,11 +3437,13 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it always has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada.",
+            "rule": "No way back"
           },
           {
             "en": "There are no special resources here: only what serves as bait.",
-            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo."
+            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo.",
+            "rule": "Bait"
           }
         ]
       },
@@ -3550,11 +3559,13 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it always has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada.",
+            "rule": "No way back"
           },
           {
             "en": "There are no special resources here: only what serves as bait.",
-            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo."
+            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo.",
+            "rule": "Bait"
           }
         ]
       },
@@ -3670,11 +3681,13 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it always has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada.",
+            "rule": "No way back"
           },
           {
             "en": "There are no special resources here: only what serves as bait.",
-            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo."
+            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo.",
+            "rule": "Bait"
           }
         ]
       },
@@ -3790,11 +3803,13 @@
               "es": "lo decides tú"
             },
             "en": "Its shape and size are up to you; it always has more than one Entry.",
-            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada."
+            "es": "Su forma y su tamaño los decides tú; siempre tiene más de una Entrada.",
+            "rule": "No way back"
           },
           {
             "en": "There are no special resources here: only what serves as bait.",
-            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo."
+            "es": "Aquí no hay recursos especiales: solo lo que sirve de cebo.",
+            "rule": "Bait"
           }
         ]
       },
@@ -3937,7 +3952,8 @@
           {
             "mark": "key",
             "en": "Creatures often hide here in numbers, waiting to ambush whoever comes for water.",
-            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua."
+            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua.",
+            "rule": "The current"
           },
           {
             "en": "Some say the River circles the center of the Maze; others, that it is what lies at the bottom of the Bridges.",
@@ -4106,7 +4122,8 @@
           {
             "mark": "key",
             "en": "Creatures often hide here in numbers, waiting to ambush whoever comes for water.",
-            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua."
+            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua.",
+            "rule": "The current"
           },
           {
             "en": "Some say the River circles the center of the Maze; others, that it is what lies at the bottom of the Bridges.",
@@ -4275,7 +4292,8 @@
           {
             "mark": "key",
             "en": "Creatures often hide here in numbers, waiting to ambush whoever comes for water.",
-            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua."
+            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua.",
+            "rule": "The current"
           },
           {
             "en": "Some say the River circles the center of the Maze; others, that it is what lies at the bottom of the Bridges.",
@@ -4444,7 +4462,8 @@
           {
             "mark": "key",
             "en": "Creatures often hide here in numbers, waiting to ambush whoever comes for water.",
-            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua."
+            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua.",
+            "rule": "The current"
           },
           {
             "en": "Some say the River circles the center of the Maze; others, that it is what lies at the bottom of the Bridges.",
@@ -4613,7 +4632,8 @@
           {
             "mark": "key",
             "en": "Creatures often hide here in numbers, waiting to ambush whoever comes for water.",
-            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua."
+            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua.",
+            "rule": "The current"
           },
           {
             "en": "Some say the River circles the center of the Maze; others, that it is what lies at the bottom of the Bridges.",
@@ -4782,7 +4802,8 @@
           {
             "mark": "key",
             "en": "Creatures often hide here in numbers, waiting to ambush whoever comes for water.",
-            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua."
+            "es": "Aquí suelen esconderse varias criaturas a la vez, listas para emboscar a quien venga por agua.",
+            "rule": "The current"
           },
           {
             "en": "Some say the River circles the center of the Maze; others, that it is what lies at the bottom of the Bridges.",
@@ -6001,11 +6022,13 @@
         "points": [
           {
             "en": "Sometimes the newcomers arrive while some other creature is exploring the Chamber.",
-            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara."
+            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara.",
+            "rule": "Newcomers"
           },
           {
             "en": "Newcomers can join the Bonfire as assistants, followers, sidekicks or slaves.",
-            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos."
+            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos.",
+            "rule": "Newcomers"
           }
         ]
       },
@@ -6076,11 +6099,13 @@
         "points": [
           {
             "en": "Sometimes the newcomers arrive while some other creature is exploring the Chamber.",
-            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara."
+            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara.",
+            "rule": "Newcomers"
           },
           {
             "en": "Newcomers can join the Bonfire as assistants, followers, sidekicks or slaves.",
-            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos."
+            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos.",
+            "rule": "Newcomers"
           }
         ]
       },
@@ -6151,11 +6176,13 @@
         "points": [
           {
             "en": "Sometimes the newcomers arrive while some other creature is exploring the Chamber.",
-            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara."
+            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara.",
+            "rule": "Newcomers"
           },
           {
             "en": "Newcomers can join the Bonfire as assistants, followers, sidekicks or slaves.",
-            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos."
+            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos.",
+            "rule": "Newcomers"
           }
         ]
       },
@@ -6226,11 +6253,13 @@
         "points": [
           {
             "en": "Sometimes the newcomers arrive while some other creature is exploring the Chamber.",
-            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara."
+            "es": "A veces los recién llegados aparecen justo cuando otra criatura está explorando la Cámara.",
+            "rule": "Newcomers"
           },
           {
             "en": "Newcomers can join the Bonfire as assistants, followers, sidekicks or slaves.",
-            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos."
+            "es": "Los recién llegados pueden unirse a la Hoguera como ayudantes, seguidores, compañeros o esclavos.",
+            "rule": "Newcomers"
           }
         ]
       },
@@ -6365,7 +6394,8 @@
           },
           {
             "en": "Roaming Monsters rarely get in and planned attacks are hard, but someone must always watch the doors.",
-            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas."
+            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas.",
+            "rule": "Doors at will"
           },
           {
             "mark": "key",
@@ -6374,7 +6404,8 @@
           },
           {
             "en": "A hostile Bonfire kills intruders or takes them prisoner, for itself or to sell to the Red Queen. A friendly one is a chance to trade or to join forces.",
-            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse."
+            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse.",
+            "rule": "Who lives here"
           },
           {
             "en": "Some have been occupied so long that people were born, grew old and died there: the Mazeborn. Old Don's Bonfire is one of them. They are better defended and have more supplies, but harsher rules.",
@@ -6382,7 +6413,8 @@
           },
           {
             "en": "Because air is limited, some forbid births, cap their numbers or cast the extra people out into the Maze. Some keep slaves; others hire recruits or mercenaries.",
-            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios."
+            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios.",
+            "rule": "Population"
           },
           {
             "en": "Bonfires fall too: plague, hunger or their own people killing each other. An empty one is worth a great deal.",
@@ -6547,7 +6579,8 @@
           },
           {
             "en": "Roaming Monsters rarely get in and planned attacks are hard, but someone must always watch the doors.",
-            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas."
+            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas.",
+            "rule": "Doors at will"
           },
           {
             "mark": "key",
@@ -6556,7 +6589,8 @@
           },
           {
             "en": "A hostile Bonfire kills intruders or takes them prisoner, for itself or to sell to the Red Queen. A friendly one is a chance to trade or to join forces.",
-            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse."
+            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse.",
+            "rule": "Who lives here"
           },
           {
             "en": "Some have been occupied so long that people were born, grew old and died there: the Mazeborn. Old Don's Bonfire is one of them. They are better defended and have more supplies, but harsher rules.",
@@ -6564,7 +6598,8 @@
           },
           {
             "en": "Because air is limited, some forbid births, cap their numbers or cast the extra people out into the Maze. Some keep slaves; others hire recruits or mercenaries.",
-            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios."
+            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios.",
+            "rule": "Population"
           },
           {
             "en": "Bonfires fall too: plague, hunger or their own people killing each other. An empty one is worth a great deal.",
@@ -6729,7 +6764,8 @@
           },
           {
             "en": "Roaming Monsters rarely get in and planned attacks are hard, but someone must always watch the doors.",
-            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas."
+            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas.",
+            "rule": "Doors at will"
           },
           {
             "mark": "key",
@@ -6738,7 +6774,8 @@
           },
           {
             "en": "A hostile Bonfire kills intruders or takes them prisoner, for itself or to sell to the Red Queen. A friendly one is a chance to trade or to join forces.",
-            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse."
+            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse.",
+            "rule": "Who lives here"
           },
           {
             "en": "Some have been occupied so long that people were born, grew old and died there: the Mazeborn. Old Don's Bonfire is one of them. They are better defended and have more supplies, but harsher rules.",
@@ -6746,7 +6783,8 @@
           },
           {
             "en": "Because air is limited, some forbid births, cap their numbers or cast the extra people out into the Maze. Some keep slaves; others hire recruits or mercenaries.",
-            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios."
+            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios.",
+            "rule": "Population"
           },
           {
             "en": "Bonfires fall too: plague, hunger or their own people killing each other. An empty one is worth a great deal.",
@@ -6911,7 +6949,8 @@
           },
           {
             "en": "Roaming Monsters rarely get in and planned attacks are hard, but someone must always watch the doors.",
-            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas."
+            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas.",
+            "rule": "Doors at will"
           },
           {
             "mark": "key",
@@ -6920,7 +6959,8 @@
           },
           {
             "en": "A hostile Bonfire kills intruders or takes them prisoner, for itself or to sell to the Red Queen. A friendly one is a chance to trade or to join forces.",
-            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse."
+            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse.",
+            "rule": "Who lives here"
           },
           {
             "en": "Some have been occupied so long that people were born, grew old and died there: the Mazeborn. Old Don's Bonfire is one of them. They are better defended and have more supplies, but harsher rules.",
@@ -6928,7 +6968,8 @@
           },
           {
             "en": "Because air is limited, some forbid births, cap their numbers or cast the extra people out into the Maze. Some keep slaves; others hire recruits or mercenaries.",
-            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios."
+            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios.",
+            "rule": "Population"
           },
           {
             "en": "Bonfires fall too: plague, hunger or their own people killing each other. An empty one is worth a great deal.",
@@ -7093,7 +7134,8 @@
           },
           {
             "en": "Roaming Monsters rarely get in and planned attacks are hard, but someone must always watch the doors.",
-            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas."
+            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas.",
+            "rule": "Doors at will"
           },
           {
             "mark": "key",
@@ -7102,7 +7144,8 @@
           },
           {
             "en": "A hostile Bonfire kills intruders or takes them prisoner, for itself or to sell to the Red Queen. A friendly one is a chance to trade or to join forces.",
-            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse."
+            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse.",
+            "rule": "Who lives here"
           },
           {
             "en": "Some have been occupied so long that people were born, grew old and died there: the Mazeborn. Old Don's Bonfire is one of them. They are better defended and have more supplies, but harsher rules.",
@@ -7110,7 +7153,8 @@
           },
           {
             "en": "Because air is limited, some forbid births, cap their numbers or cast the extra people out into the Maze. Some keep slaves; others hire recruits or mercenaries.",
-            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios."
+            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios.",
+            "rule": "Population"
           },
           {
             "en": "Bonfires fall too: plague, hunger or their own people killing each other. An empty one is worth a great deal.",
@@ -7256,7 +7300,8 @@
           },
           {
             "en": "Roaming Monsters rarely get in and planned attacks are hard, but someone must always watch the doors.",
-            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas."
+            "es": "Los Monstruos errantes rara vez entran y los ataques planeados son difíciles, pero alguien siempre debe vigilar las puertas.",
+            "rule": "Doors at will"
           },
           {
             "mark": "key",
@@ -7265,7 +7310,8 @@
           },
           {
             "en": "A hostile Bonfire kills intruders or takes them prisoner, for itself or to sell to the Red Queen. A friendly one is a chance to trade or to join forces.",
-            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse."
+            "es": "Una Hoguera hostil mata a los intrusos o los hace prisioneros, para ella o para vendérselos a la Red Queen. Una amistosa es ocasión de comerciar o de aliarse.",
+            "rule": "Who lives here"
           },
           {
             "en": "Some have been occupied so long that people were born, grew old and died there: the Mazeborn. Old Don's Bonfire is one of them. They are better defended and have more supplies, but harsher rules.",
@@ -7273,7 +7319,8 @@
           },
           {
             "en": "Because air is limited, some forbid births, cap their numbers or cast the extra people out into the Maze. Some keep slaves; others hire recruits or mercenaries.",
-            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios."
+            "es": "Como el aire es limitado, algunas prohíben los nacimientos, limitan su número o echan al Laberinto a los que sobran. Unas tienen esclavos; otras buscan reclutas o mercenarios.",
+            "rule": "Population"
           },
           {
             "en": "Bonfires fall too: plague, hunger or their own people killing each other. An empty one is worth a great deal.",
@@ -7443,7 +7490,8 @@
           },
           {
             "en": "It is too small for more than a small group, and there is no way to find it again on purpose: whoever gets here should be grateful, make the most of it and go back to the Maze.",
-            "es": "Es demasiado pequeña para más de un grupo pequeño y no hay forma de volver a encontrarla a propósito: quien llega debe agradecerlo, aprovecharlo y volver al Laberinto."
+            "es": "Es demasiado pequeña para más de un grupo pequeño y no hay forma de volver a encontrarla a propósito: quien llega debe agradecerlo, aprovecharlo y volver al Laberinto.",
+            "rule": "Room"
           }
         ]
       },
@@ -7609,7 +7657,8 @@
           },
           {
             "en": "It is too small for more than a small group, and there is no way to find it again on purpose: whoever gets here should be grateful, make the most of it and go back to the Maze.",
-            "es": "Es demasiado pequeña para más de un grupo pequeño y no hay forma de volver a encontrarla a propósito: quien llega debe agradecerlo, aprovecharlo y volver al Laberinto."
+            "es": "Es demasiado pequeña para más de un grupo pequeño y no hay forma de volver a encontrarla a propósito: quien llega debe agradecerlo, aprovecharlo y volver al Laberinto.",
+            "rule": "Room"
           }
         ]
       },
@@ -7813,7 +7862,8 @@
           {
             "mark": "key",
             "en": "The few known survivors say the best strategy is to wait in front of the Entry until the Timer runs out. Exploring it is beyond madness.",
-            "es": "Los pocos supervivientes conocidos dicen que lo mejor es esperar frente a la Entrada hasta que acabe el Temporizador. Explorarlo es más que una locura."
+            "es": "Los pocos supervivientes conocidos dicen que lo mejor es esperar frente a la Entrada hasta que acabe el Temporizador. Explorarlo es más que una locura.",
+            "rule": "Explore the nest"
           },
           {
             "en": "Legend says it lies in the deepest part of the Maze, on the side farthest from the Gods.",
@@ -7825,7 +7875,8 @@
           },
           {
             "en": "The Hydras come here to breed and lay eggs. They are hungrier and more aggressive than anywhere else.",
-            "es": "Las Hidras vienen aquí a reproducirse y poner huevos. Están más hambrientas y agresivas que en ningún otro sitio."
+            "es": "Las Hidras vienen aquí a reproducirse y poner huevos. Están más hambrientas y agresivas que en ningún otro sitio.",
+            "rule": "At the Entry"
           }
         ]
       },
@@ -7924,7 +7975,8 @@
           {
             "mark": "key",
             "en": "The clever way out is to flee without defeating the Punishment, but it takes a sacrifice as a distraction. Survivors often thank companions who gave their lives so they could escape.",
-            "es": "Lo listo es huir sin vencer al Castigo, pero hace falta un sacrificio que lo distraiga. Los supervivientes suelen agradecer a los compañeros que dieron la vida para que ellos escaparan."
+            "es": "Lo listo es huir sin vencer al Castigo, pero hace falta un sacrificio que lo distraiga. Los supervivientes suelen agradecer a los compañeros que dieron la vida para que ellos escaparan.",
+            "rule": "No way back"
           },
           {
             "en": "Each temple reflects the style of its Punishment. Usually: huge pillars and a wide hall covered in corpses burning slowly with Infernal Fire; the exit is at the far end.",
@@ -7936,7 +7988,8 @@
           },
           {
             "en": "Survivors say the Houses may lie far from the rest of the Maze, in an outer ring around it or in the space between Chambers. Madder tales say whoever falls from the Bridges ends up here.",
-            "es": "Los supervivientes cuentan que las Casas quizá estén lejos del resto del Laberinto, en un anillo exterior o en el espacio entre Cámaras. Los relatos más locos dicen que quien cae de los Puentes acaba aquí."
+            "es": "Los supervivientes cuentan que las Casas quizá estén lejos del resto del Laberinto, en un anillo exterior o en el espacio entre Cámaras. Los relatos más locos dicen que quien cae de los Puentes acaba aquí.",
+            "rule": "The void"
           },
           {
             "en": "Legends say some Raiders defeated an Archfiend in single combat and took its fiendish weapon and armor.",
@@ -8039,7 +8092,8 @@
           {
             "mark": "key",
             "en": "The clever way out is to flee without defeating the Punishment, but it takes a sacrifice as a distraction. Survivors often thank companions who gave their lives so they could escape.",
-            "es": "Lo listo es huir sin vencer al Castigo, pero hace falta un sacrificio que lo distraiga. Los supervivientes suelen agradecer a los compañeros que dieron la vida para que ellos escaparan."
+            "es": "Lo listo es huir sin vencer al Castigo, pero hace falta un sacrificio que lo distraiga. Los supervivientes suelen agradecer a los compañeros que dieron la vida para que ellos escaparan.",
+            "rule": "No way back"
           },
           {
             "en": "Each temple reflects the style of its Punishment. Usually: huge pillars and a wide hall covered in corpses burning slowly with Infernal Fire; the exit is at the far end.",
@@ -8051,7 +8105,8 @@
           },
           {
             "en": "Survivors say the Houses may lie far from the rest of the Maze, in an outer ring around it or in the space between Chambers. Madder tales say whoever falls from the Bridges ends up here.",
-            "es": "Los supervivientes cuentan que las Casas quizá estén lejos del resto del Laberinto, en un anillo exterior o en el espacio entre Cámaras. Los relatos más locos dicen que quien cae de los Puentes acaba aquí."
+            "es": "Los supervivientes cuentan que las Casas quizá estén lejos del resto del Laberinto, en un anillo exterior o en el espacio entre Cámaras. Los relatos más locos dicen que quien cae de los Puentes acaba aquí.",
+            "rule": "The void"
           },
           {
             "en": "Legends say some Raiders defeated an Archfiend in single combat and took its fiendish weapon and armor.",
@@ -8154,7 +8209,8 @@
           {
             "mark": "key",
             "en": "The clever way out is to flee without defeating the Punishment, but it takes a sacrifice as a distraction. Survivors often thank companions who gave their lives so they could escape.",
-            "es": "Lo listo es huir sin vencer al Castigo, pero hace falta un sacrificio que lo distraiga. Los supervivientes suelen agradecer a los compañeros que dieron la vida para que ellos escaparan."
+            "es": "Lo listo es huir sin vencer al Castigo, pero hace falta un sacrificio que lo distraiga. Los supervivientes suelen agradecer a los compañeros que dieron la vida para que ellos escaparan.",
+            "rule": "No way back"
           },
           {
             "en": "Each temple reflects the style of its Punishment. Usually: huge pillars and a wide hall covered in corpses burning slowly with Infernal Fire; the exit is at the far end.",
@@ -8166,7 +8222,8 @@
           },
           {
             "en": "Survivors say the Houses may lie far from the rest of the Maze, in an outer ring around it or in the space between Chambers. Madder tales say whoever falls from the Bridges ends up here.",
-            "es": "Los supervivientes cuentan que las Casas quizá estén lejos del resto del Laberinto, en un anillo exterior o en el espacio entre Cámaras. Los relatos más locos dicen que quien cae de los Puentes acaba aquí."
+            "es": "Los supervivientes cuentan que las Casas quizá estén lejos del resto del Laberinto, en un anillo exterior o en el espacio entre Cámaras. Los relatos más locos dicen que quien cae de los Puentes acaba aquí.",
+            "rule": "The void"
           },
           {
             "en": "Legends say some Raiders defeated an Archfiend in single combat and took its fiendish weapon and armor.",
@@ -8308,7 +8365,8 @@
           {
             "mark": "key",
             "en": "Raw Magic is a beacon of hope and doom: fed properly, its blue fire can lead the Raiders out, but the infected creatures attack whoever uses it on sight.",
-            "es": "La Raw Magic es esperanza y condena: bien alimentado, su fuego azul puede guiar a los Incursores fuera, pero las criaturas infectadas atacan en cuanto ven a quien la usa."
+            "es": "La Raw Magic es esperanza y condena: bien alimentado, su fuego azul puede guiar a los Incursores fuera, pero las criaturas infectadas atacan en cuanto ven a quien la usa.",
+            "rule": "Magical Infection"
           },
           {
             "en": "It is thought to lie at the bottom of the Caves: the rock is the same, and there is water and metal ore too.",
@@ -8316,7 +8374,8 @@
           },
           {
             "en": "Sooner or later every creature inside catches the infection, so the Cave is full of furious monsters roaming in search of prey.",
-            "es": "Tarde o temprano toda criatura de dentro se contagia, así que la Cueva está llena de monstruos furiosos que vagan buscando presa."
+            "es": "Tarde o temprano toda criatura de dentro se contagia, así que la Cueva está llena de monstruos furiosos que vagan buscando presa.",
+            "rule": "Magical Infection"
           }
         ]
       },
@@ -8475,7 +8534,8 @@
           {
             "mark": "key",
             "en": "Raw Magic is a beacon of hope and doom: fed properly, its blue fire can lead the Raiders out, but the infected creatures attack whoever uses it on sight.",
-            "es": "La Raw Magic es esperanza y condena: bien alimentado, su fuego azul puede guiar a los Incursores fuera, pero las criaturas infectadas atacan en cuanto ven a quien la usa."
+            "es": "La Raw Magic es esperanza y condena: bien alimentado, su fuego azul puede guiar a los Incursores fuera, pero las criaturas infectadas atacan en cuanto ven a quien la usa.",
+            "rule": "Magical Infection"
           },
           {
             "en": "It is thought to lie at the bottom of the Caves: the rock is the same, and there is water and metal ore too.",
@@ -8483,7 +8543,8 @@
           },
           {
             "en": "Sooner or later every creature inside catches the infection, so the Cave is full of furious monsters roaming in search of prey.",
-            "es": "Tarde o temprano toda criatura de dentro se contagia, así que la Cueva está llena de monstruos furiosos que vagan buscando presa."
+            "es": "Tarde o temprano toda criatura de dentro se contagia, así que la Cueva está llena de monstruos furiosos que vagan buscando presa.",
+            "rule": "Magical Infection"
           }
         ]
       },
@@ -8642,7 +8703,8 @@
           {
             "mark": "key",
             "en": "Raw Magic is a beacon of hope and doom: fed properly, its blue fire can lead the Raiders out, but the infected creatures attack whoever uses it on sight.",
-            "es": "La Raw Magic es esperanza y condena: bien alimentado, su fuego azul puede guiar a los Incursores fuera, pero las criaturas infectadas atacan en cuanto ven a quien la usa."
+            "es": "La Raw Magic es esperanza y condena: bien alimentado, su fuego azul puede guiar a los Incursores fuera, pero las criaturas infectadas atacan en cuanto ven a quien la usa.",
+            "rule": "Magical Infection"
           },
           {
             "en": "It is thought to lie at the bottom of the Caves: the rock is the same, and there is water and metal ore too.",
@@ -8650,7 +8712,8 @@
           },
           {
             "en": "Sooner or later every creature inside catches the infection, so the Cave is full of furious monsters roaming in search of prey.",
-            "es": "Tarde o temprano toda criatura de dentro se contagia, así que la Cueva está llena de monstruos furiosos que vagan buscando presa."
+            "es": "Tarde o temprano toda criatura de dentro se contagia, así que la Cueva está llena de monstruos furiosos que vagan buscando presa.",
+            "rule": "Magical Infection"
           }
         ]
       },
@@ -8778,15 +8841,18 @@
           {
             "mark": "key",
             "en": "Vesall reshapes the illusion to grant desires of power, knowledge or pleasure.",
-            "es": "Vesall cambia la ilusión para cumplir deseos de poder, saber o placer."
+            "es": "Vesall cambia la ilusión para cumplir deseos de poder, saber o placer.",
+            "rule": "The illusion"
           },
           {
             "en": "He trusts the illusion so much that he has no plan for an escape: that is why no one is bound.",
-            "es": "Confía tanto en la ilusión que no tiene previsto que alguien escape: por eso nadie está atado."
+            "es": "Confía tanto en la ilusión que no tiene previsto que alguien escape: por eso nadie está atado.",
+            "rule": "Waking up"
           },
           {
             "en": "The real Chamber is clean and tidy, except for the blood and fluids of his latest meals.",
-            "es": "La Cámara real está limpia y ordenada, salvo la sangre y los fluidos de sus últimas comidas."
+            "es": "La Cámara real está limpia y ordenada, salvo la sangre y los fluidos de sus últimas comidas.",
+            "rule": "Waking up"
           },
           {
             "mark": "ask",
@@ -9040,7 +9106,8 @@
           {
             "mark": "key",
             "en": "Those «hills» are graves. With sharp senses, the Raiders feel the ground rumble louder as they get closer: the behemoths are waking.",
-            "es": "Esas «colinas» son tumbas. Con buenos sentidos, los Incursores notan que el suelo retumba más a medida que se acercan: los behemoths están despertando."
+            "es": "Esas «colinas» son tumbas. Con buenos sentidos, los Incursores notan que el suelo retumba más a medida que se acercan: los behemoths están despertando.",
+            "rule": "The graves wake"
           },
           {
             "en": "Some say the behemoths were the familiars of the old gods; others, that they helped the Builders raise the Maze.",
@@ -9057,7 +9124,8 @@
           },
           {
             "en": "Walking on sand is heavy work, and there are few landmarks to guide them.",
-            "es": "Andar por la arena cansa mucho y hay pocas referencias para orientarse."
+            "es": "Andar por la arena cansa mucho y hay pocas referencias para orientarse.",
+            "rule": "The door vanishes"
           }
         ]
       },
@@ -9224,7 +9292,8 @@
           },
           {
             "en": "The haze seems to feed on the shadow, which never goes away. If it could rain here, the streets would be treacherous.",
-            "es": "La bruma parece alimentarse de la sombra, que nunca se va. Si aquí pudiera llover, las calles serían traicioneras."
+            "es": "La bruma parece alimentarse de la sombra, que nunca se va. Si aquí pudiera llover, las calles serían traicioneras.",
+            "rule": "Shadows"
           }
         ]
       },
@@ -9367,11 +9436,13 @@
           },
           {
             "en": "Once the circles were full of infernal agents; little by little they have been escaping through pacts with Raiders passing by.",
-            "es": "Antes los círculos estaban llenos de agentes infernales; poco a poco han ido escapando gracias a pactos con los Incursores que pasan."
+            "es": "Antes los círculos estaban llenos de agentes infernales; poco a poco han ido escapando gracias a pactos con los Incursores que pasan.",
+            "rule": "Dark pacts"
           },
           {
             "en": "They gladly tailor their gifts to whoever they bargain with.",
-            "es": "Adaptan sus regalos con gusto a quien negocia con ellos."
+            "es": "Adaptan sus regalos con gusto a quien negocia con ellos.",
+            "rule": "Dark pacts"
           }
         ]
       },
@@ -9802,29 +9873,19 @@
           },
           {
             "en": "Beyond the quicksand there are solid islands to rest on, away from the path.",
-            "es": "Más allá de las arenas movedizas hay islas firmes donde descansar, lejos del camino."
+            "es": "Más allá de las arenas movedizas hay islas firmes donde descansar, lejos del camino.",
+            "rule": "Quicksand"
           },
           {
             "en": "The real oasis shows small signs of life. It has a little lake, trees with fresh dates and a lone lean-to beside a fire pit.",
-            "es": "El oasis verdadero tiene pequeñas señales de vida: un lago pequeño, árboles con dátiles frescos y un cobertizo solitario junto a un hoyo para el fuego."
+            "es": "El oasis verdadero tiene pequeñas señales de vida: un lago pequeño, árboles con dátiles frescos y un cobertizo solitario junto a un hoyo para el fuego.",
+            "rule": "False oases"
           },
           {
             "mark": "key",
             "en": "Ash, Keeper of the Oasis, rises from the embers of any fire lit there and swallows any other. Ash is friendly: a shifting wisp of heat with several heads and bodies.",
-            "es": "Ash, Guardián del Oasis, surge de las brasas de cualquier fuego que se encienda allí y se traga los demás. Es amistoso: una voluta cambiante de calor con varias cabezas y cuerpos."
-          },
-          {
-            "mark": "ask",
-            "tag": {
-              "en": "ask the players",
-              "es": "pregunta a los jugadores"
-            },
-            "en": "Ash lights the fire if someone tells a travel story Ash has never heard. Otherwise they must defeat Ash, a skilled and agile fighter, hard to hit and harder hitting.",
-            "es": "Ash enciende el fuego si alguien le cuenta una historia de viaje que no conozca. Si no, hay que vencerlo, y es un luchador hábil y ágil, difícil de golpear y que pega aún más fuerte."
-          },
-          {
-            "en": "Rumor says the death oases also hide exits. Surely nobody would be that foolish.",
-            "es": "Se rumorea que los oasis mortales también esconden salidas. Seguro que nadie es tan insensato."
+            "es": "Ash, Guardián del Oasis, surge de las brasas de cualquier fuego que se encienda allí y se traga los demás. Es amistoso: una voluta cambiante de calor con varias cabezas y cuerpos.",
+            "rule": "Light the Bonfire"
           }
         ]
       },
@@ -10119,11 +10180,13 @@
           {
             "mark": "key",
             "en": "The old Butler only says that the place is sacred and that they must be respectful. He says nothing about the gods or the Temple's purpose.",
-            "es": "El viejo Butler solo dice que el lugar es sagrado y que deben ser respetuosos. No cuenta nada de los dioses ni del propósito del Templo."
+            "es": "El viejo Butler solo dice que el lugar es sagrado y que deben ser respetuosos. No cuenta nada de los dioses ni del propósito del Templo.",
+            "rule": "Drinking the Tears"
           },
           {
             "en": "Whoever was disrespectful or is not worthy drinks with a Hard DC, and failing brings a permanent big penalty.",
-            "es": "Quien fue irrespetuoso o no es digno bebe con CD Difícil, y fallar le da una gran penalización permanente."
+            "es": "Quien fue irrespetuoso o no es digno bebe con CD Difícil, y fallar le da una gran penalización permanente.",
+            "rule": "Drinking the Tears"
           }
         ]
       },
@@ -10367,15 +10430,18 @@
           },
           {
             "en": "Over time, Raiders have broken in, woken and even killed some of them.",
-            "es": "Con el tiempo, otros Incursores han entrado, han despertado e incluso han matado a algunos."
+            "es": "Con el tiempo, otros Incursores han entrado, han despertado e incluso han matado a algunos.",
+            "rule": "The coffins"
           },
           {
             "en": "Some Builders are fully awake and roam the Maze collecting their stolen Builder's Tools, the only tools that can carve Black Stone.",
-            "es": "Algunos Builders están del todo despiertos y recorren el Laberinto recogiendo sus Builder's Tools robadas, las únicas que pueden tallar la Piedra Negra."
+            "es": "Algunos Builders están del todo despiertos y recorren el Laberinto recogiendo sus Builder's Tools robadas, las únicas que pueden tallar la Piedra Negra.",
+            "rule": "The coffins"
           },
           {
             "en": "Not even the Builders know what the Manifest means.",
-            "es": "Ni siquiera los Builders saben qué significa el Manifiesto."
+            "es": "Ni siquiera los Builders saben qué significa el Manifiesto.",
+            "rule": "The Manifest"
           }
         ]
       },
@@ -10497,15 +10563,18 @@
         "points": [
           {
             "en": "Deep in the fissure the familiar blue glow of the Maze lights the way again.",
-            "es": "Al fondo de la grieta, el brillo azul de siempre vuelve a iluminar el camino."
+            "es": "Al fondo de la grieta, el brillo azul de siempre vuelve a iluminar el camino.",
+            "rule": "Down the fissure"
           },
           {
             "en": "The imps are scrawny and hungry, dressed in ill-fitting royal guard uniforms.",
-            "es": "Los diablillos son flacos y hambrientos, y llevan uniformes de guardia real que no les quedan bien."
+            "es": "Los diablillos son flacos y hambrientos, y llevan uniformes de guardia real que no les quedan bien.",
+            "rule": "The imps"
           },
           {
             "en": "Returning to this Chamber from the fissure would be extremely hard.",
-            "es": "Volver a esta Cámara desde la grieta sería dificilísimo."
+            "es": "Volver a esta Cámara desde la grieta sería dificilísimo.",
+            "rule": "Down the fissure"
           },
           {
             "mark": "ask",
@@ -10703,7 +10772,8 @@
           },
           {
             "en": "Her parties are for showing off her luxury, power and standing in the Maze. She invites people and creatures who have won her favor. The Red Pieces attend them, so more than one Major Piece may be here.",
-            "es": "Sus fiestas sirven para presumir su lujo, su poder y su posición en el Laberinto. Invita a gente y criaturas que se ganaron su favor. Las Piezas Rojas asisten, así que puede haber más de una Pieza Mayor aquí."
+            "es": "Sus fiestas sirven para presumir su lujo, su poder y su posición en el Laberinto. Invita a gente y criaturas que se ganaron su favor. Las Piezas Rojas asisten, así que puede haber más de una Pieza Mayor aquí.",
+            "rule": "Masquerade"
           },
           {
             "mark": "key",
@@ -10882,7 +10952,8 @@
           },
           {
             "en": "The Red Pawns are the most vicious of the Queen's ranks: no mercy, no prisoners. They raise the Raiders they kill as undead in her service.",
-            "es": "Los Peones Rojos son los más despiadados de sus filas: sin piedad y sin prisioneros. Alzan como no muertos a su servicio a los Incursores que matan."
+            "es": "Los Peones Rojos son los más despiadados de sus filas: sin piedad y sin prisioneros. Alzan como no muertos a su servicio a los Incursores que matan.",
+            "rule": "Red Pawns"
           },
           {
             "en": "Only the Red Queen knows what the machines are for.",
@@ -11023,15 +11094,18 @@
         "points": [
           {
             "en": "The Hall Wardens fight to the death, but half-heartedly.",
-            "es": "Los Hall Wardens pelean a muerte, pero sin ganas."
+            "es": "Los Hall Wardens pelean a muerte, pero sin ganas.",
+            "rule": "The time loop"
           },
           {
             "en": "When the party loses, the memory of the fight fades like a dream upon waking.",
-            "es": "Cuando el grupo pierde, el recuerdo del combate se borra como un sueño al despertar."
+            "es": "Cuando el grupo pierde, el recuerdo del combate se borra como un sueño al despertar.",
+            "rule": "The time loop"
           },
           {
             "en": "When the party wins, the dwarves, alive, celebrate the party's good luck and leave through a door that glows faintly in the shadows. Then a new group of Raiders comes out of the dark on the far side.",
-            "es": "Cuando el grupo gana, los enanos, vivos, celebran la buena suerte del grupo y salen por una puerta que brilla tenue entre las sombras. Entonces llega otro grupo de Incursores por el lado opuesto."
+            "es": "Cuando el grupo gana, los enanos, vivos, celebran la buena suerte del grupo y salen por una puerta que brilla tenue entre las sombras. Entonces llega otro grupo de Incursores por el lado opuesto.",
+            "rule": "The time loop"
           },
           {
             "mark": "key",
@@ -11190,7 +11264,8 @@
           },
           {
             "en": "The Temple holds 10+1d10 Raiders at once.",
-            "es": "El Templo admite 10+1d10 Incursores a la vez."
+            "es": "El Templo admite 10+1d10 Incursores a la vez.",
+            "rule": "Room"
           }
         ]
       },
@@ -11333,19 +11408,23 @@
           {
             "mark": "key",
             "en": "The Red Queen declared it neutral ground long ago, because the Black King controls the trade routes. It is, in effect, her safe deposit box. Moving from place to place is how it avoids his attacks.",
-            "es": "La Red Queen lo declaró territorio neutral hace mucho, porque el Black King controla las rutas de comercio. En la práctica es su caja fuerte. Cambiar de lugar es como esquiva los ataques del Rey."
+            "es": "La Red Queen lo declaró territorio neutral hace mucho, porque el Black King controla las rutas de comercio. En la práctica es su caja fuerte. Cambiar de lugar es como esquiva los ataques del Rey.",
+            "rule": "Neutral ground"
           },
           {
             "en": "Almost anything can be traded with the Red Queen here, if the price is paid. She collects magic items. The Mazeknights usually ask for sacrifices: powerful, useful prisoners to turn into undead.",
-            "es": "Aquí se puede comerciar casi cualquier cosa con la Red Queen, si se paga el precio. Ella colecciona objetos mágicos. Los Mazeknights suelen pedir sacrificios: prisioneros poderosos y útiles para volverlos no muertos."
+            "es": "Aquí se puede comerciar casi cualquier cosa con la Red Queen, si se paga el precio. Ella colecciona objetos mágicos. Los Mazeknights suelen pedir sacrificios: prisioneros poderosos y útiles para volverlos no muertos.",
+            "rule": "Neutral ground"
           },
           {
             "en": "Legend says the White Mazeknights are those the Red Queen spared, so they keep their personalities. Some claim they even got their souls back, and stay loyal and grateful to her in return.",
-            "es": "La leyenda dice que los White Mazeknights son los que la Red Queen perdonó, por eso conservan su personalidad. Hay quien dice que hasta recuperaron el alma y que a cambio le son leales y agradecidos."
+            "es": "La leyenda dice que los White Mazeknights son los que la Red Queen perdonó, por eso conservan su personalidad. Hay quien dice que hasta recuperaron el alma y que a cambio le son leales y agradecidos.",
+            "rule": "Neutral ground"
           },
           {
             "en": "Red Bishops visit the Emporium regularly.",
-            "es": "Los Alfiles Rojos visitan el Emporio con regularidad."
+            "es": "Los Alfiles Rojos visitan el Emporio con regularidad.",
+            "rule": "Contract Devil"
           }
         ]
       },
@@ -11477,16 +11556,19 @@
           },
           {
             "en": "It can confirm whether something is or is not in a Chamber of interest, but it is not much use for finding the way.",
-            "es": "Sirve para confirmar si algo está o no en una Cámara que interesa, pero no ayuda mucho a orientarse en el Laberinto."
+            "es": "Sirve para confirmar si algo está o no en una Cámara que interesa, pero no ayuda mucho a orientarse en el Laberinto.",
+            "rule": "Study the model"
           },
           {
             "en": "Many think they can come back with tools to study it. They cannot: as if it remembered its visitors, it never appears again to anyone who has set foot in it.",
-            "es": "Muchos creen que podrán volver con material para estudiarla. No es así: como si recordara a sus visitantes, no vuelve a aparecer a quien ya la pisó."
+            "es": "Muchos creen que podrán volver con material para estudiarla. No es así: como si recordara a sus visitantes, no vuelve a aparecer a quien ya la pisó.",
+            "rule": "Once in a lifetime"
           },
           {
             "mark": "key",
             "en": "The best use: recognize known places, learn their patterns, scry on enemies and set Check Points.",
-            "es": "Lo mejor que se puede hacer: reconocer lugares conocidos, aprender sus patrones, espiar a los enemigos y fijar Check Points."
+            "es": "Lo mejor que se puede hacer: reconocer lugares conocidos, aprender sus patrones, espiar a los enemigos y fijar Check Points.",
+            "rule": "Study the model"
           }
         ]
       },
@@ -11704,7 +11786,8 @@
           },
           {
             "en": "Unlike their cousins in the rest of the Maze, the Mikites here are peaceful. The Myconids are permanent visitors.",
-            "es": "Al contrario que sus primos del resto del Laberinto, los Mikites de aquí son pacíficos. Los Myconids son visitantes permanentes."
+            "es": "Al contrario que sus primos del resto del Laberinto, los Mikites de aquí son pacíficos. Los Myconids son visitantes permanentes.",
+            "rule": "No fire"
           },
           {
             "mark": "key",
@@ -11813,7 +11896,8 @@
           },
           {
             "en": "Climbing is very hard without proper gear: the polished bark is nearly indestructible, and at the top, sparks of wild raw magic are a danger of their own.",
-            "es": "Trepar es muy difícil sin el equipo adecuado: la corteza pulida es casi indestructible y, arriba, las chispas de magia salvaje en bruto son un peligro aparte."
+            "es": "Trepar es muy difícil sin el equipo adecuado: la corteza pulida es casi indestructible y, arriba, las chispas de magia salvaje en bruto son un peligro aparte.",
+            "rule": "Climbing the Tree"
           }
         ]
       },
@@ -11945,11 +12029,13 @@
           },
           {
             "en": "The sparks are Hearth Magic, raw magic distilled to its purest form (shades of the Words of Creation).",
-            "es": "Las chispas son Magia del Hogar, magia en bruto destilada en su forma más pura (sombras de las Palabras de la Creación)."
+            "es": "Las chispas son Magia del Hogar, magia en bruto destilada en su forma más pura (sombras de las Palabras de la Creación).",
+            "rule": "Don't touch"
           },
           {
             "en": "The tree is Sapient Metal, the hardest substance in the universe. Nothing can be taken from it but the Splinters.",
-            "es": "El árbol es de Sapient Metal, la sustancia más dura del universo. No se le puede quitar nada salvo las Astillas."
+            "es": "El árbol es de Sapient Metal, la sustancia más dura del universo. No se le puede quitar nada salvo las Astillas.",
+            "rule": "Climbing the Tree"
           }
         ]
       },
@@ -12125,7 +12211,8 @@
           },
           {
             "en": "The Gargoyles hide between the shelves. They are made of Sapient Wood, which makes them dangerous foes.",
-            "es": "Las Gárgolas se esconden entre las estanterías. Son de Sapient Wood, y eso las hace enemigas peligrosas."
+            "es": "Las Gárgolas se esconden entre las estanterías. Son de Sapient Wood, y eso las hace enemigas peligrosas.",
+            "rule": "The three rules"
           },
           {
             "en": "Now and then Myconids walk toward the center carrying books and scrolls, probably taken from dead Raiders to keep in the Library.",
@@ -12133,12 +12220,14 @@
           },
           {
             "en": "By the pond waits a very old, almost naked man in nine sets of shackles, two on each limb and one at the neck. The shackles look light and the chains vanish in the air, yet he seems crushed by them. He calls himself the Last Prisoner, in a deep, powerful voice.",
-            "es": "Junto al estanque espera un hombre muy viejo y casi desnudo con nueve juegos de grilletes, dos en cada extremidad y uno en el cuello. Los grilletes parecen ligeros y las cadenas se desvanecen en el aire, pero él parece aplastado por su peso. Se presenta como el Último Prisionero, con una voz profunda y poderosa."
+            "es": "Junto al estanque espera un hombre muy viejo y casi desnudo con nueve juegos de grilletes, dos en cada extremidad y uno en el cuello. Los grilletes parecen ligeros y las cadenas se desvanecen en el aire, pero él parece aplastado por su peso. Se presenta como el Último Prisionero, con una voz profunda y poderosa.",
+            "rule": "The Last Prisoner"
           },
           {
             "mark": "key",
             "en": "He tells them they have reached the end of the Maze (Chapter 6: The Way Out).",
-            "es": "Les dice que han llegado al final del Laberinto (Capítulo 6: The Way Out)."
+            "es": "Les dice que han llegado al final del Laberinto (Capítulo 6: The Way Out).",
+            "rule": "The Last Prisoner"
           }
         ]
       },
@@ -12581,16 +12670,19 @@
               "es": "pregunta a cada jugador"
             },
             "en": "Each Raider gets their own dream: a heaven, their family back, all the gold in the world.",
-            "es": "Cada Incursor tiene su propio sueño: un paraíso, recuperar a su familia, todo el oro del mundo."
+            "es": "Cada Incursor tiene su propio sueño: un paraíso, recuperar a su familia, todo el oro del mundo.",
+            "rule": "The dream"
           },
           {
             "mark": "key",
             "en": "To see through the dream, the Raider must understand what they truly wish for and how they could achieve it.",
-            "es": "Para ver a través del sueño, el Incursor debe entender qué desea de verdad y cómo podría lograrlo."
+            "es": "Para ver a través del sueño, el Incursor debe entender qué desea de verdad y cómo podría lograrlo.",
+            "rule": "Disbelieve"
           },
           {
             "en": "The Dream Lord will try to stop them at any cost.",
-            "es": "El Dream Lord intentará detenerlos a toda costa."
+            "es": "El Dream Lord intentará detenerlos a toda costa.",
+            "rule": "Disbelieve"
           }
         ]
       },
@@ -12764,7 +12856,8 @@
           },
           {
             "en": "Here they share what they learn on patrol and plot nonsensical plans. The Hearth is a beacon that guides them back, and it burns on the things they collect.",
-            "es": "Aquí comparten lo que averiguan en sus patrullas y traman planes sin sentido. El Hogar es un faro que los guía de vuelta y arde con las cosas que recolectan."
+            "es": "Aquí comparten lo que averiguan en sus patrullas y traman planes sin sentido. El Hogar es un faro que los guía de vuelta y arde con las cosas que recolectan.",
+            "rule": "It is a Bonfire"
           }
         ]
       },
