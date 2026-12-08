@@ -822,7 +822,6 @@ export class ChamberView {
     const isDm = (e) => !e.perKill && (e.kind === "dm" || (["loot", "exclusiveLoot"].includes(e.kind) && !NOT_AMOUNTS.test(E.loc(e.of))));
     const rows = fixedLines.filter((e) => e.kind === "one").reverse().map((e) => this.oneRow(e));
     rows.push(...fixedLines.filter(isDm).map((e) => this.dmRow(e, page)));
-    rows.push(...fixedLines.filter((e) => e.perKill && this.countOf(e.perKill, e.part) !== 0).map((e) => this.perKillRow(e)));
     // Primero lo seguro (lo que está sin tirar), luego lo que hace falta para entrar y al final lo opcional.
     const top = kidsOf(null).filter((c) => c.group !== "ultimate");
     const saved = this.ores;
@@ -884,16 +883,6 @@ export class ChamberView {
     const c = this.children().find((x) => x.key === `chamber.extra.${id}` && x.split);
     const sp = c ? this.splitOf(c) : null;
     return sp ? sp[part] : null;
-  }
-
-  /** Lo que deja cada enemigo derrotado (Deep Tombs, Tombs): una línea con las piezas y, a la derecha, cuántos enemigos hay. */
-  perKillRow(e) {
-    const n = this.countOf(e.perKill, e.part);
-    return `<div class="derived-row perkill-row${this.isNew("perkill:" + E.loc(e.of))}" title="${h(T("perKillHint"))}">
-      <p class="derived-label">${h(E.loc(e.of))}</p>
-      <ul class="perkill-items">${e.items.map((x) => `<li>${this.named(x)}</li>`).join("")}</ul>
-      <span class="perkill-n">${n != null ? `<span class="perkill-x">×</span>${h(n)}` : `<span class="perkill-wait">${h(T(e.part ? "perKillWaitRoll" : "perKillWait"))}</span>`}</span>
-    </div>`;
   }
 
   /** Las tiradas por nivel en una sola fila: una casilla por nivel con su número encima, y la suma. */
@@ -2176,7 +2165,7 @@ export class ChamberView {
             : e?.stats?.["S&T"] ? `<p class="beast-kind">${h(this.beastEs(e.stats["S&T"]))}</p>` : ""}
           ${e?.stats?.nostats && !sg ? `<p class="beast-kind">${e.family ? `${h(familyName(e.family, lang() === "es"))} · ` : ""}${h(T("beast").nostatsShort)}</p>` : ""}
           ${it.notes?.length ? `<p class="beast-note">${it.notes.map(h).join(" · ")}</p>` : ""}
-          ${drop ? `<p class="beast-drop"${drop.text ? ` title="${h(drop.text)}"` : ""}><span class="beast-drop-lab">${h(T("beast").loot)}</span> ${this.dropWhat(drop)}</p>` : ""}
+          ${drop ? `<p class="beast-drop${drop.parts ? " is-parts" : ""}"${drop.text ? ` title="${h(drop.text)}"` : ""}><span class="beast-drop-lab">${h(T("beast").loot)}</span> ${this.dropWhat(drop)}</p>` : ""}
         </div>
         ${sm ? `<div class="beast-stones">${this.beastStones(sm)}</div>` : ""}
         ${made ? `<div class="beast-made">${made}</div>` : ""}
@@ -2231,7 +2220,7 @@ export class ChamberView {
         if (n === 0) continue;
         const who = [].concat(e.beast ?? []);
         who.forEach((b) => covered.add(b));
-        out.push({ name: who[0] ?? E.loc(e.of), who, qty: n, kind: "drop", parts: e.items });
+        out.push({ name: who[0] ?? E.loc(e.of), who, qty: n, kind: "drop", parts: e.items, optional: e.optional ?? [] });
       }
     }
     for (const b of beasts) {
@@ -2248,7 +2237,9 @@ export class ChamberView {
 
   /** Una fila de «lo que deja»: el enemigo (abre su ficha), cuántos hay y, debajo, lo que deja cada uno. */
   dropWhat(it) {
-    return it.parts ? it.parts.map((x) => `<span class="drop-part">${this.named(x)}</span>`).join("") : h(it.text);
+    const opt = (x) => it.optional?.includes(x);
+    const parts = it.parts && [...it.parts.filter((x) => !opt(x)), ...it.parts.filter(opt)];
+    return parts ? parts.map((x) => `<span class="drop-part${opt(x) ? " is-optional" : ""}">${this.named(x)}${opt(x) ? ` <i class="drop-opt">${h(T("ifTaken"))}</i>` : ""}</span>`).join("") : h(it.text);
   }
 
   /** Lo que hay en la cámara, por tirada: el resultado y, debajo, cada cosa que salió con su cantidad.
@@ -2387,9 +2378,16 @@ export class ChamberView {
       const killed = [].concat(e.beast).reduce((a, b) => a + ((d.kills ?? {})[b] ?? 0), 0);
       const done = d.live.filter((x) => x.key === key).reduce((a, x) => a + (x.n ?? 0), 0);
       const left = Math.max(0, killed - done);
+      const who = [].concat(e.beast)[0], opt = e.optional ?? [], must = e.items.filter((x) => !opt.includes(x));
+      // Lo opcional (el Ataúd) se anota aparte, solo si se lo llevan.
+      const optBtns = opt.map((x) => {
+        const k = `${key}.opt.${x}`;
+        const l = Math.max(0, killed - d.live.filter((y) => y.key === k).reduce((a, y) => a + (y.n ?? 0), 0));
+        return `<button type="button" class="record-btn is-optional" data-action="perkill" data-key="${h(k)}" data-n="${l}" data-items="${h(x)}" data-who="${h(who)}" ${l ? "" : "disabled"}>+ ${h(esName(x))}${l ? ` ×${l}` : ""}</button>`;
+      }).join("");
       return `<div class="live-row extract-row perkill-extract">
-        <p class="live-label"><span class="live-name">${h(E.loc(e.of))}</span> <span class="perkill-list">${h(e.items.join(" · "))}</span></p>
-        <div class="live-inputs"><span class="perkill-state">${h(T("perKillState")(killed, left))}</span><button type="button" class="record-btn" data-action="perkill" data-key="${h(key)}" data-n="${left}" data-items="${h(e.items.join("|"))}" data-who="${h([].concat(e.beast)[0])}" ${left ? "" : "disabled"}>+ ${h(T("record"))}${left ? ` ×${left}` : ""}</button></div>
+        <p class="live-label"><span class="live-name">${h(E.loc(e.of))}</span> <span class="perkill-list">${h(must.map(esName).join(" · "))}${opt.length ? ` <i class="drop-opt">· ${h(opt.map(esName).join(" · "))} ${h(T("ifTaken"))}</i>` : ""}</span></p>
+        <div class="live-inputs"><span class="perkill-state">${h(T("perKillState")(killed, left))}</span><button type="button" class="record-btn" data-action="perkill" data-key="${h(key)}" data-n="${left}" data-items="${h(must.join("|"))}" data-who="${h(who)}" ${left ? "" : "disabled"}>+ ${h(T("record"))}${left ? ` ×${left}` : ""}</button>${optBtns}</div>
       </div>`;
     }).join("");
     const groups = new Map();
@@ -2648,7 +2646,7 @@ export class ChamberView {
       else if (a === "perkill") {
         const n = +el.dataset.n, items = el.dataset.items.split("|");
         if (!n) return;
-        this.d.live.push({ key: el.dataset.key, round: this.d.round, n, bag: Object.fromEntries(items.map((x) => [x, n])), text: `${el.dataset.who} ×${n} → ${items.join(", ")}` });
+        this.d.live.push({ key: el.dataset.key, round: this.d.round, n, bag: Object.fromEntries(items.map((x) => [x, n])), text: `${el.dataset.who} ×${n} → ${items.map(esName).join(", ")}` });
       }
       else if (a === "take") {
         // Se llevan una cosa de un cuerpo: va a lo que cargan y al registro.
