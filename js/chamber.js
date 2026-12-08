@@ -816,7 +816,7 @@ export class ChamberView {
       <p class="gq-text" id="ghoul-q-text">${h(T("blackSpotQ"))}</p>
       <p class="gq-src" title="${h(T("blackSpotHint"))}">${h(T("blackSpotShort"))}</p>
       <span class="gq-pick">${opt(1, T("yesWord"))}${opt(0, T("noWord"))}</span>
-      ${waiting ? `<p class="gq-need">${h(T("blackSpotNeed"))}</p>` : ""}</div>`;
+</div>`;
   }
 
   choices(der) {
