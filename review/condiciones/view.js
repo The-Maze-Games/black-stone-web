@@ -14,6 +14,9 @@
     ledeProp: { es: "Los cambios que pediste, pintados con el código de la app pero solo en esta página: la app no cambia hasta que los apruebes. «Como en la app hoy» enseña lo que tiene ahora la app, para comparar.",
                 en: "The changes you asked for, drawn with the app's code but only on this page: the app does not change until you approve them. «As in the app today» shows what the app has now, to compare." },
     atRoll: { es: "Al tirar · sección II", en: "When rolled · section II" }, atPlay: { es: "En partida · La sala", en: "In play · The Chamber" }, atCard: { es: "Al pulsar su nombre · ficha", en: "Clicking its name · sheet" },
+    atRollInhab: { es: "Al tirar · sección VI Habitantes", en: "When rolled · section VI Inhabitants" },
+    wildAll: { es: "Los efectos de la Tabla 3.1 (para revisar)", en: "Table 3.1 effects (to review)" },
+    mmDecides: { es: "Decisión del Máster", en: "Maze Master's call" }, mmDecidesNote: { es: "El libro no trae este resultado: el Máster decide qué pasa.", en: "The book has no result here: the Maze Master decides what happens." },
     noPlay: { es: "En La sala solo sale el nombre.", en: "The Chamber only shows the name." }, noPlayNone: { es: "Sin condición: La sala no la nombra.", en: "No condition: the Chamber does not name it." },
     reroll: { es: "Volver a tirar", en: "Roll again" }, loading: { es: "Cargando lo que pinta la app…", en: "Loading the app's view…" },
     noCard: { es: "La app no abre ficha para esta condición.", en: "The app opens no sheet for this condition." },
@@ -178,10 +181,25 @@
     const quiet = /is-quiet/.test(r.roll);
     const none = /^no condition$/i.test(r.name);
     slot.innerHTML = `<div class="cn-app-col cn-at-roll"><p class="cn-app-h">${L(UI.atRoll)}${random ? `<button type="button" class="cn-reroll" data-reroll="${n}">${L(UI.reroll)}</button>` : ""}</p>
-        <div class="chamber cn-chamber" data-state="setup"><div class="chamber-body">${quiet ? `<p class="cn-loading">${L(UI.noRoll)}</p>` : r.roll}</div></div></div>
+        <div class="chamber cn-chamber" data-state="setup"><div class="chamber-body">${quiet ? `<p class="cn-loading">${L(UI.noRoll)}</p>` : r.roll}</div></div>${r.inhab ? `<p class="cn-app-h cn-app-h2">${L(UI.atRollInhab)}</p><div class="chamber cn-chamber" data-state="setup"><div class="chamber-body">${r.inhab}</div></div>` : ""}${wildAll(n)}</div>
       <div class="cn-app-col cn-at-play"><p class="cn-app-h">${L(UI.atPlay)}</p>
         <div class="chamber cn-chamber" data-state="playing"><div class="play-panel tab-room"><div class="manifest">${r.play || `<p class="cn-loading">${L(none ? UI.noPlayNone : UI.noPlay)}</p>`}</div></div></div>
         <p class="cn-app-h">${L(UI.atCard)}</p>${r.card || `<p class="cn-loading">${L(UI.noCard)}</p>`}</div>`;
+  }
+
+  /* Wild Magic: los 100 resultados de la Tabla 3.1, para revisarlos (solo en esta página). */
+  let wildTable = null;
+  fetch("../../data/table-3-1.json").then((r) => r.json()).then((t) => { wildTable = t; }).catch(() => {});
+  function wildAll(n) {
+    if (n < 12 || n > 16 || !wildTable) return "";
+    const rows = [];
+    for (let i = 1; i <= 100; i++) {
+      const e = wildTable.results[String(i)], last = rows[rows.length - 1];
+      if (last && last.name === e.result) last.to = i; else rows.push({ from: i, to: i, name: e.result, page: e.page, note: wildTable.fx?.[String(i)]?.note });
+    }
+    const gap = (x) => /^to review$/i.test(x);
+    return `<details class="cn-wild"><summary>${L(UI.wildAll)}</summary><table><tbody>${rows.map((x) => `<tr${gap(x.name) ? ' class="is-gap"' : ""}><th>${rng([x.from, x.to])}</th>
+      <td><b>${esc(gap(x.name) ? L(UI.mmDecides) : x.name)}</b> <span class="cn-page-s">p. ${x.page}</span><span>${esc(gap(x.name) ? L(UI.mmDecidesNote) : L(x.note))}</span></td></tr>`).join("")}</tbody></table></details>`;
   }
 
   let fillRun = 0;
@@ -238,7 +256,7 @@
     if (act) {
       ev.preventDefault();
       const a = act.dataset.action;
-      if (a === "live-roll" || a === "legend-piece") paintOne(act.closest("[data-app-cond]"), { action: a, key: act.dataset.key, value: act.dataset.n });
+      if (a === "live-roll" || a === "legend-piece" || a === "poly-roll") paintOne(act.closest("[data-app-cond]"), { action: a, key: act.dataset.key, value: act.dataset.n });
     }
   });
   document.addEventListener("change", (ev) => {

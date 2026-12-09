@@ -160,3 +160,13 @@
 .cn-at-play .manifest { display: grid; gap: 8px; }
 .cn-at-play .cn-app-h + .pop, .cn-at-play .manifest + .cn-app-h { margin-top: 10px; }
 .is-prop .cn-mark { color: #1a0f08; background: var(--gold); border-color: var(--gold); }
+.cn-wild { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.cn-wild summary { cursor: pointer; font: 600 13px var(--title); letter-spacing: .06em; color: var(--gold); }
+.cn-wild table { width: 100%; margin-top: 8px; border-collapse: collapse; }
+.cn-wild th { width: 64px; padding: 6px 8px; vertical-align: top; text-align: left; font: 700 14px var(--title); color: var(--dim); font-variant-numeric: lining-nums; }
+.cn-wild td { padding: 6px 8px; border-top: 1px solid var(--line); font: 400 15px/1.4 var(--text); color: #cfc4b0; }
+.cn-wild td b { font: 700 14px var(--title); color: var(--fg); margin-right: 4px; }
+.cn-wild td > span:last-child { display: block; }
+.cn-wild tr.is-gap td b { color: var(--gold); }
+.cn-page-s { font: italic 13px var(--text); color: var(--gold); }
+.cn-app-h2 { margin-top: 14px; }

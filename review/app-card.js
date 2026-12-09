@@ -2,7 +2,7 @@
    Usa el código de la app: lo que cambie allí se ve aquí sin tocar las vistas. */
 import * as E from "../js/engine.js";
 import { Db } from "../js/db.js";
-import { ChamberView } from "../js/chamber.js?v=20261209b";
+import { ChamberView } from "../js/chamber.js?v=20261209c";
 
 const { Tables } = E;
 const root = new URL("../", import.meta.url).href;
@@ -51,19 +51,23 @@ function paintCondition(view, n) {
   const der = E.derive(view.d.rolls, view.t);
   view.seen = null; view.fresh = new Set();
   const name = view.t.name("B", n);
-  const roll = view.section("condition", 2, der, view.children());
+  const kids = view.children();
+  const roll = view.section("condition", 2, der, kids);
+  // Propuesta: lo que la condición trae de enemigos va en Habitantes (Double Monster, Ghoul Pack, Torcher).
+  const moved = view.preview && kids.some((c) => view.sectionOf(c) === "inhabitant");
+  const inhab = moved ? view.section("inhabitant", 6, der, kids) : "";
   // En partida: la tarjeta «II Condición» de La sala (y lo que la sala pone arriba por la condición).
   view.d.locked = true;
   let play = "";
   try {
     const ids = E.ROLLS.map((x) => x.id);
-    const groups = view.manifest(der, ids).filter((g) => g.id === "condition");
+    const groups = view.manifest(der, ids).filter((g) => g.id === "condition" || (moved && g.id === "inhabitant"));
     const html = view.roomTab(der, "", ids, groups);
     const doc = new DOMParser().parseFromString(`<div>${html}</div>`, "text/html");
-    play = [...doc.querySelectorAll(".circle-note, fieldset.choice, .m-condition")].map((x) => x.outerHTML).join("");
+    play = [...doc.querySelectorAll(".circle-note, fieldset.choice, .cc-torcher, .m-condition, .m-inhabitant")].map((x) => x.outerHTML).join("");
   } finally { view.d.locked = false; }
   const card = view.lookup(name) ? view.card(name) : "";
-  return { name, roll, play, card, excluded: der.conditionExcluded };
+  return { name, roll, inhab, play, card, excluded: der.conditionExcluded };
 }
 
 window.BSAppCard = {
@@ -84,6 +88,7 @@ window.BSAppCard = {
     return withState(n, preview, (view) => {
       if (choice) view.setChoice(choice, Number(value));
       else if (action === "live-roll") { view.d.locked = true; try { view.liveRoll(key); } finally { view.d.locked = false; } }
+      else if (action === "poly-roll") view.polyRoll();
       else if (action === "legend-piece") { view.d.typed["condition.state.legendary-piece"] = Number(value); view.setChoice(E.LEGENDARY_MODE, 2); }
       return paintCondition(view, n);
     });
