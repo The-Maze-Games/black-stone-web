@@ -3,7 +3,7 @@
 // ya tiradas, pero sólo las filas de esa categoría) y, después, cada miembro que la Tabla D no trae (con «1»), en el orden del libro.
 // Para quitarlo: borrar este archivo, su import en js/main.js, su línea en sw.js y el bloque «MODO DE PRUEBA» de css/app.css.
 // No toca chamber.js: envuelve algunos métodos de ChamberView y, sin un número negativo, todo sigue igual.
-import { ChamberView, troopLabel } from "./chamber.js";
+import { ChamberView, troopLabel, rowRank } from "./chamber.js";
 import { GROUPS, canon, byBook } from "./habitantes-orden.js";
 import { h } from "./util.js";
 import { lang } from "./i18n.js";
@@ -117,7 +117,7 @@ P.section = function (id, n, der, kids) {
     return d.innerHTML;
   }).join("");
   // Sólo lo de esta categoría (Giovani: los Ghouls del Whisperer no van con los Raiders); las filas escondidas se quedan.
-  for (const row of [...box.children]) if (!row.hidden && !mine(this, row.dataset.rank)) row.remove();
+  for (const row of [...box.children]) if (!row.hidden && !mine(this, rowRank(row))) row.remove();
   // Lo que se repite va en una sola fila con la cantidad sumada: 3 + 2 = 5; 1d4 + 1d4 = 2d4 (Giovani).
   const seen = new Map();
   for (const row of [...box.children]) {
@@ -136,13 +136,13 @@ P.section = function (id, n, der, kids) {
     row.remove();
   }
   // Después, los miembros que la Tabla D no trae, con «1».
-  const have = new Set([...box.children].map((r) => r.dataset.rank).filter(Boolean).map(Number));
+  const have = new Set([...box.children].map(rowRank).filter((r) => r != null));
   for (const x of this.dbgMembers()) {
     if (have.has(x.rank)) continue;
     have.add(x.rank);
     box.appendChild(parse(this.oneRow({ of: x.link })));
   }
-  byBook([...box.children], (r) => r.dataset.rank, (v) => (v ? +v : null)).forEach((r) => box.appendChild(r));
+  byBook([...box.children], rowRank, (v) => v).forEach((r) => box.appendChild(r));
   first.classList.remove("is-current", "is-waiting");
   return this.troopSubs(first.outerHTML);
 };

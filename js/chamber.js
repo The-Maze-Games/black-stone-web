@@ -203,6 +203,8 @@ export const sameName = (name) => { const c = canon(name); return c ? (c.sub ? `
 /** Un habitante como se lee en La sala y el Bestiario: su nombre de ficha (sameName) y en singular, con la pieza entre paréntesis. */
 export const troopLabel = (name) => (canon(name) ? sameName(name) : String(name).replace(/^(.*?)(\s*\([^()]*\))?$/, (x, a, b) => singular(a) + (b ?? "")));
 export { byBook };
+/** El lugar en el libro de una fila de Habitantes (o de la fila que envuelve, como los Raiders con su equipo). */
+export const rowRank = (r) => { const v = r.dataset.rank ?? r.querySelector("[data-rank]")?.dataset.rank; return v == null || v === "" ? null : +v; };
 
 export class ChamberView {
   constructor(tables, onLogChange) {
@@ -1035,8 +1037,8 @@ export class ChamberView {
     const tpl = document.createElement("template");
     tpl.innerHTML = html;
     const box = tpl.content.querySelector(".derived") ?? tpl.content, rows = [...box.children];
-    if (rows.filter((r) => r.dataset.rank).length < 2) return html;
-    byBook(rows, (r) => r.dataset.rank, (v) => (v ? +v : null)).forEach((r) => box.appendChild(r));
+    if (rows.filter((r) => rowRank(r) != null).length < 2) return html;
+    byBook(rows, rowRank, (v) => v).forEach((r) => box.appendChild(r));
     return tpl.innerHTML;
   }
 
