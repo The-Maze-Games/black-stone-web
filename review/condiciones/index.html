@@ -10,6 +10,7 @@
   <script src="../../js/nums.js"></script>
   <script src="../shell.js"></script>
   <link rel="stylesheet" href="view.css">
+  <script type="module" src="../app-card.js"></script>
 </head>
 <body data-section="condiciones">
   <main class="rv-main cn-main">
@@ -25,6 +26,10 @@
 
     <div class="cn-tools">
       <p class="cn-tally"></p>
+      <div class="cn-filter cn-mode" role="group" data-t-label="mode">
+        <button type="button" data-mode="app" aria-pressed="true"></button>
+        <button type="button" data-mode="review" aria-pressed="false"></button>
+      </div>
       <div class="cn-filter" role="group" data-t-label="filter">
         <button type="button" data-filter="all" aria-pressed="true"></button>
         <button type="button" data-filter="issues" aria-pressed="false"></button>
