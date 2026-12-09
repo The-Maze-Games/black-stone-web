@@ -1021,6 +1021,7 @@ export class ChamberView {
     while (/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/.test(x)) { x = x.replace(/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/, ""); tries.push(x); }
     // Otros nombres del libro para la misma ficha (auditoría de ítems, 2026-12-07).
     tries.push(...tries.map((y) => ITEM_ALIAS[fold(y)]).filter(Boolean));
+    if (/^rookie mazeknights?$/i.test(String(name).trim())) tries.push("Mazeknight (Rookie)");
     const mat = /\(([^()]+)\)\s*$/.exec(name)?.[1];
     const matOf = (m) => (m ? db.materials.find((y) => fold(y.name) === fold(m)) : null);
     // Armaduras, escudos y cascos: «Chain mail (iron)» → su clase Agnostic y su material.
@@ -1436,8 +1437,10 @@ export class ChamberView {
   creaturePage(name, twinned = false) {
     const items = this.t.bestiary ?? [];
     const norm = (x) => x.toLowerCase().replace(/\([^)]*\)?/g, " ").replace(/[^a-z ]/g, " ").replace(/\bmen\b|men\b/g, "man").replace(/s\b/g, "").replace(/\s+/g, " ").trim();
+    // La ficha del libro se llama al revés: «Mazeknight (Rookie)», p. 343.
     const key = norm(name);
     if (!key) return null;
+    if (key === "rookie mazeknight") { const r = items.find((x) => x.name === "Mazeknight (Rookie)"); if (r) return r.page; }
     const exact = items.find((x) => norm(x.name) === key);
     if (exact) return exact.page;
     let best = null;

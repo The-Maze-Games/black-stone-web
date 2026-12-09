@@ -84,7 +84,7 @@ const tidy = (s) => s.replace(/[()&+]/g, " ").trim().replace(/^(plus|and)\b|\b(p
 
 /** Las tropas que las tablas nombran a medias (Giovani, 2026-12-09; libro pp. 338-345): «Hitmen» son los Common Hitmen,
  *  «Black Pawn» es el Master Hitman; igual con los Mazeknights y la Red Pawn. Los Rookie ya tienen su nombre. */
-const TROOPS = { "hitmen": "Common Hitmen", "mazeknights": "Common Mazeknights", "black pawn": "Master Hitman (Black Pawn)", "red pawn": "Mazeknight Captain (Red Pawn)" };
+const TROOPS = { "hitmen": "Common Hitmen", "mazeknights": "Common Mazeknights", "black pawn": "Master Hitman (Black Pawn)", "red pawn": "Mazeknight Captain (Red Pawn)", "rookie mazeknight": "Rookie Mazeknights" };
 export const troopName = (s) => TROOPS[String(s ?? "").trim().toLowerCase()] ?? s;
 
 /** Cada dado de un texto del libro con lo que cuenta. «1d6+1 Nothics» → Nothics; «Ghoul Pack (1d4+1)» → Ghoul Pack. */
