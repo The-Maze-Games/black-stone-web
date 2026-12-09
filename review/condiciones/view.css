@@ -154,3 +154,9 @@
 @media (max-width: 1100px) { .cn-app { grid-template-columns: minmax(0, 1fr); } }
 .cn-audit-l li { font-size: 16px; line-height: 1.45; color: #cfc4b0; }
 .cn-mode-app .cn-lang { display: none; }
+/* Tres vistas: al tirar a la izquierda; en partida y ficha a la derecha. */
+.cn-at-play { align-content: start; }
+.cn-at-play .play-panel { padding: 0; }
+.cn-at-play .manifest { display: grid; gap: 8px; }
+.cn-at-play .cn-app-h + .pop, .cn-at-play .manifest + .cn-app-h { margin-top: 10px; }
+.is-prop .cn-mark { color: #1a0f08; background: var(--gold); border-color: var(--gold); }

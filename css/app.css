@@ -1722,3 +1722,50 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
    -1 en Habitantes: todos los resultados de la Tabla D a la vez (js/prueba-habitantes.js). Quitar con ese archivo. */
 .dbg-banner { margin: 0 0 1rem; padding: .6rem .9rem; border: 2px dashed #e0b040; color: #f3d98a; background: rgba(224, 176, 64, .08); font-size: .95rem; }
 .dbg-banner b { letter-spacing: .08em; }
+
+/* ---- Propuesta de condiciones (/review/condiciones/, 2026-12-09): solo aparece con `preview` hasta que se apruebe. ---- */
+/* Double Monster y Legendary Raider: dos tarjetas lado a lado; se elige una. */
+.cc { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; }
+.cc legend { padding: 0 0 8px; font: 700 13px var(--title); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.cc.is-needed legend { color: var(--danger); }
+.cc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cc-card { position: relative; display: grid; align-content: start; gap: 6px; padding: 14px 16px 16px 44px; cursor: pointer; background: #0a0807;
+  border: 1px solid var(--line); transition: border-color .15s, background .15s; }
+.cc-card:hover { border-color: var(--gold-dim); }
+.cc-card.is-on { border-color: var(--gold); background: linear-gradient(180deg, rgba(168, 134, 79, .14), rgba(168, 134, 79, .03)); }
+.cc-card:not(.is-on) { opacity: .72; }
+.cc-card input { position: absolute; opacity: 0; pointer-events: none; }
+.cc-card:has(input:focus-visible) { outline: 2px solid var(--gold); outline-offset: 2px; }
+.cc-tick { position: absolute; left: 14px; top: 16px; width: 16px; height: 16px; transform: rotate(45deg); border: 1px solid var(--gold-dim); }
+.cc-card.is-on .cc-tick { background: var(--gold); border-color: var(--gold); box-shadow: 0 0 10px rgba(168, 134, 79, .6); }
+.cc-title { font: 700 17px/1.2 var(--title); letter-spacing: .03em; color: var(--fg); }
+.cc-text { font: 400 15px/1.4 var(--text); color: #cfc4b0; }
+.cc-got { font: italic 400 15px var(--text); color: var(--fg); }
+.cc-got span { font: 600 11px var(--title); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-right: 4px; }
+.cc-big { position: absolute; right: 14px; top: 10px; font: 700 30px/1 var(--title); color: rgba(168, 134, 79, .35); }
+.cc-who { font: 600 20px/1.2 var(--text); font-style: italic; color: var(--fg); }
+.cc-by { font: italic 400 13px var(--text); color: var(--gold); }
+.cc-pieces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.cc-piece { min-height: 30px; padding: 3px 10px; cursor: pointer; font: 600 12px var(--title); letter-spacing: .05em; color: var(--dim); background: transparent; border: 1px solid var(--line); }
+.cc-piece:hover { color: var(--fg); border-color: var(--gold-dim); }
+.cc-piece.is-on { color: var(--boxink); background: var(--box); border-color: var(--box); }
+.cc-play { margin: 6px 0 0; font: italic 400 16px var(--text); color: var(--fg); }
+@media (max-width: 640px) { .cc-cards { grid-template-columns: 1fr; } }
+/* El autor de la condición, chico, bajo su nombre en La sala. */
+.m-sub { display: block; font: italic 400 13px var(--text); color: var(--gold); }
+/* Wild Magic en partida: botón para tirar y los efectos que salieron, el último arriba. */
+.wild { --c: #8f7bff; display: grid; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.wild .rule-roll { justify-self: start; }
+.wild-hint { margin: 0; font: italic 400 14px var(--text); color: var(--dim); }
+.wild-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wild-fx { display: flex; gap: 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); opacity: .6; }
+.wild-fx.is-last { opacity: 1; border-color: rgba(143, 123, 255, .6); background: rgba(143, 123, 255, .08); }
+.wild-n { flex: none; min-width: 34px; padding: 3px 6px; text-align: center; font: 700 14px var(--title); color: var(--boxink); background: var(--box); }
+.wild-body { display: grid; gap: 2px; font: 400 15px/1.4 var(--text); }
+.wild-body b { font: 700 15px var(--title); letter-spacing: .03em; }
+.wild-note { color: #cfc4b0; }
+/* Mistchamber en partida: la niebla que salió, completa. */
+.mist { display: grid; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.mist-part p { margin: 0; font: 400 15px/1.45 var(--text); color: #cfc4b0; }
+.mist-part .mist-h { margin-bottom: 2px; font: 700 14px var(--title); letter-spacing: .05em; color: var(--fg); }
+.mist-var { font: italic 400 13px var(--text); letter-spacing: 0; color: var(--gold); }

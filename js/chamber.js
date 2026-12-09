@@ -37,6 +37,10 @@ const LEGEND_AUTHORS = { "Bookburner": "Alastor Guzman", "Bonebreaker": "Nadia R
 /** School Forbiddance en el Sistema de Incursión (Agnostic): la escuela de la Tabla 3.4 se lee como su escuela de runas (manual, p. IV). */
 const SCHOOL_RUNE = { Abjuration: "Protección", Conjuration: "Tiempo-Espacio", Divination: "Clarividencia", Enchantment: "Comando",
   Evocation: "Elementos", Illusion: "Ilusión", Necromancy: "Muerte", Transmutation: "Alteración" };
+/** La tirada de magia salvaje (Wild Magic, Tabla 3.1): en la propuesta se tira desde La sala y se ve el efecto. */
+const WILD_KEY = "live.magic-use";
+/** Legendary Raider (propuesta): en su lugar, qué Incursores de pieza trae (1 Caballo, 2 Alfil, 3 Torre, 4 Líder de otra Hoguera). */
+const LEGEND_PIECE = "condition.state.legendary-piece";
 function conditionRuleHtml(cr, rolled = null) {
   const L = (o) => E.loc(o) ?? "";
   const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<i${i <= dcStep(d) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
@@ -584,8 +588,11 @@ export class ChamberView {
     const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
     let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : id === "inhabitant" ? this.troopSubs(this.sortPieces(derived)) : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
-    if (id === "condition" && body.includes("<!--cond-top-->") && (derived || choiceHtml)) {
-      bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derived}</div>`); derivedHtml = ""; choiceHtml = "";
+    // Propuesta: el Legendary Raider (o el segundo encuentro) que salió ya va en su tarjeta de elección; no se repite debajo.
+    const carded = this.preview && id === "condition" && !d.locked && (E.inRange(r.condition, 65, 69) || E.inRange(r.condition, 37, 41));
+    if (carded) derivedHtml = "";
+    if (id === "condition" && body.includes("<!--cond-top-->") && ((carded ? "" : derived) || choiceHtml)) {
+      bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derivedHtml}</div>`); derivedHtml = ""; choiceHtml = "";
     }
     return `<section class="roll-section${skip && !fixed && !derived ? " is-skipped" : ""}${current ? " is-current" : ""}${waiting ? " is-waiting" : ""}${quiet ? " is-quiet" : ""}${unfold}" data-section="${id}">
       ${this.head(id, n, der, skip, fixed)}
@@ -848,9 +855,76 @@ export class ChamberView {
 </div>`;
   }
 
+  // ------------------------------------------------ propuesta de /review/condiciones/ (Giovani, 2026-12-09)
+  // Solo se ve con `this.preview` (la pinta la página de revisión). Al aprobarse se quita la condición y queda en la app.
+
+  /** Double Monster y Legendary Raider: las dos salidas lado a lado, como tarjetas que se eligen. */
+  choiceCards(der) {
+    const d = this.d, r = d.rolls, c = r.condition, t = this.t;
+    const P = T("prop");
+    const card = (key, name, value, on, title, body, cls = "") => `<label class="cc-card${on ? " is-on" : ""}${cls}">
+        <input type="radio" name="${name}" data-choice="${key}" value="${value}" ${on ? "checked" : ""} ${d.locked ? "disabled" : ""}>
+        <span class="cc-tick" aria-hidden="true"></span><span class="cc-title">${h(title)}</span>${body}</label>`;
+    if (c >= 37 && c <= 41) {
+      const v = d.typed[E.DOUBLE_MODE];
+      const second = this.children().find((x) => x.key === "condition.double.encounter" && d.typed[x.key] != null);
+      const got = second ? `<span class="cc-got"><span>${h(P.secondRoll)}</span> ${h(esName(t.name("D", d.typed[second.key])))}</span>` : "";
+      return `<fieldset class="cc${v == null ? " is-needed" : ""}"><legend>${h(P.doubleQ)}</legend><div class="cc-cards">
+        ${card(E.DOUBLE_MODE, "double", 1, v === 1, T("doubleTwo"), `<span class="cc-text">${h(P.doubleTwoText)}</span>${got}`)}
+        ${card(E.DOUBLE_MODE, "double", 2, v === 2, T("doubleTimes"), `<span class="cc-text">${h(P.doubleTimesText)}</span><span class="cc-big" aria-hidden="true">×2</span>`)}
+      </div></fieldset>`;
+    }
+    const v = d.typed[E.LEGENDARY_MODE] ?? 1;
+    const roll = this.children().find((x) => x.table === "3.3");
+    const who = roll && d.typed[roll.key] != null ? t.name("3.3", d.typed[roll.key]) : null;
+    const page = roll && d.typed[roll.key] != null ? t.page("3.3", d.typed[roll.key]) : null;
+    const by = who ? LEGEND_AUTHORS[who] : null;
+    const legend = who ? `<span class="cc-who">${this.named(who)}${page ? ` <span class="page">${h(T("page")(page))}</span>` : ""}</span>${by ? `<span class="cc-by">${h(T("byAuthor")(by))}</span>` : ""}` : `<span class="cc-text">${h(P.legendRolls)}</span>`;
+    const pc = d.typed[LEGEND_PIECE];
+    const pieces = P.pieces.map((p, i) => `<button type="button" class="cc-piece${pc === i + 1 ? " is-on" : ""}" data-action="legend-piece" data-n="${i + 1}" aria-pressed="${pc === i + 1}" ${v === 2 ? "" : "tabindex=\"-1\""}>${h(p)}</button>`).join("");
+    return `<fieldset class="cc"><legend>${h(P.legendQ)}</legend><div class="cc-cards">
+      ${card(E.LEGENDARY_MODE, "legendary", 1, v !== 2, P.legendOne, legend, " is-crown")}
+      ${card(E.LEGENDARY_MODE, "legendary", 2, v === 2, P.legendPieces, `<span class="cc-text">${h(P.legendPiecesText)}</span><span class="cc-pieces">${pieces}</span>`)}
+    </div></fieldset>`;
+  }
+
+  /** En partida, dentro de la tarjeta «II Condición» de La sala: lo que hace falta tener a la vista. */
+  condInPlay(der) {
+    const d = this.d, r = d.rolls, t = this.t;
+    if (r.condition == null || der.conditionExcluded) return "";
+    const c = der.rule?.fixedCondition ?? r.condition;
+    const P = T("prop");
+    // Wild Magic: cada vez que se usa magia se tira y se ve el efecto (sin la tabla; reconocerlo es en la mesa).
+    if (E.live(r, der).some((x) => x.key === WILD_KEY)) {
+      const got = (d.live ?? []).filter((x) => x.key === WILD_KEY).slice().reverse();
+      const row = (x, i) => `<li class="wild-fx${i === 0 ? " is-last" : ""}"><span class="wild-n">${h(String(x.roll ?? x.value ?? "").padStart(2, "0"))}</span>
+        <span class="wild-body"><span><b>${h(x.text)}</b>${x.page ? ` <span class="page">${h(T("page")(x.page))}</span>` : ""}</span>${x.note ? `<span class="wild-note">${h(E.loc(x.note))}</span>` : ""}</span></li>`;
+      return `<div class="wild"><button type="button" class="rule-roll" data-action="live-roll" data-key="${WILD_KEY}">${h(P.wildRoll)} <span class="rule-dice">d%</span></button>
+        <p class="wild-hint">${h(P.wildHint)}</p>${got.length ? `<ol class="wild-list">${got.map(row).join("")}</ol>` : ""}</div>`;
+    }
+    // Legendary Raider con Incursores de pieza: quién llega.
+    if (c >= 65 && c <= 69 && d.typed[E.LEGENDARY_MODE] === 2) {
+      const pc = d.typed[LEGEND_PIECE];
+      return `<p class="cc-play">${h(pc ? P.pieces[pc - 1] : P.legendPiecesText)}</p>`;
+    }
+    // Mistchamber: la niebla que salió, completa (con lo de Greymist, que todas tienen).
+    const mist = this.children().find((x) => x.table === "3.2" && d.typed[x.key] != null);
+    const cr = t.conditionRule(c);
+    if (mist && cr) {
+      const name = t.name("3.2", d.typed[mist.key]);
+      const items = (cr.blocks ?? []).find((b) => b.kind === "steps")?.items ?? [];
+      const base = items.find((i) => i.label?.en === "Greymist"), it = items.find((i) => i.label?.en === name);
+      const variant = this.children().filter((x) => /^3\.2\./.test(x.table ?? "") && d.typed[x.key] != null).map((x) => t.name(x.table, d.typed[x.key]));
+      const part = (i, extra = "") => i ? `<div class="mist-part"><p class="mist-h">${h(E.loc(i.label))}${extra}</p><p>${h(E.loc(i.text))}</p></div>` : "";
+      return `<div class="mist">${part(it, variant.length ? ` <span class="mist-var">${h(variant.join(" · "))}</span>` : "")}${it !== base ? part(base, ` <span class="mist-var">${h(P.mistBase)}</span>`) : ""}</div>`;
+    }
+    return "";
+  }
+
   choices(der) {
     const d = this.d, r = d.rolls, c = r.condition;
     if (c == null || der.conditionExcluded || E.skipped("condition", r, this.t)) return "";
+    if (this.preview && ((c >= 37 && c <= 41) || (c >= 65 && c <= 69 && !d.locked))) return this.choiceCards(der);
     const radio = (key, name, value, label, checked, disabled) => `<label class="choice-option"><input type="radio" name="${name}" data-choice="${key}" value="${value}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}> ${h(label)}</label>`;
     if (c >= 37 && c <= 41) {
       const v = d.typed[E.DOUBLE_MODE];
@@ -1081,6 +1155,8 @@ export class ChamberView {
     const lr = Object.values(legend?.results ?? {}).find((r) => r.result === name);
     if (lr) return { legend: { name, page: lr.page, text: legend.special?.[name], author: LEGEND_AUTHORS[name] ?? null } };
     const tries = [name];
+    // Propuesta: «Mistchamber by Rob Donoghue» es la condición Mistchamber (su ficha salía vacía).
+    if (this.preview && / by [^()]+$/.test(name)) tries.unshift(name.replace(/\s+by\s+[^()]+$/, ""));
     let x = name;
     while (/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/.test(x)) { x = x.replace(/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/, ""); tries.push(x); }
     // Otros nombres del libro para la misma ficha (auditoría de ítems, 2026-12-07).
@@ -1229,8 +1305,9 @@ export class ChamberView {
         headSeal = this.threatSeal(stp);
         if (stp >= 0) popStyle = ` style="--t:${stp}"`;
       } else if (e.type === "condition") {
-        const cr = e.rule;
-        body = cr ? conditionRuleHtml(cr) : dl([[T("effect"), txt(e.effect?.note)]]);
+        const cr = (this.preview ? this.t.files.B.rules?.[e.name] : null) ?? e.rule;
+        const mist = this.preview ? this.children().find((x) => x.table === "3.2" && this.d.typed[x.key] != null) : null;
+        body = cr ? conditionRuleHtml(cr, mist ? this.t.name("3.2", this.d.typed[mist.key]) : null) : dl([[T("effect"), txt(e.effect?.note)]]);
         if (cr?.author) sub = T("byAuthor")(cr.author);
       } else if (e.type === "material") {
         sub = T("materialKind")[e.kind] ?? e.kind ?? "";
@@ -1975,6 +2052,8 @@ export class ChamberView {
     if (c.chance) return c.chance.passes(v) ? `<span class="derived-yes"><span class="yes-star" aria-hidden="true"></span>${h(T("found"))}</span>` : `<span class="derived-no">${h(T("missed"))}</span>`;
     if (c.table === "3.4") {
       const school = t.name("3.4", v);
+      // Propuesta (/review/condiciones/, Giovani 2026-12-09): en el Sistema de Incursión solo la runa, sin la escuela del libro.
+      if (store.get("bs.agnostic", false) && this.preview) return `<span class="result-name">${h(T("runeOf")(SCHOOL_RUNE[school] ?? school))}</span>`;
       if (store.get("bs.agnostic", false)) return `<span class="result-name">${h(T("runeOf")(SCHOOL_RUNE[school] ?? school))}</span> <span class="result-hint">${h(T("runeFrom")(T("schoolName")(school)))}</span>`;
       return `<span class="result-name">${h(T("schoolName")(school))}</span>`;
     }
@@ -2211,7 +2290,7 @@ export class ChamberView {
    *  «Extraer» anota lo que se saca jugando, y «Terminar» cierra la partida y da el registro. */
   playing(der, sections, ids) {
     const d = this.d;
-    const pending = this.extractable().length + E.live(d.rolls, der).length;
+    const pending = this.extractable().length + E.live(d.rolls, der).filter((x) => !(this.preview && x.key === WILD_KEY)).length;
     const groups = this.manifest(der, ids);
     // Lo que deja cada enemigo al morir no es botín de la sala (Giovani, 2026-12-08): va en su tarjeta del Bestiario y en su ficha.
     const drops = this.dropsOf(der, this.beastList(groups));
@@ -2273,7 +2352,7 @@ export class ChamberView {
     const qty = (it) => (it.qty === "DM" ? DM_BOX() : it.qty != null ? `<span class="m-qty">${h(it.qty)}</span>` : "");
     const cards = groups.map((g) => `<div class="m-card m-${g.id}">
       <h3 class="m-title"><span class="roll-n">${ROMAN[ids.indexOf(g.id)] ?? ""}</span>${h(g.title)}</h3>
-      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${it.kind === "drop" ? `<span class="m-drop">${this.dropWhat(it)}</span>` : ""}</span>${it.kind === "drop" && it.qty != null ? `<span class="m-qty is-each" title="${h(T("perKillHint"))}">×${h(it.qty)}</span>` : qty(it)}</li>`).join("")}</ul>
+      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${it.sub ? `<span class="m-sub">${h(it.sub)}</span>` : ""}${it.kind === "drop" ? `<span class="m-drop">${this.dropWhat(it)}</span>` : ""}</span>${it.kind === "drop" && it.qty != null ? `<span class="m-qty is-each" title="${h(T("perKillHint"))}">×${h(it.qty)}</span>` : qty(it)}</li>`).join("")}</ul>${g.id === "condition" && this.preview ? this.condInPlay(der) : ""}
     </div>`).join("");
     return `${this.chamberRules(der)}${E.circle(r, t) ? `<p class="circle-note">${h(T("circle"))}</p>` : ""}
       ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded ? `<fieldset class="choice"><legend>${h(T("torcherTitle"))}</legend>
@@ -2407,7 +2486,10 @@ export class ChamberView {
       // El resultado de la tirada, si dice algo por sí mismo.
       if (id === "condition" && !der.conditionExcluded) {
         const c = der.rule?.fixedCondition ?? r.condition;
-        if (!/^no condition$/i.test(t.name("B", c))) items.push({ name: t.name("B", c), page: t.page("B", c), kind: "head" });
+        if (!/^no condition$/i.test(t.name("B", c))) {
+          const by = this.preview ? / by ([^()]+)$/.exec(t.name("B", c))?.[1] : null;
+          items.push({ name: by ? t.name("B", c).replace(/\s+by\s+[^()]+$/, "") : t.name("B", c), page: t.page("B", c), kind: "head", sub: by ? T("byAuthor")(by) : null });
+        }
       }
       if (id === "mimic") {
         if (d.mimicHidden) continue;
@@ -2438,6 +2520,12 @@ export class ChamberView {
           continue;
         }
         if (c.table) {
+          // Propuesta: la escuela anulada como se lee en el sistema (runa en Incursión, escuela en D&D/Pathfinder).
+          if (this.preview && c.table === "3.4") {
+            const school = t.name("3.4", v);
+            items.push({ name: store.get("bs.agnostic", false) ? T("runeOf")(SCHOOL_RUNE[school] ?? school) : T("schoolName")(school), page: t.page("3.4", v) });
+            continue;
+          }
           if (c.metal) {
             // La hoja es el metal: cuenta como el arma con su metal, con la página del arma.
             let k = c.key;
@@ -2561,7 +2649,7 @@ export class ChamberView {
         <div class="live-inputs">${cells}<button type="button" class="record-btn" data-action="extract" data-keys="${h(cs.map((x) => x.key).join(","))}">${h(T("record"))}</button></div>
       </div>`;
     }).join("");
-    const live = E.live(d.rolls, der).map((x) => this.liveRow(x)).join("");
+    const live = E.live(d.rolls, der).filter((x) => !(this.preview && x.key === WILD_KEY)).map((x) => this.liveRow(x)).join("");
     const bodies = this.bodyCards();
     // Lo que llevan: el total de cada cosa sacada, y «Quitar» por si la pierden (equipo perdido, robo…).
     const have = this.inventory();
@@ -2755,6 +2843,7 @@ export class ChamberView {
       else if (a === "doors-close") this.d.typed[E.DOORS] = 0;
       else if (a === "live") this.recordLive(el.dataset.key);
       else if (a === "live-roll") this.liveRoll(el.dataset.key);
+      else if (a === "legend-piece") { this.d.typed[LEGEND_PIECE] = +el.dataset.n; this.d.typed[E.LEGENDARY_MODE] = 2; this.drop("condition.fx.0"); this.save(); }
       else if (a === "first-kill" || a === "arch-reroll") {
         // Responder (o cambiar) la pregunta, o volver a tirar: el Castigo se sortea otra vez.
         const k = el.dataset.key;

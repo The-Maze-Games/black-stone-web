@@ -1,0 +1,78 @@
+{
+  "_": "Propuesta de reglas de condición (Giovani, 2026-12-09). La página de revisión las pone encima de data/table-b.json (rules) en el modo «Propuesta». Al aprobarse se copian a data/table-b.json.",
+  "rules": {
+    "Jammed Entrance": {
+      "summary": {
+        "en": "Every exit is jammed; each one needs a check to open.",
+        "es": "Todas las salidas están atascadas; cada una pide una prueba para abrirse."
+      },
+      "icon": "door",
+      "tone": "gold",
+      "page": 87,
+      "blocks": [
+        {
+          "kind": "check",
+          "who": {
+            "en": "Any Raider, per exit",
+            "es": "Cualquier Incursor, por salida"
+          },
+          "test": {
+            "en": "Disable Device, Dexterity or Strength check (any of the three)",
+            "es": "Prueba de Desactivar mecanismos, Destreza o Fuerza (cualquiera de las tres)"
+          },
+          "dc": "Hard"
+        }
+      ]
+    },
+    "School Forbiddance": {
+      "summary": {
+        "en": "Runes cancel one school of magic inside the Chamber.",
+        "es": "Unas runas anulan una escuela de magia dentro de la cámara."
+      },
+      "icon": "ban",
+      "tone": "violet",
+      "page": 94,
+      "blocks": [
+        {
+          "kind": "effect",
+          "text": {
+            "en": "No spells, abilities or magic items of that school work.",
+            "es": "No funcionan conjuros, habilidades ni objetos mágicos de esa escuela."
+          }
+        },
+        {
+          "kind": "mm",
+          "text": {
+            "en": "Active effects of that school are suppressed. Any magic-user recognizes it at once.",
+            "es": "Los efectos activos de esa escuela quedan suprimidos. Cualquier usuario de magia lo reconoce al instante."
+          }
+        }
+      ]
+    },
+    "Legendary Raider": {
+      "summary": {
+        "en": "The Raiders meet one of the famous (or infamous) Legendary Raiders.",
+        "es": "Los Incursores se topan con uno de los famosos (o infames) Legendary Raiders."
+      },
+      "icon": "crown",
+      "tone": "gold",
+      "page": 92,
+      "blocks": [
+        {
+          "kind": "effect",
+          "text": {
+            "en": "They can help or threaten the party. Once found, they may join the Raid Pack and the Bonfire.",
+            "es": "Pueden ayudar o amenazar al grupo. Una vez encontrados, pueden unirse al grupo y a la Hoguera."
+          }
+        },
+        {
+          "kind": "mm",
+          "text": {
+            "en": "Whether they join is up to the Maze Master.",
+            "es": "Si se unen lo decide el Máster."
+          }
+        }
+      ]
+    }
+  }
+}
