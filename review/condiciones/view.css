@@ -134,3 +134,23 @@
   .cn-summary { font-size: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .cn-seg, .cn-seg-tip { transition: none; } }
+
+/* «Como en la app»: a la izquierda la sección II tal como sale al tirar, a la derecha la ficha de su nombre. */
+.cn-mode-app .cn-body { max-width: none; }
+.cn-app { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.cn-app-col { display: grid; gap: 8px; min-width: 0; }
+.cn-app-h { display: flex; align-items: center; gap: 12px; margin: 0; font: 600 11px var(--title); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.cn-reroll { margin-left: auto; min-height: 28px; padding: 2px 10px; cursor: pointer; font: 600 11px var(--title); letter-spacing: .08em; color: var(--gold); background: transparent; border: 1px solid var(--gold-dim); }
+.cn-reroll:hover { color: var(--fg); }
+.cn-chamber { display: block; min-height: 0; padding: 0; }
+.cn-chamber .chamber-body { padding: 0; max-width: none; }
+.cn-chamber .roll-section { margin: 0; }
+.cn-app .pop.is-inline { margin: 0; max-width: none; }
+.cn-loading { font: italic 400 15px var(--text); color: var(--dim); }
+.cn-audit-d, .cn-book { border-top: 1px solid var(--line); padding-top: 8px; }
+.cn-audit-d > summary { cursor: pointer; font: 600 13px var(--title); letter-spacing: .06em; color: var(--dim); }
+.cn-dot { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--danger); vertical-align: middle; }
+.cn-audit-l { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+@media (max-width: 1100px) { .cn-app { grid-template-columns: minmax(0, 1fr); } }
+.cn-audit-l li { font-size: 16px; line-height: 1.45; color: #cfc4b0; }
+.cn-mode-app .cn-lang { display: none; }

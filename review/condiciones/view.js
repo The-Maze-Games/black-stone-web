@@ -8,6 +8,13 @@
             en: "All 21 conditions of Table B, each laid out as it would show in the Chamber: what happens, what to roll, which checks they ask for and what the Maze Master decides. Under each one, what the app has that differs from the book." },
     strip: { es: "Tabla B · cada condición con su parte del d%", en: "Table B · each condition with its share of the d%" },
     filter: { es: "Filtrar", en: "Filter" },
+    mode: { es: "Cómo se ve", en: "View" }, app: { es: "Como en la app", en: "As in the app" }, review: { es: "Ficha de revisión", en: "Review sheet" },
+    ledeApp: { es: "Las 21 condiciones de la Tabla B pintadas con el código de la app: a la izquierda la sección «Condición» tal como sale al tirar en la sala (las tiradas que cuelgan de ella se tiran solas, como en la app), a la derecha la ficha que se abre al pulsar su nombre. Si cambia la app, esto cambia solo.",
+               en: "All 21 conditions of Table B drawn with the app's own code: on the left the «Condition» section as it shows when rolled in the Chamber (its derived rolls roll themselves, as in the app), on the right the sheet that opens when you click its name. If the app changes, this changes too." },
+    atRoll: { es: "Al tirar · sección II", en: "When rolled · section II" }, atCard: { es: "Al pulsar su nombre · ficha", en: "Clicking its name · sheet" },
+    reroll: { es: "Volver a tirar", en: "Roll again" }, loading: { es: "Cargando lo que pinta la app…", en: "Loading the app's view…" },
+    noCard: { es: "La app no abre ficha para esta condición.", en: "The app opens no sheet for this condition." },
+    noRoll: { es: "Sin condición: en la sala la sección queda en silencio, solo el número.", en: "No condition: in the Chamber the section stays quiet, just the number." },
     all: { es: "Todas", en: "All" }, issues: { es: "Con cambios", en: "Needs changes" }, ok: { es: "Al día", en: "Up to date" },
     tally: { es: (n, i) => `${n} condiciones · ${i} con algo que corregir en la app`, en: (n, i) => `${n} conditions · ${i} with something to fix in the app` },
     page: { es: "p.", en: "p." }, by: { es: "por", en: "by" },
@@ -57,6 +64,7 @@
 
   let lang = localStorage.getItem("bs-rv-lang") || "es";
   let filter = "all";
+  let mode = localStorage.getItem("bs.review.cnMode") === "review" ? "review" : "app";
   let data = null, book = null;
   const L = (o) => (o == null ? "" : typeof o === "string" ? o : o[lang] ?? o.en ?? o.es ?? "");
   const pair = (a) => (lang === "es" ? a[0] : a[1]);
@@ -135,6 +143,48 @@
     </article>`;
   }
 
+  /* «Como en la app»: la sección y la ficha las pinta el código de la app (review/app-card.js). */
+  function appCard(c) {
+    const issue = hasIssue(c);
+    const audit = c.audit.map((a) => `<li class="is-${a.level}"><span class="cn-mark">${pair(AUDIT[a.level])}</span>${esc(L(a.text))}</li>`).join("");
+    const text = book && book[c.id];
+    return `<article class="cn-card cn-appcard tone-${c.tone}${issue ? " has-issue" : ""}" id="${slug(c)}" data-issue="${issue}">
+      <header class="cn-side">
+        <p class="cn-range"><span class="cn-pct">d%</span>${rng(c.range)}</p>
+        <p class="cn-odds">${c.range[1] - c.range[0] + 1}%</p>
+        <span class="cn-icon">${svg(c.icon)}</span>
+      </header>
+      <div class="cn-body">
+        <h2 class="cn-name">${esc(c.name)}<a class="cn-page" href="#${slug(c)}">${L(UI.page)} ${c.page}</a></h2>
+        <div class="cn-app" data-app-cond="${c.range[0]}"><p class="cn-loading">${L(UI.loading)}</p></div>
+        <details class="cn-audit-d"${issue ? "" : ""}><summary>${L(UI.audit)}${issue ? ` <span class="cn-dot"></span>` : ""}</summary><ul class="cn-audit-l">${audit}</ul></details>
+        ${text ? `<details class="cn-book"><summary>${L(UI.book)}</summary><p lang="en">${esc(text).replace(/\n\n/g, "</p><p lang=\"en\">").replace(/\*([^*]+)\*/g, "<i>$1</i>")}</p></details>` : ""}
+      </div>
+    </article>`;
+  }
+
+  async function paintOne(slot) {
+    const n = +slot.dataset.appCond;
+    const r = await BSAppCard.condition(n).catch((err) => { console.error(err); return null; });
+    if (!r) { slot.innerHTML = `<p class="cn-loading">—</p>`; return; }
+    const random = /derived-row|class="cond-top"/.test(r.roll);
+    const quiet = /is-quiet/.test(r.roll);
+    slot.innerHTML = `<div class="cn-app-col"><p class="cn-app-h">${L(UI.atRoll)}${random ? `<button type="button" class="cn-reroll" data-reroll="${n}">${L(UI.reroll)}</button>` : ""}</p>
+        <div class="chamber cn-chamber" data-state="setup"><div class="chamber-body">${quiet ? `<p class="cn-loading">${L(UI.noRoll)}</p>` : r.roll}</div></div></div>
+      <div class="cn-app-col"><p class="cn-app-h">${L(UI.atCard)}</p>${r.card || `<p class="cn-loading">${L(UI.noCard)}</p>`}</div>`;
+  }
+
+  let fillRun = 0;
+  async function fillApp() {
+    const run = ++fillRun;
+    if (!window.BSAppCard) await new Promise((r) => window.addEventListener("bs-app-card", r, { once: true }));
+    await BSAppCard.ready;
+    for (const slot of document.querySelectorAll("[data-app-cond]")) {
+      if (run !== fillRun) return;
+      await paintOne(slot);
+    }
+  }
+
   function strip() {
     const el = document.querySelector(".cn-strip");
     el.innerHTML = data.conditions.map((c) => {
@@ -145,17 +195,23 @@
   }
 
   function render() {
+    // Como en la app, el idioma es el de la app (el ES/EN de la barra de arriba); en la ficha de revisión, el de esta página.
+    lang = mode === "app" ? (localStorage.getItem("bs.lang") || "es") : localStorage.getItem("bs-rv-lang") || "es";
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-t]").forEach((n) => (n.textContent = L(UI[n.dataset.t])));
     document.querySelectorAll("[data-t-label]").forEach((n) => n.setAttribute("aria-label", L(UI[n.dataset.tLabel])));
     document.querySelectorAll("[data-filter]").forEach((b) => { b.textContent = L(UI[b.dataset.filter]); b.setAttribute("aria-pressed", b.dataset.filter === filter); });
     document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.querySelectorAll("[data-mode]").forEach((b) => { b.textContent = L(UI[b.dataset.mode]); b.setAttribute("aria-pressed", b.dataset.mode === mode); });
+    document.querySelector(".rv-lede").textContent = L(mode === "app" ? UI.ledeApp : UI.lede);
+    document.body.classList.toggle("cn-mode-app", mode === "app");
     if (!data) return;
     const issues = data.conditions.filter(hasIssue).length;
     document.querySelector(".cn-tally").textContent = UI.tally[lang](data.conditions.length, issues);
     strip();
     const list = data.conditions.filter((c) => filter === "all" || (filter === "issues") === hasIssue(c));
-    document.querySelector(".cn-list").innerHTML = list.map(card).join("");
+    document.querySelector(".cn-list").innerHTML = list.map(mode === "app" ? appCard : card).join("");
+    if (mode === "app") fillApp();
   }
 
   document.addEventListener("click", (ev) => {
@@ -163,6 +219,14 @@
     if (f) { filter = f.dataset.filter; render(); }
     const l = ev.target.closest("[data-lang]");
     if (l) { lang = l.dataset.lang; localStorage.setItem("bs-rv-lang", lang); render(); }
+    const m = ev.target.closest("[data-mode]");
+    if (m) { mode = m.dataset.mode; localStorage.setItem("bs.review.cnMode", mode); render(); }
+    const rr = ev.target.closest("[data-reroll]");
+    if (rr) {
+      paintOne(rr.closest("[data-app-cond]"));
+    }
+    // Los nombres de la app (Legendary Raider, criaturas) abren su ficha: aquí no hay ventana, se ignora.
+    if (ev.target.closest(".cn-app [data-action]")) ev.preventDefault();
   });
 
   render();
