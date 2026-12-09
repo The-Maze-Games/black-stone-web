@@ -6049,7 +6049,8 @@
             "es": "Aparecen 1d4 Incursores nuevos en el Círculo. Su brillo cerúleo los anuncia y los habitantes se pelean por quedárselos."
           },
           "dice": ">75%",
-          "page": 105
+          "page": 105,
+          "hides": "audit20260921-0"
         }
       ]
     },
@@ -6126,7 +6127,8 @@
             "es": "Aparecen 1d4 Incursores nuevos en el Círculo. Su brillo cerúleo los anuncia y los habitantes se pelean por quedárselos."
           },
           "dice": ">75%",
-          "page": 105
+          "page": 105,
+          "hides": "audit20260921-0"
         }
       ]
     },
@@ -6203,7 +6205,8 @@
             "es": "Aparecen 1d4 Incursores nuevos en el Círculo. Su brillo cerúleo los anuncia y los habitantes se pelean por quedárselos."
           },
           "dice": ">75%",
-          "page": 105
+          "page": 105,
+          "hides": "audit20260921-0"
         }
       ]
     },
@@ -6280,7 +6283,8 @@
             "es": "Aparecen 1d4 Incursores nuevos en el Círculo. Su brillo cerúleo los anuncia y los habitantes se pelean por quedárselos."
           },
           "dice": ">75%",
-          "page": 105
+          "page": 105,
+          "hides": "audit20260921-0"
         }
       ]
     },
@@ -8397,7 +8401,8 @@
           },
           "dice": "75%<",
           "live": "audit20260921-0",
-          "page": 115
+          "page": 115,
+          "hides": "audit20260921-0"
         },
         {
           "phase": "inside",
@@ -8566,7 +8571,8 @@
           },
           "dice": "75%<",
           "live": "audit20260921-0",
-          "page": 115
+          "page": 115,
+          "hides": "audit20260921-0"
         },
         {
           "phase": "inside",
@@ -8735,7 +8741,8 @@
           },
           "dice": "75%<",
           "live": "audit20260921-0",
-          "page": 115
+          "page": 115,
+          "hides": "audit20260921-0"
         },
         {
           "phase": "inside",
@@ -10812,7 +10819,8 @@
             "es": "La Red Queen da una fiesta. Perfecta para infiltrarse; siempre termina en una ejecución sangrienta."
           },
           "dice": ">50%",
-          "page": 133
+          "page": 133,
+          "hides": "audit20260921-0"
         },
         {
           "phase": "enter",
@@ -12891,7 +12899,8 @@
             "es": "Los Inquisidores están reunidos frente a la Bonfire."
           },
           "dice": "25%<",
-          "page": 143
+          "page": 143,
+          "hides": "audit20260921-1"
         }
       ]
     }

@@ -550,6 +550,10 @@ export class ChamberView {
     const body = skip && !fixed ? "" : win ? this.timerLine(der, win) : covered ? "" : this.result(id, der);
     // Las tiradas que ya se ven dentro de su tarjeta de regla («niveles») no dejan rama vacía en el árbol.
     const ruled = new Set((der.rule?.specials ?? []).flatMap((x) => [x.value ?? []].flat()).map((v) => `chamber.extra.${v}`));
+    for (const x of der.rule?.specials ?? []) {
+      for (const v of [x.value ?? []].flat()) for (const c of own) if (c.key.endsWith(`.distinct.${v}`)) ruled.add(c.key);
+      for (const v of [x.hides ?? []].flat()) for (const c of own) if (c.key === `chamber.extra.${v}` || c.key.startsWith(`chamber.extra.${v}.`)) ruled.add(c.key);
+    }
     const onlyRuled = own.length > 0 && !fixedLines.length && own.every((c) => ruled.has(c.key));
     const derived = own.length || fixedLines.length ? (onlyRuled ? `<div style="display:none">${this.derivedList(own, fixedLines, page)}</div>` : this.derivedList(own, fixedLines, page)) : "";
     const current = !d.locked && (r.chamber == null ? id === "chamber" : E.pending(r, t)[0] === id);
@@ -729,15 +733,18 @@ export class ChamberView {
     const L = (o) => E.loc(o) ?? "";
     let fn = 0;
     const valueOf = (id) => {
-      const vc = this.children().find((x) => x.key === `chamber.extra.${id}`);
-      return vc ? { n: d.typed[vc.key] != null ? vc.formula.total(d.typed[vc.key]) : null, label: vc.formula.label } : null;
+      const vc = this.children().find((x) => x.key === `chamber.extra.${id}` || x.key.endsWith(`.distinct.${id}`));
+      const raw = vc ? d.typed[vc.key] : null;
+      // Si la tirada es de una tabla (los templos de Ha'o), junto al número va lo que salió.
+      const name = vc?.table && raw != null ? this.t.name(vc.table, raw) : null;
+      return vc ? { n: raw != null ? vc.formula.total(raw) : null, label: vc.formula.label, name } : null;
     };
     const row = (s, first, notes) => {
       const text = L(s.text);
       const said0 = s.linkText ?? "Magical Infection";
       const body = !text ? "" : s.link ? text.split(said0).map((x) => h(x)).join(this.named(s.link, null, said0)) : h(text);
       const vals = [s.value ?? []].flat().map(valueOf).filter(Boolean);
-      const value = vals.length ? `<div class="rc-value">${vals.map((v) => `<span class="rc-value-n">${v.n ?? "—"}</span>`).join('<span class="rc-value-sep">·</span>')}<span class="rc-value-cap">${h(L(s.valueLabel))}<span class="rc-value-dice">${h(vals[0].label)}</span></span></div>` : "";
+      const value = vals.length ? `<div class="rc-value">${vals.map((v) => `<span class="rc-value-n">${v.n ?? "—"}</span>${v.name ? `<span class="rc-value-name">${h(v.name)}</span>` : ""}`).join('<span class="rc-value-sep">·</span>')}<span class="rc-value-cap">${h(L(s.valueLabel))}<span class="rc-value-dice">${h(vals[0].label)}</span></span></div>` : "";
       const save = s.save ? `<span class="rc-tag is-save" title="${h(T("dcName")(s.save.dc))}">${h(L(s.save.stat))}<span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<i${i <= dcStep(s.save.dc) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(s.save.dc))}</span>` : "";
       const dice = s.dice && !s.live && !vals.length ? `<span class="rc-tag">${h(s.dice)}</span>` : "";
       const when = s.when && !s.live ? `<p class="rc-when"><span>${h(T("ruleWhen"))}</span> ${h(L(s.when))}</p>` : "";
@@ -1928,7 +1935,10 @@ export class ChamberView {
     if (c.kind === "inside") return `<p class="fixed-line">${h(c.of)}</p>`;
     if (this.isPunishment(c) && d.typed[c.key] != null) return this.archfiendRow(c);
     // Una tirada que muestra su tarjeta de regla especial («niveles»): aquí sólo queda la casilla, escondida.
-    if ((E.derive(d.rolls, t).rule?.specials ?? []).some((x) => [x.value ?? []].flat().some((v) => c.key === `chamber.extra.${v}`))) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
+    // `hides`: la regla ya dice esa tirada (Giovani, 2026-12-08: «la info de abajo ya se repitió»); se tira al jugar.
+    const sp = E.derive(d.rolls, t).rule?.specials ?? [];
+    if (sp.some((x) => [x.value ?? []].flat().some((v) => c.key === `chamber.extra.${v}` || c.key.endsWith(`.distinct.${v}`)))
+      || sp.some((x) => [x.hides ?? []].flat().some((v) => c.key === `chamber.extra.${v}` || c.key.startsWith(`chamber.extra.${v}.`)))) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
     if (c.secret && d.mimicHidden) return "";
     const v = d.typed[c.key];
     // Una tirada extra que no trae a nadie («No additional Inhabitant», Tabla 3.5): no se enseña (Giovani, sala 55).
@@ -2296,7 +2306,11 @@ export class ChamberView {
   manifest(der, ids) {
     const d = this.d, t = this.t, r = d.rolls, typed = d.typed;
     // El equipo de cadáveres e Incursores no es botín de la sala: se ve y se saca en Extraer.
-    const kids = this.children().filter((c) => !c.extraction && !(c.secret && d.mimicHidden) && !CORPSE.test(c.key));
+    // Lo que ya dice una regla de «Lo que sabe el Máster» (su número o su probabilidad) no se repite aquí.
+    const sp = der.rule?.specials ?? [];
+    const ruled = (c) => sp.some((x) => [x.value ?? []].flat().some((v) => c.key === `chamber.extra.${v}` || c.key.endsWith(`.distinct.${v}`))
+      || [x.hides ?? []].flat().some((v) => c.key === `chamber.extra.${v}` || c.key.startsWith(`chamber.extra.${v}.`)));
+    const kids = this.children().filter((c) => !c.extraction && !(c.secret && d.mimicHidden) && !CORPSE.test(c.key) && !ruled(c));
     const keys = Object.keys(typed);
     const out = [];
     for (const id of ids) {
