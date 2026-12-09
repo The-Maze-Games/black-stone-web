@@ -2,6 +2,7 @@
 import { Tables } from "./engine.js";
 import { T, lang, setLang } from "./i18n.js";
 import { ChamberView } from "./chamber.js";
+import "./prueba-habitantes.js"; // MODO DE PRUEBA temporal: -1 en Habitantes. Quitar junto con el archivo.
 import { ReferenceView } from "./reference.js";
 import { SYSTEMS, askButton, getSystem, h, keepFocus, setSystem, store } from "./util.js";
 
