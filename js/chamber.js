@@ -1946,6 +1946,10 @@ export class ChamberView {
     const v = d.typed[c.key];
     // Una tirada extra que no trae a nadie («No additional Inhabitant», Tabla 3.5): no se enseña (Giovani, sala 55).
     if (c.table && v != null && NOTHING.test(t.name(c.table, v))) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
+    // Si la Tabla 3.5 trae a una sola criatura («Zephyr»), es uno más de la tropa: «Zephyr 1», como en la Tabla D.
+    if (c.table === "3.5" && v != null && !E.countsOf(t.entry("3.5", v).result).length) {
+      return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>${this.oneRow({ of: t.name("3.5", v) }).replace('<div class="derived-row', `<div data-key="${h(c.key)}" class="derived-row`)}`;
+    }
     const raw = d.buffers[c.key] ?? "";
     const bad = String(raw).trim() !== "" && v == null;
     const die = c.chance ? `<span class="chance-seal">${h(c.chance.label.replace(/<$/, ""))}</span>` : "";
@@ -2370,7 +2374,7 @@ export class ChamberView {
           }
           const name = c.table === "3.7" && this.isPunishment(c) ? this.archOf(c).full : t.name(c.table, v);
           // Un Castigo (Tabla 3.7) es una criatura: cuenta como 1, no «DM».
-          if (!NOT_AMOUNTS.test(name) && !NOTHING.test(name)) add({ name, page: t.page(c.table, v), stack: true, table: c.table, magic: this.magicPath(c), ...(c.table === "3.7" ? { qty: 1 } : {}) });
+          if (!NOT_AMOUNTS.test(name) && !NOTHING.test(name)) add({ name, page: t.page(c.table, v), stack: true, table: c.table, magic: this.magicPath(c), ...(c.table === "3.7" || c.table === "3.5" ? { qty: 1 } : {}) });
           continue;
         }
         const relic = c.group === "ultimate";
