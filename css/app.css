@@ -1745,8 +1745,8 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .cc-big { position: absolute; right: 14px; top: 10px; font: 700 30px/1 var(--title); color: rgba(168, 134, 79, .35); }
 .cc-who { font: 600 20px/1.2 var(--text); font-style: italic; color: var(--fg); }
 .cc-by { font: italic 400 13px var(--text); color: var(--gold); }
-.cc-pieces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.cc-piece { min-height: 30px; padding: 3px 10px; cursor: pointer; font: 600 12px var(--title); letter-spacing: .05em; color: var(--dim); background: transparent; border: 1px solid var(--line); }
+.cc-pieces { display: grid; grid-template-columns: 1fr; gap: 6px; margin-top: 4px; }
+.cc-piece { width: 100%; min-height: 34px; text-align: center; padding: 3px 10px; cursor: pointer; font: 600 12px var(--title); letter-spacing: .05em; color: var(--dim); background: transparent; border: 1px solid var(--line); }
 .cc-piece:hover { color: var(--fg); border-color: var(--gold-dim); }
 .cc-piece.is-on { color: var(--boxink); background: var(--box); border-color: var(--box); }
 .cc-play { margin: 6px 0 0; font: italic 400 16px var(--text); color: var(--fg); }
@@ -1758,7 +1758,9 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .wild .rule-roll { justify-self: start; }
 .wild-hint { margin: 0; font: italic 400 14px var(--text); color: var(--dim); }
 .wild-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.wild-fx { display: flex; gap: 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); opacity: .6; }
+.wild-fx { display: flex; gap: 12px; align-items: start; padding: 8px 10px; border: 1px solid var(--line); }
+/* El anterior se pierde en un degradado. */
+.wild-fx.is-prev { border-color: transparent; -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.55), transparent 95%); mask-image: linear-gradient(180deg, rgba(0,0,0,.55), transparent 95%); }
 .wild-fx.is-last { opacity: 1; border-color: rgba(143, 123, 255, .6); background: rgba(143, 123, 255, .08); }
 .wild-n { flex: none; min-width: 34px; padding: 3px 6px; text-align: center; font: 700 14px var(--title); color: var(--boxink); background: var(--box); }
 .wild-body { display: grid; gap: 2px; font: 400 15px/1.4 var(--text); }
@@ -1769,3 +1771,11 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .mist-part p { margin: 0; font: 400 15px/1.45 var(--text); color: #cfc4b0; }
 .mist-part .mist-h { margin-bottom: 2px; font: 700 14px var(--title); letter-spacing: .05em; color: var(--fg); }
 .mist-var { font: italic 400 13px var(--text); letter-spacing: 0; color: var(--gold); }
+/* Las pruebas de un paso (nieblas de Mistchamber), cada una con su CD. */
+.cond-mini { display: grid; gap: 4px; margin-top: 6px; }
+.cond-mini-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 5px 8px; background: rgba(255, 255, 255, .025); border-left: 2px solid var(--gold-dim); }
+.cond-mini-test { font: 400 15px/1.35 var(--text); color: var(--fg); }
+.cond-mini-test i { color: var(--dim); }
+.cc-big.is-flame { color: rgba(143, 123, 255, .45); }
+.cc-torcher { margin-bottom: 10px; }
+.cond-mini-row .cond-dc { justify-self: end; white-space: nowrap; }
