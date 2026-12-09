@@ -1104,7 +1104,10 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 
 /* Habitantes (índice del libro, A sobria, 2026-12-08): un solo recuadro con filete fino; cada renglón es nombre, puntos guía
    y la cantidad en rojo al final, como el índice de un libro. Sin iconos, sin la tirada ni el tipo («Undead»). Los gigantes, dentro. */
-.roll-section[data-section=inhabitant] > .derived { margin-top: 8px; padding: 10px 22px 12px; border: 1px solid var(--gold-dim); background: #080606; }
+/* La misma criatura otra vez: se sumó en la primera fila (stackTroop). */
+.roll-section .derived-row[hidden] { display: none !important; }
+/* El recuadro de Habitantes no se mueve nunca (Giovani, 2026-12-09): sin la sangría del árbol, esté o no la tirada pendiente. */
+.roll-section[data-section=inhabitant] > .derived { margin: 8px 0 0 0; padding: 10px 22px 12px; border: 1px solid var(--gold-dim); background: #080606; }
 .roll-section[data-section=inhabitant] > .derived > .derived-row,
 .roll-section[data-section=inhabitant] > .derived > .node > .derived-row { margin: 0; padding: 7px 0; border-bottom: 0; }
 .roll-section[data-section=inhabitant] .derived-row.is-count.derived-row {
@@ -1122,7 +1125,8 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-plain,
 .roll-section[data-section=inhabitant] .split-name .name-link { font: 500 19px var(--text); font-variant-caps: small-caps; letter-spacing: .03em; color: #efe4cf; }
 .roll-section[data-section=inhabitant] .derived-label:has(.troop-sub) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
-.roll-section[data-section=inhabitant] .derived-label:has(.troop-sub) > .troop-sub { order: 9; flex-basis: 100%; }
+.roll-section[data-section=inhabitant] .derived-label:has(.troop-sub) > .troop-sub { order: 9; flex-basis: 100%; contain: inline-size; white-space: nowrap; }
+/* El subtítulo no ensancha el nombre: los puntos guía empiezan justo después de la página, como en las filas sin subtítulo. */
 .roll-section[data-section=inhabitant] .row-extra { align-items: stretch; padding-top: 0; }
 .roll-section[data-section=inhabitant] .split { width: 100%; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .crypt { grid-area: crypt; margin: 6px 0 0 0; }

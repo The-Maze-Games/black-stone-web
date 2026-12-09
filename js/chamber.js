@@ -214,6 +214,10 @@ export const sameName = (name) => { const c = canon(name); return c ? (c.sub ? `
 export const troopLabel = (name) => (canon(name) ? sameName(name) : String(name).replace(/^(.*?)(\s*\([^()]*\))?$/, (x, a, b) => singular(a) + (b ?? "")));
 export { byBook };
 /** El lugar en el libro de una fila de Habitantes (o de la fila que envuelve, como los Raiders con su equipo). */
+/** Los que vienen sin dado en un resultado de la Tabla D («Black Pawn plus 1d8+1 Hitmen» → «Black Pawn»), con su nombre de tropa. */
+const soloOf = (name) => String(name).split(/\s+(?:plus|and|&)\s+|\s+\+\s*/i).map((x) => x.trim()).map((x) => x.replace(/^1\s+/, "")).filter((x) => x && !/\d/.test(x))
+  .map((x) => E.troopName(x.replace(/\)$/, "").replace(/\s*\([^)]*$/, (m) => m + ")")));
+
 export const rowRank = (r) => { const v = r.dataset.rank ?? r.querySelector("[data-rank]")?.dataset.rank; return v == null || v === "" ? null : +v; };
 
 export class ChamberView {
@@ -480,7 +484,9 @@ export class ChamberView {
     const d = this.d, r = d.rolls;
     const all = kids.filter((c) => this.sectionOf(c) === id && !c.extraction);
     const parentOf = this.treeParents(kids);
-    const top = (c) => { let p = parentOf.get(c.key); while (p && /\.chance$/.test(p)) p = parentOf.get(p); return !p; };
+    // El segundo encuentro (Double Monster) y el de Torcher son tropa como la de la tirada VI.
+    const moved = (k) => id === "inhabitant" && /^condition\.(?:double|torcher)\.encounter$/.test(k ?? "");
+    const top = (c) => { let p = parentOf.get(c.key); while (p && /\.chance$/.test(p)) p = parentOf.get(p); return !p || moved(p); };
     const out = [];
     for (const e of this.fixedLinesOf(id, der, E.skipped(id, r, this.t))) {
       const of = typeof e.of === "string" ? e.of : E.loc(e.of);
@@ -494,14 +500,23 @@ export class ChamberView {
       // «diez tiradas extra de botín · 1…10»: una sola mención, «+10 de botín».
       const many = /^(.*) · \d+$/.exec(this.label(c));
       if (c.table && many) { if (!groups.has(many[1])) { groups.add(many[1]); out.push(short(many[1])); } continue; }
+      if (moved(c.key)) { out.push(...soloOf(this.t.name("D", d.typed[c.key]))); continue; }
       if (c.table || !["count", "extra", "times"].includes(c.kind) || !c.formula) continue;
       const gate = parentOf.get(c.key);
       if (gate && /\.chance$/.test(gate)) { const g = kids.find((x) => x.key === gate); if (g?.chance && !g.chance.passes(d.typed[gate])) continue; }
       const n = c.formula.total(d.typed[c.key]);
       // Con nombre propio («Hydras», y la fila dice dónde): «7 Hydras (cerca de la entrada)».
-      if (n > 0) out.push(c.name && c.name !== this.chosenName(c) ? `${n} ${c.name} (${this.chosenName(c).toLowerCase()})` : `${n} ${this.chosenName(c)}`);
+      const pack = id === "inhabitant" && c.key.startsWith("condition.") && E.inRange(r.condition, 42, 45);
+      if (n > 0) out.push(c.name && c.name !== this.chosenName(c) ? `${n} ${c.name} (${this.chosenName(c).toLowerCase()})` : `${n} ${pack ? "Ghouls" : this.chosenName(c)}`);
     }
-    return out;
+    if (id !== "inhabitant") return out;
+    // Los mismos enemigos se apilan: «Master Hitmen (Black Pawn)» dos veces es «2 Master Hitmen (Black Pawn)», 5 y 3 Hitmen son 8.
+    const sum = new Map();
+    for (const x of out) {
+      const m = /^(\d+) (.+)$/.exec(x), [n, who] = m ? [+m[1], m[2]] : [1, x];
+      sum.set(who, (sum.get(who) ?? 0) + n);
+    }
+    return [...sum].map(([who, n]) => (n === 1 && !out.some((x) => x === `1 ${who}`) ? who : `${n} ${who}`));
   }
 
   /** De quién cuelga cada fila (la misma regla que treeOf). */
@@ -600,7 +615,7 @@ export class ChamberView {
     // Botín: sólo lo que salió; el árbol de tiradas queda debajo, escondido salvo el Arma Definitiva y el Castigo.
     const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
-    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : id === "inhabitant" ? this.troopSubs(this.sortPieces(derived)) : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
+    let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : id === "inhabitant" ? this.troopSubs(this.sortPieces(this.stackTroop(derived))) : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
     // El Legendary Raider (o el segundo encuentro) que salió ya va en su tarjeta de elección; no se repite debajo.
     const carded = id === "condition" && !d.locked && (E.inRange(r.condition, 65, 69) || E.inRange(r.condition, 37, 41));
     if (carded) derivedHtml = "";
@@ -625,8 +640,7 @@ export class ChamberView {
     if (id === "mimic" && r.mimic != null && !d.mimicHidden && E.mimicKind(r.mimic) !== "none") fixedLines.unshift({ kind: "dm", of: "Common Mimic", page: 296 });
     // Habitantes sin dado («Evil Whisperer plus 1d4+2 Ghouls», «Vampire»): una fila con su página y «1».
     if (id === "inhabitant" && r.inhabitant != null && !skip) {
-      t.name("D", r.inhabitant).split(/\s+(?:plus|and|&)\s+|\s+\+\s*/i).map((x) => x.trim()).map((x) => x.replace(/^1\s+/, "")).filter((x) => x && !/\d/.test(x))
-        .forEach((x) => fixedLines.unshift({ kind: "one", of: E.troopName(x.replace(/\)$/, "").replace(/\s*\([^)]*$/, (m) => m + ")")) }));
+      soloOf(t.name("D", r.inhabitant)).forEach((x) => fixedLines.unshift({ kind: "one", of: x }));
     }
     // El Castigo de la Decan House trae su componente del Arma Definitiva (Tabla 3.7): va con el Arma Definitiva del Botín.
     if (id === "loot" && r.chamber != null) {
@@ -1150,6 +1164,28 @@ export class ChamberView {
     const box = tpl.content.querySelector(".derived") ?? tpl.content, rows = [...box.children];
     if (rows.filter((r) => rowRank(r) != null).length < 2) return html;
     byBook(rows, rowRank, (v) => v).forEach((r) => box.appendChild(r));
+    return tpl.innerHTML;
+  }
+
+  /** Habitantes: los enemigos se apilan (Giovani, 2026-12-09): las filas de la misma criatura suman su número
+   *  en la primera (las demás quedan escondidas, en su sitio del árbol). */
+  stackTroop(html) {
+    const tpl = document.createElement("template");
+    tpl.innerHTML = html;
+    const box = tpl.content.querySelector(".derived");
+    if (!box) return html;
+    const seen = new Map();
+    for (const row of [...box.querySelectorAll(".derived-row.is-count")].filter((r) => !r.closest(".merge-src") && (r.parentElement === box || r.parentElement.matches(".node.is-merged")))) {
+      const who = row.querySelector(".derived-label .name-link, .derived-label .name-plain")?.textContent.trim();
+      const cell = row.querySelector(":scope > .derived-value");
+      const n = cell && /^\d+$/.test(cell.textContent.trim()) ? +cell.textContent.trim() : null;
+      if (!who || n == null) continue;
+      const first = seen.get(who);
+      if (!first) { seen.set(who, row); continue; }
+      const fc = first.querySelector(":scope > .derived-value");
+      fc.textContent = String(+fc.textContent + n);
+      row.hidden = true;
+    }
     return tpl.innerHTML;
   }
 
@@ -1702,6 +1738,12 @@ export class ChamberView {
         rows.push(`<div class="node is-merged" data-node="${h(c.key)}"><div class="merge-src" hidden>${this.derivedRow(c, {})}</div>${this.nodes(sub, kidsOf, page).join("")}</div>`);
         continue;
       }
+      // El segundo encuentro (Double Monster) y el habitante que atrae Torcher: sólo los enemigos, como tropa (Giovani, 2026-12-09).
+      if (c.table === "D" && this.sectionOf(c) === "inhabitant" && this.d.typed[c.key] != null) {
+        const solo = soloOf(this.t.name("D", this.d.typed[c.key])).map((x) => this.oneRow({ of: x }));
+        rows.push(`<div class="node is-merged" data-node="${h(c.key)}"><div class="merge-src" hidden>${this.derivedRow(c, {})}</div>${solo.join("")}${this.nodes(sub, kidsOf, page).join("")}</div>`);
+        continue;
+      }
       // «Tabla 3.5, además de la tirada normal de Habitantes → 1d4+1 Mazeknights» + «3 Mazeknights»: sólo la tropa.
       if (c.table && this.sectionOf(c) === "inhabitant" && sub.length && sub.every((x) => x.key.startsWith(`${c.key}.count.`))
         && !(this.d.typed[c.key] != null && this.t.noteOf(c.table, this.d.typed[c.key]))) {
@@ -2194,7 +2236,9 @@ export class ChamberView {
         ${note ? `<details class="roll-note"><summary>${h(T("note"))}</summary><p>${h(E.loc(note))}</p></details>` : ""}
       </div>`;
     }
-    const tr = count && linked && !c.options ? this.troop(c.name ?? (typeof c.beast === "string" ? c.beast : name), c.from === "inhabitant" && !c.name) : null;
+    // Ghoul Pack (42-45): son Ghouls, y se suman a los Ghouls de la tirada VI.
+    const pack = c.key.startsWith("condition.") && E.inRange(d.rolls.condition, 42, 45) ? "Ghouls" : null;
+    const tr = count && linked && !c.options ? this.troop(pack ?? c.name ?? (typeof c.beast === "string" ? c.beast : name), c.from === "inhabitant" && !c.name) : null;
     return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}"${tr?.rank != null ? ` data-rank="${tr.rank}"` : ""}>
       <span class="derived-label">${tr ? this.named(tr.link, null, tr.text) : linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(tr?.page ?? this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
       <span class="derived-die">${die}</span>
@@ -2547,6 +2591,8 @@ export class ChamberView {
         if (c.creation) continue;
         // Una hoja: nada con valor cuelga de ella (la puerta «X.chance» de «X» no cuenta como hija).
         const hasKids = keys.some((k) => k !== c.key && k.startsWith(c.key + ".") && !k.endsWith(".chance") && kids.some((x) => x.key === k));
+        // El segundo encuentro / el habitante de Torcher: los que vienen sin dado («Black Pawn») cuentan como 1.
+        if (c.table === "D" && id === "inhabitant") { soloOf(t.name("D", v)).forEach((x) => add({ name: x, page: this.creaturePage(x), qty: 1, stack: true })); continue; }
         if (hasKids) continue;
         if (c.chance) {
           const amount = c.key.endsWith(".chance") && kids.some((x) => x.key === c.key.replace(/\.chance$/, ""));
@@ -2573,7 +2619,8 @@ export class ChamberView {
           continue;
         }
         const relic = c.group === "ultimate";
-        const label = relic ? splitContext(c.of)[0] : c.levels ? c.beast ?? c.base : this.chosenName(c);
+        const pack = id === "inhabitant" && c.key.startsWith("condition.") && E.inRange(r.condition, 42, 45);
+        const label = relic ? splitContext(c.of)[0] : c.levels ? c.beast ?? c.base : pack ? "Ghouls" : this.chosenName(c);
         // Undead: Skeletons, Giant Skeletons y Vampires, cada uno con su ficha en el Bestiario.
         if (c.split) {
           const sp = this.splitOf(c), S = c.split;
