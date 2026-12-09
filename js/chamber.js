@@ -919,7 +919,7 @@ export class ChamberView {
   infectTag() { return this.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : ""; }
 
   oneRow(e) {
-    const tr = this.troop(e.of, true, e.arrives ? E.loc(e.arrives) : null);
+    const tr = this.troop(e.of, true);
     const p = tr.page ?? this.creaturePage(e.of);
     return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}"${tr.rank != null ? ` data-rank="${tr.rank}"` : ""}>
       <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">${h(e.arrives?.die ?? "1")}</span></div>`;
@@ -2415,7 +2415,7 @@ export class ChamberView {
         const name = (e.name ?? (e.kind === "ultimate" && typeof e.of !== "string" ? splitContext(E.loc(e.of))[0] : typeof e.of === "string" ? e.of : E.loc(e.of))).replace(/^./, (m) => m.toUpperCase());
         // Lo que deja cada enemigo va en una fila por enemigo (dropsOf), no pieza por pieza.
         if (e.perKill) continue;
-        if (e.kind === "one" && e.arrives) items.push({ name: troopLabel(name), page: this.creaturePage(e.of), qty: e.arrives.die, kind: "sure", notes: [E.loc(e.arrives)] });
+        if (e.kind === "one" && e.arrives) items.push({ name: troopLabel(name), page: this.creaturePage(e.of), qty: e.arrives.die, kind: "sure" });
         else if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of), qty: 1, stack: true });
         else if (e.kind === "dm" || ["loot", "exclusiveLoot", "ultimate"].includes(e.kind) && !NOT_AMOUNTS.test(name)) items.push({ name, page: e.page, qty: "DM", kind: "sure" });
         else items.push({ name });
