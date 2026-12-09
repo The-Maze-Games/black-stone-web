@@ -25,8 +25,6 @@ function rowsOf(t) {
   }
   return out;
 }
-const range = (r) => (r.from === r.to ? `${r.from}` : `${r.from}–${r.to}`);
-const tag = (r) => `D ${range(r)} · ${r.name}`;
 
 /** Pinta algo como si Habitantes hubiera sacado «v». Las derivadas de cada resultado se tiran una vez y se guardan. */
 P.withInhab = function (v, fn) {
@@ -71,12 +69,12 @@ P.render = function () {
   return html.replace('<div class="chamber', '<div class="dbg-on chamber').replace('<div class="chamber-body">', `<div class="chamber-body">${banner}`);
 };
 
-/** Preparación: la sección VI repetida, una por resultado de la tabla. */
+/** Preparación: la sección VI repetida, una por resultado de la tabla, tal cual sale en una tirada normal (sin etiquetas). */
 P.section = function (id, n, der, kids) {
   if (id !== "inhabitant" || !on(this)) return orig.section.call(this, id, n, der, kids);
   const rows = rowsOf(this.t).map((r) => {
     const inner = this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()));
-    return `<div class="dbg-row"><p class="dbg-tag">${h(tag(r))}${r.page ? ` <span class="page">p. ${h(r.page)}</span>` : ""}</p>${inner}</div>`;
+    return `<div class="dbg-row">${inner}</div>`;
   }).join("");
   return `<div class="dbg-all" data-section="inhabitant">${rows}</div>`;
 };
@@ -88,9 +86,8 @@ P.manifest = function (der, ids) {
   const at = out.findIndex((g) => g.id === "inhabitant");
   const groups = rowsOf(this.t).map((r) => {
     const g = this.withInhab(r.from, () => orig.manifest.call(this, der, ["inhabitant"]))[0]
-      ?? { id: "inhabitant", items: [{ name: es() ? "(nada)" : "(nothing)", kind: "head" }] };
-    g.title = tag(r);
-    for (const it of g.items) { it.dbgV = r.from; it.notes = [...(it.notes ?? []), `D ${range(r)}`]; }
+      ?? { id: "inhabitant", title: "", items: [{ name: r.name, page: r.page, kind: "head" }] };
+    for (const it of g.items) it.dbgV = r.from;
     return g;
   });
   const keep = out.filter((g) => g.id !== "inhabitant");
