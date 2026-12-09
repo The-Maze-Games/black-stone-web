@@ -1,12 +1,14 @@
-// MODO DE PRUEBA TEMPORAL (Giovani, 2026-12-09): con «-1» en la tirada VI (Habitantes), la cámara muestra
-// TODOS los resultados de la Tabla D a la vez, cada uno con sus derivadas ya tiradas, para revisar cómo se ven.
+// MODO DE PRUEBA TEMPORAL (Giovani, 2026-12-09): en la tirada VI (Habitantes), «-1» muestra a la vez todos los resultados
+// de la Tabla D menos las piezas, «-2» solo las piezas negras y «-3» solo las rojas, cada uno con sus derivadas ya tiradas.
 // Para quitarlo: borrar este archivo, su import en js/main.js, su línea en sw.js y el bloque «MODO DE PRUEBA» de css/app.css.
 // No toca chamber.js: envuelve algunos métodos de ChamberView y, sin el «-1», todo sigue igual.
 import { ChamberView } from "./chamber.js";
 import { h } from "./util.js";
 import { lang } from "./i18n.js";
 
-const FLAG = "-1";
+const MODES = { "-1": "others", "-2": "black", "-3": "red" };
+/** Pieza del ajedrez y su color: «Moon Giant (Black Rook)», «Red Pawn plus …», «The Red King & The Red Queen». */
+const pieceOf = (raw) => /\b(Black|Red) (King|Queen|Rook|Bishop|Horse|Pawn)\b/.exec(raw)?.[1].toLowerCase() ?? null;
 const P = ChamberView.prototype;
 const orig = {};
 for (const k of ["setRoll", "section", "manifest", "beastTab", "rollBox", "rollStrip", "render", "tally"]) orig[k] = P[k];
@@ -14,8 +16,8 @@ for (const k of ["setRoll", "section", "manifest", "beastTab", "rollBox", "rollS
 const on = (v) => !!v.d.allInhab;
 const es = () => lang() === "es";
 
-/** Los resultados distintos de la Tabla D, en orden: «6 · *1d4+1 Hydras», «7–12 · *Hydra»… */
-function rowsOf(t) {
+/** Los resultados distintos de la Tabla D del modo elegido, en orden. */
+function rowsOf(t, mode) {
   const out = [];
   for (let n = 1; n <= 100; n++) {
     const raw = t.entry("D", n).result;
@@ -23,7 +25,7 @@ function rowsOf(t) {
     if (last && last.raw === raw) { last.to = n; continue; }
     out.push({ from: n, to: n, raw, name: t.name("D", n), page: t.page("D", n) });
   }
-  return out;
+  return out.filter((r) => (!mode || mode === "others" ? !pieceOf(r.raw) : pieceOf(r.raw) === mode));
 }
 
 /** Pinta algo como si Habitantes hubiera sacado «v». Las derivadas de cada resultado se tiran una vez y se guardan. */
@@ -42,10 +44,11 @@ P.withInhab = function (v, fn) {
 };
 
 P.setRoll = function (id, raw) {
-  if (id === "inhabitant" && String(raw).trim() === FLAG) {
+  const mode = id === "inhabitant" ? MODES[String(raw).trim()] : null;
+  if (mode) {
     orig.setRoll.call(this, id, "1");
-    this.d.buffers.inhabitant = FLAG;
-    this.d.allInhab = { typed: {} };
+    this.d.buffers.inhabitant = String(raw).trim();
+    this.d.allInhab = { mode, typed: {} };
     this.save();
     return;
   }
@@ -62,10 +65,11 @@ P.render = function () {
   let html = orig.render.call(this);
   if (!on(this)) return html;
   if (this.dbgDirty) { this.dbgDirty = false; this.save(); }
-  const n = rowsOf(this.t).length;
+  const n = rowsOf(this.t, this.d.allInhab.mode).length;
+  const what = { others: ["−1: todos menos las piezas", "−1: all but the chess pieces"], black: ["−2: solo piezas negras", "−2: black pieces only"], red: ["−3: solo piezas rojas", "−3: red pieces only"] }[this.d.allInhab.mode];
   const banner = `<p class="dbg-banner" role="note"><b>${es() ? "MODO DE PRUEBA" : "TEST MODE"}</b> · ${h(es()
-    ? `Habitantes = −1: se ven los ${n} resultados de la Tabla D a la vez. Escribe otro número en la tirada VI para volver.`
-    : `Inhabitants = −1: all ${n} results of Table D at once. Type another number in roll VI to go back.`)}</p>`;
+    ? `Habitantes ${what[0]} (${n} resultados de la Tabla D a la vez). −1, −2 y −3 cambian de grupo; otro número vuelve a lo normal.`
+    : `Inhabitants ${what[1]} (${n} results of Table D at once). −1, −2 and −3 switch group; any other number goes back.`)}</p>`;
   return html.replace('<div class="chamber', '<div class="dbg-on chamber').replace('<div class="chamber-body">', `<div class="chamber-body">${banner}`);
 };
 
@@ -73,7 +77,7 @@ P.render = function () {
 P.section = function (id, n, der, kids) {
   if (id !== "inhabitant" || !on(this)) return orig.section.call(this, id, n, der, kids);
   const parse = (html) => { const tpl = document.createElement("template"); tpl.innerHTML = html.trim(); return tpl.content.firstElementChild; };
-  const secs = rowsOf(this.t).map((r) => parse(this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()))));
+  const secs = rowsOf(this.t, this.d.allInhab.mode).map((r) => parse(this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()))));
   const first = secs[0];
   const rows = secs.map((s) => s.querySelector(".derived")?.innerHTML ?? s.querySelector(".roll-result")?.innerHTML ?? "").join("");
   let box = first.querySelector(".derived");
@@ -87,7 +91,7 @@ P.manifest = function (der, ids) {
   const out = orig.manifest.call(this, der, ids);
   if (!on(this) || !ids.includes("inhabitant")) return out;
   const at = out.findIndex((g) => g.id === "inhabitant");
-  const items = rowsOf(this.t).flatMap((r) => {
+  const items = rowsOf(this.t, this.d.allInhab.mode).flatMap((r) => {
     const g = this.withInhab(r.from, () => orig.manifest.call(this, der, ["inhabitant"]))[0];
     const its = g?.items ?? [{ name: r.name, page: r.page, kind: "head" }];
     for (const it of its) it.dbgV = r.from;
@@ -109,7 +113,7 @@ P.beastTab = function (list, drops = []) {
 };
 
 P.tally = function (id, der, kids) {
-  if (id === "inhabitant" && on(this)) return [es() ? `Todos (${rowsOf(this.t).length}, prueba)` : `All (${rowsOf(this.t).length}, test)`];
+  if (id === "inhabitant" && on(this)) return [es() ? `Todos (${rowsOf(this.t, this.d.allInhab.mode).length}, prueba)` : `All (${rowsOf(this.t, this.d.allInhab.mode).length}, test)`];
   return orig.tally.call(this, id, der, kids);
 };
 
@@ -122,6 +126,6 @@ P.rollBox = function (id, der, skip, fixed) {
 P.rollStrip = function (ids, enter) {
   if (!on(this)) return orig.rollStrip.call(this, ids, enter);
   const real = this.d;
-  this.d = { ...real, rolls: { ...real.rolls, inhabitant: FLAG } };
+  this.d = { ...real, rolls: { ...real.rolls, inhabitant: real.buffers.inhabitant } };
   try { return orig.rollStrip.call(this, ids, enter); } finally { this.d = real; }
 };
