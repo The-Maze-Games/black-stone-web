@@ -1119,6 +1119,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed.level-total { grid-area: total; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label { grid-area: label; align-self: start; margin: 0; font-size: 18px; line-height: 28px; }
 .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-link,
+.roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-plain,
 .roll-section[data-section=inhabitant] .split-name .name-link { font: 500 19px var(--text); font-variant-caps: small-caps; letter-spacing: .03em; color: #efe4cf; }
 .roll-section[data-section=inhabitant] .derived-label:has(.troop-sub) { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 6px; }
 .roll-section[data-section=inhabitant] .derived-label:has(.troop-sub) > .troop-sub { order: 9; flex-basis: 100%; }
@@ -1151,6 +1152,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .roll-section[data-section=inhabitant] > .derived { padding: 8px 14px 10px; }
   .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-value.is-fixed, .split-beast > .split-q { font-size: 26px !important; }
   .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-link,
+  .roll-section[data-section=inhabitant] .derived-row.is-count > .derived-label .name-plain,
   .roll-section[data-section=inhabitant] .split-name .name-link { font-size: 21px; }
   .troop-sub { font-size: 17px; }
   .split-master-q { font-size: 18px; }
