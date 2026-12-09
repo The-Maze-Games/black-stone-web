@@ -37,18 +37,18 @@ const LEGEND_AUTHORS = { "Bookburner": "Alastor Guzman", "Bonebreaker": "Nadia R
 /** School Forbiddance en el Sistema de Incursión (Agnostic): la escuela de la Tabla 3.4 se lee como su escuela de runas (manual, p. IV). */
 const SCHOOL_RUNE = { Abjuration: "Protección", Conjuration: "Tiempo-Espacio", Divination: "Clarividencia", Enchantment: "Comando",
   Evocation: "Elementos", Illusion: "Ilusión", Necromancy: "Muerte", Transmutation: "Alteración" };
-/** La tirada de magia salvaje (Wild Magic, Tabla 3.1): en la propuesta se tira desde La sala y se ve el efecto. */
+/** La tirada de magia salvaje (Wild Magic, Tabla 3.1): en partida se tira desde La sala y se ve el efecto. */
 const WILD_KEY = "live.magic-use";
 const POLY_KEY = "live.polymorph";
-/** Propuesta: lo que una condición trae de enemigos va en Habitantes (Double Monster, Ghoul Pack, Torcher). */
+/** Lo que una condición trae de enemigos va en Habitantes (Double Monster, Ghoul Pack, Torcher). */
 const TO_INHABITANTS = (c, cond) => ["condition.double.encounter", "condition.torcher.encounter"].some((k) => c.key === k || c.key.startsWith(k + "."))
   || (E.inRange(cond, 42, 45) && ["condition.fx.0", "condition.0"].includes(c.key));
-/** Legendary Raider (propuesta): en su lugar, qué Incursores de pieza trae (1 Caballo, 2 Alfil, 3 Torre, 4 Líder de otra Hoguera). */
+/** Legendary Raider: en su lugar, qué Incursores de pieza trae (1 Caballo, 2 Alfil, 3 Torre, 4 Líder de otra Hoguera). */
 const LEGEND_PIECE = "condition.state.legendary-piece";
 function conditionRuleHtml(cr, rolled = null) {
   const L = (o) => E.loc(o) ?? "";
   const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<i${i <= dcStep(d) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
-  // Propuesta: las pruebas de un paso (las nieblas de Mistchamber) con su CD, debajo de su texto.
+  // Las pruebas de un paso (las nieblas de Mistchamber) con su CD, debajo de su texto.
   const checks = (i) => (i.checks?.length ? `<span class="cond-mini">${i.checks.map((c) => `<span class="cond-mini-row"><span class="cond-mini-test">${h(L(c.test))}${c.note ? ` <i>(${h(L(c.note))})</i>` : ""}</span>${dc(c.dc)}</span>`).join("")}</span>` : "");
   const block = (b) => {
     switch (b.kind) {
@@ -372,7 +372,7 @@ export class ChamberView {
     this.save();
   }
 
-  /** Propuesta: la Bestia de Polymorphic Field (Tabla 5.1), tirada en partida y anotada como las demás. */
+  /** La Bestia de Polymorphic Field (Tabla 5.1), tirada en partida y anotada como las demás. */
   polyRoll() {
     const v = 1 + Math.floor(Math.random() * 100);
     this.d.live.push({ key: POLY_KEY, round: this.d.round, label: E.loc({ en: "Polymorphic Field · Beast", es: "Polymorphic Field · Bestia" }), text: this.t.name("5.1", v), page: this.t.page("5.1", v), table: "5.1", value: v, roll: v, at: Date.now() });
@@ -601,8 +601,8 @@ export class ChamberView {
     const flat = id === "loot" && derived && !onlyRuled ? this.lootFlat(der) : "";
     // Con la lista, el resultado de la Tabla C sobra («Weapons (1d6+1) p. 180»): Giovani pidió quitar el título.
     let bodyHtml = flat ? "" : body, derivedHtml = flat ? `${flat}<div class="loot-src">${derived}</div>` : id === "inhabitant" ? this.troopSubs(this.sortPieces(derived)) : derived, choiceHtml = id === "condition" ? this.choices(der) : "";
-    // Propuesta: el Legendary Raider (o el segundo encuentro) que salió ya va en su tarjeta de elección; no se repite debajo.
-    const carded = this.preview && id === "condition" && !d.locked && (E.inRange(r.condition, 65, 69) || E.inRange(r.condition, 37, 41));
+    // El Legendary Raider (o el segundo encuentro) que salió ya va en su tarjeta de elección; no se repite debajo.
+    const carded = id === "condition" && !d.locked && (E.inRange(r.condition, 65, 69) || E.inRange(r.condition, 37, 41));
     if (carded) derivedHtml = "";
     if (id === "condition" && body.includes("<!--cond-top-->") && ((carded ? "" : derived) || choiceHtml)) {
       bodyHtml = body.replace("<!--cond-top-->", `<div class="cond-top">${choiceHtml}${derivedHtml}</div>`); derivedHtml = ""; choiceHtml = "";
@@ -641,7 +641,7 @@ export class ChamberView {
   }
 
   sectionOf(c) {
-    if (this.preview && TO_INHABITANTS(c, this.d.rolls.condition)) return "inhabitant";
+    if (TO_INHABITANTS(c, this.d.rolls.condition)) return "inhabitant";
     if (c.section) return c.section;
     if (c.kind === "window") return "timer";
     return c.from ?? "chamber";
@@ -869,8 +869,7 @@ export class ChamberView {
 </div>`;
   }
 
-  // ------------------------------------------------ propuesta de /review/condiciones/ (Giovani, 2026-12-09)
-  // Solo se ve con `this.preview` (la pinta la página de revisión). Al aprobarse se quita la condición y queda en la app.
+  // ------------------------------------------------ condiciones (Giovani, 2026-12-09; trabajado en /review/condiciones/)
 
   /** Double Monster y Legendary Raider: las dos salidas lado a lado, como tarjetas que se eligen. */
   choiceCards(der) {
@@ -962,7 +961,7 @@ export class ChamberView {
   choices(der) {
     const d = this.d, r = d.rolls, c = r.condition;
     if (c == null || der.conditionExcluded || E.skipped("condition", r, this.t)) return "";
-    if (this.preview && ((c >= 37 && c <= 41) || (c >= 65 && c <= 69 && !d.locked))) return this.choiceCards(der);
+    if (((c >= 37 && c <= 41) || (c >= 65 && c <= 69 && !d.locked))) return this.choiceCards(der);
     const radio = (key, name, value, label, checked, disabled) => `<label class="choice-option"><input type="radio" name="${name}" data-choice="${key}" value="${value}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}> ${h(label)}</label>`;
     if (c >= 37 && c <= 41) {
       const v = d.typed[E.DOUBLE_MODE];
@@ -1193,8 +1192,8 @@ export class ChamberView {
     const lr = Object.values(legend?.results ?? {}).find((r) => r.result === name);
     if (lr) return { legend: { name, page: lr.page, text: legend.special?.[name], author: LEGEND_AUTHORS[name] ?? null } };
     const tries = [name];
-    // Propuesta: «Mistchamber by Rob Donoghue» es la condición Mistchamber (su ficha salía vacía).
-    if (this.preview && / by [^()]+$/.test(name)) tries.unshift(name.replace(/\s+by\s+[^()]+$/, ""));
+    // «Mistchamber by Rob Donoghue» es la condición Mistchamber (su ficha salía vacía).
+    if (/ by [^()]+$/.test(name)) tries.unshift(name.replace(/\s+by\s+[^()]+$/, ""));
     let x = name;
     while (/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/.test(x)) { x = x.replace(/\s*\([^()]*(?:\([^()]*\))?[^()]*\)\s*$/, ""); tries.push(x); }
     // Otros nombres del libro para la misma ficha (auditoría de ítems, 2026-12-07).
@@ -1343,8 +1342,8 @@ export class ChamberView {
         headSeal = this.threatSeal(stp);
         if (stp >= 0) popStyle = ` style="--t:${stp}"`;
       } else if (e.type === "condition") {
-        const cr = (this.preview ? this.t.files.B.rules?.[e.name] : null) ?? e.rule;
-        const mist = this.preview ? this.children().find((x) => x.table === "3.2" && this.d.typed[x.key] != null) : null;
+        const cr = this.t.files.B.rules?.[e.name] ?? e.rule;
+        const mist = this.children().find((x) => x.table === "3.2" && this.d.typed[x.key] != null);
         body = cr ? conditionRuleHtml(cr, mist ? this.t.name("3.2", this.d.typed[mist.key]) : null) : dl([[T("effect"), txt(e.effect?.note)]]);
         if (cr?.author) sub = T("byAuthor")(cr.author);
       } else if (e.type === "material") {
@@ -2090,9 +2089,8 @@ export class ChamberView {
     if (c.chance) return c.chance.passes(v) ? `<span class="derived-yes"><span class="yes-star" aria-hidden="true"></span>${h(T("found"))}</span>` : `<span class="derived-no">${h(T("missed"))}</span>`;
     if (c.table === "3.4") {
       const school = t.name("3.4", v);
-      // Propuesta (/review/condiciones/, Giovani 2026-12-09): en el Sistema de Incursión solo la runa, sin la escuela del libro.
-      if (store.get("bs.agnostic", false) && this.preview) return `<span class="result-name">${h(T("runeOf")(SCHOOL_RUNE[school] ?? school))}</span>`;
-      if (store.get("bs.agnostic", false)) return `<span class="result-name">${h(T("runeOf")(SCHOOL_RUNE[school] ?? school))}</span> <span class="result-hint">${h(T("runeFrom")(T("schoolName")(school)))}</span>`;
+      // Giovani, 2026-12-09: en el Sistema de Incursión solo la runa, sin la escuela del libro.
+      if (store.get("bs.agnostic", false)) return `<span class="result-name">${h(T("runeOf")(SCHOOL_RUNE[school] ?? school))}</span>`;
       return `<span class="result-name">${h(T("schoolName")(school))}</span>`;
     }
     if (c.table === "3.3") return `<span class="result-name">${this.named(t.name("3.3", v))}</span>`;
@@ -2328,7 +2326,7 @@ export class ChamberView {
    *  «Extraer» anota lo que se saca jugando, y «Terminar» cierra la partida y da el registro. */
   playing(der, sections, ids) {
     const d = this.d;
-    const pending = this.extractable().length + E.live(d.rolls, der).filter((x) => !(this.preview && x.key === WILD_KEY)).length;
+    const pending = this.extractable().length + E.live(d.rolls, der).filter((x) => !(x.key === WILD_KEY)).length;
     const groups = this.manifest(der, ids);
     // Lo que deja cada enemigo al morir no es botín de la sala (Giovani, 2026-12-08): va en su tarjeta del Bestiario y en su ficha.
     const drops = this.dropsOf(der, this.beastList(groups));
@@ -2390,13 +2388,10 @@ export class ChamberView {
     const qty = (it) => (it.qty === "DM" ? DM_BOX() : it.qty != null ? `<span class="m-qty">${h(it.qty)}</span>` : "");
     const cards = groups.map((g) => `<div class="m-card m-${g.id}">
       <h3 class="m-title"><span class="roll-n">${ROMAN[ids.indexOf(g.id)] ?? ""}</span>${h(g.title)}</h3>
-      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${it.sub ? `<span class="m-sub">${h(it.sub)}</span>` : ""}${it.kind === "drop" ? `<span class="m-drop">${this.dropWhat(it)}</span>` : ""}</span>${it.kind === "drop" && it.qty != null ? `<span class="m-qty is-each" title="${h(T("perKillHint"))}">×${h(it.qty)}</span>` : qty(it)}</li>`).join("")}</ul>${g.id === "condition" && this.preview ? this.condInPlay(der) : ""}
+      <ul class="m-list">${g.items.map((it) => `<li class="m-item${it.kind ? ` is-${it.kind}` : ""}"><span class="m-name">${it.kind === "relic" ? `<span class="yes-star" aria-hidden="true"></span>` : ""}${this.named(it.name, it.beastId)}${it.page ? ` <span class="page">${h(T("page")(it.page))}</span>` : ""}${it.sub ? `<span class="m-sub">${h(it.sub)}</span>` : ""}${it.kind === "drop" ? `<span class="m-drop">${this.dropWhat(it)}</span>` : ""}</span>${it.kind === "drop" && it.qty != null ? `<span class="m-qty is-each" title="${h(T("perKillHint"))}">×${h(it.qty)}</span>` : qty(it)}</li>`).join("")}</ul>${g.id === "condition" ? this.condInPlay(der) : ""}
     </div>`).join("");
     return `${this.chamberRules(der)}${E.circle(r, t) ? `<p class="circle-note">${h(T("circle"))}</p>` : ""}
-      ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded && this.preview ? this.torcherCards() : ""}
-      ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded && !this.preview ? `<fieldset class="choice"><legend>${h(T("torcherTitle"))}</legend>
-        <label class="choice-option"><input type="radio" name="torcher" data-choice="${E.TORCHER_TRIGGER}" value="1" ${d.typed[E.TORCHER_TRIGGER] === 1 ? "checked" : ""}> ${h(T("torcherYes"))}</label>
-        <label class="choice-option"><input type="radio" name="torcher" data-choice="${E.TORCHER_TRIGGER}" value="0" ${d.typed[E.TORCHER_TRIGGER] === 0 ? "checked" : ""}> ${h(T("torcherNo"))}</label></fieldset>` : ""}
+      ${r.condition >= 60 && r.condition <= 64 && !der.conditionExcluded ? this.torcherCards() : ""}
       <div class="manifest">${cards || `<p class="empty">${h(T("nothingHere"))}</p>`}</div>`;
   }
 
@@ -2526,7 +2521,7 @@ export class ChamberView {
       if (id === "condition" && !der.conditionExcluded) {
         const c = der.rule?.fixedCondition ?? r.condition;
         if (!/^no condition$/i.test(t.name("B", c))) {
-          const by = this.preview ? / by ([^()]+)$/.exec(t.name("B", c))?.[1] : null;
+          const by = / by ([^()]+)$/.exec(t.name("B", c))?.[1];
           items.push({ name: by ? t.name("B", c).replace(/\s+by\s+[^()]+$/, "") : t.name("B", c), page: t.page("B", c), kind: "head", sub: by ? T("byAuthor")(by) : null });
         }
       }
@@ -2559,8 +2554,8 @@ export class ChamberView {
           continue;
         }
         if (c.table) {
-          // Propuesta: la escuela anulada como se lee en el sistema (runa en Incursión, escuela en D&D/Pathfinder).
-          if (this.preview && c.table === "3.4") {
+          // La escuela anulada como se lee en el sistema (runa en Incursión, escuela en D&D/Pathfinder).
+          if (c.table === "3.4") {
             const school = t.name("3.4", v);
             items.push({ name: store.get("bs.agnostic", false) ? T("runeOf")(SCHOOL_RUNE[school] ?? school) : T("schoolName")(school), page: t.page("3.4", v) });
             continue;
@@ -2688,7 +2683,7 @@ export class ChamberView {
         <div class="live-inputs">${cells}<button type="button" class="record-btn" data-action="extract" data-keys="${h(cs.map((x) => x.key).join(","))}">${h(T("record"))}</button></div>
       </div>`;
     }).join("");
-    const live = E.live(d.rolls, der).filter((x) => !(this.preview && x.key === WILD_KEY)).map((x) => this.liveRow(x)).join("");
+    const live = E.live(d.rolls, der).filter((x) => !(x.key === WILD_KEY)).map((x) => this.liveRow(x)).join("");
     const bodies = this.bodyCards();
     // Lo que llevan: el total de cada cosa sacada, y «Quitar» por si la pierden (equipo perdido, robo…).
     const have = this.inventory();

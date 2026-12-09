@@ -1723,7 +1723,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .dbg-banner { margin: 0 0 1rem; padding: .6rem .9rem; border: 2px dashed #e0b040; color: #f3d98a; background: rgba(224, 176, 64, .08); font-size: .95rem; }
 .dbg-banner b { letter-spacing: .08em; }
 
-/* ---- Propuesta de condiciones (/review/condiciones/, 2026-12-09): solo aparece con `preview` hasta que se apruebe. ---- */
+/* ---- Condiciones (Giovani, 2026-12-09; trabajadas en /review/condiciones/) ---- */
 /* Double Monster y Legendary Raider: dos tarjetas lado a lado; se elige una. */
 .cc { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; }
 .cc legend { padding: 0 0 8px; font: 700 13px var(--title); letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }

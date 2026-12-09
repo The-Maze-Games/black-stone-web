@@ -73,7 +73,7 @@
    ],
    "audit": [
     {
-     "level": "prop",
+     "level": "ok",
      "text": {
       "en": "It already had it; the proposal also says «any of the three» (Disable Device, Dexterity or Strength).",
       "es": "Ya lo tenía; en la propuesta además dice «cualquiera de las tres» (Desactivar mecanismos, Destreza o Fuerza)."
@@ -194,7 +194,7 @@
    ],
    "audit": [
     {
-     "level": "prop",
+     "level": "ok",
      "text": {
       "en": "The recognize check is already in the rule (manual). In the proposal, in play the effect is rolled from the Chamber and shows what came out.",
       "es": "La prueba de reconocerlo ya está en la regla (es manual). En la propuesta, en partida se tira el efecto desde La sala y se ve qué salió."
@@ -584,14 +584,14 @@
    ],
    "audit": [
     {
-     "level": "prop",
+     "level": "ok",
      "text": {
       "en": "In the proposal the author is a small subtitle, here and in the Chamber; and its sheet is no longer empty.",
       "es": "En la propuesta el autor va como subtítulo chico, en la revisión y en La sala; y su ficha ya no sale vacía."
      }
     },
     {
-     "level": "prop",
+     "level": "ok",
      "text": {
       "en": "When rolled it stays summarized (Giovani: fine); in play the proposal shows the rolled mist in full, with its numbers, plus Greymist.",
       "es": "Al tirar queda resumido (Giovani: está bien); en partida la propuesta muestra completa la niebla que salió, con sus números, y lo de Greymist."
@@ -906,7 +906,7 @@
    ],
    "audit": [
     {
-     "level": "prop",
+     "level": "ok",
      "text": {
       "en": "The app had it as a note; in the proposal it is a choice between the rolled Legendary Raider and the piece Raiders.",
       "es": "La app ya lo decía en una nota; en la propuesta es una elección: el Legendary Raider que salió o los Incursores de pieza (Caballo, Alfil, Torre, Líder de otra Hoguera)."
@@ -1131,7 +1131,7 @@
    ],
    "audit": [
     {
-     "level": "prop",
+     "level": "ok",
      "text": {
       "en": "In the proposal the suppression of active effects is a Maze Master note, with the magic-users note; in Agnostic only the rune shows (school in D&D/PF).",
       "es": "En la propuesta la supresión de efectos activos va como nota para el Máster, junto a que los usuarios de magia la reconocen; y en el Sistema de Incursión sale solo la runa (en D&D y Pathfinder, solo la escuela)."
