@@ -1832,7 +1832,10 @@ export class ChamberView {
     const all = [...vendors.values()].flat();
     // Las tiradas de cada Myconid siguen ahí, escondidas (cada casilla dentro de su madre).
     this.flat = true;
-    try { return `<ol class="corpse-cards vendor-cards">${cards}</ol><div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(all, kidsOf, {}).join(""))}</div>`; }
+    // Antes de entrar solo se sabe cuántos Myconids hay: su mercancía se ve al empezar la cámara (Giovani, 2026-12-08).
+    const list = this.d.locked ? `<ol class="corpse-cards vendor-cards">${cards}</ol>`
+      : `<p class="vendor-wait"><span class="vendor-wait-n">${vendors.size}</span><span class="vendor-wait-t">${h(T("vendorsWait"))}</span></p>`;
+    try { return `${list}<div class="corpse-rolls" hidden>${this.quiet(() => this.nodes(all, kidsOf, {}).join(""))}</div>`; }
     finally { this.flat = false; }
   }
 
