@@ -3,7 +3,7 @@
 // de esa familia en el bestiario que la Tabla D no trae (con «1»), para ver cuáles faltan o se ven mal.
 // Para quitarlo: borrar este archivo, su import en js/main.js, su línea en sw.js y el bloque «MODO DE PRUEBA» de css/app.css.
 // No toca chamber.js: envuelve algunos métodos de ChamberView y, sin un número negativo, todo sigue igual.
-import { ChamberView } from "./chamber.js";
+import { ChamberView, sameName, troopLabel, byPieces } from "./chamber.js";
 import { h } from "./util.js";
 import { lang } from "./i18n.js";
 
@@ -50,16 +50,20 @@ function rowsOf(t, mode) {
 
 /** Las criaturas de la categoría que no salen de la Tabla D: las de sus familias en el bestiario (sin la entrada general
  *  de la familia si tiene miembros), las sin estadísticas en «-1» y los Legendary Raiders (Tabla 3.3) en «-4». */
+/** Lo que ya tiene su categoría no va en «-1» (Giovani): los esqueletos en −7, el Black King en −2, la Red Queen en −3. */
+const claimed = (x) => CATS.some((c) => c.id !== "punish" && ((c.fams ?? []).includes(x.family) || (c.names ?? []).includes(x.name)));
 P.dbgExtras = function () {
   const c = cur(this), db = this.db?.creatures ?? [];
   const heads = new Set(db.map((x) => x.family).filter(Boolean));
   const out = db.filter((x) => (c.fams ?? []).includes(x.family) || (c.names ?? []).includes(x.name)
-    || (c.nostats && (x.stats?.nostats || x.stats?.suggest)))
+    || (c.nostats && (x.stats?.nostats || x.stats?.suggest) && !claimed(x)))
     .filter((x) => !(heads.has(x.name) && !(c.names ?? []).includes(x.name)) && x.name !== "Mazeknight (Rookie)").map((x) => x.name);
   if (c.legend) out.push(...new Set(Object.values(this.t.source("3.3")?.results ?? {}).map((r) => r.result)));
   return [...new Set(out)];
 };
-const title = (s) => String(s).replace(/\s*\(.*$/, "").replace(/s$/i, "").trim().toLowerCase();
+const title = (s) => String(sameName(s)).replace(/\s*\(.*$/, "").replace(/m[ae]n$/i, "man").replace(/s$/i, "").trim().toLowerCase();
+/** «Incubus/succubus» ya está si salieron el Incubus y la Succubus. */
+const already = (have, name) => have.has(title(name)) || (title(name).includes("/") && title(name).split("/").every((x) => have.has(title(x.trim()))));
 
 /** Pinta algo como si Habitantes hubiera sacado «v». Las derivadas de cada resultado se tiran una vez y se guardan. */
 P.withInhab = function (v, fn) {
@@ -140,10 +144,14 @@ P.section = function (id, n, der, kids) {
   const have = new Set([...box.querySelectorAll(".name-link")].map((b) => title(b.textContent)));
   for (const name of this.dbgExtras()) {
     const row = parse(this.oneRow({ of: name }));
-    if (have.has(title(row.querySelector(".name-link")?.textContent ?? name))) continue;
+    if (already(have, name) || have.has(title(row.querySelector(".name-link")?.textContent ?? name))) continue;
     have.add(title(name));
     box.appendChild(row);
   }
+  // En su orden las piezas; y el recuadro alineado como uno tirado (sin «is-current»/«is-waiting» de cuando la VI estaba vacía).
+  const rows = [...box.children];
+  byPieces(rows, (r) => r.querySelector(".derived-label")?.textContent).forEach((r) => box.appendChild(r));
+  first.classList.remove("is-current", "is-waiting");
   return this.troopSubs(first.outerHTML);
 };
 
@@ -167,11 +175,11 @@ P.manifest = function (der, ids) {
   }
   const have = new Set(stacked.map((it) => title(it.name)));
   for (const name of this.dbgExtras()) {
-    if (have.has(title(name))) continue;
+    if (already(have, name)) continue;
     have.add(title(name));
-    stacked.push({ name, page: this.creaturePage(name), qty: 1 });
+    stacked.push({ name: troopLabel(name), page: this.creaturePage(name), qty: 1 });
   }
-  const groups = [{ id: "inhabitant", title: out[at]?.title ?? "", items: stacked }];
+  const groups = [{ id: "inhabitant", title: out[at]?.title ?? "", items: byPieces(stacked, (it) => it.name) }];
   const keep = out.filter((g) => g.id !== "inhabitant");
   keep.splice(at < 0 ? keep.length : at, 0, ...groups);
   return keep;
