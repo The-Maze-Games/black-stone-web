@@ -937,8 +937,9 @@ export class ChamberView {
       subs.unshift("Beast");
     }
     if (/^hydra$/i.test(title)) {
-      const heads = kids.filter((c) => c.heads).map((c) => c.formula.total(d.typed[c.key]));
-      subs.push(heads.length === 1 ? `${heads[0]} ${B.heads}` : heads.length ? `${B.heads} ${heads.join(" · ")}` : es ? "cabezas por tirar" : "heads to roll");
+      const heads = kids.filter((c) => c.heads);
+      // Cuántas tiene cada una se ve en su tarjeta del Bestiario (Giovani: aquí basta con saber si ya se tiraron).
+      subs.push(heads.length ? (es ? "Cabezas ya calculadas" : "Heads already rolled") : es ? "Cabezas por tirar" : "Heads to roll");
     }
     const ph = kids.find((c) => c.key === "inhabitant.phase" && title.startsWith(c.beast.split(" (")[0]));
     if (ph) subs.push(phaseName(t.name(ph.table, d.typed[ph.key])));
