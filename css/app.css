@@ -1710,3 +1710,8 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
   .play-panel.tab-room:has(> .master-page) > :not(.manifest) { grid-column: 1; }
   .play-panel.tab-room:has(> .master-page) > .manifest { grid-column: 2; grid-row: 1 / span 6; grid-template-columns: minmax(0, 1fr); position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
+
+/* ---------------------------------------------------------------- MODO DE PRUEBA (temporal)
+   -1 en Habitantes: todos los resultados de la Tabla D a la vez (js/prueba-habitantes.js). Quitar con ese archivo. */
+.dbg-banner { margin: 0 0 1rem; padding: .6rem .9rem; border: 2px dashed #e0b040; color: #f3d98a; background: rgba(224, 176, 64, .08); font-size: .95rem; }
+.dbg-banner b { letter-spacing: .08em; }
