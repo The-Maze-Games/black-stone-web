@@ -81,7 +81,16 @@ P.section = function (id, n, der, kids) {
   const first = secs[0];
   let box = first.querySelector(".derived");
   if (!box) { box = document.createElement("div"); box.className = "derived"; first.appendChild(box); }
-  box.innerHTML = secs.map((s) => s.querySelector(".derived")?.innerHTML ?? s.querySelector(".roll-result")?.innerHTML ?? "").join("");
+  // Lo que trae la propia cámara (Tabla 3.5, su habitante propio) no depende de la tirada VI: sale una sola vez.
+  const sig = (row) => row.dataset.key ?? row.querySelector(".derived-label")?.textContent.replace(/\s+/g, " ").trim();
+  const base = parse(this.withInhab(null, () => orig.section.call(this, id, n, der, this.children())));
+  const own = new Set([...(base?.querySelector(".derived")?.children ?? [])].map(sig).filter(Boolean));
+  box.innerHTML = secs.map((s, i) => {
+    const d = s.querySelector(".derived");
+    if (!d) return s.querySelector(".roll-result")?.innerHTML ?? "";
+    if (i > 0) for (const row of [...d.children]) if (own.has(sig(row)) || row.dataset.key?.startsWith("chamber.")) row.remove();
+    return d.innerHTML;
+  }).join("");
   // Lo que se repite va en una sola fila con la cantidad sumada (Giovani): no las cabezas, fases ni bestias de cada resultado.
   const seen = new Map();
   for (const row of [...box.children]) {
@@ -102,9 +111,10 @@ P.manifest = function (der, ids) {
   const out = orig.manifest.call(this, der, ids);
   if (!on(this) || !ids.includes("inhabitant")) return out;
   const at = out.findIndex((g) => g.id === "inhabitant");
-  const items = rowsOf(this.t, this.d.allInhab.mode).flatMap((r) => {
+  const own = new Set((this.withInhab(null, () => orig.manifest.call(this, der, ["inhabitant"]))[0]?.items ?? []).map((it) => it.name));
+  const items = rowsOf(this.t, this.d.allInhab.mode).flatMap((r, i) => {
     const g = this.withInhab(r.from, () => orig.manifest.call(this, der, ["inhabitant"]))[0];
-    const its = g?.items ?? [{ name: r.name, page: r.page, kind: "head" }];
+    const its = (g?.items ?? [{ name: r.name, page: r.page, kind: "head" }]).filter((it) => i === 0 || !own.has(it.name));
     for (const it of its) it.dbgV = r.from;
     return its;
   });
