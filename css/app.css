@@ -1660,9 +1660,14 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .mp-main .rc-tag { margin-right: 6px; vertical-align: 1px; }
 .mp-main .rc-quote { margin: 0; padding: 8px 12px; font-style: italic; color: var(--fg); border-left: 2px solid var(--gold-dim); background: rgba(168, 134, 79, .06); }
 .mp-main .rc-steps, .mp-main .rc-branch, .mp-main .rc-points, .mp-main .rc-odds, .mp-main .rc-track, .mp-main .rc-value, .mp-main .rule-live, .mp-main .rc-when, .mp-main .rc-fail { margin-left: 0; }
-@media (max-width: 760px) {
+/* Las notas al margen se ponen debajo cuando la PÁGINA es angosta, no la pantalla (Giovani, 2026-12-09:
+   en PC a media pantalla la columna de reglas quedaba de una palabra por renglón). */
+.mp-page { container-type: inline-size; }
+@container (max-width: 680px) {
   .mp-row, .mp-row.no-side { grid-template-columns: minmax(0, 1fr); padding-right: 0; }
   .mp-side { margin-top: 10px; }
+}
+@media (max-width: 760px) {
   .mp-lead, .mp-prose p { font-size: 18px; }
   .mp-side { font-size: 16.5px; }
 }
