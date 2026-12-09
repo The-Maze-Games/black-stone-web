@@ -2110,8 +2110,8 @@
             "es": "Cualquier Incursor, por salida"
           },
           "test": {
-            "en": "Disable device, Dexterity or Strength skill check",
-            "es": "Prueba de desactivar mecanismos, Destreza o Fuerza"
+            "en": "Disable Device, Dexterity or Strength check (any of the three)",
+            "es": "Prueba de Desactivar mecanismos, Destreza o Fuerza (cualquiera de las tres)"
           },
           "dc": "Hard"
         }
@@ -2160,8 +2160,8 @@
                 "es": "Efecto"
               },
               "text": {
-                "en": "Roll d% on Table 3.1 and apply the result instead of (or on top of) the normal effect.",
-                "es": "Tira d% en la Tabla 3.1 y aplica el resultado en lugar del efecto normal (o además de él)."
+                "en": "A random effect from Table 3.1 applies, instead of (or on top of) the normal effect. In play, press «Roll effect».",
+                "es": "Se aplica un efecto al azar de la Tabla 3.1, en lugar del efecto normal (o además de él). En partida, pulsa «Tirar efecto»."
               }
             },
             {
@@ -2349,8 +2349,8 @@
           "kind": "roll",
           "die": "d%",
           "of": {
-            "en": "Which beast",
-            "es": "Qué bestia"
+            "en": "The Beast they turn into · in play, press «Roll beast»",
+            "es": "La Bestia en la que se convierte · en partida, pulsa «Tirar bestia»"
           },
           "table": "5.1",
           "info": true
@@ -2397,9 +2397,29 @@
                 "es": "Sparkmist"
               },
               "text": {
-                "en": "Like Greymist, and also: faint flashes give it away: perception check (Average DC, Easy if you know what to look for). Nothing happens for 3 rounds; from round 4, 1 electric damage per round to every living target (Stamina save halves, Easy DC), +1 damage every 3 rounds. 1d6 variant: 1, 3, 5 sparkmist (electricity), 2 flaremist (fire), 4 hoarmist (cold), 6 blackmist (necrotic).",
-                "es": "Como Greymist, y además: unos destellos la delatan: prueba de percepción (CD Media, Fácil si sabes qué buscar). 3 rondas sin efecto; desde la 4.ª, 1 de daño eléctrico por ronda a todo ser vivo (salvación de Stamina para la mitad, CD Fácil), +1 de daño cada 3 rondas. Variante 1d6: 1, 3, 5 sparkmist (electricidad), 2 flaremist (fuego), 4 hoarmist (frío), 6 blackmist (necrótico)."
-              }
+                "en": "Like Greymist, and also: faint flashes give it away. Nothing happens for 3 rounds; from round 4, 1 electric damage per round to every living target, +1 damage every 3 rounds. 1d6 variant: 1, 3, 5 sparkmist (electricity), 2 flaremist (fire), 4 hoarmist (cold), 6 blackmist (necrotic).",
+                "es": "Como Greymist, y además unos destellos la delatan. 3 rondas sin efecto; desde la 4.ª, 1 de daño eléctrico por ronda a todo ser vivo, +1 de daño cada 3 rondas. Variante 1d6: 1, 3, 5 sparkmist (electricidad), 2 flaremist (fuego), 4 hoarmist (frío), 6 blackmist (necrótico)."
+              },
+              "checks": [
+                {
+                  "test": {
+                    "en": "Perception check to notice it",
+                    "es": "Prueba de percepción para notarla"
+                  },
+                  "dc": "Average",
+                  "note": {
+                    "en": "Easy if you know what to look for",
+                    "es": "Fácil si sabes qué buscar"
+                  }
+                },
+                {
+                  "test": {
+                    "en": "Stamina save: half damage",
+                    "es": "Salvación de Stamina: mitad de daño"
+                  },
+                  "dc": "Easy"
+                }
+              ]
             },
             {
               "label": {
@@ -2417,9 +2437,29 @@
                 "es": "Misttides"
               },
               "text": {
-                "en": "Like Greymist, and also: thick moments: speed very slow; Stamina save (Easy DC) to move twice in a round. Currents: carry anything in a straight line (medium distance if random); Stamina save (Average DC) to resist, small creatures at disadvantage.",
-                "es": "Como Greymist, y además: momentos espesos: velocidad muy lenta; salvación de Stamina (CD Fácil) para moverse dos veces en una ronda. Corrientes: arrastran todo en línea recta (distancia media si es al azar); salvación de Stamina (CD Media) para resistir, las criaturas pequeñas con desventaja."
-              }
+                "en": "Like Greymist, and also: thick moments (speed very slow) and currents that carry anything in a straight line (medium distance if random).",
+                "es": "Como Greymist, y además: momentos espesos (velocidad muy lenta) y corrientes que arrastran todo en línea recta (distancia media si es al azar)."
+              },
+              "checks": [
+                {
+                  "test": {
+                    "en": "Stamina save: move twice in a round",
+                    "es": "Salvación de Stamina: moverse dos veces en una ronda"
+                  },
+                  "dc": "Easy"
+                },
+                {
+                  "test": {
+                    "en": "Stamina save: resist a current",
+                    "es": "Salvación de Stamina: resistir una corriente"
+                  },
+                  "dc": "Average",
+                  "note": {
+                    "en": "small creatures at disadvantage",
+                    "es": "criaturas pequeñas con desventaja"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -2574,8 +2614,8 @@
         {
           "kind": "mm",
           "text": {
-            "en": "Whether they join is up to the Maze Master. Instead, the result can bring Horse, Bishop or Rook Raiders, or a Bonfire Leader from another Bonfire.",
-            "es": "Si se unen lo decide el Máster. En su lugar, el resultado puede traer Incursores Caballo, Alfil o Torre, o el Líder de otra Hoguera."
+            "en": "Whether they join is up to the Maze Master.",
+            "es": "Si se unen lo decide el Máster."
           }
         }
       ]
@@ -2709,15 +2749,15 @@
         {
           "kind": "effect",
           "text": {
-            "en": "No spells, abilities or magic items of that school work, and active effects of that school are suppressed.",
-            "es": "No funcionan conjuros, habilidades ni objetos mágicos de esa escuela, y sus efectos activos quedan suprimidos."
+            "en": "No spells, abilities or magic items of that school work.",
+            "es": "No funcionan conjuros, habilidades ni objetos mágicos de esa escuela."
           }
         },
         {
           "kind": "mm",
           "text": {
-            "en": "Any magic-user recognizes it at once.",
-            "es": "Cualquier usuario de magia lo reconoce al instante."
+            "en": "Active effects of that school are suppressed. Any magic-user recognizes it at once.",
+            "es": "Los efectos activos de esa escuela quedan suprimidos. Cualquier usuario de magia lo reconoce al instante."
           }
         }
       ]
