@@ -45,6 +45,8 @@ const TO_INHABITANTS = (c, cond) => ["condition.double.encounter", "condition.to
   || (E.inRange(cond, 42, 45) && ["condition.fx.0", "condition.0"].includes(c.key));
 /** Legendary Raider: en su lugar, qué Incursores de pieza trae (1 Caballo, 2 Alfil, 3 Torre, 4 Líder de otra Hoguera). */
 const LEGEND_PIECE = "condition.state.legendary-piece";
+// Los Incursores de pieza del Legendary Raider son habitantes con ficha (Giovani, 2026-12-09; orden del libro, PR #108).
+const LEGEND_TROOP = ["Scoundrel Veteran (Bonfire Horse)", "Mystic Veteran (Bonfire Bishop)", "Brute Veteran (Bonfire Rook)", "Bonfire Leader (Bonfire King or Queen)"];
 function conditionRuleHtml(cr, rolled = null) {
   const L = (o) => E.loc(o) ?? "";
   const dc = (d) => `<span class="cond-dc" title="${h(T("dcName")(d))}"><span class="cond-dc-pips" aria-hidden="true">${[1, 2, 3, 4, 5, 6, 7, 8].map((i) => `<i${i <= dcStep(d) ? ' class="on"' : ""}></i>`).join("")}</span>${h(T("dcName")(d))}</span>`;
@@ -642,6 +644,13 @@ export class ChamberView {
     if (id === "inhabitant" && r.inhabitant != null && !skip) {
       soloOf(t.name("D", r.inhabitant)).forEach((x) => fixedLines.unshift({ kind: "one", of: x }));
     }
+    // Legendary Raider (65-69): el que llega es un habitante más, con su ficha: el de la Tabla 3.3 o el Incursor de pieza.
+    if (id === "inhabitant" && r.condition != null && !der.conditionExcluded && E.inRange(der.rule?.fixedCondition ?? r.condition, 65, 69)) {
+      const roll = this.children().find((x) => x.table === "3.3" && d.typed[x.key] != null);
+      const pc = d.typed[LEGEND_PIECE];
+      const who = d.typed[E.LEGENDARY_MODE] === 2 ? (pc ? LEGEND_TROOP[pc - 1] : null) : roll ? t.name("3.3", d.typed[roll.key]) : null;
+      if (who) fixedLines.push({ kind: "one", of: who, ...(roll && d.typed[E.LEGENDARY_MODE] !== 2 ? { page: t.page("3.3", d.typed[roll.key]) } : {}) });
+    }
     // El Castigo de la Decan House trae su componente del Arma Definitiva (Tabla 3.7): va con el Arma Definitiva del Botín.
     if (id === "loot" && r.chamber != null) {
       for (const c of this.children().filter((x) => x.table === "3.7" && d.typed[x.key] != null)) {
@@ -906,7 +915,7 @@ export class ChamberView {
     const by = who ? LEGEND_AUTHORS[who] : null;
     const legend = who ? `<span class="cc-who">${this.named(who)}${page ? ` <span class="page">${h(T("page")(page))}</span>` : ""}</span>${by ? `<span class="cc-by">${h(T("byAuthor")(by))}</span>` : ""}` : `<span class="cc-text">${h(P.legendRolls)}</span>`;
     const pc = d.typed[LEGEND_PIECE];
-    const pieces = P.pieces.map((p, i) => `<button type="button" class="cc-piece${pc === i + 1 ? " is-on" : ""}" data-action="legend-piece" data-n="${i + 1}" aria-pressed="${pc === i + 1}" ${v === 2 ? "" : "tabindex=\"-1\""}>${h(p)}</button>`).join("");
+    const pieces = P.pieces.map((p, i) => `<button type="button" class="cc-piece${pc === i + 1 ? " is-on" : ""}" data-action="legend-piece" data-n="${i + 1}" aria-pressed="${pc === i + 1}" ${v === 2 ? "" : "tabindex=\"-1\""}>${h(LEGEND_TROOP[i].replace(/\s*\(.*$/, ""))}<span class="cc-piece-sub">${h(/\(([^)]+)\)/.exec(LEGEND_TROOP[i])[1])}</span></button>`).join("");
     return `<fieldset class="cc"><legend>${h(P.legendQ)}</legend><div class="cc-cards">
       ${card(E.LEGENDARY_MODE, "legendary", 1, v !== 2, P.legendOne, legend, " is-crown")}
       ${card(E.LEGENDARY_MODE, "legendary", 2, v === 2, P.legendPieces, `<span class="cc-text">${h(P.legendPiecesText)}</span><span class="cc-pieces">${pieces}</span>`)}
@@ -938,7 +947,7 @@ export class ChamberView {
       const row = (x, i) => {
         const gap = /^to review$/i.test(x.text);
         return `<li class="wild-fx${i === 0 ? " is-last" : " is-prev"}"><span class="wild-n">${h(String(x.roll ?? x.value ?? "").padStart(2, "0"))}</span>
-        <span class="wild-body"><span><b>${h(gap ? P.mmDecides : x.text)}</b>${x.page ? ` <span class="page">${h(T("page")(x.page))}</span>` : ""}</span><span class="wild-note">${h(gap ? P.mmDecidesNote : E.loc(x.note) ?? "")}</span></span></li>`;
+        <span class="wild-body"><span><b>${h(gap ? P.mmDecides : x.text)}</b>${x.page ? ` <span class="page">${h(T("page")(x.page))}</span>` : ""}</span><span class="wild-note">${h(gap ? "" : E.loc(x.note) ?? "")}</span></span></li>`;
       };
       return `<div class="wild"><button type="button" class="rule-roll" data-action="live-roll" data-key="${WILD_KEY}">${h(P.wildRoll)} <span class="rule-dice">d%</span></button>
         ${got.length ? `<ol class="wild-list">${got.map(row).join("")}</ol>` : ""}</div>`;
@@ -954,7 +963,7 @@ export class ChamberView {
     // Legendary Raider con Incursores de pieza: quién llega.
     if (c >= 65 && c <= 69 && d.typed[E.LEGENDARY_MODE] === 2) {
       const pc = d.typed[LEGEND_PIECE];
-      return `<p class="cc-play">${h(pc ? P.pieces[pc - 1] : P.legendPiecesText)}</p>`;
+      return `<p class="cc-play">${pc ? this.named(LEGEND_TROOP[pc - 1], null, LEGEND_TROOP[pc - 1].replace(/\s*\(.*$/, "")) : h(P.legendPiecesText)}</p>`;
     }
     // Mistchamber: la niebla que salió, completa (con lo de Greymist, que todas tienen).
     const mist = this.children().find((x) => x.table === "3.2" && d.typed[x.key] != null);
@@ -1047,7 +1056,7 @@ export class ChamberView {
 
   oneRow(e) {
     const tr = this.troop(e.of, true);
-    const p = tr.page ?? this.creaturePage(e.of);
+    const p = tr.page ?? this.creaturePage(e.of) ?? e.page;
     return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}"${tr.rank != null ? ` data-rank="${tr.rank}"` : ""}>
       <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">${h(e.arrives?.die ?? "1")}</span></div>`;
   }
@@ -2578,7 +2587,7 @@ export class ChamberView {
         // Lo que deja cada enemigo va en una fila por enemigo (dropsOf), no pieza por pieza.
         if (e.perKill) continue;
         if (e.kind === "one" && e.arrives) items.push({ name: troopLabel(name), page: this.creaturePage(e.of), qty: e.arrives.die, kind: "sure" });
-        else if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of), qty: 1, stack: true });
+        else if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of) ?? e.page, qty: 1, stack: true });
         else if (e.kind === "dm" || ["loot", "exclusiveLoot", "ultimate"].includes(e.kind) && !NOT_AMOUNTS.test(name)) items.push({ name, page: e.page, qty: "DM", kind: "sure" });
         else items.push({ name });
       }
