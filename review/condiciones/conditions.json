@@ -73,10 +73,10 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "prop",
      "text": {
-      "en": "The app says 'a check' but not which ones: disable device, Dexterity or Strength.",
-      "es": "La app dice «una prueba» pero no cuáles: desactivar mecanismos, Destreza o Fuerza."
+      "en": "It already had it; the proposal also says «any of the three» (Disable Device, Dexterity or Strength).",
+      "es": "Ya lo tenía; en la propuesta además dice «cualquiera de las tres» (Desactivar mecanismos, Destreza o Fuerza)."
      }
     }
    ],
@@ -194,10 +194,10 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "prop",
      "text": {
-      "en": "The recognition check (Arcana or Intelligence, Average DC) is missing in the app.",
-      "es": "Falta en la app la prueba para reconocer el efecto (Arcanos o Inteligencia, CD Media)."
+      "en": "The recognize check is already in the rule (manual). In the proposal, in play the effect is rolled from the Chamber and shows what came out.",
+      "es": "La prueba de reconocerlo ya está en la regla (es manual). En la propuesta, en partida se tira el efecto desde La sala y se ve qué salió."
      }
     },
     {
@@ -325,10 +325,10 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "ok",
      "text": {
-      "en": "The app only says 'they infect whoever they hit unless they save'. Missing: DC (Very Easy, +5 per hit), both stages, crit and fire bonus, the per-Raid save with ability loss, the cures, and the hatred of Raw Magic.",
-      "es": "La app solo dice «contagian a quien golpeen salvo con salvación». Faltan: la CD (Muy fácil, +5 por golpe), las dos etapas, el crítico y el fuego extra, la salvación por incursión con pérdida de características, las curas y el odio a la Raw Magic."
+      "en": "Since PR #46 the app has the DC, stages, critical and fire, per-Raid save, cures and the hatred of Raw Magic.",
+      "es": "Desde el PR #46 la app ya tiene la CD (Muy fácil, +5 por golpe), las etapas, el crítico y el fuego, la salvación por incursión, las curas y el odio a la Raw Magic."
      }
     },
     {
@@ -470,17 +470,17 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "ok",
      "text": {
-      "en": "The app has no DCs (Stamina Hard, Spiritual Average), no rule that the mind needs the body to fail first, and no cure.",
-      "es": "La app no tiene las CD (Stamina Difícil, Spiritual Media), ni que la mente solo cambia si el cuerpo cambió, ni la cura."
+      "en": "Since PR #46 the app has the DCs, the mind-only-if-body rule and the cure.",
+      "es": "Desde el PR #46 la app ya tiene las CD (Stamina Difícil, Spiritual Media), que la mente solo cambia si cambió el cuerpo, y la cura."
      }
     },
     {
-     "level": "gap",
+     "level": "ok",
      "text": {
-      "en": "The beast roll on Table 5.1 is not set up as a roll.",
-      "es": "La tirada de bestia en la Tabla 5.1 no está como tirada."
+      "en": "The Table 5.1 beast roll is already on the sheet (rolled at the table).",
+      "es": "La tirada de bestia en la Tabla 5.1 ya sale en la ficha (se tira en la mesa)."
      }
     },
     {
@@ -584,17 +584,17 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "prop",
      "text": {
-      "en": "The author credit (by Rob Donoghue) is not shown; chambers already show it as a subtitle.",
-      "es": "No se muestra el autor (by Rob Donoghue); las cámaras ya lo llevan como subtítulo."
+      "en": "In the proposal the author is a small subtitle, here and in the Chamber; and its sheet is no longer empty.",
+      "es": "En la propuesta el autor va como subtítulo chico, en la revisión y en La sala; y su ficha ya no sale vacía."
      }
     },
     {
-     "level": "gap",
+     "level": "prop",
      "text": {
-      "en": "The app's Table 3.2 notes summarize the mists but drop numbers: Sparkmist DCs and damage growth, Misttides DCs.",
-      "es": "Las notas de la Tabla 3.2 en la app resumen las nieblas pero pierden números: CD y daño creciente de Sparkmist, CD de Misttides."
+      "en": "When rolled it stays summarized (Giovani: fine); in play the proposal shows the rolled mist in full, with its numbers, plus Greymist.",
+      "es": "Al tirar queda resumido (Giovani: está bien); en partida la propuesta muestra completa la niebla que salió, con sus números, y lo de Greymist."
      }
     }
    ],
@@ -687,10 +687,10 @@
      }
     },
     {
-     "level": "gap",
+     "level": "ok",
      "text": {
-      "en": "Table B prints it as '*Ghoul Pack (1d4+1)'; the asterisk is the table's footnote mark and should not show in the name.",
-      "es": "La Tabla B lo imprime «*Ghoul Pack (1d4+1)»; el asterisco es la nota al pie de la tabla y no debe verse en el nombre."
+      "en": "The app already strips the asterisk; it only tells you the amount is rolled (1d4+1).",
+      "es": "La app ya quita el asterisco: no se ve en ningún lado. Solo sirve para saber que la cantidad se tira (1d4+1)."
      }
     }
    ],
@@ -713,10 +713,10 @@
    "blocks": [],
    "audit": [
     {
-     "level": "gap",
+     "level": "ok",
      "text": {
-      "en": "The app has no page for it; Table B is on p. 86 (and p. 451 in Appendix A).",
-      "es": "La app no le da página; la Tabla B está en la p. 86 (y en la p. 451 del Apéndice A)."
+      "en": "Giovani: p. 86 is fine.",
+      "es": "Giovani: está bien la p. 86."
      }
     }
    ],
@@ -906,10 +906,10 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "prop",
      "text": {
-      "en": "The app does not mention the alternative (Horse, Bishop, Rook Raiders or another Bonfire Leader).",
-      "es": "La app no menciona la alternativa (Incursores Caballo, Alfil, Torre o el Líder de otra Hoguera)."
+      "en": "The app had it as a note; in the proposal it is a choice between the rolled Legendary Raider and the piece Raiders.",
+      "es": "La app ya lo decía en una nota; en la propuesta es una elección: el Legendary Raider que salió o los Incursores de pieza (Caballo, Alfil, Torre, Líder de otra Hoguera)."
      }
     },
     {
@@ -1075,10 +1075,10 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "ok",
      "text": {
-      "en": "The app does not have the activation check (Arcana or magic device, Hard DC, 2d4 rounds) or what success and failure do.",
-      "es": "La app no tiene la prueba de activación (Arcanos o uso de objetos mágicos, CD Difícil, 2d4 rondas) ni qué pasa con éxito y fallo."
+      "en": "Since PR #46 the app has the check, 2d4 rounds and outcomes. Manual (Giovani).",
+      "es": "Desde el PR #46 la app ya tiene la prueba, las 2d4 rondas y el éxito y el fallo. Es manual (Giovani)."
      }
     }
    ],
@@ -1131,10 +1131,10 @@
    ],
    "audit": [
     {
-     "level": "gap",
+     "level": "prop",
      "text": {
-      "en": "The app does not say that active effects are suppressed or that magic-users recognize it.",
-      "es": "La app no dice que los efectos activos quedan suprimidos ni que los usuarios de magia lo reconocen."
+      "en": "In the proposal the suppression of active effects is a Maze Master note, with the magic-users note; in Agnostic only the rune shows (school in D&D/PF).",
+      "es": "En la propuesta la supresión de efectos activos va como nota para el Máster, junto a que los usuarios de magia la reconocen; y en el Sistema de Incursión sale solo la runa (en D&D y Pathfinder, solo la escuela)."
      }
     },
     {
