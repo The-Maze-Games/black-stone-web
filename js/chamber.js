@@ -194,7 +194,7 @@ const phaseName = (x) => (lang() === "es" ? PHASES_ES[x] ?? x : x);
 /** El otro nombre del libro, de subtítulo (Giovani, 2026-12-09): la Black Queen es Stonegaze (p. 366), el Red King The Bloodknight (p. 368). */
 const OTHER_NAME = { "The Black Queen": "Stonegaze", "The Red King": "The Bloodknight" };
 /** Un habitante en singular: «Nothics» → Nothic, «Rookie Hitmen» → Rookie Hitman. «Rhinoceros», «Succubus» se quedan. */
-const singular = (name) => String(name).replace(/(\S+)$/, (w) => (/men$/i.test(w) ? w.replace(/men$/i, "man") : /(?:us|ss|os|is)$/i.test(w) ? w : /ies$/i.test(w) ? w.replace(/ies$/i, "y") : w.replace(/s$/i, "")));
+const singular = (name) => (/[,:]/.test(name) ? String(name) : String(name).replace(/(\S+)$/, (w) => (/men$/i.test(w) ? w.replace(/men$/i, "man") : /(?:us|ss|os|is)$/i.test(w) ? w : w.replace(/s$/i, ""))));
 
 export class ChamberView {
   constructor(tables, onLogChange) {
