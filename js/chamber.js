@@ -589,7 +589,7 @@ export class ChamberView {
     // Habitantes sin dado («Evil Whisperer plus 1d4+2 Ghouls», «Vampire»): una fila con su página y «1».
     if (id === "inhabitant" && r.inhabitant != null && !skip) {
       t.name("D", r.inhabitant).split(/\s+(?:plus|and|&)\s+|\s+\+\s*/i).map((x) => x.trim()).map((x) => x.replace(/^1\s+/, "")).filter((x) => x && !/\d/.test(x))
-        .forEach((x) => fixedLines.unshift({ kind: "one", of: x.replace(/\)$/, "").replace(/\s*\([^)]*$/, (m) => m + ")") }));
+        .forEach((x) => fixedLines.unshift({ kind: "one", of: E.troopName(x.replace(/\)$/, "").replace(/\s*\([^)]*$/, (m) => m + ")")) }));
     }
     // El Castigo de la Decan House trae su componente del Arma Definitiva (Tabla 3.7): va con el Arma Definitiva del Botín.
     if (id === "loot" && r.chamber != null) {

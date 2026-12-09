@@ -79,10 +79,21 @@ P.section = function (id, n, der, kids) {
   const parse = (html) => { const tpl = document.createElement("template"); tpl.innerHTML = html.trim(); return tpl.content.firstElementChild; };
   const secs = rowsOf(this.t, this.d.allInhab.mode).map((r) => parse(this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()))));
   const first = secs[0];
-  const rows = secs.map((s) => s.querySelector(".derived")?.innerHTML ?? s.querySelector(".roll-result")?.innerHTML ?? "").join("");
   let box = first.querySelector(".derived");
   if (!box) { box = document.createElement("div"); box.className = "derived"; first.appendChild(box); }
-  box.innerHTML = rows;
+  box.innerHTML = secs.map((s) => s.querySelector(".derived")?.innerHTML ?? s.querySelector(".roll-result")?.innerHTML ?? "").join("");
+  // Lo que se repite va en una sola fila con la cantidad sumada (Giovani): no las cabezas, fases ni bestias de cada resultado.
+  const seen = new Map();
+  for (const row of [...box.children]) {
+    const key = row.dataset.key;
+    const val = row.querySelector(".derived-value");
+    if (!row.classList.contains("is-count") || !val || !/^\d+$/.test(val.textContent.trim()) || (key && !/^inhabitant\.\d+$/.test(key))) continue;
+    const name = row.querySelector(".derived-label")?.textContent.replace(/\s+/g, " ").trim();
+    const prev = seen.get(name);
+    if (!prev) { seen.set(name, val); continue; }
+    prev.textContent = String(+prev.textContent + +val.textContent);
+    row.remove();
+  }
   return first.outerHTML;
 };
 
@@ -97,7 +108,13 @@ P.manifest = function (der, ids) {
     for (const it of its) it.dbgV = r.from;
     return its;
   });
-  const groups = [{ id: "inhabitant", title: out[at]?.title ?? "", items }];
+  // Lo que se repite, una sola vez con la cantidad sumada.
+  const stacked = [];
+  for (const it of items) {
+    const prev = typeof it.qty === "number" && stacked.find((x) => x.name === it.name && typeof x.qty === "number");
+    if (prev) prev.qty += it.qty; else stacked.push(it);
+  }
+  const groups = [{ id: "inhabitant", title: out[at]?.title ?? "", items: stacked }];
   const keep = out.filter((g) => g.id !== "inhabitant");
   keep.splice(at < 0 ? keep.length : at, 0, ...groups);
   return keep;
