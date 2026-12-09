@@ -8,7 +8,9 @@ import { lang } from "./i18n.js";
 
 const MODES = { "-1": "others", "-2": "black", "-3": "red" };
 /** Pieza del ajedrez y su color: «Moon Giant (Black Rook)», «Red Pawn plus …», «The Red King & The Red Queen». */
-const pieceOf = (raw) => /\b(Black|Red) (King|Queen|Rook|Bishop|Horse|Pawn)\b/.exec(raw)?.[1].toLowerCase() ?? null;
+// Los Hitmen son del bando negro y los Mazeknights del rojo, también los Rookie que salen solos (Giovani, 2026-12-09).
+const pieceOf = (raw) => /\b(Black|Red) (King|Queen|Rook|Bishop|Horse|Pawn)\b/.exec(raw)?.[1].toLowerCase()
+  ?? (/hitm/i.test(raw) ? "black" : /mazekn/i.test(raw) ? "red" : null);
 const P = ChamberView.prototype;
 const orig = {};
 for (const k of ["setRoll", "section", "manifest", "beastTab", "rollBox", "rollStrip", "render", "tally"]) orig[k] = P[k];
@@ -66,7 +68,7 @@ P.render = function () {
   if (!on(this)) return html;
   if (this.dbgDirty) { this.dbgDirty = false; this.save(); }
   const n = rowsOf(this.t, this.d.allInhab.mode).length;
-  const what = { others: ["−1: todos menos las piezas", "−1: all but the chess pieces"], black: ["−2: solo piezas negras", "−2: black pieces only"], red: ["−3: solo piezas rojas", "−3: red pieces only"] }[this.d.allInhab.mode];
+  const what = { others: ["−1: todos menos las piezas, Hitmen y Mazeknights", "−1: all but the pieces, Hitmen and Mazeknights"], black: ["−2: piezas negras y Hitmen", "−2: black pieces and Hitmen"], red: ["−3: piezas rojas y Mazeknights", "−3: red pieces and Mazeknights"] }[this.d.allInhab.mode];
   const banner = `<p class="dbg-banner" role="note"><b>${es() ? "MODO DE PRUEBA" : "TEST MODE"}</b> · ${h(es()
     ? `Habitantes ${what[0]} (${n} resultados de la Tabla D a la vez). −1, −2 y −3 cambian de grupo; otro número vuelve a lo normal.`
     : `Inhabitants ${what[1]} (${n} results of Table D at once). −1, −2 and −3 switch group; any other number goes back.`)}</p>`;
