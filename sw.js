@@ -1,6 +1,6 @@
 // Sin conexión: guarda la app entera la primera vez. Con red, siempre sirve lo nuevo;
 // lo guardado sale si no hay red o si la red tarda demasiado (ver más abajo).
-const VERSION = "bs-108";
+const VERSION = "bs-109";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "css/app.css", "css/ficha.css",
   "js/main.js", "js/engine.js", "js/i18n.js", "js/chamber.js", "js/ficha.js", "js/rule-icons.js", "js/items-es.js", "js/incursion.js", "js/reference.js", "js/db.js", "js/util.js", "js/nums.js", "js/prueba-habitantes.js",

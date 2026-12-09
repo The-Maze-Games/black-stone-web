@@ -82,6 +82,11 @@ const DICE = /(?:(\d+)\s*\+\s*)?(\d*)d(\d+|%)(?:\s*([+-])\s*(\d+))?/g;
 // Quita lo que une un dado con su nombre («plus», «and» en los bordes), no el «and» de «Gear and Tools».
 const tidy = (s) => s.replace(/[()&+]/g, " ").trim().replace(/^(plus|and)\b|\b(plus|and)$/g, "").trim().replace(/\s+/g, " ");
 
+/** Las tropas que las tablas nombran a medias (Giovani, 2026-12-09; libro pp. 338-345): «Hitmen» son los Common Hitmen,
+ *  «Black Pawn» es el Master Hitman; igual con los Mazeknights y la Red Pawn. Los Rookie ya tienen su nombre. */
+const TROOPS = { "hitmen": "Common Hitmen", "mazeknights": "Common Mazeknights", "black pawn": "Master Hitman (Black Pawn)", "red pawn": "Mazeknight Captain (Red Pawn)" };
+export const troopName = (s) => TROOPS[String(s ?? "").trim().toLowerCase()] ?? s;
+
 /** Cada dado de un texto del libro con lo que cuenta. «1d6+1 Nothics» → Nothics; «Ghoul Pack (1d4+1)» → Ghoul Pack. */
 export function countsOf(text) {
   const clean = (text || "").replace(/^[*†ª]+|[*†ª]+$/g, "");
@@ -96,7 +101,7 @@ export function countsOf(text) {
     const before = clean.substring(prev ? prev.index + prev[0].length : 0, m.index);
     // «Mithral (1d6 units)»: lo que se cuenta es el Mithral, no «units».
     const a = tidy(after);
-    return { formula, what: (a && !/^(?:units?|unidad(?:es)?)$/i.test(a) ? a : tidy(before)) || a };
+    return { formula, what: troopName((a && !/^(?:units?|unidad(?:es)?)$/i.test(a) ? a : tidy(before)) || a) };
   });
 }
 export const formulaOf = (text) => countsOf(text)[0]?.formula ?? null;
