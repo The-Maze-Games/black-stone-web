@@ -1753,6 +1753,7 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .cc-piece { width: 100%; min-height: 34px; text-align: center; padding: 3px 10px; cursor: pointer; font: 600 12px var(--title); letter-spacing: .05em; color: var(--dim); background: transparent; border: 1px solid var(--line); }
 .cc-piece:hover { color: var(--fg); border-color: var(--gold-dim); }
 .cc-piece.is-on { color: var(--boxink); background: var(--box); border-color: var(--box); }
+.cc-piece-sub { display: block; font: italic 400 12px/1.2 var(--text); letter-spacing: 0; text-transform: none; opacity: .8; }
 .cc-play { margin: 6px 0 0; font: italic 400 16px var(--text); color: var(--fg); }
 @media (max-width: 640px) { .cc-cards { grid-template-columns: 1fr; } }
 /* El autor de la condición, chico, bajo su nombre en La sala. */
