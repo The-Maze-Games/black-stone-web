@@ -107,18 +107,32 @@ P.section = function (id, n, der, kids) {
   const first = secs[0] ?? base;
   let box = first.querySelector(".derived");
   if (!box) { box = document.createElement("div"); box.className = "derived"; first.appendChild(box); }
-  box.innerHTML = (secs.length ? secs : [base]).map((s) => s.querySelector(".derived")?.innerHTML ?? "").join("");
+  // Lo que trae la propia cámara (Tabla 3.5, sus Rookie Raiders, su habitante propio) no depende de la tirada VI: sale una sola vez.
+  const sig = (row) => row.dataset.key ?? row.querySelector(".derived-label")?.textContent.replace(/\s+/g, " ").trim();
+  const own = new Set([...(base.querySelector(".derived")?.children ?? [])].map(sig).filter(Boolean));
+  box.innerHTML = (secs.length ? secs : [base]).map((s, i) => {
+    const d = s.querySelector(".derived");
+    if (!d) return "";
+    if (i > 0) for (const row of [...d.children]) if (own.has(sig(row)) || row.dataset.key?.startsWith("chamber.")) row.remove();
+    return d.innerHTML;
+  }).join("");
   // Sólo lo de esta categoría (Giovani: los Ghouls del Whisperer no van con los Raiders); las filas escondidas se quedan.
   for (const row of [...box.children]) if (!row.hidden && !mine(this, row.dataset.rank)) row.remove();
-  // Lo que se repite va en una sola fila con la cantidad sumada.
+  // Lo que se repite va en una sola fila con la cantidad sumada: 3 + 2 = 5; 1d4 + 1d4 = 2d4 (Giovani).
   const seen = new Map();
   for (const row of [...box.children]) {
     const val = row.querySelector(".derived-value");
-    if (row.hidden || !val || !/^\d+$/.test(val.textContent.trim())) continue;
+    const v = val?.textContent.trim() ?? "";
+    if (row.hidden || !val || !/^\d+$|^\d*d\d+(?:\+\d+)?$/i.test(v)) continue;
     const name = row.querySelector(".derived-label")?.textContent.replace(/\s+/g, " ").trim();
     const prev = seen.get(name);
     if (!prev) { seen.set(name, val); continue; }
-    prev.textContent = String(+prev.textContent + +val.textContent);
+    // Dados y números juntos: 1d4 + 3 = 1d4+3 (Giovani: los que llegan por dado se suman a los que ya están).
+    const parse = (x) => { const m = /^(?:(\d*)d(\d+))?\+?(\d+)?$/i.exec(x); return m ? { n: m[2] ? +m[1] || 1 : 0, d: m[2] ?? null, k: +(m[3] ?? 0) } : null; };
+    const a = parse(prev.textContent.trim()), b = parse(v);
+    if (!a || !b || (a.d && b.d && a.d !== b.d)) continue;
+    const n = a.n + b.n, d = a.d ?? b.d, k = a.k + b.k;
+    prev.textContent = d ? `${n}d${d}${k ? `+${k}` : ""}` : String(k);
     row.remove();
   }
   // Después, los miembros que la Tabla D no trae, con «1».
@@ -138,9 +152,11 @@ P.manifest = function (der, ids) {
   const out = orig.manifest.call(this, der, ids);
   if (!on(this) || !ids.includes("inhabitant")) return out;
   const at = out.findIndex((g) => g.id === "inhabitant");
-  const items = rowsOf(this.t, cur(this)).flatMap((r) => {
+  // Lo de la propia cámara (sus Rookie Raiders, la Tabla 3.5) sale una sola vez, con el primer resultado.
+  const own = new Set((this.withInhab(null, () => orig.manifest.call(this, der, ["inhabitant"]))[0]?.items ?? []).filter((it) => typeof it.qty !== "number").map((it) => it.name));
+  const items = rowsOf(this.t, cur(this)).flatMap((r, i) => {
     const g = this.withInhab(r.from, () => orig.manifest.call(this, der, ["inhabitant"]))[0];
-    const its = (g?.items ?? []).filter((it) => mine(this, canon(it.name)?.rank));
+    const its = (g?.items ?? []).filter((it) => mine(this, canon(it.name)?.rank) && (i === 0 || !own.has(it.name)));
     for (const it of its) it.dbgV = r.from;
     return its;
   });
