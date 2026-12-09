@@ -189,6 +189,13 @@ export const APPEAR = {
 };
 const r0 = (d) => d.rolls.chamber != null;
 
+const PHASES_ES = { "Full Moon Phase": "Luna Llena", "Waxing Phase": "Creciente", "Half-moon Phase": "Media Luna", "Waning Moon Phase": "Menguante", "New Moon Phase": "Luna Nueva", "Night Phase": "Noche", "Day Phase": "Día", "Sunset Phase": "Atardecer" };
+const phaseName = (x) => (lang() === "es" ? PHASES_ES[x] ?? x : x);
+/** El otro nombre del libro, de subtítulo (Giovani, 2026-12-09): la Black Queen es Stonegaze (p. 366), el Red King The Bloodknight (p. 368). */
+const OTHER_NAME = { "The Black Queen": "Stonegaze", "The Red King": "The Bloodknight" };
+/** Un habitante en singular: «Nothics» → Nothic, «Rookie Hitmen» → Rookie Hitman. «Rhinoceros», «Succubus» se quedan. */
+const singular = (name) => String(name).replace(/(\S+)$/, (w) => (/men$/i.test(w) ? w.replace(/men$/i, "man") : /(?:us|ss|os|is)$/i.test(w) ? w : /ies$/i.test(w) ? w.replace(/ies$/i, "y") : w.replace(/s$/i, "")));
+
 export class ChamberView {
   constructor(tables, onLogChange) {
     this.t = tables;
@@ -904,9 +911,40 @@ export class ChamberView {
   infectTag() { return this.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : ""; }
 
   oneRow(e) {
-    const p = this.creaturePage(e.of);
+    const tr = this.troop(e.of, true);
+    const p = tr.page ?? this.creaturePage(e.of);
     return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}">
-      <p class="derived-label">${this.named(e.of)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">1</span></div>`;
+      <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">1</span></div>`;
+  }
+
+  /** Un habitante en la lista de tropa (Giovani, 2026-12-09): siempre en singular, y lo que se tiró al aparecer va de subtítulo
+   *  (la bestia de la Tabla 5.1, las cabezas de cada Hydra, la fase lunar o solar), en vez de filas aparte. «own»: sale de la tirada VI.
+   *  Devuelve el texto «Nombre (subtítulo)» (troopSubs lo parte), el nombre que abre la ficha y su página. */
+  troop(raw, own) {
+    const d = this.d, t = this.t, B = T("beast"), es = lang() === "es";
+    const m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(String(raw).trim());
+    let title = singular(m ? m[1] : String(raw).trim());
+    const subs = m ? [m[2]] : [];
+    // «Myconid Raiders Hostile» (los paréntesis se pierden al leer el dado): «Myconid Raider», subtítulo «Hostile».
+    const adj = / (Hostile)$/i.exec(title);
+    if (adj) { title = singular(title.slice(0, adj.index)); subs.unshift(adj[1]); }
+    let link = null, page = null;
+    const kids = own ? this.children().filter((c) => c.creation && d.typed[c.key] != null) : [];
+    const beast = kids.find((c) => c.key === "inhabitant.beast");
+    if (/^beast$/i.test(title) && beast) {
+      title = link = t.name("5.1", d.typed[beast.key]);
+      page = this.creaturePage(title) ?? t.page("5.1", d.typed[beast.key]);
+      subs.unshift("Beast");
+    }
+    if (/^hydra$/i.test(title)) {
+      const heads = kids.filter((c) => c.heads).map((c) => c.formula.total(d.typed[c.key]));
+      subs.push(heads.length === 1 ? `${heads[0]} ${B.heads}` : heads.length ? `${B.heads} ${heads.join(" · ")}` : es ? "cabezas por tirar" : "heads to roll");
+    }
+    const ph = kids.find((c) => c.key === "inhabitant.phase" && title.startsWith(c.beast.split(" (")[0]));
+    if (ph) subs.push(phaseName(t.name(ph.table, d.typed[ph.key])));
+    if (OTHER_NAME[title]) subs.push(OTHER_NAME[title]);
+    const text = subs.length ? `${title} (${subs.join(" · ")})` : title;
+    return { text, link: link ?? (m ? `${title} (${m[2]})` : title), page };
   }
 
   /** Cuántos salieron de una tirada por nivel («1d% Dwarven Skeletons por nivel»), o null si falta algún nivel. */
@@ -1390,8 +1428,7 @@ export class ChamberView {
       return `<ul class="bst-made">${heads.map((c) => { const v = c.formula.total(d.typed[c.key]); return `<li><span class="bst-made-who">Hydra ${c.heads}</span><strong>${v}</strong> ${h(B.heads)}<span class="bst-made-hp">${h(L_HP())} ${3 * v}d12</span></li>`; }).join("")}</ul>`;
     }
     const ph = this.children().find((c) => c.key === "inhabitant.phase" && d.typed[c.key] != null && n.startsWith(c.beast.split(" (")[0]));
-    const PH = { "Full Moon Phase": "Luna Llena", "Waxing Phase": "Creciente", "Half-moon Phase": "Media Luna", "Waning Moon Phase": "Menguante", "New Moon Phase": "Luna Nueva", "Night Phase": "Noche", "Day Phase": "Día", "Sunset Phase": "Atardecer" };
-    const phName = (x) => (lang() === "es" ? PH[x] ?? x : x);
+    const phName = phaseName;
     if (ph) return `<ul class="bst-made"><li><span class="bst-made-who">${h(B.phase)}</span><strong>${h(phName(t.name(ph.table, d.typed[ph.key])))}</strong></li></ul>`;
     return "";
   }
@@ -1950,6 +1987,8 @@ export class ChamberView {
     // Una tirada extra que no trae a nadie («No additional Inhabitant», Tabla 3.5): no se enseña (Giovani, sala 55).
     if (c.table && v != null && NOTHING.test(t.name(c.table, v))) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
     // Si la Tabla 3.5 trae a una sola criatura («Zephyr»), es uno más de la tropa: «Zephyr 1», como en la Tabla D.
+    // Lo que se tira al aparecer (bestia, cabezas, fase) va de subtítulo del habitante (troop), no en una fila aparte.
+    if (c.creation && v != null) return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>`;
     if (c.table === "3.5" && v != null && !E.countsOf(t.entry("3.5", v).result).length) {
       return `<div class="derived-row is-ruled" hidden>${this.input(c)}</div>${this.oneRow({ of: t.name("3.5", v) }).replace('<div class="derived-row', `<div data-key="${h(c.key)}" class="derived-row`)}`;
     }
@@ -2011,8 +2050,9 @@ export class ChamberView {
         ${note ? `<details class="roll-note"><summary>${h(T("note"))}</summary><p>${h(E.loc(note))}</p></details>` : ""}
       </div>`;
     }
+    const tr = count && linked && !c.options ? this.troop(c.name ?? (typeof c.beast === "string" ? c.beast : name), c.from === "inhabitant" && !c.name) : null;
     return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
-      <span class="derived-label">${linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
+      <span class="derived-label">${tr ? this.named(tr.link, null, tr.text) : linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(tr?.page ?? this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}
       <span class="derived-result">${this.answer(c)}${this.page(resultPage, page)}</span>
@@ -2423,6 +2463,8 @@ export class ChamberView {
         const tb = id === "loot" ? "C" : "D";
         items.push({ name: t.name(tb, r[id]), page: t.page(tb, r[id]), kind: "head" });
       }
+      // Habitantes siempre en singular, con la cantidad (Giovani, 2026-12-09).
+      if (id === "inhabitant") for (const it of items) if (it.kind !== "head") it.name = it.name.replace(/^(.*?)(\s*\([^()]*\))?$/, (x, a, b) => singular(a) + (b ?? ""));
       if (items.length) out.push({ id, title: T(`roll_${id}`), items });
     }
     return out;
