@@ -1,24 +1,42 @@
-// MODO DE PRUEBA TEMPORAL (Giovani, 2026-12-09): en la tirada VI (Habitantes), «-1» muestra a la vez todos los resultados
-// de la Tabla D menos las piezas, «-2» solo las piezas negras y «-3» solo las rojas, cada uno con sus derivadas ya tiradas.
+// MODO DE PRUEBA TEMPORAL (Giovani, 2026-12-09): en la tirada VI (Habitantes), un número negativo muestra a la vez todos los
+// habitantes de una categoría: los resultados de la Tabla D que le tocan (con sus derivadas ya tiradas) y, después, cada criatura
+// de esa familia en el bestiario que la Tabla D no trae (con «1»), para ver cuáles faltan o se ven mal.
 // Para quitarlo: borrar este archivo, su import en js/main.js, su línea en sw.js y el bloque «MODO DE PRUEBA» de css/app.css.
-// No toca chamber.js: envuelve algunos métodos de ChamberView y, sin el «-1», todo sigue igual.
+// No toca chamber.js: envuelve algunos métodos de ChamberView y, sin un número negativo, todo sigue igual.
 import { ChamberView } from "./chamber.js";
 import { h } from "./util.js";
 import { lang } from "./i18n.js";
 
-const MODES = { "-1": "others", "-2": "black", "-3": "red" };
-/** Pieza del ajedrez y su color: «Moon Giant (Black Rook)», «Red Pawn plus …», «The Red King & The Red Queen». */
-// Los Hitmen son del bando negro y los Mazeknights del rojo, también los Rookie que salen solos (Giovani, 2026-12-09).
-const pieceOf = (raw) => /\b(Black|Red) (King|Queen|Rook|Bishop|Horse|Pawn)\b/.exec(raw)?.[1].toLowerCase()
-  ?? (/hitm/i.test(raw) ? "black" : /mazekn/i.test(raw) ? "red" : null);
+/** Las categorías, en orden. «rx»: qué resultados de la Tabla D le tocan (gana la primera que encaja).
+ *  «fams»/«names»: criaturas del bestiario que se añaden aunque la Tabla D no las traiga. */
+const CATS = [
+  { code: "-1", id: "nostats", es: "sin hoja de estadísticas en el libro", en: "no stat block in the book", nostats: true },
+  { code: "-2", id: "black", es: "piezas negras y Hitmen", en: "black pieces and Hitmen", rx: /\bBlack (King|Queen|Rook|Bishop|Horse|Pawn)\b|hitm/i,
+    fams: ["Oktar's Hitmen"], names: ["The Black Queen", "The Black King", "Moon Giant (Black Rook)", "Black Bishop: Greater Mirrorfolk", "Dark Hunter (Black Horse)"] },
+  { code: "-3", id: "red", es: "piezas rojas y Mazeknights", en: "red pieces and Mazeknights", rx: /\bRed (King|Queen|Rook|Bishop|Horse|Pawn)\b|mazekn/i,
+    fams: ["Mazeknights", "Contract Devil"], names: ["The Red King", "The Red Queen", "Sun Giant (Red Rook)", "Incubus/succubus (Red Horse)"] },
+  { code: "-4", id: "raiders", es: "Raiders (con los Legendary Raiders)", en: "Raiders (with the Legendary Raiders)", rx: /(?<!myconid )raider|mazeborn|whisperer/i, fams: ["Raiders"], legend: true },
+  { code: "-5", id: "myconid", es: "Myconids y Mikites", en: "Myconids and Mikites", rx: /myconid|mikite|fungal/i, fams: ["Myconid", "Mikites"], names: ["Myconid", "Mikites"] },
+  { code: "-6", id: "beasts", es: "bestias (Tabla 5.1)", en: "beasts (Table 5.1)", rx: /beast/i, fams: ["Beasts"] },
+  { code: "-7", id: "undead", es: "no muertos y esqueletos", en: "undead and skeletons", rx: /vampire|ghoul|ghast|ghost|zombie|skeleton/i, fams: ["Undead", "Skeletons"] },
+  { code: "-8", id: "hydra", es: "Hydras", en: "Hydras", rx: /hydra/i, names: ["Hydra"] },
+  { code: "-9", id: "constructs", es: "elementales, golems y gárgolas", en: "elementals, golems and gargoyles", rx: /elemental|golem|gargoyle/i, fams: ["Elemental", "Golem", "Gargoyle"] },
+  { code: "-10", id: "azata", es: "Azatas", en: "Azatas", rx: /azata/i, fams: ["Azata"] },
+  { code: "-11", id: "others", es: "el resto (Inquisitor, Imp, Nothic, Ooze, Mirrorfolk, Mimics, Zephyr…)", en: "the rest", rx: /./,
+    fams: ["Ooze", "Mimics"], names: ["Inquisitor", "Imp", "Nothic", "Mirrorfolk", "Builders", "Butlers", "Rezzt Drims, Lord of Dreams", "The Ten Zephyr", "Vaugrelokht"] },
+  { code: "-12", id: "punish", es: "los Doce Castigos (Archidemonios)", en: "the Twelve Punishments", fams: ["The Twelve Punishments"] },
+];
+const catOf = (code) => CATS.find((c) => c.code === code);
+const classify = (raw) => CATS.find((c) => c.rx?.test(raw))?.id ?? null;
 const P = ChamberView.prototype;
 const orig = {};
 for (const k of ["setRoll", "section", "manifest", "beastTab", "rollBox", "rollStrip", "render", "tally"]) orig[k] = P[k];
 
-const on = (v) => !!v.d.allInhab;
+const on = (v) => !!v.d.allInhab && CATS.some((c) => c.id === v.d.allInhab.mode);
 const es = () => lang() === "es";
+const cur = (v) => CATS.find((c) => c.id === v.d.allInhab.mode);
 
-/** Los resultados distintos de la Tabla D del modo elegido, en orden. */
+/** Los resultados distintos de la Tabla D de la categoría elegida, en orden. */
 function rowsOf(t, mode) {
   const out = [];
   for (let n = 1; n <= 100; n++) {
@@ -27,8 +45,21 @@ function rowsOf(t, mode) {
     if (last && last.raw === raw) { last.to = n; continue; }
     out.push({ from: n, to: n, raw, name: t.name("D", n), page: t.page("D", n) });
   }
-  return out.filter((r) => (!mode || mode === "others" ? !pieceOf(r.raw) : pieceOf(r.raw) === mode));
+  return out.filter((r) => classify(r.raw) === mode);
 }
+
+/** Las criaturas de la categoría que no salen de la Tabla D: las de sus familias en el bestiario (sin la entrada general
+ *  de la familia si tiene miembros), las sin estadísticas en «-1» y los Legendary Raiders (Tabla 3.3) en «-4». */
+P.dbgExtras = function () {
+  const c = cur(this), db = this.db?.creatures ?? [];
+  const heads = new Set(db.map((x) => x.family).filter(Boolean));
+  const out = db.filter((x) => (c.fams ?? []).includes(x.family) || (c.names ?? []).includes(x.name)
+    || (c.nostats && (x.stats?.nostats || x.stats?.suggest)))
+    .filter((x) => !(heads.has(x.name) && !(c.names ?? []).includes(x.name)) && x.name !== "Mazeknight (Rookie)").map((x) => x.name);
+  if (c.legend) out.push(...new Set(Object.values(this.t.source("3.3")?.results ?? {}).map((r) => r.result)));
+  return [...new Set(out)];
+};
+const title = (s) => String(s).replace(/\s*\(.*$/, "").replace(/s$/i, "").trim().toLowerCase();
 
 /** Pinta algo como si Habitantes hubiera sacado «v». Las derivadas de cada resultado se tiran una vez y se guardan. */
 P.withInhab = function (v, fn) {
@@ -46,7 +77,7 @@ P.withInhab = function (v, fn) {
 };
 
 P.setRoll = function (id, raw) {
-  const mode = id === "inhabitant" ? MODES[String(raw).trim()] : null;
+  const mode = id === "inhabitant" ? catOf(String(raw).trim())?.id : null;
   if (mode) {
     orig.setRoll.call(this, id, "1");
     this.d.buffers.inhabitant = String(raw).trim();
@@ -67,11 +98,11 @@ P.render = function () {
   let html = orig.render.call(this);
   if (!on(this)) return html;
   if (this.dbgDirty) { this.dbgDirty = false; this.save(); }
-  const n = rowsOf(this.t, this.d.allInhab.mode).length;
-  const what = { others: ["−1: todos menos las piezas, Hitmen y Mazeknights", "−1: all but the pieces, Hitmen and Mazeknights"], black: ["−2: piezas negras y Hitmen", "−2: black pieces and Hitmen"], red: ["−3: piezas rojas y Mazeknights", "−3: red pieces and Mazeknights"] }[this.d.allInhab.mode];
+  const c = cur(this);
+  const list = CATS.map((x) => `${x.code.replace("-", "−")} ${es() ? x.es.replace(/ \(.*\)$/, "") : x.en.replace(/ \(.*\)$/, "")}`).join(" · ");
   const banner = `<p class="dbg-banner" role="note"><b>${es() ? "MODO DE PRUEBA" : "TEST MODE"}</b> · ${h(es()
-    ? `Habitantes ${what[0]} (${n} resultados de la Tabla D a la vez). −1, −2 y −3 cambian de grupo; otro número vuelve a lo normal.`
-    : `Inhabitants ${what[1]} (${n} results of Table D at once). −1, −2 and −3 switch group; any other number goes back.`)}</p>`;
+    ? `Habitantes ${c.code.replace("-", "−")}: ${c.es}. Otro número vuelve a lo normal.`
+    : `Inhabitants ${c.code.replace("-", "−")}: ${c.en}. Any other number goes back.`)}<br><small>${h(list)}</small></p>`;
   return html.replace('<div class="chamber', '<div class="dbg-on chamber').replace('<div class="chamber-body">', `<div class="chamber-body">${banner}`);
 };
 
@@ -79,15 +110,15 @@ P.render = function () {
 P.section = function (id, n, der, kids) {
   if (id !== "inhabitant" || !on(this)) return orig.section.call(this, id, n, der, kids);
   const parse = (html) => { const tpl = document.createElement("template"); tpl.innerHTML = html.trim(); return tpl.content.firstElementChild; };
+  const base = parse(this.withInhab(null, () => orig.section.call(this, id, n, der, this.children())));
   const secs = rowsOf(this.t, this.d.allInhab.mode).map((r) => parse(this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()))));
-  const first = secs[0];
+  const first = secs[0] ?? base;
   let box = first.querySelector(".derived");
   if (!box) { box = document.createElement("div"); box.className = "derived"; first.appendChild(box); }
   // Lo que trae la propia cámara (Tabla 3.5, su habitante propio) no depende de la tirada VI: sale una sola vez.
   const sig = (row) => row.dataset.key ?? row.querySelector(".derived-label")?.textContent.replace(/\s+/g, " ").trim();
-  const base = parse(this.withInhab(null, () => orig.section.call(this, id, n, der, this.children())));
   const own = new Set([...(base?.querySelector(".derived")?.children ?? [])].map(sig).filter(Boolean));
-  box.innerHTML = secs.map((s, i) => {
+  box.innerHTML = (secs.length ? secs : [base]).map((s, i) => {
     const d = s.querySelector(".derived");
     if (!d) return s.querySelector(".roll-result")?.innerHTML ?? "";
     if (i > 0) for (const row of [...d.children]) if (own.has(sig(row)) || row.dataset.key?.startsWith("chamber.")) row.remove();
@@ -105,7 +136,15 @@ P.section = function (id, n, der, kids) {
     prev.textContent = String(+prev.textContent + +val.textContent);
     row.remove();
   }
-  return first.outerHTML;
+  // Después, las criaturas de la categoría que la Tabla D no trae, con «1».
+  const have = new Set([...box.querySelectorAll(".name-link")].map((b) => title(b.textContent)));
+  for (const name of this.dbgExtras()) {
+    const row = parse(this.oneRow({ of: name }));
+    if (have.has(title(row.querySelector(".name-link")?.textContent ?? name))) continue;
+    have.add(title(name));
+    box.appendChild(row);
+  }
+  return this.troopSubs(first.outerHTML);
 };
 
 /** La sala y el Bestiario: una tarjeta de Habitantes por resultado. */
@@ -126,6 +165,12 @@ P.manifest = function (der, ids) {
     const prev = typeof it.qty === "number" && stacked.find((x) => x.name === it.name && typeof x.qty === "number");
     if (prev) prev.qty += it.qty; else stacked.push(it);
   }
+  const have = new Set(stacked.map((it) => title(it.name)));
+  for (const name of this.dbgExtras()) {
+    if (have.has(title(name))) continue;
+    have.add(title(name));
+    stacked.push({ name, page: this.creaturePage(name), qty: 1 });
+  }
   const groups = [{ id: "inhabitant", title: out[at]?.title ?? "", items: stacked }];
   const keep = out.filter((g) => g.id !== "inhabitant");
   keep.splice(at < 0 ? keep.length : at, 0, ...groups);
@@ -142,7 +187,7 @@ P.beastTab = function (list, drops = []) {
 };
 
 P.tally = function (id, der, kids) {
-  if (id === "inhabitant" && on(this)) return [es() ? `Todos (${rowsOf(this.t, this.d.allInhab.mode).length}, prueba)` : `All (${rowsOf(this.t, this.d.allInhab.mode).length}, test)`];
+  if (id === "inhabitant" && on(this)) return [es() ? `Prueba ${cur(this).code}: ${cur(this).es}` : `Test ${cur(this).code}: ${cur(this).en}`];
   return orig.tally.call(this, id, der, kids);
 };
 
