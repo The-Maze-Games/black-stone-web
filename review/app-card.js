@@ -2,7 +2,7 @@
    Usa el código de la app: lo que cambie allí se ve aquí sin tocar las vistas. */
 import * as E from "../js/engine.js";
 import { Db } from "../js/db.js";
-import { ChamberView } from "../js/chamber.js?v=20261209c";
+import { ChamberView } from "../js/chamber.js?v=20261209d";
 
 const { Tables } = E;
 const root = new URL("../", import.meta.url).href;
@@ -89,6 +89,7 @@ window.BSAppCard = {
       if (choice) view.setChoice(choice, Number(value));
       else if (action === "live-roll") { view.d.locked = true; try { view.liveRoll(key); } finally { view.d.locked = false; } }
       else if (action === "poly-roll") view.polyRoll();
+      else if (action && typeof view[action.replace(/-(\w)/g, (_, c) => c.toUpperCase())] === "function") view[action.replace(/-(\w)/g, (_, c) => c.toUpperCase())](key);
       else if (action === "legend-piece") { view.d.typed["condition.state.legendary-piece"] = Number(value); view.setChoice(E.LEGENDARY_MODE, 2); }
       return paintCondition(view, n);
     });

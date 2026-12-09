@@ -256,7 +256,8 @@
     if (act) {
       ev.preventDefault();
       const a = act.dataset.action;
-      if (a === "live-roll" || a === "legend-piece" || a === "poly-roll") paintOne(act.closest("[data-app-cond]"), { action: a, key: act.dataset.key, value: act.dataset.n });
+      // Cualquier acción de la app (salvo abrir fichas, que aquí no tienen ventana) la hace la app.
+      if (a !== "info") paintOne(act.closest("[data-app-cond]"), { action: a, key: act.dataset.key, value: act.dataset.n });
     }
   });
   document.addEventListener("change", (ev) => {

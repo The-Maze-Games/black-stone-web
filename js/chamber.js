@@ -908,7 +908,7 @@ export class ChamberView {
         <span class="cc-tick" aria-hidden="true"></span><span class="cc-title">${h(title)}</span><span class="cc-text">${h(text)}</span>${extra}</label>`;
     return `<fieldset class="cc cc-torcher"><legend>${h(P.torcherQ)}</legend><div class="cc-cards">
       ${card(1, T("torcherYes"), P.torcherYesText, `<span class="cc-big is-flame" aria-hidden="true">+1</span>`)}
-      ${card(0, T("torcherNo"), P.torcherNoText)}
+      ${card(0, P.torcherKilled, P.torcherNoText)}
     </div></fieldset>`;
   }
 
