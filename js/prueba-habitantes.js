@@ -69,14 +69,17 @@ P.render = function () {
   return html.replace('<div class="chamber', '<div class="dbg-on chamber').replace('<div class="chamber-body">', `<div class="chamber-body">${banner}`);
 };
 
-/** Preparación: la sección VI repetida, una por resultado de la tabla, tal cual sale en una tirada normal (sin etiquetas). */
+/** Preparación: todos los resultados en el mismo recuadro de Habitantes, como si hubieran salido juntos en una tirada normal. */
 P.section = function (id, n, der, kids) {
   if (id !== "inhabitant" || !on(this)) return orig.section.call(this, id, n, der, kids);
-  const rows = rowsOf(this.t).map((r) => {
-    const inner = this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()));
-    return `<div class="dbg-row">${inner}</div>`;
-  }).join("");
-  return `<div class="dbg-all" data-section="inhabitant">${rows}</div>`;
+  const parse = (html) => { const tpl = document.createElement("template"); tpl.innerHTML = html.trim(); return tpl.content.firstElementChild; };
+  const secs = rowsOf(this.t).map((r) => parse(this.withInhab(r.from, () => orig.section.call(this, id, n, der, this.children()))));
+  const first = secs[0];
+  const rows = secs.map((s) => s.querySelector(".derived")?.innerHTML ?? s.querySelector(".roll-result")?.innerHTML ?? "").join("");
+  let box = first.querySelector(".derived");
+  if (!box) { box = document.createElement("div"); box.className = "derived"; first.appendChild(box); }
+  box.innerHTML = rows;
+  return first.outerHTML;
 };
 
 /** La sala y el Bestiario: una tarjeta de Habitantes por resultado. */
@@ -84,12 +87,13 @@ P.manifest = function (der, ids) {
   const out = orig.manifest.call(this, der, ids);
   if (!on(this) || !ids.includes("inhabitant")) return out;
   const at = out.findIndex((g) => g.id === "inhabitant");
-  const groups = rowsOf(this.t).map((r) => {
-    const g = this.withInhab(r.from, () => orig.manifest.call(this, der, ["inhabitant"]))[0]
-      ?? { id: "inhabitant", title: "", items: [{ name: r.name, page: r.page, kind: "head" }] };
-    for (const it of g.items) it.dbgV = r.from;
-    return g;
+  const items = rowsOf(this.t).flatMap((r) => {
+    const g = this.withInhab(r.from, () => orig.manifest.call(this, der, ["inhabitant"]))[0];
+    const its = g?.items ?? [{ name: r.name, page: r.page, kind: "head" }];
+    for (const it of its) it.dbgV = r.from;
+    return its;
   });
+  const groups = [{ id: "inhabitant", title: out[at]?.title ?? "", items }];
   const keep = out.filter((g) => g.id !== "inhabitant");
   keep.splice(at < 0 ? keep.length : at, 0, ...groups);
   return keep;
