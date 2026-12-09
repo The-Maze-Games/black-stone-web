@@ -2465,6 +2465,20 @@
       "die": "1d%",
       "table": "3.5",
       "id": "audit20260921-1"
+     },
+     {
+      "kind": "inhabitant",
+      "of": {
+       "en": "Rookie Raiders",
+       "es": "Rookie Raiders"
+      },
+      "single": true,
+      "arrives": {
+       "en": "May arrive at half the Timer · >75%",
+       "es": "Pueden llegar a medio Temporizador · >75%",
+       "die": "1d4"
+      },
+      "id": "arrival-rookies"
      }
     ],
     "note": {
@@ -2500,6 +2514,20 @@
       "die": "1d%",
       "table": "3.5",
       "id": "audit20260921-1"
+     },
+     {
+      "kind": "inhabitant",
+      "of": {
+       "en": "Rookie Raiders",
+       "es": "Rookie Raiders"
+      },
+      "single": true,
+      "arrives": {
+       "en": "May arrive at half the Timer · >75%",
+       "es": "Pueden llegar a medio Temporizador · >75%",
+       "die": "1d4"
+      },
+      "id": "arrival-rookies"
      }
     ],
     "note": {
@@ -2535,6 +2563,20 @@
       "die": "1d%",
       "table": "3.5",
       "id": "audit20260921-1"
+     },
+     {
+      "kind": "inhabitant",
+      "of": {
+       "en": "Rookie Raiders",
+       "es": "Rookie Raiders"
+      },
+      "single": true,
+      "arrives": {
+       "en": "May arrive at half the Timer · >75%",
+       "es": "Pueden llegar a medio Temporizador · >75%",
+       "die": "1d4"
+      },
+      "id": "arrival-rookies"
      }
     ],
     "note": {
@@ -2570,6 +2612,20 @@
       "die": "1d%",
       "table": "3.5",
       "id": "audit20260921-1"
+     },
+     {
+      "kind": "inhabitant",
+      "of": {
+       "en": "Rookie Raiders",
+       "es": "Rookie Raiders"
+      },
+      "single": true,
+      "arrives": {
+       "en": "May arrive at half the Timer · >75%",
+       "es": "Pueden llegar a medio Temporizador · >75%",
+       "die": "1d4"
+      },
+      "id": "arrival-rookies"
      }
     ],
     "note": {

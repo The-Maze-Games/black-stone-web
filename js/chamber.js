@@ -8,6 +8,7 @@ import { ITEM_RUNES, classOf, runeName, runesOf, savesOf, sendasOf, skillsOf } f
 import { Db, clean } from "./db.js";
 import { I as RULE_PATHS } from "./rule-icons.js";
 import { itemEs } from "./items-es.js";
+import { canon, byBook } from "./habitantes-orden.js";
 /** El nombre de un ítem para mostrar: en español si la app está en español; los datos siguen en inglés. */
 const esName = (n) => (lang() === "es" ? itemEs(n) : n);
 /** Lo típico de cada amenaza en el bestiario del libro (mediana por escalón): dados de golpe, PV, CA, ataque, +daño, ataques por turno. */
@@ -192,35 +193,16 @@ const r0 = (d) => d.rolls.chamber != null;
 const PHASES_ES = { "Full Moon Phase": "Luna Llena", "Waxing Phase": "Creciente", "Half-moon Phase": "Media Luna", "Waning Moon Phase": "Menguante", "New Moon Phase": "Luna Nueva", "Night Phase": "Noche", "Day Phase": "Día", "Sunset Phase": "Atardecer" };
 const phaseName = (x) => (lang() === "es" ? PHASES_ES[x] ?? x : x);
 /** El otro nombre del libro, de subtítulo (Giovani, 2026-12-09): la Black Queen es Stonegaze (p. 366), el Red King The Bloodknight (p. 368). */
-const OTHER_NAME = { "The Black Queen": "Stonegaze", "The Red King": "The Bloodknight" };
 /** Un habitante en singular: «Nothics» → Nothic, «Rookie Hitmen» → Rookie Hitman. «Rhinoceros», «Succubus» se quedan. */
 /** Hitmen se queda así (Giovani, 2026-12-09: «Hitmen, no Hitman»), también en «Rookie Hitman» del bestiario. */
 const singular = (name) => (/[,:]/.test(name) ? String(name) : String(name).replace(/(\S+)$/, (w) => (/^hitm[ae]n$/i.test(w) ? "Hitmen" : /men$/i.test(w) ? w.replace(/men$/i, "man") : /(?:us|ss|os|is)$/i.test(w) ? w : w.replace(/s$/i, ""))));
-/** La misma criatura con otro nombre (Giovani, 2026-12-09): la Tabla D dice «Dark Stalker», la ficha es Dark Hunter (p. 348);
- *  «Major Mirrorfolk» es la Black Bishop: Greater Mirrorfolk (p. 353); el Red Bishop es el Contract Devil (p. 356).
- *  sameAs da el nombre de la ficha; SAME_SHOW, cómo se lee en la lista (nombre y, entre paréntesis, la pieza). */
-const SAME = [[/^dark (?:stalker|hunter)\b/i, "Dark Hunter (Black Horse)"], [/^(?:major|greater) mirrorfolk\b|^black bishop: greater mirrorfolk$/i, "Black Bishop: Greater Mirrorfolk"],
-  [/^contract devils?\b|^red bishop$/i, "Red Bishop"]];
-export const sameAs = (name) => SAME.find(([rx]) => rx.test(String(name ?? "").trim()))?.[1] ?? null;
-const SAME_SHOW = { "Black Bishop: Greater Mirrorfolk": "Greater Mirrorfolk (Black Bishop)", "Red Bishop": "Contract Devil (Red Bishop)" };
-/** El nombre con que se lee en la lista de tropa: «Major Mirrorfolk (Black Bishop)» → «Greater Mirrorfolk (Black Bishop)». */
-export const sameName = (name) => { const k = sameAs(name); return k ? SAME_SHOW[k] ?? k : name; };
+/** La misma criatura con otro nombre (Giovani, 2026-12-09), según el orden del libro (js/habitantes-orden.js): sameAs da el nombre
+ *  de su ficha y sameName cómo se lee en la lista, con su subtítulo entre paréntesis («Dark Stalker» → «Dark Hunter (Black Horse)»). */
+export const sameAs = (name) => { const c = canon(name); return c && c.link !== String(name ?? "").trim() ? c.link : null; };
+export const sameName = (name) => { const c = canon(name); return c ? (c.sub ? `${c.name} (${c.sub})` : c.name) : name; };
 /** Un habitante como se lee en La sala y el Bestiario: su nombre de ficha (sameName) y en singular, con la pieza entre paréntesis. */
-export const troopLabel = (name) => sameName(name).replace(/^(.*?)(\s*\([^()]*\))?$/, (x, a, b) => singular(a) + (b ?? ""));
-/** El orden de las piezas (Giovani, 2026-12-09), siempre: Rookie, Common, el siguiente (White Mazeknight), Pawn, Horse, Bishop,
- *  Rook, el rey o la reina con estadísticas y, al final, los que sólo tienen descripción. Lo que no es pieza devuelve null. */
-const PIECE_RANK = [[/\bThe (?:Black King|Red Queen)/, 8], [/\bThe (?:Black Queen|Red King)/, 7], [/\b(?:Black|Red) Rook|\b(?:Moon|Sun) Giant/, 6],
-  [/\b(?:Black|Red) Bishop|Greater Mirrorfolk|Major Mirrorfolk|Contract Devil/, 5], [/\b(?:Black|Red) Horse|Dark (?:Hunter|Stalker)|Incubus|Succubus/i, 4],
-  [/\b(?:Black|Red) Pawn|Master Hitm|Mazeknight Captain/i, 3], [/White Mazeknight/i, 2], [/rookie (?:hitm|mazekn)|mazeknight \(rookie\)/i, 0], [/hitm|mazekn/i, 1]];
-export const pieceRank = (text) => PIECE_RANK.find(([rx]) => rx.test(String(text ?? "")))?.[1] ?? null;
-/** Ordena en su sitio: lo que es pieza se reparte, por rango, en los huecos que ocupaban las piezas; lo demás no se mueve. */
-export const byPieces = (list, textOf) => {
-  const at = list.map((x, i) => [i, pieceRank(textOf(x))]).filter(([, r]) => r != null);
-  const sorted = at.map(([i, r]) => [list[i], r]).sort((a, b) => a[1] - b[1]).map(([x]) => x);
-  const out = [...list];
-  at.forEach(([i], k) => { out[i] = sorted[k]; });
-  return out;
-};
+export const troopLabel = (name) => (canon(name) ? sameName(name) : String(name).replace(/^(.*?)(\s*\([^()]*\))?$/, (x, a, b) => singular(a) + (b ?? "")));
+export { byBook };
 
 export class ChamberView {
   constructor(tables, onLogChange) {
@@ -616,7 +598,7 @@ export class ChamberView {
     const d = this.d, t = this.t, r = d.rolls;
     // «single»: el habitante propio de la cámara (Vaugrelokht) va como uno más de la tropa, con su «1» y su ficha.
     const fixedLines = r.chamber != null ? E.fixedExtras(der.rule).filter((e) => e.section === id)
-      .map((e) => (e.single ? { kind: "one", of: E.loc(e.of) } : e)) : [];
+      .map((e) => (e.single ? { kind: "one", of: E.loc(e.of), ...(e.arrives ? { arrives: e.arrives } : {}) } : e)) : [];
     // Mímicos: con menos de 50 hay un Common Mimic; dónde y cómo aparece es cosa suya (p. 85).
     if (id === "mimic" && r.mimic != null && !d.mimicHidden && E.mimicKind(r.mimic) !== "none") fixedLines.unshift({ kind: "dm", of: "Common Mimic", page: 296 });
     // Habitantes sin dado («Evil Whisperer plus 1d4+2 Ghouls», «Vampire»): una fila con su página y «1».
@@ -937,43 +919,46 @@ export class ChamberView {
   infectTag() { return this.infected ? ` <span class="infect-tag" title="${h(T("infectedHint"))}">${h(T("infectedTag"))}</span>` : ""; }
 
   oneRow(e) {
-    const tr = this.troop(e.of, true);
+    const tr = this.troop(e.of, true, e.arrives ? E.loc(e.arrives) : null);
     const p = tr.page ?? this.creaturePage(e.of);
-    return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}">
-      <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">1</span></div>`;
+    return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}"${tr.rank != null ? ` data-rank="${tr.rank}"` : ""}>
+      <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">${h(e.arrives?.die ?? "1")}</span></div>`;
   }
 
-  /** Un habitante en la lista de tropa (Giovani, 2026-12-09): siempre en singular, y lo que se tiró al aparecer va de subtítulo
-   *  (la bestia de la Tabla 5.1, las cabezas de cada Hydra, la fase lunar o solar), en vez de filas aparte. «own»: sale de la tirada VI.
-   *  Devuelve el texto «Nombre (subtítulo)» (troopSubs lo parte), el nombre que abre la ficha y su página. */
-  troop(raw, own) {
-    const d = this.d, t = this.t, B = T("beast"), es = lang() === "es";
-    const same = sameAs(String(raw).replace(/\s*\([^()]*\)\s*$/, "")) ?? sameAs(raw);
-    if (same) raw = SAME_SHOW[same] ?? same;
+  /** Un habitante en la lista de tropa (Giovani, 2026-12-09): siempre en singular, con el nombre y el subtítulo del orden del libro
+   *  (js/habitantes-orden.js), y lo que se tiró al aparecer va de subtítulo (la bestia de la Tabla 5.1, las cabezas de cada Hydra,
+   *  la fase lunar o solar), en vez de filas aparte. «own»: sale de la tirada VI. «extra»: otro subtítulo, al final.
+   *  Devuelve el texto «Nombre (subtítulo)» (troopSubs lo parte), el nombre que abre la ficha, su página y su lugar en el libro. */
+  troop(raw, own, extra = null) {
+    const d = this.d, t = this.t, es = lang() === "es";
     const m = /^(.*?)\s*\(([^()]*)\)\s*$/.exec(String(raw).trim());
     let title = singular(m ? m[1] : String(raw).trim());
-    const subs = m ? [m[2]] : [];
+    let subs = m ? [m[2]] : [];
     // «Myconid Raiders Hostile» (los paréntesis se pierden al leer el dado): «Myconid Raider», subtítulo «Hostile».
     const adj = / (Hostile)$/i.exec(title);
     if (adj) { title = singular(title.slice(0, adj.index)); subs.unshift(adj[1]); }
-    let link = null, page = null;
-    const kids = own ? this.children().filter((c) => c.creation && d.typed[c.key] != null) : [];
-    const beast = kids.find((c) => c.key === "inhabitant.beast");
+    const c = canon(raw) ?? canon(title);
+    // Su nombre en el libro: «Dark Stalker (Black Horse)» → Dark Hunter, «Veteran Raider (Rook)» → Brute Veteran (Bonfire Rook).
+    if (c) { title = c.name; subs = [c.sub, ...subs.filter((x) => /^hostile$/i.test(x))].filter(Boolean); }
+    let link = c?.link ?? null, page = c ? c.page ?? this.creaturePage(c.link) : null, rank = c?.rank ?? null;
+    const kids = own ? this.children().filter((k) => k.creation && d.typed[k.key] != null) : [];
+    const beast = kids.find((k) => k.key === "inhabitant.beast");
     if (/^beast$/i.test(title) && beast) {
       title = link = t.name("5.1", d.typed[beast.key]);
       page = this.creaturePage(title) ?? t.page("5.1", d.typed[beast.key]);
+      rank = canon(title)?.rank ?? null;
       subs.unshift("Beast");
     }
     if (/^hydra$/i.test(title)) {
-      const heads = kids.filter((c) => c.heads);
+      const heads = kids.filter((k) => k.heads);
       // Cuántas tiene cada una se ve en su tarjeta del Bestiario (Giovani: aquí basta con saber si ya se tiraron).
       subs.push(heads.length ? (es ? "Cabezas ya calculadas" : "Heads already rolled") : es ? "Cabezas por tirar" : "Heads to roll");
     }
-    const ph = kids.find((c) => c.key === "inhabitant.phase" && title.startsWith(c.beast.split(" (")[0]));
+    const ph = kids.find((k) => k.key === "inhabitant.phase" && title.startsWith(k.beast.split(" (")[0]));
     if (ph) subs.push(phaseName(t.name(ph.table, d.typed[ph.key])));
-    if (OTHER_NAME[title]) subs.push(OTHER_NAME[title]);
+    if (extra) subs.push(extra);
     const text = subs.length ? `${title} (${subs.join(" · ")})` : title;
-    return { text, link: link ?? same ?? (m ? `${title} (${m[2]})` : title), page: page ?? (same ? this.creaturePage(same) : null) };
+    return { text, link: link ?? (m ? `${title} (${m[2]})` : title), page, rank };
   }
 
   /** Cuántos salieron de una tirada por nivel («1d% Dwarven Skeletons por nivel»), o null si falta algún nivel. */
@@ -1045,20 +1030,20 @@ export class ChamberView {
     </ul>`;
   }
 
-  /** Las filas de Habitantes con las piezas en su orden (byPieces). */
+  /** Las filas de Habitantes en el orden del libro (byBook, con el data-rank que les pone troop). */
   sortPieces(html) {
     const tpl = document.createElement("template");
     tpl.innerHTML = html;
     const box = tpl.content.querySelector(".derived") ?? tpl.content, rows = [...box.children];
-    if (rows.filter((r) => pieceRank(r.querySelector(".derived-label")?.textContent) != null).length < 2) return html;
-    byPieces(rows, (r) => r.querySelector(".derived-label")?.textContent).forEach((r) => box.appendChild(r));
+    if (rows.filter((r) => r.dataset.rank).length < 2) return html;
+    byBook(rows, (r) => r.dataset.rank, (v) => (v ? +v : null)).forEach((r) => box.appendChild(r));
     return tpl.innerHTML;
   }
 
   /** Habitantes: «Veteran Raider (Horse)» se lee como nombre y, debajo, su subtítulo («Horse»). */
   troopSubs(html) {
-    return html.replace(/(<button type="button" class="name-link"[^>]*>)([^<]+?)\s*\(([^)<]+)\)<\/button>/g,
-      (m, open, name, sub) => `${open}${name}</button><span class="troop-sub">${sub}</span>`);
+    return html.replace(/(<button type="button" class="name-link"[^>]*>|<span class="name-plain">)([^<]+?)\s*\(([^)<]+)\)<\/(button|span)>/g,
+      (m, open, name, sub, tag) => `${open}${name}</${tag}><span class="troop-sub">${sub}</span>`);
   }
 
   /** El nombre con lo que eligió el Máster: «Angel Skeletons», «Builder's Tool (Pick)». */
@@ -1139,7 +1124,7 @@ export class ChamberView {
   /** El nombre de algo con ficha (bestia, ítem): se pulsa el propio nombre para abrirla. Sin ficha, texto normal. */
   named(name, beastId = null, text = name) {
     if (text === name && !beastId) text = esName(name);
-    if (!this.lookup(name, beastId)) return h(text);
+    if (!this.lookup(name, beastId)) return `<span class="name-plain">${h(text)}</span>`;
     return `<button type="button" class="name-link" data-action="info" data-name="${h(name)}"${beastId ? ` data-beast="${h(beastId)}"` : ""} title="${h(T("infoAbout")(name))}">${h(text)}</button>`;
   }
 
@@ -1513,7 +1498,7 @@ export class ChamberView {
   /** La página del bestiario de una criatura: «Ghouls» → Ghouls, «Rookie Hitmen» → Rookie Hitman, «Stone Golem)» → Stone Golem. */
   creaturePage(name, twinned = false) {
     const items = this.t.bestiary ?? [];
-    const same = sameAs(String(name ?? "").replace(/\s*\([^()]*\)\s*$/, "")) ?? sameAs(name);
+    const same = canon(name)?.link;
     if (same) { const x = items.find((y) => y.name === same); if (x) return x.page; }
     const norm = (x) => x.toLowerCase().replace(/\([^)]*\)?/g, " ").replace(/[^a-z ]/g, " ").replace(/\bmen\b|men\b/g, "man").replace(/s\b/g, "").replace(/\s+/g, " ").trim();
     // La ficha del libro se llama al revés: «Mazeknight (Rookie)», p. 343.
@@ -2093,7 +2078,7 @@ export class ChamberView {
       </div>`;
     }
     const tr = count && linked && !c.options ? this.troop(c.name ?? (typeof c.beast === "string" ? c.beast : name), c.from === "inhabitant" && !c.name) : null;
-    return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}">
+    return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}"${tr?.rank != null ? ` data-rank="${tr.rank}"` : ""}>
       <span class="derived-label">${tr ? this.named(tr.link, null, tr.text) : linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(tr?.page ?? this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
       <span class="derived-die">${die}</span>
       ${this.input(c)}
@@ -2430,7 +2415,8 @@ export class ChamberView {
         const name = (e.name ?? (e.kind === "ultimate" && typeof e.of !== "string" ? splitContext(E.loc(e.of))[0] : typeof e.of === "string" ? e.of : E.loc(e.of))).replace(/^./, (m) => m.toUpperCase());
         // Lo que deja cada enemigo va en una fila por enemigo (dropsOf), no pieza por pieza.
         if (e.perKill) continue;
-        if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of), qty: 1, stack: true });
+        if (e.kind === "one" && e.arrives) items.push({ name: troopLabel(name), page: this.creaturePage(e.of), qty: e.arrives.die, kind: "sure", notes: [E.loc(e.arrives)] });
+        else if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of), qty: 1, stack: true });
         else if (e.kind === "dm" || ["loot", "exclusiveLoot", "ultimate"].includes(e.kind) && !NOT_AMOUNTS.test(name)) items.push({ name, page: e.page, qty: "DM", kind: "sure" });
         else items.push({ name });
       }
@@ -2507,9 +2493,14 @@ export class ChamberView {
       }
       // Habitantes siempre en singular, con la cantidad (Giovani, 2026-12-09).
       if (id === "inhabitant") for (const it of items) {
-        it.name = it.kind === "head" ? sameName(it.name) : troopLabel(it.name);
+        if (!it.fixedName) it.name = it.kind === "head" ? sameName(it.name) : troopLabel(it.name);
       }
-      if (items.length) out.push({ id, title: T(`roll_${id}`), items: id === "inhabitant" ? byPieces(items, (it) => it.name) : items });
+      // El mismo habitante de dos tiradas (la VI y la Tabla 3.5 de la cámara) va en una fila, con la cantidad sumada.
+      if (id === "inhabitant") for (let i = items.length - 1; i > 0; i--) {
+        const it = items[i], prev = items.slice(0, i).find((x) => x.name === it.name && typeof x.qty === "number" && !x.beastId && !x.notes);
+        if (prev && typeof it.qty === "number" && !it.beastId && !it.notes) { prev.qty += it.qty; items.splice(i, 1); }
+      }
+      if (items.length) out.push({ id, title: T(`roll_${id}`), items: id === "inhabitant" ? byBook(items, (it) => it.name) : items });
     }
     return out;
   }
