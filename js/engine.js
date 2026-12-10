@@ -628,6 +628,14 @@ export function children(r, d, t, typed = {}) {
   if (r.mimic != null && mimicKind(r.mimic) === "infested") {
     list.push(child(MIMIC_KEY, "count", new Formula(1, 10, 0), "Maze Mimics", 297, { required: false, from: "mimic", secret: true }));
   }
+  // Double Monster, «Duplicar las cantidades» (p. 92): cada cantidad de la tirada VI vale el doble.
+  if (inRange(r.condition, 37, 41) && typed[DOUBLE_MODE] === 2) {
+    for (const c of list) {
+      if (c.from !== "inhabitant" || c.table || c.chance || !c.formula || c.formula.doubled) continue;
+      const f = c.formula;
+      c.formula = Object.create(f, { doubled: { value: true }, total: { value: (v) => 2 * f.total(v) }, label: { value: `${f.label} ×2` } });
+    }
+  }
   return list;
 }
 
