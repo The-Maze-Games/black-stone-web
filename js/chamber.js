@@ -543,11 +543,9 @@ export class ChamberView {
     const noDice = (x) => String(x).replace(/\s*\((?:\d*d\d+|\d+)[^)]*\)/g, "").trim();
     const cond = r.condition != null && !E.skipped("condition", r, t) && !der.conditionExcluded ? der.rule?.fixedCondition ?? r.condition : null;
     if (cond != null && !/^no condition$/i.test(t.name("B", cond))) {
-      // «Myconid Market, 13 Myconids», «Ghoul Pack, 4 Ghouls»; y el autor, si la condición lo tiene.
+      // Solo el nombre de la condición (Giovani, 2026-12-09): lo que trae se ve en su sección.
       const nm = noDice(t.name("B", cond).replace(/\s+by\s+.+$/, ""));
-      const got = this.tally("condition", der, kids).map((x) => x.replace(/^(\d+) Myconid Market$/, "$1 Myconids")).filter((x) => !x.endsWith(` ${nm}`));
-      const by = t.conditionRule?.(cond)?.author;
-      rows.push(["condition", [nm, ...got].join(", ") + (by ? ` (${T("byAuthor")(by)})` : ""), t.page("B", cond)]);
+      rows.push(["condition", nm, t.page("B", cond)]);
     }
     if (der.entries != null && (r.entries != null || der.entryChange === "fixed")) rows.push(["entries", String(der.entries)]);
     if (der.sealed) rows.push(["timer", T("sealed")]);
