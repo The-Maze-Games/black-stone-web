@@ -220,6 +220,9 @@ export { byBook };
 const soloOf = (name) => String(name).split(/\s+(?:plus|and|&)\s+|\s+\+\s*/i).map((x) => x.trim()).map((x) => x.replace(/^1\s+/, "")).filter((x) => x && !/\d/.test(x))
   .map((x) => E.troopName(x.replace(/\)$/, "").replace(/\s*\([^)]*$/, (m) => m + ")")));
 
+/** Los que trae la condición con su nombre de tropa: Ghoul Pack son Ghouls, Raiders in Distress son Common Raiders (Giovani). */
+const condTroop = (key, cond) => !key.startsWith("condition.") ? null : E.inRange(cond, 42, 45) ? "Ghouls" : E.inRange(cond, 56, 59) ? "Common Raider" : null;
+
 export const rowRank = (r) => { const v = r.dataset.rank ?? r.querySelector("[data-rank]")?.dataset.rank; return v == null || v === "" ? null : +v; };
 
 export class ChamberView {
@@ -508,8 +511,8 @@ export class ChamberView {
       if (gate && /\.chance$/.test(gate)) { const g = kids.find((x) => x.key === gate); if (g?.chance && !g.chance.passes(d.typed[gate])) continue; }
       const n = c.formula.total(d.typed[c.key]);
       // Con nombre propio («Hydras», y la fila dice dónde): «7 Hydras (cerca de la entrada)».
-      const pack = id === "inhabitant" && c.key.startsWith("condition.") && E.inRange(r.condition, 42, 45);
-      if (n > 0) out.push(c.name && c.name !== this.chosenName(c) ? `${n} ${c.name} (${this.chosenName(c).toLowerCase()})` : `${n} ${pack ? "Ghouls" : this.chosenName(c)}`);
+      const pack = condTroop(c.key, r.condition);
+      if (n > 0) out.push(c.name && c.name !== this.chosenName(c) ? `${n} ${c.name} (${this.chosenName(c).toLowerCase()})` : `${n} ${pack ?? this.chosenName(c)}`);
     }
     if (id !== "inhabitant") return out;
     // Los mismos enemigos se apilan: «Master Hitmen (Black Pawn)» dos veces es «2 Master Hitmen (Black Pawn)», 5 y 3 Hitmen son 8.
@@ -2246,7 +2249,7 @@ export class ChamberView {
       </div>`;
     }
     // Ghoul Pack (42-45): son Ghouls, y se suman a los Ghouls de la tirada VI.
-    const pack = c.key.startsWith("condition.") && E.inRange(d.rolls.condition, 42, 45) ? "Ghouls" : null;
+    const pack = condTroop(c.key, d.rolls.condition);
     const tr = count && linked && !c.options ? this.troop(pack ?? c.name ?? (typeof c.beast === "string" ? c.beast : name), c.from === "inhabitant" && !c.name) : null;
     return `<div class="derived-row${count}${c.required ? " is-required" : " is-optional"}${needed ? " is-needed" : ""}${luck}${c.table ? "" : " is-inline"}${extra ? " has-extra" : ""}${this.isNew(c.key)}" data-key="${h(c.key)}"${tr?.rank != null ? ` data-rank="${tr.rank}"` : ""}>
       <span class="derived-label">${tr ? this.named(tr.link, null, tr.text) : linked ? this.named(!c.options && typeof c.beast === "string" ? c.beast : name, null, c.name ?? name) : `<label for="${idOf(c.key)}">${h(c.name ?? name)}</label>`}${beast ? this.page(tr?.page ?? this.creaturePage(c.of) ?? c.page, {}) : c.pick ? this.page(c.page, {}) : this.page(c.page, page)}${beast && c.from === "inhabitant" ? this.infectTag() : ""}${ctx}</span>
@@ -2628,8 +2631,8 @@ export class ChamberView {
           continue;
         }
         const relic = c.group === "ultimate";
-        const pack = id === "inhabitant" && c.key.startsWith("condition.") && E.inRange(r.condition, 42, 45);
-        const label = relic ? splitContext(c.of)[0] : c.levels ? c.beast ?? c.base : pack ? "Ghouls" : this.chosenName(c);
+        const pack = condTroop(c.key, r.condition);
+        const label = relic ? splitContext(c.of)[0] : c.levels ? c.beast ?? c.base : pack ?? this.chosenName(c);
         // Undead: Skeletons, Giant Skeletons y Vampires, cada uno con su ficha en el Bestiario.
         if (c.split) {
           const sp = this.splitOf(c), S = c.split;
@@ -2660,7 +2663,7 @@ export class ChamberView {
         const beast = id === "chamber" ? this.beastIn(c.of) : null;
         // «1d8+1 Beasts»: la Tabla 5.1 dice cuál («9 Giant Elk»).
         const which = id === "inhabitant" && /^beasts?$/i.test(String(label).trim()) && typed["inhabitant.beast"] != null ? t.name("5.1", typed["inhabitant.beast"]) : null;
-        add({ name: which ?? label, page: which ? this.creaturePage(which) ?? t.page("5.1", typed["inhabitant.beast"]) : id === "inhabitant" ? this.creaturePage(c.of) ?? c.page : beast?.page ?? null, qty: c.formula.total(v), kind: relic ? "relic" : null, stack: !!c.levels,
+        add({ name: which ?? label, page: which ? this.creaturePage(which) ?? t.page("5.1", typed["inhabitant.beast"]) : pack ? this.creaturePage(pack) ?? c.page : id === "inhabitant" ? this.creaturePage(c.of) ?? c.page : beast?.page ?? null, qty: c.formula.total(v), kind: relic ? "relic" : null, stack: !!c.levels,
           beast: beast ? { id: beast.name, words: beast.name.trim().split(/\s+/).length } : null });
       }
       if (!items.length && id === "inhabitant" && typed["inhabitant.beast"] != null) {
