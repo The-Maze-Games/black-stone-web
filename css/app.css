@@ -307,7 +307,8 @@ button:disabled { opacity: .35; cursor: default; }
 .ladder-item.is-stamped .roll-input { animation: seal .5s cubic-bezier(.2, .8, .2, 1); }
 .ladder-item.is-stamped:not(.is-current) { animation: glint 1s ease-out; }
 /* …y abajo su tirada se despliega como un pergamino: el árbol se dibuja de arriba abajo y las ramas entran una tras otra. */
-@keyframes unfold { from { opacity: 0; transform: translateY(-8px); clip-path: inset(0 -60px 100% -60px); } to { opacity: 1; transform: none; clip-path: inset(0 -60px -60px -60px); } }
+/* A la izquierda deja 240 px: en PC el número y los rótulos cuelgan en el margen y no deben recortarse. */
+@keyframes unfold { from { opacity: 0; transform: translateY(-8px); clip-path: inset(0 -60px 100% -240px); } to { opacity: 1; transform: none; clip-path: inset(0 -60px -60px -240px); } }
 @keyframes draw { from { transform: scaleY(0); } to { transform: none; } }
 .roll-section.is-unfolding { animation: unfold .65s cubic-bezier(.2, .8, .2, 1) both; }
 .is-unfolding .roll-n::before { animation: spin .8s cubic-bezier(.2, .8, .2, 1) both; }
@@ -1784,3 +1785,45 @@ tr.is-hit td { background: var(--soft); font-weight: 600; }
 .cc-big.is-flame { color: rgba(143, 123, 255, .45); }
 .cc-torcher { margin-bottom: 10px; }
 .cond-mini-row .cond-dc { justify-self: end; white-space: nowrap; }
+
+/* ---- Sala en PC mientras se tira: «libro con margen» (Giovani, 2026-12-10, opción C).
+   Todo el texto corre en una sola medida, con un solo borde izquierdo y uno derecho; los rótulos
+   y el número de la cámara cuelgan en un margen a la izquierda; los párrafos van justificados. ---- */
+@media (min-width: 1200px) {
+  .chamber:not(.is-folded) { --gut: 150px; --col: 760px; max-width: calc(380px + 48px + var(--gut) + var(--col)); margin: 0 auto; grid-template-columns: 380px minmax(0, 1fr); gap: 0 48px; }
+  .chamber:not(.is-folded) .chamber-body { max-width: calc(var(--gut) + var(--col)); padding-left: var(--gut); box-sizing: border-box; }
+  .chamber:not(.is-folded) .chamber-body .roll-section > *,
+  .chamber:not(.is-folded) .chamber-body .roll-result > *,
+  .chamber:not(.is-folded) .chamber-body .chamber-entry > *,
+  .chamber:not(.is-folded) .chamber-body :is(.lore, .chamber-desc, .cond-rule, .cond-top .derived, .ore-list, .mp-prose) { max-width: none; }
+  .chamber:not(.is-folded) .roll-section.is-current::before { left: calc(-1 * var(--gut) - 26px); }
+  /* La ficha: sin raya; el número cuelga en el margen, contra el nombre. */
+  .chamber:not(.is-folded) .chamber-entry { padding-left: 0; border-left: 0; margin-left: 0; }
+  .chamber:not(.is-folded) .entry-head { display: block; position: relative; }
+  .chamber:not(.is-folded) .entry-n { position: absolute; right: calc(100% + 22px); top: 0; text-align: right; font-size: 80px; }
+  .chamber:not(.is-folded) .entry-author { margin-top: 4px; }
+  .chamber:not(.is-folded) .chamber-entry .chamber-desc { border-top: 0; padding-top: 4px; font-size: 18px; line-height: 1.65; }
+  .chamber:not(.is-folded) .chamber-entry .chamber-desc::first-letter { float: none; margin: 0 .14em 0 0; initial-letter: 2; -webkit-initial-letter: 2; font-size: inherit; line-height: inherit; }
+  /* Rótulos al margen, en cursiva dorada, alineados a la derecha contra el texto. */
+  .chamber:not(.is-folded) :is(.lore-lab, .master-page .rules-title, .cond-steps-h) {
+    float: left; clear: left; width: calc(var(--gut) - 22px); margin: 4px 0 0 calc(-1 * var(--gut)); display: block;
+    text-align: right; font: italic 400 15px/1.35 var(--text); letter-spacing: 0; text-transform: none; color: var(--gold);
+  }
+  .chamber:not(.is-folded) .lore-lab::after { display: none; }
+  .chamber:not(.is-folded) .lore { margin-top: 18px; }
+  .chamber:not(.is-folded) .master-page { margin-top: 26px; }
+  .chamber:not(.is-folded) .entry-ledger { max-width: none; margin: 22px 0 0 calc(-1 * var(--gut)); padding-top: 10px; border-top: 1px solid rgba(168, 134, 79, .2); }
+  .chamber:not(.is-folded) .entry-ledger > div { grid-template-columns: calc(var(--gut) - 22px) minmax(0, 1fr); gap: 22px; border-top: 0; padding: 5px 0; }
+  .chamber:not(.is-folded) .entry-ledger dt { text-align: right; }
+  /* Mismo relleno en toda caja. */
+  .chamber:not(.is-folded) .mp-page,
+  .chamber:not(.is-folded) .roll-section[data-section=inhabitant] > .derived { padding: 22px 24px; }
+  .chamber:not(.is-folded) .lore-read { padding: 14px 24px; }
+  .chamber:not(.is-folded) .ore { padding-left: 24px; padding-right: 24px; }
+  .chamber:not(.is-folded) .mp-row.no-side { padding-right: 0; }
+  .chamber:not(.is-folded) .mp-lead, .chamber:not(.is-folded) .mp-prose p { font-size: 17.5px; line-height: 1.65; }
+  /* Justificado, con guiones al partir palabras, como el libro. */
+  .chamber:not(.is-folded) :is(.chamber-desc, .lore-read, .mp-lead, .mp-prose p, .mp-side p, .rc-case, .cond-summary, .cond-steps li, .lore-list li, .rc-steps li) {
+    text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+  }
+}
