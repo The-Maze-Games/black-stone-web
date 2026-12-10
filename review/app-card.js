@@ -2,7 +2,7 @@
    Usa el código de la app: lo que cambie allí se ve aquí sin tocar las vistas. */
 import * as E from "../js/engine.js";
 import { Db } from "../js/db.js";
-import { ChamberView } from "../js/chamber.js?v=20261209g";
+import { ChamberView } from "../js/chamber.js?v=20261209h";
 
 const { Tables } = E;
 const root = new URL("../", import.meta.url).href;

@@ -492,7 +492,7 @@ export class ChamberView {
     const out = [];
     for (const e of this.fixedLinesOf(id, der, E.skipped(id, r, this.t))) {
       const of = typeof e.of === "string" ? e.of : E.loc(e.of);
-      if (e.kind === "one") out.push(of);
+      if (e.kind === "one") out.push(e.n > 1 ? `${e.n} ${of}` : of);
       else if (e.kind === "dm") out.push(short(of));
       else if (e.name) out.push(e.name);
     }
@@ -640,7 +640,9 @@ export class ChamberView {
     if (id === "mimic" && r.mimic != null && !d.mimicHidden && E.mimicKind(r.mimic) !== "none") fixedLines.unshift({ kind: "dm", of: "Common Mimic", page: 296 });
     // Habitantes sin dado («Evil Whisperer plus 1d4+2 Ghouls», «Vampire»): una fila con su página y «1».
     if (id === "inhabitant" && r.inhabitant != null && !skip) {
-      soloOf(t.name("D", r.inhabitant)).forEach((x) => fixedLines.unshift({ kind: "one", of: x }));
+      // Double Monster «Duplicar las cantidades»: los que vienen sin dado también son el doble.
+      const n = E.inRange(r.condition, 37, 41) && d.typed[E.DOUBLE_MODE] === 2 ? 2 : 1;
+      soloOf(t.name("D", r.inhabitant)).forEach((x) => fixedLines.unshift({ kind: "one", of: x, ...(n > 1 ? { n } : {}) }));
     }
     // Legendary Raider (65-69): el que llega es un habitante más, con su ficha: el de la Tabla 3.3 o el Incursor de pieza.
     if (id === "inhabitant" && r.condition != null && !der.conditionExcluded && E.inRange(der.rule?.fixedCondition ?? r.condition, 65, 69)) {
@@ -1056,7 +1058,7 @@ export class ChamberView {
     const tr = this.troop(e.of, true);
     const p = tr.page ?? this.creaturePage(e.of) ?? e.page;
     return `<div class="derived-row dm-row is-count${this.isNew("one:" + e.of)}"${tr.rank != null ? ` data-rank="${tr.rank}"` : ""}>
-      <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">${h(e.arrives?.die ?? "1")}</span></div>`;
+      <p class="derived-label">${this.named(tr.link, null, tr.text)}${p ? ` <span class="page">${h(T("page")(p))}</span>` : ""}${this.infectTag()}</p><span class="derived-value is-fixed">${h(e.arrives?.die ?? String(e.n ?? 1))}</span></div>`;
   }
 
   /** Un habitante en la lista de tropa (Giovani, 2026-12-09): siempre en singular, con el nombre y el subtítulo del orden del libro
@@ -2585,7 +2587,7 @@ export class ChamberView {
         // Lo que deja cada enemigo va en una fila por enemigo (dropsOf), no pieza por pieza.
         if (e.perKill) continue;
         if (e.kind === "one" && e.arrives) items.push({ name: troopLabel(name), page: this.creaturePage(e.of), qty: e.arrives.die, kind: "sure" });
-        else if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of) ?? e.page, qty: 1, stack: true });
+        else if (e.kind === "one") items.push({ name, page: this.creaturePage(e.of) ?? e.page, qty: e.n ?? 1, stack: true });
         else if (e.kind === "dm" || ["loot", "exclusiveLoot", "ultimate"].includes(e.kind) && !NOT_AMOUNTS.test(name)) items.push({ name, page: e.page, qty: "DM", kind: "sure" });
         else items.push({ name });
       }
